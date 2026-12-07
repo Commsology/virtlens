@@ -1,0 +1,1492 @@
+{
+  "licence": {
+    "report": {
+      "id": "licence",
+      "title": "Licence counts",
+      "notes": [
+        "This is a count. It makes no statement about how many licences are needed: that depends on the terms of your agreement."
+      ],
+      "thresholds": [],
+      "summary": {
+        "cards": [
+          {
+            "id": "nodes",
+            "label": "Nodes",
+            "value": 6
+          },
+          {
+            "id": "cores",
+            "label": "Physical cores",
+            "value": 288
+          },
+          {
+            "id": "sockets",
+            "label": "Physical sockets",
+            "value": null,
+            "reason": "There is no source VirtLens may use for a socket count, on any node."
+          },
+          {
+            "id": "windows-vms",
+            "label": "Windows VMs",
+            "value": 2,
+            "note": "4 VMs could not be checked and are not counted. 4 VMs have no known guest OS and 4 are in neither count. Every state, including stopped ones that are on no node."
+          },
+          {
+            "id": "windows-vcpus",
+            "label": "vCPUs of Windows VMs placed on nodes",
+            "value": 8,
+            "note": "Only VMs with a running instance."
+          },
+          {
+            "id": "rhel-vms",
+            "label": "RHEL guests",
+            "value": 23,
+            "note": "4 VMs could not be checked and are not counted. 4 VMs have no known guest OS and 4 are in neither count."
+          }
+        ],
+        "lists": [
+          {
+            "id": "guest-os",
+            "title": "Guest operating systems",
+            "rows": [
+              {
+                "label": "Red Hat Enterprise Linux 9.6",
+                "value": 12
+              },
+              {
+                "label": "Fedora Linux 42 (Cloud Edition)",
+                "value": 6
+              },
+              {
+                "label": "Red Hat Enterprise Linux 8.10",
+                "value": 6
+              },
+              {
+                "label": "Ubuntu 24.04.2 LTS",
+                "value": 5
+              },
+              {
+                "label": "Debian GNU/Linux 12 (bookworm)",
+                "value": 4
+              },
+              {
+                "label": "Not known",
+                "value": 4
+              },
+              {
+                "label": "rhel.9",
+                "value": 3
+              },
+              {
+                "label": "Alpine Linux v3.22",
+                "value": 2
+              },
+              {
+                "label": "fedora",
+                "value": 2
+              },
+              {
+                "label": "ubuntu",
+                "value": 2
+              },
+              {
+                "label": "Windows Server 2019 Standard",
+                "value": 1
+              },
+              {
+                "label": "Windows Server 2022 Standard",
+                "value": 1
+              },
+              {
+                "label": "rhel7",
+                "value": 1
+              },
+              {
+                "label": "rhel9",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "rows": [
+      {
+        "id": "node-1",
+        "cells": {
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-1",
+          "cores": 48,
+          "hyperthreading": "Yes",
+          "node": "node-1",
+          "osUnknownVMs": 0,
+          "rhelVMs": 4,
+          "sockets": null,
+          "vcpus": 39,
+          "vcpusUnknownVMs": 0,
+          "vms": 9,
+          "windowsVCPUs": 4,
+          "windowsVMs": 1
+        }
+      },
+      {
+        "id": "node-2",
+        "cells": {
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-2",
+          "cores": 48,
+          "hyperthreading": "Yes",
+          "node": "node-2",
+          "osUnknownVMs": 0,
+          "rhelVMs": 4,
+          "sockets": null,
+          "vcpus": 33,
+          "vcpusUnknownVMs": 0,
+          "vms": 8,
+          "windowsVCPUs": 4,
+          "windowsVMs": 1
+        }
+      },
+      {
+        "id": "node-3",
+        "cells": {
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-3",
+          "cores": 48,
+          "hyperthreading": "Yes",
+          "node": "node-3",
+          "osUnknownVMs": 0,
+          "rhelVMs": 3,
+          "sockets": null,
+          "vcpus": 13,
+          "vcpusUnknownVMs": 0,
+          "vms": 4,
+          "windowsVCPUs": 0,
+          "windowsVMs": 0
+        }
+      },
+      {
+        "id": "node-4",
+        "cells": {
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-4",
+          "cores": 48,
+          "hyperthreading": "Yes",
+          "node": "node-4",
+          "osUnknownVMs": 0,
+          "rhelVMs": 4,
+          "sockets": null,
+          "vcpus": 25,
+          "vcpusUnknownVMs": 0,
+          "vms": 6,
+          "windowsVCPUs": 0,
+          "windowsVMs": 0
+        }
+      },
+      {
+        "id": "node-5",
+        "cells": {
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-5",
+          "cores": 48,
+          "hyperthreading": "Yes",
+          "node": "node-5",
+          "osUnknownVMs": 0,
+          "rhelVMs": 1,
+          "sockets": null,
+          "vcpus": 113,
+          "vcpusUnknownVMs": 0,
+          "vms": 5,
+          "windowsVCPUs": 0,
+          "windowsVMs": 0
+        }
+      },
+      {
+        "id": "node-6",
+        "cells": {
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-6",
+          "cores": 48,
+          "hyperthreading": "Yes",
+          "node": "node-6",
+          "osUnknownVMs": 0,
+          "rhelVMs": 3,
+          "sockets": null,
+          "vcpus": 32,
+          "vcpusUnknownVMs": 0,
+          "vms": 6,
+          "windowsVCPUs": 0,
+          "windowsVMs": 0
+        }
+      }
+    ]
+  },
+  "rightsize": {
+    "report": {
+      "id": "rightsize",
+      "title": "Right-sizing",
+      "notes": [],
+      "thresholds": [
+        {
+          "key": "cpu-percent",
+          "label": "Suggest fewer vCPUs when the 95th-percentile CPU use is less than",
+          "value": "20",
+          "unit": "% of the VM's vCPUs",
+          "flag": "--rightsize-cpu-percent"
+        },
+        {
+          "key": "memory-percent",
+          "label": "Suggest less memory when the average guest memory in use is less than",
+          "value": "40",
+          "unit": "% of the guest's memory",
+          "flag": "--rightsize-memory-percent"
+        },
+        {
+          "key": "stopped-days",
+          "label": "Flag a VM stopped for more than",
+          "value": "30",
+          "unit": "days",
+          "flag": "--rightsize-stopped-days"
+        },
+        {
+          "key": "window-days",
+          "label": "Read usage over the last",
+          "value": "7",
+          "unit": "days",
+          "flag": "--rightsize-window-days"
+        },
+        {
+          "key": "min-days",
+          "label": "Make a usage suggestion only for a VM with at least",
+          "value": "7",
+          "unit": "days of data",
+          "flag": "--rightsize-min-days"
+        }
+      ],
+      "thresholdsNote": "These are VirtLens's own thresholds, not a standard. Each is set by the flag beside it.",
+      "summary": {
+        "cards": [
+          {
+            "id": "fewer-vcpus",
+            "label": "VMs that could have fewer vCPUs",
+            "value": 14,
+            "note": "3 VMs could not be checked and are not counted. 2 days of data, fewer than the 7 needed."
+          },
+          {
+            "id": "less-memory",
+            "label": "VMs that could have less memory",
+            "value": 18,
+            "note": "3 VMs could not be checked and are not counted. 2 days of data, fewer than the 7 needed."
+          },
+          {
+            "id": "stopped-long",
+            "label": "VMs stopped past the threshold",
+            "value": 0,
+            "note": "9 VMs could not be checked and are not counted. Each has no time for when it stopped, so how long it has been stopped is not known."
+          },
+          {
+            "id": "never-started",
+            "label": "VMs never started",
+            "value": 0
+          },
+          {
+            "id": "not-assessed",
+            "label": "Running VMs with no CPU figure",
+            "value": 3
+          }
+        ],
+        "lists": []
+      }
+    },
+    "rows": [
+      {
+        "id": "data/archive-01",
+        "cells": {
+          "basis": "Not running now, so no CPU or memory suggestion.",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/archive-01",
+          "cpuP95": null,
+          "cpuP95Percent": null,
+          "lifecycle": "Stopped, since not known",
+          "memUsed": null,
+          "memUsedPercent": null,
+          "memory": 8589934592,
+          "memorySuggestion": null,
+          "namespace": "data",
+          "status": "Stopped",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": null,
+          "vcpus": 2,
+          "vm": "archive-01"
+        }
+      },
+      {
+        "id": "data/etl-01",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-01",
+          "cpuP95": 800,
+          "cpuP95Percent": 1000,
+          "lifecycle": "Not stopped",
+          "memUsed": 10307921510,
+          "memUsedPercent": 2000,
+          "memory": 51539607552,
+          "memorySuggestion": "Less memory",
+          "namespace": "data",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Fewer vCPUs; Less memory",
+          "vcpuSuggestion": "Fewer vCPUs",
+          "vcpus": 8,
+          "vm": "etl-01"
+        }
+      },
+      {
+        "id": "data/etl-02",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-02",
+          "cpuP95": 1200,
+          "cpuP95Percent": 1500,
+          "lifecycle": "Not stopped",
+          "memUsed": 15461882265,
+          "memUsedPercent": 3000,
+          "memory": 51539607552,
+          "memorySuggestion": "Less memory",
+          "namespace": "data",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Fewer vCPUs; Less memory",
+          "vcpuSuggestion": "Fewer vCPUs",
+          "vcpus": 8,
+          "vm": "etl-02"
+        }
+      },
+      {
+        "id": "data/etl-03",
+        "cells": {
+          "basis": "Not running now, so no CPU or memory suggestion.",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-03",
+          "cpuP95": null,
+          "cpuP95Percent": null,
+          "lifecycle": "Not stopped",
+          "memUsed": null,
+          "memUsedPercent": null,
+          "memory": 549755813888,
+          "memorySuggestion": null,
+          "namespace": "data",
+          "status": "ErrorUnschedulable",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": null,
+          "vcpus": 32,
+          "vm": "etl-03"
+        }
+      },
+      {
+        "id": "data/import-01",
+        "cells": {
+          "basis": "Not running now, so no CPU or memory suggestion.",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/import-01",
+          "cpuP95": null,
+          "cpuP95Percent": null,
+          "lifecycle": "Not stopped",
+          "memUsed": null,
+          "memUsedPercent": null,
+          "memory": 8589934592,
+          "memorySuggestion": null,
+          "namespace": "data",
+          "status": "DataVolumeError",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": null,
+          "vcpus": 2,
+          "vm": "import-01"
+        }
+      },
+      {
+        "id": "data/svc-08",
+        "cells": {
+          "basis": "Not running now, so no CPU or memory suggestion.",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/svc-08",
+          "cpuP95": null,
+          "cpuP95Percent": null,
+          "lifecycle": "Stopped, since not known",
+          "memUsed": null,
+          "memUsedPercent": null,
+          "memory": 34359738368,
+          "memorySuggestion": null,
+          "namespace": "data",
+          "status": "Stopped",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": null,
+          "vcpus": 4,
+          "vm": "svc-08"
+        }
+      },
+      {
+        "id": "data/warehouse-01",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/warehouse-01",
+          "cpuP95": 5200,
+          "cpuP95Percent": 500,
+          "lifecycle": "Not stopped",
+          "memUsed": 96207267429,
+          "memUsedPercent": 7000,
+          "memory": 137438953472,
+          "memorySuggestion": "Within threshold",
+          "namespace": "data",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Fewer vCPUs",
+          "vcpuSuggestion": "Fewer vCPUs",
+          "vcpus": 104,
+          "vm": "warehouse-01"
+        }
+      },
+      {
+        "id": "dev/api-03",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/api-03",
+          "cpuP95": 400,
+          "cpuP95Percent": 1000,
+          "lifecycle": "Not stopped",
+          "memUsed": 3435973836,
+          "memUsedPercent": 1000,
+          "memory": 34359738368,
+          "memorySuggestion": "Less memory",
+          "namespace": "dev",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Fewer vCPUs; Less memory",
+          "vcpuSuggestion": "Fewer vCPUs",
+          "vcpus": 4,
+          "vm": "api-03"
+        }
+      },
+      {
+        "id": "dev/build-01",
+        "cells": {
+          "basis": "2 days of data, fewer than the 7 needed.",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/build-01",
+          "cpuP95": null,
+          "cpuP95Percent": null,
+          "lifecycle": "Not stopped",
+          "memUsed": null,
+          "memUsedPercent": null,
+          "memory": 34359738368,
+          "memorySuggestion": null,
+          "namespace": "dev",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": null,
+          "vcpuSuggestion": null,
+          "vcpus": 8,
+          "vm": "build-01"
+        }
+      },
+      {
+        "id": "dev/build-02",
+        "cells": {
+          "basis": "Not running now, so no CPU or memory suggestion.",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/build-02",
+          "cpuP95": null,
+          "cpuP95Percent": null,
+          "lifecycle": "Not stopped",
+          "memUsed": null,
+          "memUsedPercent": null,
+          "memory": 34359738368,
+          "memorySuggestion": null,
+          "namespace": "dev",
+          "status": "Paused",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": null,
+          "vcpus": 8,
+          "vm": "build-02"
+        }
+      },
+      {
+        "id": "dev/custom-it-01",
+        "cells": {
+          "basis": "Not running now, so no CPU or memory suggestion.",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/custom-it-01",
+          "cpuP95": null,
+          "cpuP95Percent": null,
+          "lifecycle": "Stopped, since not known",
+          "memUsed": null,
+          "memUsedPercent": null,
+          "memory": 4294967296,
+          "memorySuggestion": null,
+          "namespace": "dev",
+          "status": "Stopped",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": null,
+          "vcpus": 4,
+          "vm": "custom-it-01"
+        }
+      },
+      {
+        "id": "dev/dev-01",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/dev-01",
+          "cpuP95": 600,
+          "cpuP95Percent": 3000,
+          "lifecycle": "Not stopped",
+          "memUsed": 2147483645,
+          "memUsedPercent": 5000,
+          "memory": 4294967296,
+          "memorySuggestion": "Within threshold",
+          "namespace": "dev",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 2,
+          "vm": "dev-01"
+        }
+      },
+      {
+        "id": "dev/dev-02",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/dev-02",
+          "cpuP95": 100,
+          "cpuP95Percent": 500,
+          "lifecycle": "Not stopped",
+          "memUsed": 2576980374,
+          "memUsedPercent": 6000,
+          "memory": 4294967296,
+          "memorySuggestion": "Within threshold",
+          "namespace": "dev",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Fewer vCPUs",
+          "vcpuSuggestion": "Fewer vCPUs",
+          "vcpus": 2,
+          "vm": "dev-02"
+        }
+      },
+      {
+        "id": "dev/dev-03",
+        "cells": {
+          "basis": "Not running now, so no CPU or memory suggestion.",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/dev-03",
+          "cpuP95": null,
+          "cpuP95Percent": null,
+          "lifecycle": "Stopped, since not known",
+          "memUsed": null,
+          "memUsedPercent": null,
+          "memory": 4294967296,
+          "memorySuggestion": null,
+          "namespace": "dev",
+          "status": "Stopped",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": null,
+          "vcpus": 2,
+          "vm": "dev-03"
+        }
+      },
+      {
+        "id": "dev/dev-04",
+        "cells": {
+          "basis": "Not running now, so no CPU or memory suggestion.",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/dev-04",
+          "cpuP95": null,
+          "cpuP95Percent": null,
+          "lifecycle": "Stopped, since not known",
+          "memUsed": null,
+          "memUsedPercent": null,
+          "memory": 2147483648,
+          "memorySuggestion": null,
+          "namespace": "dev",
+          "status": "Stopped",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": null,
+          "vcpus": 1,
+          "vm": "dev-04"
+        }
+      },
+      {
+        "id": "dev/ingest-06",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/ingest-06",
+          "cpuP95": 400,
+          "cpuP95Percent": 2000,
+          "lifecycle": "Not stopped",
+          "memUsed": 6871947672,
+          "memUsedPercent": 2000,
+          "memory": 34359738368,
+          "memorySuggestion": "Less memory",
+          "namespace": "dev",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 2,
+          "vm": "ingest-06"
+        }
+      },
+      {
+        "id": "dev/ingest-08",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/ingest-08",
+          "cpuP95": 1000,
+          "cpuP95Percent": 2500,
+          "lifecycle": "Not stopped",
+          "memUsed": 2576980377,
+          "memUsedPercent": 3000,
+          "memory": 8589934592,
+          "memorySuggestion": "Less memory",
+          "namespace": "dev",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 4,
+          "vm": "ingest-08"
+        }
+      },
+      {
+        "id": "dev/legacy-it-01",
+        "cells": {
+          "basis": "Not running now, so no CPU or memory suggestion.",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/legacy-it-01",
+          "cpuP95": null,
+          "cpuP95Percent": null,
+          "lifecycle": "Stopped, since not known",
+          "memUsed": null,
+          "memUsedPercent": null,
+          "memory": null,
+          "memorySuggestion": null,
+          "namespace": "dev",
+          "status": "Stopped",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": null,
+          "vcpus": null,
+          "vm": "legacy-it-01"
+        }
+      },
+      {
+        "id": "dev/mq-01",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/mq-01",
+          "cpuP95": 50,
+          "cpuP95Percent": 500,
+          "lifecycle": "Not stopped",
+          "memUsed": 8589934590,
+          "memUsedPercent": 5000,
+          "memory": 17179869184,
+          "memorySuggestion": "Within threshold",
+          "namespace": "dev",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "mq-01"
+        }
+      },
+      {
+        "id": "dev/pending-01",
+        "cells": {
+          "basis": "Not running now, so no CPU or memory suggestion.",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/pending-01",
+          "cpuP95": null,
+          "cpuP95Percent": null,
+          "lifecycle": "Not stopped",
+          "memUsed": null,
+          "memUsedPercent": null,
+          "memory": 4294967296,
+          "memorySuggestion": null,
+          "namespace": "dev",
+          "status": "WaitingForVolumeBinding",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": null,
+          "vcpus": 2,
+          "vm": "pending-01"
+        }
+      },
+      {
+        "id": "dev/sandbox-01",
+        "cells": {
+          "basis": "Not running now, so no CPU or memory suggestion.",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/sandbox-01",
+          "cpuP95": null,
+          "cpuP95Percent": null,
+          "lifecycle": "Stopped, since not known",
+          "memUsed": null,
+          "memUsedPercent": null,
+          "memory": 4294967296,
+          "memorySuggestion": null,
+          "namespace": "dev",
+          "status": "Stopped",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": null,
+          "vcpus": 1,
+          "vm": "sandbox-01"
+        }
+      },
+      {
+        "id": "dev/test-win-01",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/test-win-01",
+          "cpuP95": 800,
+          "cpuP95Percent": 2000,
+          "lifecycle": "Not stopped",
+          "memUsed": 1717986918,
+          "memUsedPercent": 1000,
+          "memory": 17179869184,
+          "memorySuggestion": "Less memory",
+          "namespace": "dev",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 4,
+          "vm": "test-win-01"
+        }
+      },
+      {
+        "id": "dev/test-win-02",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/test-win-02",
+          "cpuP95": 1000,
+          "cpuP95Percent": 2500,
+          "lifecycle": "Not stopped",
+          "memUsed": 3435973836,
+          "memUsedPercent": 2000,
+          "memory": 17179869184,
+          "memorySuggestion": "Less memory",
+          "namespace": "dev",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 4,
+          "vm": "test-win-02"
+        }
+      },
+      {
+        "id": "edge/app-06",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/app-06",
+          "cpuP95": 1200,
+          "cpuP95Percent": 3000,
+          "lifecycle": "Not stopped",
+          "memUsed": 644245092,
+          "memUsedPercent": 3000,
+          "memory": 2147483648,
+          "memorySuggestion": "Less memory",
+          "namespace": "edge",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 4,
+          "vm": "app-06"
+        }
+      },
+      {
+        "id": "edge/app-08",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/app-08",
+          "cpuP95": 50,
+          "cpuP95Percent": 500,
+          "lifecycle": "Not stopped",
+          "memUsed": 6871947672,
+          "memUsedPercent": 4000,
+          "memory": 17179869184,
+          "memorySuggestion": "Less memory",
+          "namespace": "edge",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "app-08"
+        }
+      },
+      {
+        "id": "edge/gateway-01",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/gateway-01",
+          "cpuP95": 200,
+          "cpuP95Percent": 1000,
+          "lifecycle": "Not stopped",
+          "memUsed": 1073741820,
+          "memUsedPercent": 5000,
+          "memory": 2147483648,
+          "memorySuggestion": "Within threshold",
+          "namespace": "edge",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Fewer vCPUs",
+          "vcpuSuggestion": "Fewer vCPUs",
+          "vcpus": 2,
+          "vm": "gateway-01"
+        }
+      },
+      {
+        "id": "edge/gateway-02",
+        "cells": {
+          "basis": "2 days of data, fewer than the 7 needed.",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/gateway-02",
+          "cpuP95": null,
+          "cpuP95Percent": null,
+          "lifecycle": "Not stopped",
+          "memUsed": null,
+          "memUsedPercent": null,
+          "memory": 2147483648,
+          "memorySuggestion": null,
+          "namespace": "edge",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": null,
+          "vcpuSuggestion": null,
+          "vcpus": 2,
+          "vm": "gateway-02"
+        }
+      },
+      {
+        "id": "edge/ingest-09",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/ingest-09",
+          "cpuP95": 1600,
+          "cpuP95Percent": 2000,
+          "lifecycle": "Not stopped",
+          "memUsed": 1503238548,
+          "memUsedPercent": 7000,
+          "memory": 2147483648,
+          "memorySuggestion": "Within threshold",
+          "namespace": "edge",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 8,
+          "vm": "ingest-09"
+        }
+      },
+      {
+        "id": "edge/monitor-01",
+        "cells": {
+          "basis": "Not running now, so no CPU or memory suggestion.",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/monitor-01",
+          "cpuP95": null,
+          "cpuP95Percent": null,
+          "lifecycle": "Stopped, since not known",
+          "memUsed": null,
+          "memUsedPercent": null,
+          "memory": 4294967296,
+          "memorySuggestion": null,
+          "namespace": "edge",
+          "status": "Stopped",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": null,
+          "vcpus": 2,
+          "vm": "monitor-01"
+        }
+      },
+      {
+        "id": "edge/mq-01",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/mq-01",
+          "cpuP95": 2400,
+          "cpuP95Percent": 3000,
+          "lifecycle": "Not stopped",
+          "memUsed": 3435973836,
+          "memUsedPercent": 2000,
+          "memory": 17179869184,
+          "memorySuggestion": "Less memory",
+          "namespace": "edge",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 8,
+          "vm": "mq-01"
+        }
+      },
+      {
+        "id": "edge/proxy-01",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/proxy-01",
+          "cpuP95": 50,
+          "cpuP95Percent": 500,
+          "lifecycle": "Not stopped",
+          "memUsed": 322122546,
+          "memUsedPercent": 3000,
+          "memory": 1073741824,
+          "memorySuggestion": "Less memory",
+          "namespace": "edge",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "proxy-01"
+        }
+      },
+      {
+        "id": "edge/proxy-02",
+        "cells": {
+          "basis": "Not running now, so no CPU or memory suggestion.",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/proxy-02",
+          "cpuP95": null,
+          "cpuP95Percent": null,
+          "lifecycle": "Stopped",
+          "memUsed": null,
+          "memUsedPercent": null,
+          "memory": 1073741824,
+          "memorySuggestion": null,
+          "namespace": "edge",
+          "status": "Stopped",
+          "stoppedFor": 10800,
+          "suggestions": "None",
+          "vcpuSuggestion": null,
+          "vcpus": 1,
+          "vm": "proxy-02"
+        }
+      },
+      {
+        "id": "edge/report-04",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/report-04",
+          "cpuP95": 1200,
+          "cpuP95Percent": 1500,
+          "lifecycle": "Not stopped",
+          "memUsed": 4294967295,
+          "memUsedPercent": 5000,
+          "memory": 8589934592,
+          "memorySuggestion": "Within threshold",
+          "namespace": "edge",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Fewer vCPUs",
+          "vcpuSuggestion": "Fewer vCPUs",
+          "vcpus": 8,
+          "vm": "report-04"
+        }
+      },
+      {
+        "id": "edge/report-08",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/report-08",
+          "cpuP95": 200,
+          "cpuP95Percent": 2000,
+          "lifecycle": "Not stopped",
+          "memUsed": 5153960754,
+          "memUsedPercent": 6000,
+          "memory": 8589934592,
+          "memorySuggestion": "Within threshold",
+          "namespace": "edge",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "report-08"
+        }
+      },
+      {
+        "id": "prod/api-07",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/api-07",
+          "cpuP95": 500,
+          "cpuP95Percent": 2500,
+          "lifecycle": "Not stopped",
+          "memUsed": 3006477103,
+          "memUsedPercent": 7000,
+          "memory": 4294967296,
+          "memorySuggestion": "Within threshold",
+          "namespace": "prod",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 2,
+          "vm": "api-07"
+        }
+      },
+      {
+        "id": "prod/app-03",
+        "cells": {
+          "basis": "2 days of data, fewer than the 7 needed.",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/app-03",
+          "cpuP95": null,
+          "cpuP95Percent": null,
+          "lifecycle": "Not stopped",
+          "memUsed": null,
+          "memUsedPercent": null,
+          "memory": 34359738368,
+          "memorySuggestion": null,
+          "namespace": "prod",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": null,
+          "vcpuSuggestion": null,
+          "vcpus": 2,
+          "vm": "app-03"
+        }
+      },
+      {
+        "id": "prod/batch-01",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/batch-01",
+          "cpuP95": 400,
+          "cpuP95Percent": 500,
+          "lifecycle": "Not stopped",
+          "memUsed": 5153960754,
+          "memUsedPercent": 2000,
+          "memory": 25769803776,
+          "memorySuggestion": "Less memory",
+          "namespace": "prod",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Fewer vCPUs; Less memory",
+          "vcpuSuggestion": "Fewer vCPUs",
+          "vcpus": 8,
+          "vm": "batch-01"
+        }
+      },
+      {
+        "id": "prod/cache-01",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/cache-01",
+          "cpuP95": 200,
+          "cpuP95Percent": 1000,
+          "lifecycle": "Not stopped",
+          "memUsed": 2576980377,
+          "memUsedPercent": 3000,
+          "memory": 8589934592,
+          "memorySuggestion": "Less memory",
+          "namespace": "prod",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Fewer vCPUs; Less memory",
+          "vcpuSuggestion": "Fewer vCPUs",
+          "vcpus": 2,
+          "vm": "cache-01"
+        }
+      },
+      {
+        "id": "prod/db-01",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/db-01",
+          "cpuP95": 1200,
+          "cpuP95Percent": 1500,
+          "lifecycle": "Not stopped",
+          "memUsed": 27487790692,
+          "memUsedPercent": 4000,
+          "memory": 68719476736,
+          "memorySuggestion": "Less memory",
+          "namespace": "prod",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Fewer vCPUs; Less memory",
+          "vcpuSuggestion": "Fewer vCPUs",
+          "vcpus": 8,
+          "vm": "db-01"
+        }
+      },
+      {
+        "id": "prod/db-02",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/db-02",
+          "cpuP95": 1600,
+          "cpuP95Percent": 2000,
+          "lifecycle": "Not stopped",
+          "memUsed": 34359738365,
+          "memUsedPercent": 5000,
+          "memory": 68719476736,
+          "memorySuggestion": "Within threshold",
+          "namespace": "prod",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 8,
+          "vm": "db-02"
+        }
+      },
+      {
+        "id": "prod/jump-06",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/jump-06",
+          "cpuP95": 500,
+          "cpuP95Percent": 2500,
+          "lifecycle": "Not stopped",
+          "memUsed": 2576980374,
+          "memUsedPercent": 6000,
+          "memory": 4294967296,
+          "memorySuggestion": "Within threshold",
+          "namespace": "prod",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 2,
+          "vm": "jump-06"
+        }
+      },
+      {
+        "id": "prod/legacy-app",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/legacy-app",
+          "cpuP95": 600,
+          "cpuP95Percent": 3000,
+          "lifecycle": "Not stopped",
+          "memUsed": 6012954213,
+          "memUsedPercent": 7000,
+          "memory": 8589934592,
+          "memorySuggestion": "Within threshold",
+          "namespace": "prod",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 2,
+          "vm": "legacy-app"
+        }
+      },
+      {
+        "id": "prod/mig-01",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/mig-01",
+          "cpuP95": 200,
+          "cpuP95Percent": 500,
+          "lifecycle": "Not stopped",
+          "memUsed": 1717986918,
+          "memUsedPercent": 1000,
+          "memory": 17179869184,
+          "memorySuggestion": "Less memory",
+          "namespace": "prod",
+          "status": "Migrating",
+          "stoppedFor": null,
+          "suggestions": "Fewer vCPUs; Less memory",
+          "vcpuSuggestion": "Fewer vCPUs",
+          "vcpus": 4,
+          "vm": "mig-01"
+        }
+      },
+      {
+        "id": "prod/queue-01",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/queue-01",
+          "cpuP95": 400,
+          "cpuP95Percent": 1000,
+          "lifecycle": "Not stopped",
+          "memUsed": 3435973836,
+          "memUsedPercent": 2000,
+          "memory": 17179869184,
+          "memorySuggestion": "Less memory",
+          "namespace": "prod",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Fewer vCPUs; Less memory",
+          "vcpuSuggestion": "Fewer vCPUs",
+          "vcpus": 4,
+          "vm": "queue-01"
+        }
+      },
+      {
+        "id": "prod/report-01",
+        "cells": {
+          "basis": "Not running now, so no CPU or memory suggestion.",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/report-01",
+          "cpuP95": null,
+          "cpuP95Percent": null,
+          "lifecycle": "Stopped, since not known",
+          "memUsed": null,
+          "memUsedPercent": null,
+          "memory": 8589934592,
+          "memorySuggestion": null,
+          "namespace": "prod",
+          "status": "Stopped",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": null,
+          "vcpus": 2,
+          "vm": "report-01"
+        }
+      },
+      {
+        "id": "prod/svc-06",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/svc-06",
+          "cpuP95": 1600,
+          "cpuP95Percent": 2000,
+          "lifecycle": "Not stopped",
+          "memUsed": 858993456,
+          "memUsedPercent": 4000,
+          "memory": 2147483648,
+          "memorySuggestion": "Less memory",
+          "namespace": "prod",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 8,
+          "vm": "svc-06"
+        }
+      },
+      {
+        "id": "prod/web-01",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/web-01",
+          "cpuP95": 500,
+          "cpuP95Percent": 2500,
+          "lifecycle": "Not stopped",
+          "memUsed": 2147483645,
+          "memUsedPercent": 5000,
+          "memory": 4294967296,
+          "memorySuggestion": "Within threshold",
+          "namespace": "prod",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 2,
+          "vm": "web-01"
+        }
+      },
+      {
+        "id": "prod/web-02",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/web-02",
+          "cpuP95": 600,
+          "cpuP95Percent": 3000,
+          "lifecycle": "Not stopped",
+          "memUsed": 2576980374,
+          "memUsedPercent": 6000,
+          "memory": 4294967296,
+          "memorySuggestion": "Within threshold",
+          "namespace": "prod",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 2,
+          "vm": "web-02"
+        }
+      },
+      {
+        "id": "prod/web-03",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/web-03",
+          "cpuP95": 100,
+          "cpuP95Percent": 500,
+          "lifecycle": "Not stopped",
+          "memUsed": 3006477103,
+          "memUsedPercent": 7000,
+          "memory": 4294967296,
+          "memorySuggestion": "Within threshold",
+          "namespace": "prod",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Fewer vCPUs",
+          "vcpuSuggestion": "Fewer vCPUs",
+          "vcpus": 2,
+          "vm": "web-03"
+        }
+      },
+      {
+        "id": "prod/worker-08",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/worker-08",
+          "cpuP95": 400,
+          "cpuP95Percent": 1000,
+          "lifecycle": "Not stopped",
+          "memUsed": 214748364,
+          "memUsedPercent": 1000,
+          "memory": 2147483648,
+          "memorySuggestion": "Less memory",
+          "namespace": "prod",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Fewer vCPUs; Less memory",
+          "vcpuSuggestion": "Fewer vCPUs",
+          "vcpus": 4,
+          "vm": "worker-08"
+        }
+      }
+    ]
+  },
+  "showback": {
+    "report": {
+      "id": "showback",
+      "title": "Showback",
+      "notes": [],
+      "thresholds": [],
+      "summary": {
+        "cards": [
+          {
+            "id": "namespaces",
+            "label": "Namespaces with VMs",
+            "value": 4
+          },
+          {
+            "id": "vms",
+            "label": "VMs",
+            "value": 50
+          },
+          {
+            "id": "vcpus",
+            "label": "vCPUs of running VMs",
+            "value": 254
+          },
+          {
+            "id": "memory",
+            "label": "Memory of running VMs",
+            "value": 782757789696,
+            "unit": "bytes"
+          },
+          {
+            "id": "storage",
+            "label": "Provisioned storage",
+            "value": null,
+            "reason": "1 VM has no known storage, so no total is given."
+          }
+        ],
+        "lists": []
+      },
+      "rates": {
+        "currency": "USD",
+        "vcpuMonth": 10,
+        "memoryGiBMonth": 2,
+        "storageGiBMonth": 0.5,
+        "currencyRule": {
+          "pattern": "^[\\p{L}\\p{Sc}]*$",
+          "maxLength": 8,
+          "message": "The currency label is at most 8 letters or currency symbols."
+        }
+      },
+      "amounts": {
+        "currency": "USD",
+        "rows": [
+          {
+            "namespace": "data",
+            "vcpu": 1200,
+            "memory": 448,
+            "storage": 260,
+            "total": 1908
+          },
+          {
+            "namespace": "dev",
+            "vcpu": 390,
+            "memory": 384,
+            "storage": null,
+            "total": null
+          },
+          {
+            "namespace": "edge",
+            "vcpu": 350,
+            "memory": 114,
+            "storage": 535,
+            "total": 999
+          },
+          {
+            "namespace": "prod",
+            "vcpu": 600,
+            "memory": 512,
+            "storage": 1170,
+            "total": 2282
+          }
+        ],
+        "total": null,
+        "note": "An estimate for one month at the allocation shown now, from the unit rates entered. It is not a bill: nothing here knows what was used or when. Storage amounts leave out 1 VM's disk of a kind with no readable size."
+      }
+    },
+    "rows": [
+      {
+        "id": "data",
+        "cells": {
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/namespaces/data",
+          "memory": 240518168576,
+          "namespace": "data",
+          "storage": 558345748480,
+          "storageUnknownVMs": 0,
+          "vcpus": 120,
+          "vcpusUnknownVMs": 0,
+          "vms": 7,
+          "vmsRunning": 3
+        }
+      },
+      {
+        "id": "dev",
+        "cells": {
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/namespaces/dev",
+          "memory": 206158430208,
+          "namespace": "dev",
+          "storage": null,
+          "storageUnknownVMs": 1,
+          "vcpus": 39,
+          "vcpusUnknownVMs": 0,
+          "vms": 16,
+          "vmsRunning": 10
+        }
+      },
+      {
+        "id": "edge",
+        "cells": {
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/namespaces/edge",
+          "memory": 61203283968,
+          "namespace": "edge",
+          "storage": 1148903751680,
+          "storageUnknownVMs": 0,
+          "vcpus": 35,
+          "vcpusUnknownVMs": 0,
+          "vms": 11,
+          "vmsRunning": 9
+        }
+      },
+      {
+        "id": "prod",
+        "cells": {
+          "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/namespaces/prod",
+          "memory": 274877906944,
+          "namespace": "prod",
+          "storage": 2512555868160,
+          "storageUnknownVMs": 0,
+          "vcpus": 60,
+          "vcpusUnknownVMs": 0,
+          "vms": 16,
+          "vmsRunning": 15
+        }
+      }
+    ]
+  }
+}

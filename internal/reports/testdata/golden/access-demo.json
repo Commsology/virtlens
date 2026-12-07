@@ -1,0 +1,593 @@
+{
+  "report": {
+    "id": "access",
+    "title": "Who can do what",
+    "notes": [
+      "This is what the role bindings VirtLens could read allow. It does not look at admission (a webhook or policy can refuse what a role allows), impersonation, authorizer webhooks or any other authorizer, SecurityContextConstraints (they are not RBAC), or the members of a group: the cluster does not know them, so a group is one row and a user's groups are not added to the user. Some subjects are authorised without a binding: the group system:masters and any other superuser the cluster treats as authorised outside RBAC, so a subject with no row is not known to have no access. \"named VMs only\" is slightly generous for view: a list of a resource limited by names is allowed only with a name field selector. The rights shown are not all there are: other subresources (unpause, softreboot, reset, freeze, addvolume, memorydump, usbredir and more) exist and are not shown. A binding with a cluster-wide role applies in every namespace and has the Namespace \"All namespaces\". 1 binding was read that gives no right over VMs; it is not listed."
+    ],
+    "thresholds": [],
+    "summary": {
+      "cards": [
+        {
+          "id": "subjects",
+          "label": "Subjects with rights over VMs",
+          "value": 15
+        },
+        {
+          "id": "delete",
+          "label": "Subjects who can delete VMs",
+          "value": 10
+        },
+        {
+          "id": "console",
+          "label": "Subjects who can open a console",
+          "value": 10
+        },
+        {
+          "id": "clusterwide",
+          "label": "Subjects with rights in every namespace",
+          "value": 7
+        },
+        {
+          "id": "notknown",
+          "label": "Bindings whose rights are not known",
+          "value": 0
+        }
+      ],
+      "lists": [
+        {
+          "id": "rights",
+          "title": "Subjects who hold each right",
+          "rows": [
+            {
+              "label": "View",
+              "value": 13
+            },
+            {
+              "label": "Create",
+              "value": 10
+            },
+            {
+              "label": "Change",
+              "value": 10
+            },
+            {
+              "label": "Delete",
+              "value": 10
+            },
+            {
+              "label": "Start",
+              "value": 10
+            },
+            {
+              "label": "Stop",
+              "value": 10
+            },
+            {
+              "label": "Restart",
+              "value": 10
+            },
+            {
+              "label": "Migrate",
+              "value": 6
+            },
+            {
+              "label": "Pause",
+              "value": 10
+            },
+            {
+              "label": "Console",
+              "value": 10
+            },
+            {
+              "label": "VNC",
+              "value": 10
+            },
+            {
+              "label": "Port forward",
+              "value": 10
+            },
+            {
+              "label": "Change DataVolumes",
+              "value": 9
+            },
+            {
+              "label": "Take snapshots",
+              "value": 10
+            }
+          ]
+        }
+      ]
+    },
+    "sentences": [
+      "15 subjects hold rights over VMs through the 13 bindings VirtLens could read.",
+      "Subjects with rights to delete VMs, open a console or do anything, in every namespace, include ops-lead and platform-sre (the platform's own are left out)."
+    ]
+  },
+  "rows": [
+    {
+      "id": "All namespaces/ClusterRoleBinding/vm-auditors/Group/audit/",
+      "cells": {
+        "binding": "vm-auditors",
+        "change": "no",
+        "console": "no",
+        "consoleLink": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/rbac.authorization.k8s.io~v1~ClusterRoleBinding/vm-auditors",
+        "create": "no",
+        "dataVolumes": "no",
+        "delete": "no",
+        "flags": "wildcard rule covering kubevirt.io",
+        "grantedBy": "ClusterRoleBinding",
+        "migrate": "no",
+        "namespace": "All namespaces",
+        "pause": "no",
+        "portforward": "no",
+        "reason": null,
+        "restart": "no",
+        "role": "vm-auditor",
+        "roleKind": "ClusterRole",
+        "snapshots": "no",
+        "start": "no",
+        "stop": "no",
+        "subject": "audit",
+        "subjectKind": "Group",
+        "subjectNamespace": null,
+        "view": "yes",
+        "vnc": "no"
+      }
+    },
+    {
+      "id": "All namespaces/ClusterRoleBinding/descheduler-migrate/ServiceAccount/descheduler/openshift-kube-descheduler-operator",
+      "cells": {
+        "binding": "descheduler-migrate",
+        "change": "no",
+        "console": "no",
+        "consoleLink": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/rbac.authorization.k8s.io~v1~ClusterRoleBinding/descheduler-migrate",
+        "create": "no",
+        "dataVolumes": "no",
+        "delete": "no",
+        "flags": "role kubevirt.io:migrate",
+        "grantedBy": "ClusterRoleBinding",
+        "migrate": "yes",
+        "namespace": "All namespaces",
+        "pause": "no",
+        "portforward": "no",
+        "reason": null,
+        "restart": "no",
+        "role": "kubevirt.io:migrate",
+        "roleKind": "ClusterRole",
+        "snapshots": "no",
+        "start": "no",
+        "stop": "no",
+        "subject": "descheduler",
+        "subjectKind": "ServiceAccount",
+        "subjectNamespace": "openshift-kube-descheduler-operator",
+        "view": "no",
+        "vnc": "no"
+      }
+    },
+    {
+      "id": "All namespaces/ClusterRoleBinding/hco-operator/ServiceAccount/hco-operator/openshift-cnv",
+      "cells": {
+        "binding": "hco-operator",
+        "change": "yes",
+        "console": "yes",
+        "consoleLink": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/rbac.authorization.k8s.io~v1~ClusterRoleBinding/hco-operator",
+        "create": "yes",
+        "dataVolumes": "yes",
+        "delete": "yes",
+        "flags": "rights over every resource",
+        "grantedBy": "ClusterRoleBinding",
+        "migrate": "yes",
+        "namespace": "All namespaces",
+        "pause": "yes",
+        "portforward": "yes",
+        "reason": null,
+        "restart": "yes",
+        "role": "cluster-admin",
+        "roleKind": "ClusterRole",
+        "snapshots": "yes",
+        "start": "yes",
+        "stop": "yes",
+        "subject": "hco-operator",
+        "subjectKind": "ServiceAccount",
+        "subjectNamespace": "openshift-cnv",
+        "view": "yes",
+        "vnc": "yes"
+      }
+    },
+    {
+      "id": "All namespaces/ClusterRoleBinding/cluster-admins/User/ops-lead/",
+      "cells": {
+        "binding": "cluster-admins",
+        "change": "yes",
+        "console": "yes",
+        "consoleLink": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/rbac.authorization.k8s.io~v1~ClusterRoleBinding/cluster-admins",
+        "create": "yes",
+        "dataVolumes": "yes",
+        "delete": "yes",
+        "flags": "rights over every resource",
+        "grantedBy": "ClusterRoleBinding",
+        "migrate": "yes",
+        "namespace": "All namespaces",
+        "pause": "yes",
+        "portforward": "yes",
+        "reason": null,
+        "restart": "yes",
+        "role": "cluster-admin",
+        "roleKind": "ClusterRole",
+        "snapshots": "yes",
+        "start": "yes",
+        "stop": "yes",
+        "subject": "ops-lead",
+        "subjectKind": "User",
+        "subjectNamespace": null,
+        "view": "yes",
+        "vnc": "yes"
+      }
+    },
+    {
+      "id": "All namespaces/ClusterRoleBinding/platform-vm-admins/Group/platform-sre/",
+      "cells": {
+        "binding": "platform-vm-admins",
+        "change": "yes",
+        "console": "yes",
+        "consoleLink": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/rbac.authorization.k8s.io~v1~ClusterRoleBinding/platform-vm-admins",
+        "create": "yes",
+        "dataVolumes": "no",
+        "delete": "yes",
+        "flags": "role kubevirt.io:admin",
+        "grantedBy": "ClusterRoleBinding",
+        "migrate": "no",
+        "namespace": "All namespaces",
+        "pause": "yes",
+        "portforward": "yes",
+        "reason": null,
+        "restart": "yes",
+        "role": "kubevirt.io:admin",
+        "roleKind": "ClusterRole",
+        "snapshots": "yes",
+        "start": "yes",
+        "stop": "yes",
+        "subject": "platform-sre",
+        "subjectKind": "Group",
+        "subjectNamespace": null,
+        "view": "yes",
+        "vnc": "yes"
+      }
+    },
+    {
+      "id": "All namespaces/ClusterRoleBinding/cluster-admins/Group/system:cluster-admins/",
+      "cells": {
+        "binding": "cluster-admins",
+        "change": "yes",
+        "console": "yes",
+        "consoleLink": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/rbac.authorization.k8s.io~v1~ClusterRoleBinding/cluster-admins",
+        "create": "yes",
+        "dataVolumes": "yes",
+        "delete": "yes",
+        "flags": "rights over every resource",
+        "grantedBy": "ClusterRoleBinding",
+        "migrate": "yes",
+        "namespace": "All namespaces",
+        "pause": "yes",
+        "portforward": "yes",
+        "reason": null,
+        "restart": "yes",
+        "role": "cluster-admin",
+        "roleKind": "ClusterRole",
+        "snapshots": "yes",
+        "start": "yes",
+        "stop": "yes",
+        "subject": "system:cluster-admins",
+        "subjectKind": "Group",
+        "subjectNamespace": null,
+        "view": "yes",
+        "vnc": "yes"
+      }
+    },
+    {
+      "id": "All namespaces/ClusterRoleBinding/cluster-admins/Group/system:masters/",
+      "cells": {
+        "binding": "cluster-admins",
+        "change": "yes",
+        "console": "yes",
+        "consoleLink": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/rbac.authorization.k8s.io~v1~ClusterRoleBinding/cluster-admins",
+        "create": "yes",
+        "dataVolumes": "yes",
+        "delete": "yes",
+        "flags": "rights over every resource",
+        "grantedBy": "ClusterRoleBinding",
+        "migrate": "yes",
+        "namespace": "All namespaces",
+        "pause": "yes",
+        "portforward": "yes",
+        "reason": null,
+        "restart": "yes",
+        "role": "cluster-admin",
+        "roleKind": "ClusterRole",
+        "snapshots": "yes",
+        "start": "yes",
+        "stop": "yes",
+        "subject": "system:masters",
+        "subjectKind": "Group",
+        "subjectNamespace": null,
+        "view": "yes",
+        "vnc": "yes"
+      }
+    },
+    {
+      "id": "data/RoleBinding/data-editors/Group/data-team/",
+      "cells": {
+        "binding": "data-editors",
+        "change": "yes",
+        "console": "yes",
+        "consoleLink": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/rbac.authorization.k8s.io~v1~RoleBinding/data-editors",
+        "create": "yes",
+        "dataVolumes": "yes",
+        "delete": "yes",
+        "flags": "wildcard rule covering kubevirt.io",
+        "grantedBy": "RoleBinding",
+        "migrate": "no",
+        "namespace": "data",
+        "pause": "yes",
+        "portforward": "yes",
+        "reason": null,
+        "restart": "yes",
+        "role": "edit",
+        "roleKind": "ClusterRole",
+        "snapshots": "yes",
+        "start": "yes",
+        "stop": "yes",
+        "subject": "data-team",
+        "subjectKind": "Group",
+        "subjectNamespace": null,
+        "view": "yes",
+        "vnc": "yes"
+      }
+    },
+    {
+      "id": "data/RoleBinding/data-editors/ServiceAccount/etl-runner/data",
+      "cells": {
+        "binding": "data-editors",
+        "change": "yes",
+        "console": "yes",
+        "consoleLink": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/rbac.authorization.k8s.io~v1~RoleBinding/data-editors",
+        "create": "yes",
+        "dataVolumes": "yes",
+        "delete": "yes",
+        "flags": "wildcard rule covering kubevirt.io",
+        "grantedBy": "RoleBinding",
+        "migrate": "no",
+        "namespace": "data",
+        "pause": "yes",
+        "portforward": "yes",
+        "reason": null,
+        "restart": "yes",
+        "role": "edit",
+        "roleKind": "ClusterRole",
+        "snapshots": "yes",
+        "start": "yes",
+        "stop": "yes",
+        "subject": "etl-runner",
+        "subjectKind": "ServiceAccount",
+        "subjectNamespace": "data",
+        "view": "yes",
+        "vnc": "yes"
+      }
+    },
+    {
+      "id": "dev/RoleBinding/dev-admins/Group/dev-team/",
+      "cells": {
+        "binding": "dev-admins",
+        "change": "yes",
+        "console": "yes",
+        "consoleLink": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/rbac.authorization.k8s.io~v1~RoleBinding/dev-admins",
+        "create": "yes",
+        "dataVolumes": "yes",
+        "delete": "yes",
+        "flags": "wildcard rule covering kubevirt.io",
+        "grantedBy": "RoleBinding",
+        "migrate": "no",
+        "namespace": "dev",
+        "pause": "yes",
+        "portforward": "yes",
+        "reason": null,
+        "restart": "yes",
+        "role": "admin",
+        "roleKind": "ClusterRole",
+        "snapshots": "yes",
+        "start": "yes",
+        "stop": "yes",
+        "subject": "dev-team",
+        "subjectKind": "Group",
+        "subjectNamespace": null,
+        "view": "yes",
+        "vnc": "yes"
+      }
+    },
+    {
+      "id": "dev/RoleBinding/dev-migrators/Group/dev-team/",
+      "cells": {
+        "binding": "dev-migrators",
+        "change": "no",
+        "console": "no",
+        "consoleLink": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/rbac.authorization.k8s.io~v1~RoleBinding/dev-migrators",
+        "create": "no",
+        "dataVolumes": "no",
+        "delete": "no",
+        "flags": "role kubevirt.io:migrate",
+        "grantedBy": "RoleBinding",
+        "migrate": "yes",
+        "namespace": "dev",
+        "pause": "no",
+        "portforward": "no",
+        "reason": null,
+        "restart": "no",
+        "role": "kubevirt.io:migrate",
+        "roleKind": "ClusterRole",
+        "snapshots": "no",
+        "start": "no",
+        "stop": "no",
+        "subject": "dev-team",
+        "subjectKind": "Group",
+        "subjectNamespace": null,
+        "view": "no",
+        "vnc": "no"
+      }
+    },
+    {
+      "id": "dev/RoleBinding/dev-admins/User/sam/",
+      "cells": {
+        "binding": "dev-admins",
+        "change": "yes",
+        "console": "yes",
+        "consoleLink": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/rbac.authorization.k8s.io~v1~RoleBinding/dev-admins",
+        "create": "yes",
+        "dataVolumes": "yes",
+        "delete": "yes",
+        "flags": "wildcard rule covering kubevirt.io",
+        "grantedBy": "RoleBinding",
+        "migrate": "no",
+        "namespace": "dev",
+        "pause": "yes",
+        "portforward": "yes",
+        "reason": null,
+        "restart": "yes",
+        "role": "admin",
+        "roleKind": "ClusterRole",
+        "snapshots": "yes",
+        "start": "yes",
+        "stop": "yes",
+        "subject": "sam",
+        "subjectKind": "User",
+        "subjectNamespace": null,
+        "view": "yes",
+        "vnc": "yes"
+      }
+    },
+    {
+      "id": "edge/RoleBinding/edge-view/Group/system:authenticated/",
+      "cells": {
+        "binding": "edge-view",
+        "change": "no",
+        "console": "no",
+        "consoleLink": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/rbac.authorization.k8s.io~v1~RoleBinding/edge-view",
+        "create": "no",
+        "dataVolumes": "no",
+        "delete": "no",
+        "flags": "role kubevirt.io:view, every signed-in user",
+        "grantedBy": "RoleBinding",
+        "migrate": "no",
+        "namespace": "edge",
+        "pause": "no",
+        "portforward": "no",
+        "reason": null,
+        "restart": "no",
+        "role": "kubevirt.io:view",
+        "roleKind": "ClusterRole",
+        "snapshots": "no",
+        "start": "no",
+        "stop": "no",
+        "subject": "system:authenticated",
+        "subjectKind": "Group",
+        "subjectNamespace": null,
+        "view": "yes",
+        "vnc": "no"
+      }
+    },
+    {
+      "id": "prod/RoleBinding/web-02-support/User/priya/",
+      "cells": {
+        "binding": "web-02-support",
+        "change": "no",
+        "console": "named VMs only",
+        "consoleLink": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/rbac.authorization.k8s.io~v1~RoleBinding/web-02-support",
+        "create": "no",
+        "dataVolumes": "no",
+        "delete": "no",
+        "flags": null,
+        "grantedBy": "RoleBinding",
+        "migrate": "no",
+        "namespace": "prod",
+        "pause": "no",
+        "portforward": "no",
+        "reason": null,
+        "restart": "no",
+        "role": "web-02-support",
+        "roleKind": "Role",
+        "snapshots": "no",
+        "start": "no",
+        "stop": "no",
+        "subject": "priya",
+        "subjectKind": "User",
+        "subjectNamespace": null,
+        "view": "named VMs only",
+        "vnc": "no"
+      }
+    },
+    {
+      "id": "prod/RoleBinding/sa-viewers/Group/system:serviceaccounts:prod/",
+      "cells": {
+        "binding": "sa-viewers",
+        "change": "no",
+        "console": "no",
+        "consoleLink": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/rbac.authorization.k8s.io~v1~RoleBinding/sa-viewers",
+        "create": "no",
+        "dataVolumes": "no",
+        "delete": "no",
+        "flags": "every service account in prod",
+        "grantedBy": "RoleBinding",
+        "migrate": "no",
+        "namespace": "prod",
+        "pause": "no",
+        "portforward": "no",
+        "reason": null,
+        "restart": "no",
+        "role": "view",
+        "roleKind": "ClusterRole",
+        "snapshots": "no",
+        "start": "no",
+        "stop": "no",
+        "subject": "system:serviceaccounts:prod",
+        "subjectKind": "Group",
+        "subjectNamespace": null,
+        "view": "yes",
+        "vnc": "no"
+      }
+    },
+    {
+      "id": "prod/RoleBinding/web-admins/Group/web-admins/",
+      "cells": {
+        "binding": "web-admins",
+        "change": "yes",
+        "console": "yes",
+        "consoleLink": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/rbac.authorization.k8s.io~v1~RoleBinding/web-admins",
+        "create": "yes",
+        "dataVolumes": "yes",
+        "delete": "yes",
+        "flags": "wildcard rule covering kubevirt.io",
+        "grantedBy": "RoleBinding",
+        "migrate": "no",
+        "namespace": "prod",
+        "pause": "yes",
+        "portforward": "yes",
+        "reason": null,
+        "restart": "yes",
+        "role": "admin",
+        "roleKind": "ClusterRole",
+        "snapshots": "yes",
+        "start": "yes",
+        "stop": "yes",
+        "subject": "web-admins",
+        "subjectKind": "Group",
+        "subjectNamespace": null,
+        "view": "yes",
+        "vnc": "yes"
+      }
+    }
+  ],
+  "state": {
+    "Kind": "ok",
+    "Message": "This is what the role bindings VirtLens could read allow. It does not look at admission (a webhook or policy can refuse what a role allows), impersonation, authorizer webhooks or any other authorizer, SecurityContextConstraints (they are not RBAC), or the members of a group: the cluster does not know them, so a group is one row and a user's groups are not added to the user. Some subjects are authorised without a binding: the group system:masters and any other superuser the cluster treats as authorised outside RBAC, so a subject with no row is not known to have no access. \"named VMs only\" is slightly generous for view: a list of a resource limited by names is allowed only with a name field selector. The rights shown are not all there are: other subresources (unpause, softreboot, reset, freeze, addvolume, memorydump, usbredir and more) exist and are not shown. A binding with a cluster-wide role applies in every namespace and has the Namespace \"All namespaces\". 1 binding was read that gives no right over VMs; it is not listed."
+  }
+}

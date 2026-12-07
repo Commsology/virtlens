@@ -1,0 +1,1 @@
+monitoring_stack_for_red_hat_openshift/5.0/html/configuring_core_platform_monitoring/storing-and-recording-data#configuring-a-persistent-volume-claim_storing-and-recording-data

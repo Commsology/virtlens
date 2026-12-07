@@ -1,0 +1,82 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "legacy/no-sizing",
+      "Cells": {
+        "console": null,
+        "guest": null,
+        "guestConfigured": null,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "legacy",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "no-sizing"
+      }
+    },
+    {
+      "ID": "legacy/old-running",
+      "Cells": {
+        "console": null,
+        "guest": 1073741824,
+        "guestConfigured": 1073741824,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "legacy",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "old-running"
+      }
+    },
+    {
+      "ID": "legacy/old-stopped",
+      "Cells": {
+        "console": null,
+        "guest": 2147483648,
+        "guestConfigured": 2147483648,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "legacy",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "old-stopped"
+      }
+    },
+    {
+      "ID": "legacy/tiny-request",
+      "Cells": {
+        "console": null,
+        "guest": 268435456,
+        "guestConfigured": 268435456,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "legacy",
+        "overcommitPercent": null,
+        "requests": 268435456,
+        "used": null,
+        "usedReason": null,
+        "vm": "tiny-request"
+      }
+    }
+  ]
+}

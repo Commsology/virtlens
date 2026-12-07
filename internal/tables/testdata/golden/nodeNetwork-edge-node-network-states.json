@@ -1,0 +1,142 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "node-1.deleted-policy",
+      "Cells": {
+        "console": null,
+        "lastChange": "2026-11-10T10:05:00Z",
+        "message": "ok",
+        "node": "node-1",
+        "policy": "deleted-policy",
+        "reason": "SuccessfullyConfigured",
+        "status": "Available"
+      }
+    },
+    {
+      "ID": "node-1.policy-a",
+      "Cells": {
+        "bridgeMappings": "vpc-vlans: br-vm",
+        "console": null,
+        "interfaces": "br-vm (ovs-bridge)",
+        "lastChange": "2026-11-10T10:05:00Z",
+        "message": "ok",
+        "node": "node-1",
+        "nodeSelector": "node-role.kubernetes.io/worker",
+        "policy": "policy-a",
+        "policyStatus": "Available",
+        "reason": "SuccessfullyConfigured",
+        "status": "Available"
+      }
+    },
+    {
+      "ID": "node-1.policy-b",
+      "Cells": {
+        "bridgeMappings": "vpc-vlans: br-vm",
+        "console": null,
+        "interfaces": "br-vm (ovs-bridge)",
+        "lastChange": "2026-11-10T10:05:00Z",
+        "message": "bridge br-vm: port enp1 not found",
+        "node": "node-1",
+        "nodeSelector": "node-role.kubernetes.io/worker",
+        "policy": "policy-b",
+        "policyStatus": "Degraded",
+        "reason": "FailedToConfigure",
+        "status": "Failing"
+      }
+    },
+    {
+      "ID": "node-2.policy-a",
+      "Cells": {
+        "bridgeMappings": "vpc-vlans: br-vm",
+        "console": null,
+        "interfaces": "br-vm (ovs-bridge)",
+        "lastChange": "2026-11-10T10:05:00Z",
+        "message": "ok",
+        "node": "node-2",
+        "nodeSelector": "node-role.kubernetes.io/worker",
+        "policy": "policy-a",
+        "policyStatus": "Available",
+        "reason": "SuccessfullyConfigured",
+        "status": "Available"
+      }
+    },
+    {
+      "ID": "node-2.policy-a-copy",
+      "Cells": {
+        "console": null,
+        "lastChange": "2026-11-10T10:00:05Z",
+        "message": null,
+        "node": null,
+        "policy": null,
+        "reason": "SuccessfullyConfigured",
+        "status": "Available"
+      }
+    },
+    {
+      "ID": "node-2.policy-b",
+      "Cells": {
+        "bridgeMappings": "vpc-vlans: br-vm",
+        "console": null,
+        "interfaces": "br-vm (ovs-bridge)",
+        "lastChange": "2026-11-10T10:05:00Z",
+        "message": "applying",
+        "node": "node-2",
+        "nodeSelector": "node-role.kubernetes.io/worker",
+        "policy": "policy-b",
+        "policyStatus": "Degraded",
+        "reason": "ConfigurationProgressing",
+        "status": "Progressing"
+      }
+    },
+    {
+      "ID": "node-3.policy-a",
+      "Cells": {
+        "bridgeMappings": "vpc-vlans: br-vm",
+        "console": null,
+        "interfaces": "br-vm (ovs-bridge)",
+        "lastChange": "2026-11-10T10:05:00Z",
+        "message": "ok",
+        "node": "node-3",
+        "nodeSelector": "node-role.kubernetes.io/worker",
+        "policy": "policy-a",
+        "policyStatus": "Available",
+        "reason": "SuccessfullyConfigured",
+        "status": "Available"
+      }
+    },
+    {
+      "ID": "node-3.policy-b",
+      "Cells": {
+        "bridgeMappings": "vpc-vlans: br-vm",
+        "console": null,
+        "interfaces": "br-vm (ovs-bridge)",
+        "lastChange": "2026-11-10T10:05:00Z",
+        "message": "waiting for node-1",
+        "node": "node-3",
+        "nodeSelector": "node-role.kubernetes.io/worker",
+        "policy": "policy-b",
+        "policyStatus": "Degraded",
+        "reason": "MaxUnavailableLimitReached",
+        "status": "Pending"
+      }
+    },
+    {
+      "ID": "policy/policy-c",
+      "Cells": {
+        "bridgeMappings": "vpc-vlans: br-vm",
+        "console": null,
+        "interfaces": "br-vm (ovs-bridge)",
+        "lastChange": "2026-11-10T10:05:00Z",
+        "message": "no node matches the selector",
+        "node": null,
+        "nodeSelector": "node-role.kubernetes.io/worker",
+        "policy": "policy-c",
+        "policyStatus": "Degraded",
+        "reason": "NoMatchingNode",
+        "status": "Degraded"
+      }
+    }
+  ]
+}

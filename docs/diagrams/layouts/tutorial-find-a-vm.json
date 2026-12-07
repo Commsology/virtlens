@@ -1,0 +1,104 @@
+{
+ "title": "Find a VM in VirtLens",
+ "frames": [
+  {
+   "id": "br",
+   "type": "public",
+   "label": "Your browser",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "u",
+   "icon": "User",
+   "label": "You",
+   "x": 0,
+   "y": 0,
+   "in": "br"
+  },
+  {
+   "id": "tab",
+   "icon": "ibm2/analytics/analytics",
+   "label": "VMs table",
+   "x": 259,
+   "y": 0,
+   "in": "vl",
+   "label_side": "top",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "qv",
+   "icon": "Browser",
+   "label": "Quick view",
+   "x": 478,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "pg",
+   "icon": "KubeVirtVM",
+   "label": "VM page",
+   "x": 698,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  },
+  {
+   "id": "api",
+   "icon": "KubernetesAPIServer",
+   "label": "API server",
+   "x": 518,
+   "y": 188,
+   "in": "oc",
+   "label_side": "right"
+  }
+ ],
+ "edges": [
+  {
+   "from": "u",
+   "to": "tab",
+   "label": "search"
+  },
+  {
+   "from": "tab",
+   "to": "qv",
+   "label": "choose a row"
+  },
+  {
+   "from": "qv",
+   "to": "pg",
+   "label": "open"
+  },
+  {
+   "from": "api",
+   "to": "tab",
+   "label": "VirtualMachine\nobjects",
+   "exit": "left",
+   "entry": "bottom"
+  }
+ ],
+ "legend": [
+  "Bold: the VirtLens views you use in this tutorial",
+  "1  The VMs table lists the VMs your token may list",
+  "2  The quick view shows one VM beside the table",
+  "3  The VM page shows every block of one VM"
+ ]
+}

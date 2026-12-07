@@ -1,0 +1,78 @@
+{
+ "title": "What a dash or Not known means in a table",
+ "frames": [
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "A VirtLens table"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "cell",
+   "icon": "ibm2/analytics/analytics",
+   "label": "Cell shows\na dash",
+   "x": 0,
+   "y": 58,
+   "in": "vl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "nk",
+   "icon": "Auditing",
+   "label": "Not known",
+   "x": 259,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "none",
+   "icon": "ibm2/data/data_sources",
+   "label": "None",
+   "x": 259,
+   "y": 117,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  },
+  {
+   "id": "why",
+   "icon": "ibm2/management/alert_notification",
+   "label": "Reason shown\nin the page",
+   "x": 518,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 4
+  }
+ ],
+ "edges": [
+  {
+   "from": "cell",
+   "to": "nk",
+   "label": "or",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "cell",
+   "to": "none",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "nk",
+   "to": "why"
+  }
+ ],
+ "legend": [
+  "Bold: the two meanings of a dash",
+  "1  A cell shows a dash",
+  "2  Not known: VirtLens could not read the value",
+  "3  None: there is nothing to show",
+  "4  The banner or the table message gives the reason"
+ ]
+}

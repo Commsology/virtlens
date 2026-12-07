@@ -1,0 +1,52 @@
+{
+  "report": {
+    "id": "netPolicies",
+    "title": "Network policy coverage",
+    "notes": [
+      "VirtLens reads NetworkPolicy and MultiNetworkPolicy objects and whether MultiNetworkPolicy is switched on. It does not read AdminNetworkPolicy, BaselineAdminNetworkPolicy, EgressFirewall, firewalls or security groups outside the cluster, so an interface shown as having no policy VirtLens can see may still be restricted by one of them."
+    ],
+    "thresholds": [],
+    "summary": {
+      "cards": [
+        {
+          "id": "vms",
+          "label": "VMs",
+          "value": 44
+        },
+        {
+          "id": "interfaces",
+          "label": "VM interfaces",
+          "value": 44
+        },
+        {
+          "id": "selected",
+          "label": "Interfaces a policy selects",
+          "value": 0
+        },
+        {
+          "id": "none",
+          "label": "Interfaces with no policy VirtLens can see",
+          "value": 44
+        },
+        {
+          "id": "notenforceable",
+          "label": "Interfaces where a policy cannot be enforced here",
+          "value": 0
+        },
+        {
+          "id": "notknown",
+          "label": "Interfaces whose coverage is not known",
+          "value": 0
+        }
+      ],
+      "lists": []
+    },
+    "sentences": [
+      "44 of 44 VM interfaces have no policy VirtLens can see. That does not mean they are unrestricted. VirtLens reads NetworkPolicy and MultiNetworkPolicy objects and whether MultiNetworkPolicy is switched on. It does not read AdminNetworkPolicy, BaselineAdminNetworkPolicy, EgressFirewall, firewalls or security groups outside the cluster, so an interface shown as having no policy VirtLens can see may still be restricted by one of them."
+    ]
+  },
+  "state": {
+    "Kind": "ok",
+    "Message": "VirtLens reads NetworkPolicy and MultiNetworkPolicy objects and whether MultiNetworkPolicy is switched on. It does not read AdminNetworkPolicy, BaselineAdminNetworkPolicy, EgressFirewall, firewalls or security groups outside the cluster, so an interface shown as having no policy VirtLens can see may still be restricted by one of them."
+  }
+}

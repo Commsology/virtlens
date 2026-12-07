@@ -1,0 +1,27 @@
+VirtLens {{ .Chart.AppVersion }} is installed in {{ .Release.Namespace }}.
+{{- if .Values.clusters }}
+VirtLens serves {{ len .Values.clusters }} clusters. Each person signs in on its own page to each cluster, with a token for that cluster. Expose the Service with your own route or ingress, over HTTPS.
+{{- else if .Values.route.enabled }}
+Open the route: oc -n {{ .Release.Namespace }} get route virtlens
+{{- else }}
+No route was created. Reach the Service with a bearer token, for example from the console plugin; or install with --set route.enabled=true on OpenShift.
+{{- end }}
+Remove it with: helm uninstall {{ .Release.Name }} -n {{ .Release.Namespace }}
+Sign-in tokens and consent records that users' sign-ins created stay behind; remove them with:
+  oc get oauthaccesstokens,oauthclientauthorizations -o json | jq -r '.items[] | select(.clientName=="{{ .Release.Name }}-{{ .Release.Namespace }}") | .kind + "/" + .metadata.name' | xargs -r oc delete
+{{- if .Values.consolePlugin.enabled }}
+
+The VirtLens console plugin is installed: the ConsolePlugin virtlens, and its pod virtlens-console-plugin in {{ .Release.Namespace }}.
+{{- if .Values.consolePlugin.networkPolicy.enabled }}
+A NetworkPolicy now allows port 8080 only from the plugin pod; add a rule for Prometheus or any other caller (chart README). Set consolePlugin.networkPolicy.enabled=false to leave the policy out.
+{{- end }}
+{{- if .Values.consolePlugin.registerWithConsole }}
+A Job added virtlens to the console operator's plugin list. The console reloads on its own; sign out and in again if the VirtLens section is not there.
+Uninstalling the release removes the entry by a Job too. Before you upgrade with consolePlugin.enabled=false, remove the entry yourself (see the chart README): the upgrade leaves it.
+{{- else }}
+consolePlugin.registerWithConsole is not true, so the chart left the console operator's plugin list unchanged and the console does not show the plugin yet. Add it with:
+  oc patch consoles.operator.openshift.io cluster --type=json -p '[{"op":"add","path":"/spec/plugins/-","value":"virtlens"}]'
+If the list is empty (oc get consoles.operator.openshift.io cluster -o jsonpath='{.spec.plugins}' prints nothing), use path /spec/plugins and value ["virtlens"] instead.
+Remove the entry before you uninstall: the chart's uninstall does not touch the list in this mode (chart README).
+{{- end }}
+{{- end }}

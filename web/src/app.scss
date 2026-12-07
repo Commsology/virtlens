@@ -1,0 +1,1443 @@
+@use '@carbon/styles/scss/breakpoint' as *;
+@use '@carbon/styles/scss/spacing' as *;
+@use '@carbon/styles/scss/components/ui-shell/functions' as ui-shell;
+@use '@carbon/styles/scss/theme' as *;
+@use '@carbon/styles/scss/type' as *;
+@use '@carbon/styles';
+
+.vl-cluster {
+  @include type-style('body-compact-01');
+  align-self: center;
+  color: $text-secondary;
+  margin-inline-end: $spacing-05;
+}
+
+// The API address beside a cluster's name: secondary text, smaller than the name.
+.vl-cluster-address {
+  @include type-style('label-01');
+}
+
+// Below the medium breakpoint the header has room for the menu button, the name, the cluster name and the buttons:
+// the user's name, the age of the data and the words of the Metrics tag are left out (the tag keeps its icon, colour
+// and, for a screen reader, its words), and a long cluster name is cut with an ellipsis.
+@include breakpoint-down(md) {
+  .vl-header-detail {
+    display: none;
+  }
+
+  .vl-header-words {
+    block-size: 1px;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
+
+  .vl-cluster {
+    margin-inline-end: $spacing-03;
+  }
+
+  .vl-cluster-name {
+    max-inline-size: 5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .vl-cluster-switcher {
+    margin-inline-end: $spacing-03;
+    min-inline-size: 0;
+    max-inline-size: 7rem;
+  }
+}
+
+// The cluster switcher in the header, and what shows several clusters at once.
+.vl-cluster-switcher {
+  align-self: center;
+  margin-inline-end: $spacing-05;
+  min-inline-size: 12rem;
+
+  .cds--select--inline {
+    align-items: center;
+  }
+
+  .cds--label {
+    color: $text-secondary;
+  }
+}
+
+.vl-cluster-notes {
+  margin-block-end: $spacing-05;
+
+  .cds--inline-notification {
+    max-inline-size: none;
+  }
+
+  ul {
+    list-style: disc;
+    padding-inline-start: $spacing-05;
+  }
+}
+
+.vl-cluster-notes-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-03;
+}
+
+.vl-overview {
+  .cds--inline-notification {
+    max-inline-size: none;
+  }
+}
+
+.vl-overview-total {
+  margin-block: $spacing-05;
+}
+
+.vl-across {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-05;
+
+  .cds--inline-notification {
+    max-inline-size: none;
+  }
+}
+
+.vl-across-reason {
+  display: block;
+  margin-block-start: $spacing-02;
+  color: $text-secondary;
+  @include type-style('body-compact-01');
+}
+
+.vl-settings {
+  padding: $spacing-05;
+}
+
+.vl-export {
+  list-style: none;
+  margin: 0;
+
+  // Every item is one button of the same height, so the list reads as a column of equal rows.
+  .vl-export-item .cds--btn {
+    inline-size: 100%;
+    max-inline-size: none;
+    white-space: nowrap;
+  }
+}
+
+.vl-export-reason {
+  color: $text-secondary;
+  display: block;
+  padding-inline: $spacing-05;
+  padding-block-end: $spacing-03;
+  @include type-style('helper-text-01');
+}
+
+.vl-export-block {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-05;
+  margin-block-start: $spacing-06;
+}
+
+.vl-empty {
+  color: $text-secondary;
+  margin-block-start: $spacing-05;
+}
+
+// The side navigation sits inside the header, so the content is not its sibling
+// and Carbon does not make room for the expanded rail.
+.cds--content {
+  @include breakpoint(lg) {
+    // The side navigation is 32 of the shell's own half-rem units wide.
+    margin-inline-start: ui-shell.mini-units(32);
+  }
+}
+
+.vl-totals {
+  display: grid;
+  gap: $spacing-05;
+  // One under another: each table keeps every value on one line, which three side by side cannot at 1440 px.
+  grid-template-columns: minmax(0, 1fr);
+  margin-block-end: $spacing-05;
+}
+
+.vl-table-filters {
+  align-items: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-05;
+  margin-block-end: $spacing-05;
+
+  .cds--list-box__wrapper {
+    inline-size: $spacing-13 + $spacing-07;
+  }
+
+  // The label above a dropdown is body size, in secondary colour, not Carbon's smaller label size.
+  .cds--label {
+    @include type-style('body-compact-01');
+    color: $text-secondary;
+  }
+}
+
+.vl-login-main {
+  box-sizing: border-box;
+  margin-inline: auto;
+  max-inline-size: 36rem;
+  padding: $spacing-09 $spacing-05;
+}
+
+.vl-login-intro {
+  color: $text-secondary;
+  margin-block: $spacing-04 $spacing-06;
+}
+
+.vl-login-refused {
+  list-style: none;
+  padding: 0;
+}
+
+.vl-banners {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-03;
+  margin-block-end: $spacing-05;
+
+  &:empty {
+    display: none;
+  }
+
+  .cds--inline-notification {
+    margin: 0;
+    max-inline-size: none;
+  }
+}
+
+.vl-refusals {
+  margin: 0;
+  padding-inline-start: 1rem;
+  list-style: disc;
+}
+
+// The VM drawer: Carbon's composed modal docked to the right edge, as a side panel.
+.vl-drawer {
+  .cds--modal-container {
+    position: fixed;
+    inset-block: 0;
+    inset-inline: auto 0;
+    transform: none;
+    block-size: 100%;
+    max-block-size: 100%;
+    inline-size: 40rem;
+    max-inline-size: 100%;
+  }
+
+  dl {
+    margin: 0;
+  }
+
+  .vl-specs {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: $spacing-06;
+    row-gap: $spacing-03;
+
+    > div {
+      display: contents;
+    }
+
+    // Label and value step by colour and weight; both are body size.
+    dt {
+      @include type-style('body-compact-01');
+      color: $text-secondary;
+    }
+
+    dd {
+      margin: 0;
+      @include type-style('body-compact-01');
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  section {
+    margin-block-end: $spacing-07;
+  }
+
+  h3 {
+    @include type-style('heading-02');
+    margin-block-end: $spacing-04;
+  }
+
+  h4 {
+    @include type-style('heading-compact-01');
+    margin-block: $spacing-05 $spacing-03;
+  }
+}
+
+.vl-clickable-row {
+  cursor: pointer;
+}
+
+.vl-severity {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-03;
+
+  &--error svg {
+    fill: $support-error;
+  }
+
+  &--warning svg {
+    fill: $support-warning;
+  }
+
+  &--info svg {
+    fill: $support-info;
+  }
+}
+
+.vl-health {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-05;
+}
+
+// Four tabs in one row are 52 px each at 400 px, too narrow for "Warning (12)". Below the medium breakpoint they are
+// two rows of two, and a name that is still too long wraps instead of being cut with an ellipsis.
+@include breakpoint-down(md) {
+  .vl-severity-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    block-size: auto;
+
+    .cds--content-switcher-btn {
+      block-size: 2.5rem;
+      inline-size: auto;
+    }
+
+    .cds--content-switcher__label {
+      overflow: visible;
+      text-overflow: clip;
+      white-space: normal;
+    }
+  }
+}
+
+.vl-health-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-05;
+
+  > * {
+    min-inline-size: 12rem;
+  }
+}
+
+.vl-health-details {
+  background: $layer-02;
+  padding: $spacing-05;
+}
+
+.vl-check {
+  display: grid;
+  gap: $spacing-05;
+  max-inline-size: 80rem;
+}
+
+.vl-check-summary {
+  display: grid;
+  gap: $spacing-05;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.vl-check-note {
+  grid-column: 1 / -1;
+}
+
+.vl-check-detail {
+  display: grid;
+  gap: $spacing-03;
+}
+
+.vl-check-pairs {
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding-block: $spacing-02;
+    padding-inline-end: $spacing-06;
+    text-align: start;
+  }
+}
+
+.vl-check-findings {
+  display: grid;
+  gap: $spacing-03;
+  list-style: none;
+  padding: 0;
+}
+
+.vl-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: $spacing-02;
+}
+
+.vl-section {
+  margin-block-end: $spacing-07;
+}
+
+.vl-section-title {
+  @include type-style('productive-heading-03');
+  color: $text-primary;
+  margin-block-end: $spacing-05;
+}
+
+// Every card in a row is as tall as the tallest, and the gaps are the same between rows and columns.
+.vl-cards {
+  align-items: stretch;
+  display: grid;
+  gap: $spacing-05;
+  grid-auto-rows: 1fr;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+}
+
+.vl-card {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-02;
+  min-block-size: $spacing-12;
+}
+
+.vl-card-label {
+  @include type-style('body-compact-01');
+  color: $text-secondary;
+}
+
+.vl-card-value {
+  @include type-style('productive-heading-06');
+  color: $text-primary;
+}
+
+.vl-card-total {
+  @include type-style('body-compact-02');
+  color: $text-secondary;
+}
+
+.vl-history-notice {
+  max-width: none;
+  margin-block: 0 $spacing-05;
+
+  .cds--inline-notification__subtitle {
+    overflow-wrap: anywhere;
+  }
+
+  // The button of a notice that ends in a link must not push the page wider than the screen.
+  .cds--actionable-notification__button-wrapper {
+    max-inline-size: 100%;
+  }
+
+  // Carbon gives the link button the height of one line; on a narrow screen its text wraps and the last line would
+  // fall below the notice. The button grows with its text instead.
+  .cds--actionable-notification__action-button.cds--btn--ghost {
+    block-size: auto;
+    min-block-size: $spacing-07;
+    padding-block: $spacing-03;
+  }
+}
+
+// The one line that says metrics are loading. Its slot keeps the height of the line once it has been shown,
+// so the sections below do not move when the line goes.
+.vl-loading-slot {
+  margin-block-end: $spacing-05;
+  min-block-size: $spacing-09;
+}
+
+.vl-loading-line {
+  max-width: none;
+  margin-block: 0;
+}
+
+.vl-card-note {
+  @include type-style('body-compact-01');
+  color: $text-secondary;
+}
+
+// A tile's reason and note are at most two lines; the whole text is behind the button beside them.
+.vl-card-text {
+  align-items: flex-start;
+  display: flex;
+  gap: $spacing-02;
+}
+
+.vl-card-clamp {
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  flex: 1;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  min-inline-size: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+// The introduction of a report: two sentences, each at most two lines.
+.vl-intro-sentence {
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.vl-activity-intro {
+  margin-block-end: $spacing-03;
+}
+
+.vl-activity-filter {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-05;
+  margin-block: $spacing-03;
+}
+
+.vl-charts {
+  align-items: stretch;
+  display: grid;
+  gap: $spacing-05;
+  grid-auto-rows: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}
+
+// The chart's own stylesheet paints a white or black plot area and heavy lines by its theme. These rules use the
+// page's tokens instead, so the plot area is the card, the grid is a hairline and the axis text is legible.
+.vl-chart {
+  display: flex;
+  flex-direction: column;
+
+  .cds--cc--grid rect.chart-grid-backdrop {
+    fill: none;
+    stroke: none;
+  }
+
+  // Bars need the lines of the value scale only; a line through every category is clutter.
+  .cds--cc--grid g.y.grid {
+    display: none;
+  }
+
+  .cds--cc--grid g.x.grid g.tick line {
+    stroke: $border-subtle;
+    stroke-dasharray: none;
+    stroke-width: 1px;
+  }
+
+  .cds--cc--axes g.axis path.domain {
+    stroke: $border-strong;
+  }
+
+  .cds--cc--axes g.axis g.tick text {
+    @include type-style('label-01');
+    fill: $text-secondary;
+  }
+}
+
+.vl-chart-head {
+  align-items: center;
+  display: flex;
+  // As tall as the button a drawn chart has, so a card that waits for metrics is the same height.
+  min-block-size: $spacing-07;
+  gap: $spacing-03;
+  justify-content: space-between;
+}
+
+.vl-chart-title {
+  @include type-style('productive-heading-03');
+}
+
+.vl-chart-scroll {
+  max-block-size: $spacing-13 * 2 + $spacing-10;
+  overflow-y: auto;
+}
+
+.vl-chart-unknown,
+.vl-chart-empty,
+.vl-chart-note {
+  @include type-style('body-compact-01');
+  color: $text-secondary;
+  margin-block-start: $spacing-03;
+}
+
+// A chart that waits for metrics (its height is set where the chart is drawn, to match the chart that replaces it).
+.vl-chart-waiting {
+  align-items: flex-start;
+  display: flex;
+  gap: $spacing-02;
+  margin-block-start: 0;
+
+  .vl-chart-dash {
+    @include type-style('productive-heading-06');
+    color: $text-primary;
+  }
+}
+
+.vl-point-table {
+  @include type-style('body-compact-01');
+  border-collapse: collapse;
+  inline-size: 100%;
+
+  th,
+  td {
+    border-block-end: 1px solid $border-subtle-01;
+    padding: $spacing-02 $spacing-03;
+    text-align: start;
+  }
+}
+
+.vl-legend {
+  @include type-style('body-compact-01');
+  color: $text-primary;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-05;
+  list-style: none;
+  margin-block: $spacing-03;
+  padding: 0;
+}
+
+.vl-legend-swatch {
+  border-radius: 2px;
+  display: inline-block;
+  block-size: $spacing-03;
+  inline-size: $spacing-03;
+  margin-inline-end: $spacing-02;
+}
+
+.vl-tooltip-opens {
+  @include type-style('body-compact-01');
+  margin-block-start: $spacing-02;
+}
+
+.vl-report {
+  display: grid;
+  gap: $spacing-05;
+  // A track the width of the page, not of the widest thing in it, so the notice's button is never pushed out of view.
+  grid-template-columns: minmax(0, 1fr);
+  max-inline-size: 80rem;
+}
+
+.vl-report-block {
+  display: grid;
+  gap: $spacing-03;
+}
+
+.vl-rates {
+  display: grid;
+  gap: $spacing-05;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.vl-rates-actions {
+  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-03;
+}
+
+// Global search: the field in the header and the overlay.
+.vl-header-search {
+  align-self: center;
+  inline-size: 16rem;
+  margin-inline-end: $spacing-05;
+
+  @include breakpoint-down(lg) {
+    display: none;
+  }
+}
+
+.vl-search-modal {
+  .cds--modal-container {
+    block-size: auto;
+    max-block-size: 80vh;
+  }
+
+  .cds--modal-content {
+    padding-block-end: $spacing-06;
+  }
+}
+
+.vl-search-hint {
+  @include type-style('body-compact-01');
+  color: $text-secondary;
+  margin-block-start: $spacing-04;
+}
+
+.vl-search-results {
+  margin-block-start: $spacing-04;
+  max-block-size: 50vh;
+  overflow-y: auto;
+}
+
+.vl-search-group-title {
+  @include type-style('heading-compact-01');
+  margin-block: $spacing-04 $spacing-02;
+
+  .vl-search-count {
+    color: $text-secondary;
+    font-weight: normal;
+  }
+}
+
+.vl-search-option {
+  align-items: baseline;
+  color: $text-primary;
+  display: flex;
+  gap: $spacing-05;
+  justify-content: space-between;
+  padding: $spacing-03 $spacing-04;
+  text-decoration: none;
+
+  &:hover {
+    background: $layer-hover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $focus;
+    outline-offset: -2px;
+  }
+}
+
+.vl-search-option--active {
+  background: $layer-selected;
+  outline: 2px solid $focus;
+  outline-offset: -2px;
+}
+
+.vl-search-value {
+  @include type-style('body-compact-01');
+  overflow-wrap: anywhere;
+}
+
+.vl-search-meta {
+  @include type-style('label-01');
+  color: $text-secondary;
+  flex-shrink: 0;
+}
+
+// The printable summary. It is as wide as a report page, and a table always has its heading above it.
+.vl-summary {
+  max-inline-size: 80rem;
+  margin-block-start: $spacing-05;
+
+  h2 {
+    @include type-style('heading-03');
+    margin-block: $spacing-06 $spacing-03;
+  }
+
+  h3 {
+    @include type-style('heading-compact-02');
+    margin-block: $spacing-05 $spacing-03;
+  }
+}
+
+// Tables of one section: one above the other on the screen, side by side on paper so the page stays one sheet.
+.vl-summary-tables {
+  display: grid;
+  gap: $spacing-06;
+  grid-template-columns: minmax(0, 1fr);
+
+  @media print {
+    gap: $spacing-05;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// The footprint table, clear of the page heading.
+.vl-footprint {
+  margin-block-start: $spacing-05;
+}
+
+.vl-summary-meta {
+  @include type-style('body-compact-02');
+  margin-block-start: $spacing-02;
+}
+
+.vl-summary-address {
+  color: $text-secondary;
+}
+
+.vl-summary-hint,
+.vl-summary-note {
+  @include type-style('body-compact-01');
+  color: $text-secondary;
+  margin-block-start: $spacing-02;
+}
+
+.vl-summary-totals {
+  display: grid;
+  gap: $spacing-04 $spacing-06;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  margin: 0;
+
+  dt {
+    @include type-style('body-compact-01');
+    color: $text-secondary;
+  }
+
+  dd {
+    @include type-style('heading-03');
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media print {
+  // Print on white with dark text whichever theme is chosen; only the summary is printed.
+  :root {
+    color-scheme: light;
+  }
+
+  :root.cds--g100 {
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  @page {
+    margin: 12mm;
+  }
+
+  body,
+  .cds--content,
+  .vl-summary,
+  .vl-summary * {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .cds--header,
+  .cds--side-nav,
+  .cds--skip-to-content,
+  .vl-banners,
+  .vl-summary-hint,
+  .cds--modal {
+    display: none;
+  }
+
+  .cds--content {
+    margin: 0;
+    padding: 0;
+  }
+
+  .vl-summary {
+    max-inline-size: none;
+    margin-block-start: 0;
+    font-size: 10pt;
+
+    h1 {
+      @include type-style('heading-04');
+    }
+
+    h2 {
+      font-size: 12pt;
+      margin-block: $spacing-04 $spacing-02;
+    }
+
+    h3 {
+      font-size: 10pt;
+      margin-block: $spacing-02 $spacing-01;
+    }
+
+    .vl-summary-totals dd {
+      font-size: 12pt;
+    }
+
+    // Carbon's small table rows are 2rem tall; printed they are one line each, so the page fits a sheet.
+    // The rules need !important to beat Carbon's size modifiers.
+    .cds--data-table tr,
+    .cds--data-table td,
+    .cds--data-table th {
+      background: Canvas !important;
+      block-size: auto !important;
+      padding-block: $spacing-01 !important;
+    }
+
+    *::before,
+    *::after {
+      background: transparent !important;
+    }
+
+    // A table or section is never split across pages.
+    section,
+    table {
+      break-inside: avoid;
+    }
+  }
+}
+
+// The VM page and the Fleet view.
+.vl-vmpage {
+  .vl-block {
+    margin-block-end: $spacing-07;
+  }
+
+  h3 {
+    @include type-style('heading-compact-02');
+    margin-block-end: $spacing-04;
+  }
+
+  // One step under a sub-section heading, so Logged-in users and File systems are smaller than Guest details; the
+  // same space below as a level-3 heading, and room above to be set apart from the list or table before it.
+  h4 {
+    @include type-style('heading-compact-01');
+    margin-block: $spacing-06 $spacing-04;
+  }
+
+  dl {
+    margin: 0;
+  }
+
+  // The guest agent's notice, the line saying where its figures come from, and the table under them are one step
+  // apart; Carbon's notification and a paragraph leave no space under themselves.
+  .vl-guest-refusal {
+    margin-block-end: $spacing-05;
+  }
+
+  .vl-guest-source {
+    margin-block-end: $spacing-05;
+  }
+
+  .vl-group {
+    // The header (3rem) and the jump list (3rem) stay on screen, so a section scrolled to starts below both.
+    scroll-margin-block-start: 6rem;
+    margin-block-end: $spacing-09;
+  }
+
+  .vl-group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-04;
+    padding-block: $spacing-03;
+    margin-block-end: $spacing-05;
+    border-block-end: 1px solid $border-subtle-01;
+
+    h2 {
+      @include type-style('heading-03');
+    }
+
+    .cds--content-switcher {
+      inline-size: auto;
+    }
+  }
+
+  .vl-keyfacts {
+    padding: $spacing-05;
+    margin-block-end: $spacing-05;
+    background: $layer-01;
+
+    dl {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+      gap: $spacing-05;
+    }
+
+    dt {
+      @include type-style('body-compact-01');
+      color: $text-secondary;
+    }
+
+    dd {
+      margin: 0;
+      @include type-style('heading-compact-02');
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .vl-jump {
+    position: sticky;
+    inset-block-start: 3rem;
+    z-index: 1;
+    margin-block-end: $spacing-07;
+    background: $background;
+    border-block-end: 1px solid $border-subtle-01;
+
+    // One row at every width, so the list is always one line high and a section scrolled to (below 6rem) is never
+    // under it; on a narrow screen the row scrolls sideways.
+    ul {
+      display: flex;
+      flex-wrap: nowrap;
+      column-gap: $spacing-06;
+      padding-block: $spacing-04;
+      margin: 0;
+      list-style: none;
+      overflow-x: auto;
+    }
+
+    li {
+      white-space: nowrap;
+    }
+  }
+
+  .vl-who {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-02;
+  }
+
+  // One column of label and value on a narrow screen, two side by side from the medium breakpoint up.
+  .vl-facts {
+    display: grid;
+    grid-template-columns: 1fr;
+    column-gap: $spacing-06;
+    row-gap: $spacing-03;
+
+    @include breakpoint(md) {
+      grid-template-columns: max-content 1fr;
+    }
+
+    @include breakpoint(xlg) {
+      grid-template-columns: max-content 1fr max-content 1fr;
+    }
+
+    > div {
+      display: contents;
+    }
+
+    dt {
+      @include type-style('body-compact-01');
+      color: $text-secondary;
+
+      @include breakpoint-down(md) {
+        margin-block-start: $spacing-03;
+      }
+    }
+
+    dd {
+      margin: 0;
+      @include type-style('body-compact-01');
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+.vl-vmpage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-05;
+  margin-block-end: $spacing-05;
+}
+
+.vl-vmpage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: $spacing-05;
+  margin-block-end: $spacing-05;
+
+  h2 {
+    @include type-style('heading-04');
+  }
+}
+
+.vl-dials {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: $spacing-05;
+}
+
+.vl-dial {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-03;
+  min-inline-size: 0;
+}
+
+// A figure such as "1.1 GiB of 16 GiB" has to stay on one or two lines in a card a quarter of the page wide.
+.vl-dial .vl-card-value {
+  @include type-style('productive-heading-04');
+  overflow-wrap: anywhere;
+}
+
+// The link that replaces an address in a note: it wraps inside the card like text and sits level with the text.
+.vl-card-link.cds--btn {
+  align-self: flex-start;
+  block-size: auto;
+  max-inline-size: 100%;
+  min-block-size: 0;
+  padding-block: $spacing-02;
+  padding-inline: 0;
+  text-align: start;
+  white-space: normal;
+}
+
+.vl-dials-note {
+  margin-block-end: $spacing-03;
+}
+
+.vl-dial-gauge,
+.vl-dial-line {
+  min-inline-size: 0;
+}
+
+// The gauge draws its percentage on the bottom edge of the chart, so the part below the edge needs room.
+.vl-dial-gauge {
+  padding-block-end: $spacing-05;
+}
+
+// The chart's own stylesheet fills the gauge track and the plot area with its own theme colours, which are the card's
+// colour or darker. The track takes a token one step off the card, and the plot area is the card itself.
+.vl-dial-gauge path.arc-background {
+  fill: $layer-accent-01;
+}
+
+.vl-dial-line .cds--cc--grid rect.chart-grid-backdrop {
+  fill: none;
+  stroke: none;
+}
+
+.vl-fleet {
+  display: flex;
+  align-items: stretch;
+  min-block-size: 30rem;
+}
+
+.vl-fleet-tree {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  gap: $spacing-04;
+  min-inline-size: 0;
+  max-inline-size: 70%;
+  padding-inline-end: $spacing-03;
+}
+
+.vl-fleet-split {
+  flex: none;
+  inline-size: $spacing-02;
+  cursor: col-resize;
+  background: $border-subtle-01;
+
+  &:hover {
+    background: $border-strong-01;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $focus;
+  }
+}
+
+.vl-fleet-page {
+  flex: 1;
+  min-inline-size: 0;
+  padding-inline-start: $spacing-05;
+}
+
+.vl-views {
+  align-items: center;
+  display: flex;
+}
+
+.vl-views-note {
+  color: $text-secondary;
+  margin-block-end: $spacing-05;
+}
+
+.vl-views .cds--modal-content > * + * {
+  margin-block-start: $spacing-05;
+}
+
+.vl-vm-name {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-02;
+}
+
+.vl-topo {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-04;
+}
+
+.vl-topo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: $spacing-05;
+
+  > * {
+    min-inline-size: 16rem;
+  }
+}
+
+.vl-topo-vm {
+  display: flex;
+  align-items: flex-end;
+  gap: $spacing-03;
+}
+
+.vl-topo-count {
+  @include type-style('body-compact-01');
+  color: $text-secondary;
+}
+
+.vl-topo-empty {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: $spacing-03;
+}
+
+.vl-topo-notes {
+  @include type-style('body-compact-01');
+  color: $text-secondary;
+  padding-inline-start: $spacing-05;
+  list-style: disc;
+}
+
+.vl-topo-diagram {
+  // Until the diagram has opened; then the page gives it the height its content needs.
+  block-size: 24rem;
+  border: 1px solid $border-subtle-01;
+  background: $layer-01;
+
+  // React Flow's own variables, pointed at Carbon's tokens so both themes follow.
+  .react-flow {
+    --xy-background-color: #{$layer-01};
+    --xy-edge-stroke: #{$border-strong-01};
+    --xy-edge-label-color: #{$text-secondary};
+    --xy-edge-label-background-color: #{$layer-01};
+    --xy-controls-button-background-color: #{$layer-02};
+    --xy-controls-button-background-color-hover: #{$layer-hover-02};
+    --xy-controls-button-color: #{$icon-primary};
+    --xy-controls-button-border-color: #{$border-subtle-02};
+    --xy-attribution-background-color: #{$layer-01};
+  }
+
+  .react-flow__attribution a {
+    color: $link-primary;
+  }
+
+  .react-flow__node:focus-visible {
+    outline: 2px solid $focus;
+    outline-offset: 2px;
+  }
+}
+
+.vl-topo-box {
+  @include type-style('body-compact-01');
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: $spacing-02 $spacing-03;
+  overflow: hidden;
+  border: 1px solid $border-subtle-02;
+  border-inline-start-width: $spacing-02;
+  background: $layer-02;
+  color: $text-primary;
+  cursor: pointer;
+
+  &--ok {
+    border-inline-start-color: $support-success;
+  }
+
+  &--warning {
+    border-inline-start-color: $support-warning;
+  }
+
+  &--error {
+    border-inline-start-color: $support-error;
+  }
+
+  &--off {
+    border-inline-start-color: $icon-disabled;
+  }
+
+  &--neutral {
+    border-inline-start-color: $border-strong-02;
+  }
+
+  &--unknown {
+    border-inline-start-color: $border-strong-02;
+    border-inline-start-style: dashed;
+  }
+
+  &--selected {
+    outline: 2px solid $focus;
+  }
+}
+
+.vl-topo-handle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vl-topo-kind {
+  @include type-style('label-01');
+  color: $text-secondary;
+}
+
+.vl-topo-label {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vl-topo-detail {
+  color: $text-secondary;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vl-topo-word {
+  margin-inline-start: $spacing-03;
+  color: $text-primary;
+}
+
+.vl-topo-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-05;
+  margin-block-start: $spacing-03;
+  @include type-style('body-compact-01');
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-02;
+  }
+}
+
+.vl-topo-swatch {
+  display: inline-block;
+  inline-size: $spacing-03;
+  block-size: $spacing-05;
+  border-inline-start: $spacing-02 solid;
+}
+
+.vl-topo-panel {
+  margin-block-start: $spacing-05;
+  padding: $spacing-05;
+  background: $layer-01;
+  border: 1px solid $border-subtle-01;
+
+  h2 {
+    @include type-style('heading-03');
+  }
+
+  p {
+    margin-block: $spacing-03;
+    color: $text-secondary;
+  }
+}
+
+.vl-topo-actions,
+.vl-topo-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-03 $spacing-05;
+  align-items: center;
+}
+
+.vl-settings-about {
+  margin-block-start: $spacing-05;
+}
+
+.vl-checkup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-03;
+  margin-block-end: $spacing-05;
+}
+
+.vl-checkup-off {
+  margin-block-end: $spacing-05;
+}
+
+.vl-checkup-list {
+  margin-block-end: $spacing-05;
+  padding-inline-start: $spacing-05;
+  list-style: disc;
+
+  li {
+    margin-block-end: $spacing-02;
+  }
+}
+
+// The heading of a page and its Help link, on one row; the link stays at the end of the row.
+.vl-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: $spacing-05;
+
+  .vl-help-link {
+    margin-inline-start: auto;
+
+    // A link to another tab means nothing on paper, and its row would push a one-page print onto a second page.
+    @media print {
+      display: none;
+    }
+  }
+}
+
+.vl-footer {
+  @include type-style('body-compact-01');
+  border-block-start: 1px solid $border-subtle-01;
+  padding: $spacing-04 $spacing-05;
+
+  @media print {
+    display: none;
+  }
+}
+
+// The one notice a page shows about what is incomplete. Every page gives it the same space below.
+.vl-notice {
+  margin-block-end: $spacing-05;
+
+  .cds--inline-notification,
+  .cds--actionable-notification {
+    margin: 0;
+    max-inline-size: none;
+    inline-size: 100%;
+  }
+}
+
+// Where the page already spaces its children, the notice adds none.
+.vl-report > .vl-notice,
+.vl-health > .vl-notice,
+.vl-across > .vl-notice,
+.vl-banners > .vl-notice {
+  margin-block-end: 0;
+}
+
+.vl-notice-panel {
+  background: $layer-01;
+  padding: $spacing-04 $spacing-05;
+
+  &[hidden] {
+    display: none;
+  }
+
+  ul {
+    margin: 0;
+    padding-inline-start: $spacing-05;
+    list-style: disc;
+    @include type-style('body-compact-01');
+  }
+
+  li + li {
+    margin-block-start: $spacing-03;
+  }
+}

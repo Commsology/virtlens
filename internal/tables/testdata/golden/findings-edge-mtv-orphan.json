@@ -1,0 +1,108 @@
+{
+  "State": "ok",
+  "Message": "CT001 (certificate expiry) did not read the API server serving certificate, the ingress default certificate and KubeVirt's own certificates: their expiry is held in Secrets, which VirtLens does not read, so it cannot tell whether any is close to expiry. CT001 (certificate expiry) could not tell for 1 certificate: no metrics were read for this snapshot (Client certificates shown to the API server). NW001 (VM interface with no network policy VirtLens can see) could not tell for 1 VM interface: NetworkPolicy objects were not captured in this bundle, so they are not known. ND006 (CPU contention on nodes) was not checked: no metrics were read for this snapshot. PL002 (HyperConverged health) could not tell: no metrics were read for this snapshot. PL003 (firing alerts) could not tell: no metrics were read for this snapshot. PL005 (Prometheus persistent storage) was not checked: The monitoring configuration (the ConfigMap cluster-monitoring-config in openshift-monitoring) is not recorded in this bundle. ST007 (Ceph health) could not tell: this cluster has a Ceph storage class, but no metrics were read for this snapshot. ST008 (storage class near full) could not tell for 1 storage class: Prometheus has no figures for its Ceph pool. VM008 (CPU ready) was not checked: no metrics were read for this snapshot. VM005 could not tell for 1 VM that set no eviction strategy of their own: the cluster's default (the KubeVirt object) could not be read, so none is reported. VM011 could not tell for 1 VM whose guest OS is not known (no guest agent and no OS set on the VM), so it cannot say whether they run Windows. VM012 (IOThreads on busy disks) was not checked: no metrics were read for this snapshot. VM012 (CPU model) could not tell for 1 VM that set no CPU model: the cluster's default (the KubeVirt object) or the VM's preference could not be read. VM012 (virtio-rng) could not tell for 1 VM whose guest OS is not known (no guest agent and no OS set on the VM), because only Linux guests are checked.",
+  "Rows": [
+    {
+      "ID": "ST003/migrated/done-disk-0",
+      "Cells": {
+        "check": "ST003",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/storage/disks_and_volumes/",
+        "fix": "Check the claim in the PVCs table (the Orphan reason column), and delete it only when you are sure nothing needs it.",
+        "impact": "It holds storage that nothing uses, which is paid for and cannot be given to another VM.",
+        "kind": "storage",
+        "message": "Claim migrated/done-disk-0 of 40 GiB is an orphan. Left by migration plan move-done, which has finished, and nothing references it now: no VM, data volume or golden image.",
+        "namespace": "migrated",
+        "object": "done-disk-0",
+        "objectKind": "PersistentVolumeClaim",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST003/migrated/gone-disk-0",
+      "Cells": {
+        "check": "ST003",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/storage/disks_and_volumes/",
+        "fix": "Check the claim in the PVCs table (the Orphan reason column), and delete it only when you are sure nothing needs it.",
+        "impact": "It holds storage that nothing uses, which is paid for and cannot be given to another VM.",
+        "kind": "storage",
+        "message": "Claim migrated/gone-disk-0 of 20 GiB is an orphan. Left by migration plan move-gone, which no longer exists, and nothing references it now: no VM, data volume or golden image.",
+        "namespace": "migrated",
+        "object": "gone-disk-0",
+        "objectKind": "PersistentVolumeClaim",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST003/migrated/scratch-leftover",
+      "Cells": {
+        "check": "ST003",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/storage/disks_and_volumes/",
+        "fix": "Check the claim in the PVCs table (the Orphan reason column), and delete it only when you are sure nothing needs it.",
+        "impact": "It holds storage that nothing uses, which is paid for and cannot be given to another VM.",
+        "kind": "storage",
+        "message": "Claim migrated/scratch-leftover of 10 GiB is an orphan. Made for a VM disk by CDI, and nothing references it now: no VM, data volume or golden image.",
+        "namespace": "migrated",
+        "object": "scratch-leftover",
+        "objectKind": "PersistentVolumeClaim",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST003/review",
+      "Cells": {
+        "check": "ST003",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/storage/disks_and_volumes/",
+        "fix": "Open the PVCs table, filter the Orphan column to Review, and read each claim's reason before deleting any.",
+        "impact": "They may hold storage that nothing uses.",
+        "kind": "storage",
+        "message": "3 claims may be orphans and are for review (migrated/app-data, migrated/failed-disk-0 and migrated/inflight-disk-0; 145 GiB in all): nothing that VirtLens can see uses them now, but a migration still running, a workload scaled to zero or a restore may need them.",
+        "namespace": null,
+        "object": null,
+        "objectKind": "PersistentVolumeClaims",
+        "related": "migrated/app-data, migrated/failed-disk-0, migrated/inflight-disk-0",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "ST009",
+      "Cells": {
+        "check": "ST009",
+        "console": null,
+        "docUrl": "https://kubevirt.io/monitoring/runbooks/CDINoDefaultStorageClass.html",
+        "fix": "Mark the class VMs use by default with the annotation storageclass.kubevirt.io/is-default-virt-class=true.",
+        "impact": "Users pick a class by hand and can pick one that does not suit VMs (for example one that cannot be live-migrated).",
+        "kind": "storage",
+        "message": "No storage class is the default for virtualization (none carries storageclass.kubevirt.io/is-default-virt-class). There is no default storage class either, so a disk made without a class stays Pending.",
+        "namespace": null,
+        "object": null,
+        "objectKind": "StorageClass",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "VM017/migrated",
+      "Cells": {
+        "check": "VM017",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/compute/resources_requests_and_limits/",
+        "fix": "Set a limit on each VM, or give the namespace a LimitRange with default limits.",
+        "impact": "A VM without a limit can take more than it asked for and slow its neighbours.",
+        "kind": "vm",
+        "message": "1 VM in namespace migrated set no CPU or memory limit, and the namespace has no LimitRange that sets a default: migrated/vm-ok.",
+        "namespace": "migrated",
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "migrated/vm-ok",
+        "severity": "info"
+      }
+    }
+  ]
+}

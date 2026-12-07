@@ -1,0 +1,1686 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "ibm-worker-001/lo",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": "198.18.0.4/8, 198.18.0.5/32, 198.18.0.6/32, 198.18.0.7/32, 198.18.0.8/32, 198.18.0.9/32, 198.18.0.10/32, 198.18.0.11/32, 198.18.0.12/32, 198.18.0.13/32, 198.18.0.14/32, 198.18.0.15/32, 198.18.0.16/32, 198.18.0.17/32, 198.18.0.18/32, 198.18.0.19/32",
+        "ipv6": "2001:db8::14/128",
+        "mac": "02:00:00:00:00:05",
+        "mtu": 65536,
+        "name": "lo",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "up",
+        "type": "loopback",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-123",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-123",
+        "node": "ibm-worker-001",
+        "ports": "obj-531",
+        "speed": null,
+        "state": "up",
+        "type": "ovs-bridge",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-124",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-124",
+        "node": "ibm-worker-001",
+        "ports": "obj-124, obj-530, obj-1358",
+        "speed": null,
+        "state": "up",
+        "type": "ovs-bridge",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-124",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "obj-124",
+        "ipv4": "198.18.0.1/24, 198.18.0.2/18",
+        "ipv6": "2001:db8::3/64",
+        "mac": "02:00:00:00:00:01",
+        "mtu": 9000,
+        "name": "obj-124",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "up",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-125",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "obj-125",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:00:00:02",
+        "mtu": 8900,
+        "name": "obj-125",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "ignore",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1345",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "obj-125",
+        "ipv4": "198.18.0.21/24",
+        "ipv6": "2001:db8::16/64",
+        "mac": "02:00:00:00:00:06",
+        "mtu": 8900,
+        "name": "obj-1345",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "ignore",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1358",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "obj-124",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1358",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "ignore",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1361",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "obj-125",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1361",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "ignore",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1364",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1364",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1365",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1365",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1366",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1366",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1367",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1367",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1368",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1368",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1369",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1369",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1370",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1370",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1371",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1371",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1372",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1372",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1376",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1376",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1378",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1378",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1379",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1379",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1380",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1380",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1381",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1381",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1383",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1383",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1384",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1384",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1385",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1385",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1386",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1386",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1387",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1387",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1388",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1388",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1389",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1389",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1390",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1390",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1391",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1391",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1392",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1392",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1393",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1393",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1394",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1394",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1395",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1395",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1396",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1396",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1397",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1397",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1398",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1398",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1399",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1399",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1400",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1400",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1401",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1401",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-1402",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1402",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-530",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "obj-124",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:00:00:01",
+        "mtu": 9000,
+        "name": "obj-530",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": 100000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-531",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "obj-123",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:00:00:03",
+        "mtu": 9000,
+        "name": "obj-531",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": 100000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-001/obj-661",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:00:00:04",
+        "mtu": null,
+        "name": "obj-661",
+        "node": "ibm-worker-001",
+        "ports": null,
+        "speed": null,
+        "state": "ignore",
+        "type": "unknown",
+        "updated": "2026-11-21T13:01:41Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/lo",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": "198.18.0.4/8, 198.18.0.5/32, 198.18.0.6/32, 198.18.0.7/32, 198.18.0.8/32, 198.18.0.9/32, 198.18.0.10/32, 198.18.0.11/32, 198.18.0.12/32, 198.18.0.13/32, 198.18.0.14/32, 198.18.0.15/32, 198.18.0.16/32, 198.18.0.17/32, 198.18.0.18/32, 198.18.0.19/32",
+        "ipv6": "2001:db8::14/128",
+        "mac": "02:00:00:00:00:05",
+        "mtu": 65536,
+        "name": "lo",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "up",
+        "type": "loopback",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-123",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-123",
+        "node": "ibm-worker-002",
+        "ports": "obj-531",
+        "speed": null,
+        "state": "up",
+        "type": "ovs-bridge",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-124",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-124",
+        "node": "ibm-worker-002",
+        "ports": "obj-124, obj-530, obj-1359",
+        "speed": null,
+        "state": "up",
+        "type": "ovs-bridge",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-124",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "obj-124",
+        "ipv4": "198.18.0.23/24, 198.18.0.2/18",
+        "ipv6": "2001:db8::18/64",
+        "mac": "02:00:00:00:00:07",
+        "mtu": 9000,
+        "name": "obj-124",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "up",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-125",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "obj-125",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:00:00:08",
+        "mtu": 8900,
+        "name": "obj-125",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "ignore",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-1345",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "obj-125",
+        "ipv4": "198.18.0.25/24",
+        "ipv6": "2001:db8::1a/64",
+        "mac": "02:00:00:00:00:0b",
+        "mtu": 8900,
+        "name": "obj-1345",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "ignore",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-1359",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "obj-124",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1359",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "ignore",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-1362",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "obj-125",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1362",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "ignore",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-1373",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1373",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-1374",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1374",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-1375",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1375",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-1376",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1376",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-1377",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1377",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-1379",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1379",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-1380",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1380",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-1381",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1381",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-1382",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1382",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-1383",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1383",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-1386",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1386",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-1387",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1387",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-1388",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1388",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-1389",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1389",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-1390",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1390",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-1397",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1397",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-1398",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1398",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-530",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "obj-124",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:00:00:07",
+        "mtu": 9000,
+        "name": "obj-530",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": 100000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-531",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "obj-123",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:00:00:09",
+        "mtu": 9000,
+        "name": "obj-531",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": 100000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-002/obj-661",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:00:00:0a",
+        "mtu": null,
+        "name": "obj-661",
+        "node": "ibm-worker-002",
+        "ports": null,
+        "speed": null,
+        "state": "ignore",
+        "type": "unknown",
+        "updated": "2026-11-21T13:01:26Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-003/lo",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": "198.18.0.4/8, 198.18.0.5/32, 198.18.0.6/32, 198.18.0.7/32, 198.18.0.8/32, 198.18.0.9/32, 198.18.0.10/32, 198.18.0.11/32, 198.18.0.12/32, 198.18.0.13/32, 198.18.0.14/32, 198.18.0.15/32, 198.18.0.16/32, 198.18.0.17/32, 198.18.0.18/32, 198.18.0.19/32",
+        "ipv6": "2001:db8::14/128",
+        "mac": "02:00:00:00:00:05",
+        "mtu": 65536,
+        "name": "lo",
+        "node": "ibm-worker-003",
+        "ports": null,
+        "speed": null,
+        "state": "up",
+        "type": "loopback",
+        "updated": "2026-11-21T13:02:06Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-003/obj-123",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-123",
+        "node": "ibm-worker-003",
+        "ports": "obj-531",
+        "speed": null,
+        "state": "up",
+        "type": "ovs-bridge",
+        "updated": "2026-11-21T13:02:06Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-003/obj-124",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-124",
+        "node": "ibm-worker-003",
+        "ports": "obj-124, obj-530, obj-1360",
+        "speed": null,
+        "state": "up",
+        "type": "ovs-bridge",
+        "updated": "2026-11-21T13:02:06Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-003/obj-124",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "obj-124",
+        "ipv4": "198.18.0.27/24, 198.18.0.2/18",
+        "ipv6": "2001:db8::1c/64",
+        "mac": "02:00:00:00:00:0c",
+        "mtu": 9000,
+        "name": "obj-124",
+        "node": "ibm-worker-003",
+        "ports": null,
+        "speed": null,
+        "state": "up",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:02:06Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-003/obj-125",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "obj-125",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:00:00:0d",
+        "mtu": 8900,
+        "name": "obj-125",
+        "node": "ibm-worker-003",
+        "ports": null,
+        "speed": null,
+        "state": "ignore",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:02:06Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-003/obj-1345",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "obj-125",
+        "ipv4": "198.18.0.29/24",
+        "ipv6": "2001:db8::1e/64",
+        "mac": "02:00:00:00:00:10",
+        "mtu": 8900,
+        "name": "obj-1345",
+        "node": "ibm-worker-003",
+        "ports": null,
+        "speed": null,
+        "state": "ignore",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:02:06Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-003/obj-1360",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "obj-124",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1360",
+        "node": "ibm-worker-003",
+        "ports": null,
+        "speed": null,
+        "state": "ignore",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:02:06Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-003/obj-1363",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "obj-125",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "obj-1363",
+        "node": "ibm-worker-003",
+        "ports": null,
+        "speed": null,
+        "state": "ignore",
+        "type": "ovs-interface",
+        "updated": "2026-11-21T13:02:06Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-003/obj-530",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "obj-124",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:00:00:0c",
+        "mtu": 9000,
+        "name": "obj-530",
+        "node": "ibm-worker-003",
+        "ports": null,
+        "speed": 100000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-21T13:02:06Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-003/obj-531",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "obj-123",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:00:00:0e",
+        "mtu": 9000,
+        "name": "obj-531",
+        "node": "ibm-worker-003",
+        "ports": null,
+        "speed": 100000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-21T13:02:06Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "ibm-worker-003/obj-661",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:00:00:0f",
+        "mtu": null,
+        "name": "obj-661",
+        "node": "ibm-worker-003",
+        "ports": null,
+        "speed": null,
+        "state": "ignore",
+        "type": "unknown",
+        "updated": "2026-11-21T13:02:06Z",
+        "vlanId": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "dev/none",
+      "Cells": {
+        "console": null,
+        "default": null,
+        "defaultRequest": null,
+        "max": null,
+        "maxLimitRequestRatio": null,
+        "min": null,
+        "name": "none",
+        "namespace": "dev",
+        "resource": null,
+        "type": null
+      }
+    },
+    {
+      "ID": "prod/defaults/Container/cpu",
+      "Cells": {
+        "console": null,
+        "default": "500m",
+        "defaultRequest": "100m",
+        "max": "2",
+        "maxLimitRequestRatio": "10",
+        "min": "50m",
+        "name": "defaults",
+        "namespace": "prod",
+        "resource": "cpu",
+        "type": "Container"
+      }
+    },
+    {
+      "ID": "prod/defaults/Container/memory",
+      "Cells": {
+        "console": null,
+        "default": "512Mi",
+        "defaultRequest": "128Mi",
+        "max": "2Gi",
+        "maxLimitRequestRatio": null,
+        "min": null,
+        "name": "defaults",
+        "namespace": "prod",
+        "resource": "memory",
+        "type": "Container"
+      }
+    },
+    {
+      "ID": "prod/defaults/PersistentVolumeClaim/storage",
+      "Cells": {
+        "console": null,
+        "default": null,
+        "defaultRequest": null,
+        "max": "500Gi",
+        "maxLimitRequestRatio": null,
+        "min": "1Gi",
+        "name": "defaults",
+        "namespace": "prod",
+        "resource": "storage",
+        "type": "PersistentVolumeClaim"
+      }
+    }
+  ]
+}

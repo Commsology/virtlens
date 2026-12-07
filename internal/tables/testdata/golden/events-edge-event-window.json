@@ -1,0 +1,96 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "prod/new",
+      "Cells": {
+        "count": 3,
+        "kind": "VirtualMachineInstance",
+        "message": "0/6 nodes are available",
+        "namespace": "prod",
+        "object": "a",
+        "reason": "FailedScheduling",
+        "source": "virt-controller",
+        "time": "2026-11-19T08:59:00Z",
+        "type": "Warning",
+        "vm": "a"
+      }
+    },
+    {
+      "ID": "prod/migration",
+      "Cells": {
+        "count": 9,
+        "kind": "VirtualMachineInstanceMigration",
+        "message": null,
+        "namespace": "prod",
+        "object": "kubevirt-migrate-vm-abc",
+        "reason": "Created",
+        "source": null,
+        "time": "2026-11-19T08:45:00Z",
+        "type": "Normal",
+        "vm": "a"
+      }
+    },
+    {
+      "ID": "prod/pod",
+      "Cells": {
+        "count": null,
+        "kind": "Pod",
+        "message": "dial tcp [address]: connect: connection refused",
+        "namespace": "prod",
+        "object": "virt-launcher-my-vm-with-dashes-x7k2p",
+        "reason": "Unhealthy",
+        "source": "kubelet (node-1)",
+        "time": "2026-11-19T07:00:00Z",
+        "type": "Warning",
+        "vm": "my-vm-with-dashes"
+      }
+    },
+    {
+      "ID": "prod/mid",
+      "Cells": {
+        "count": null,
+        "kind": "VirtualMachine",
+        "message": null,
+        "namespace": "prod",
+        "object": "a",
+        "reason": "Started",
+        "source": null,
+        "time": "2026-11-19T01:00:00Z",
+        "type": "Normal",
+        "vm": "a"
+      }
+    },
+    {
+      "ID": "prod/edge",
+      "Cells": {
+        "count": null,
+        "kind": "VirtualMachine",
+        "message": null,
+        "namespace": "prod",
+        "object": "a",
+        "reason": null,
+        "source": null,
+        "time": "2026-11-18T09:00:00Z",
+        "type": null,
+        "vm": "a"
+      }
+    },
+    {
+      "ID": "prod/no-time",
+      "Cells": {
+        "count": null,
+        "kind": "VirtualMachine",
+        "message": null,
+        "namespace": "prod",
+        "object": "a",
+        "reason": null,
+        "source": null,
+        "time": null,
+        "type": null,
+        "vm": "a"
+      }
+    }
+  ]
+}

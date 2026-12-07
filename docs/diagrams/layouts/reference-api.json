@@ -1,0 +1,98 @@
+{
+ "title": "Call a VirtLens API route and read its answer",
+ "frames": [
+  {
+   "id": "br",
+   "type": "public",
+   "label": "Your client",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "lft",
+   "icon": "Browser",
+   "label": "API client",
+   "x": 0,
+   "y": 188,
+   "in": "br"
+  },
+  {
+   "id": "m0",
+   "icon": "Key",
+   "label": "Request with\na token",
+   "x": 259,
+   "y": 188,
+   "in": "vl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "m1",
+   "icon": "Code",
+   "label": "API route",
+   "x": 439,
+   "y": 188,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "m2",
+   "icon": "ibm2/analytics/analytics",
+   "label": "Answer limited\nto your rights",
+   "x": 658,
+   "y": 188,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  },
+  {
+   "id": "rgt",
+   "icon": "KubernetesAPIServer",
+   "label": "API server",
+   "x": 439,
+   "y": 0,
+   "in": "oc",
+   "label_side": "right"
+  }
+ ],
+ "edges": [
+  {
+   "from": "lft",
+   "to": "m0"
+  },
+  {
+   "from": "m0",
+   "to": "m1"
+  },
+  {
+   "from": "m1",
+   "to": "m2"
+  },
+  {
+   "from": "m1",
+   "to": "rgt",
+   "label": "GET"
+  }
+ ],
+ "legend": [
+  "Bold: what an API page describes",
+  "1  A signed-in client sends a token",
+  "2  A route does one thing",
+  "3  The answer holds only what the token may read"
+ ]
+}

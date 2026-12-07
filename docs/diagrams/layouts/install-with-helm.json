@@ -1,0 +1,84 @@
+{
+ "title": "Install, upgrade and remove VirtLens with Helm",
+ "frames": [
+  {
+   "id": "br",
+   "type": "public",
+   "label": "Your workstation",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "hm",
+   "icon": "Code",
+   "label": "Helm",
+   "x": 0,
+   "y": 110,
+   "in": "br"
+  },
+  {
+   "id": "rel",
+   "icon": "KubernetesDeployment",
+   "label": "Release\nvirtlens",
+   "x": 360,
+   "y": 0,
+   "in": "oc",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "sa",
+   "icon": "KubernetesServiceAccount",
+   "label": "Service\naccount",
+   "x": 360,
+   "y": 110,
+   "in": "oc",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "rt",
+   "icon": "OpenShiftRoute",
+   "label": "Route",
+   "x": 360,
+   "y": 221,
+   "in": "oc",
+   "new": true,
+   "callout": 3
+  }
+ ],
+ "edges": [
+  {
+   "from": "hm",
+   "to": "rel",
+   "label": "creates",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "hm",
+   "to": "sa",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "hm",
+   "to": "rt",
+   "exit": "right",
+   "entry": "left"
+  }
+ ],
+ "legend": [
+  "Bold: what the chart creates",
+  "1  Release virtlens runs the VirtLens pod",
+  "2  Service account",
+  "3  Route"
+ ]
+}

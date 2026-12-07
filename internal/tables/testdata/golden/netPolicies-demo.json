@@ -1,0 +1,1009 @@
+{
+  "State": "ok",
+  "Message": "VirtLens reads NetworkPolicy and MultiNetworkPolicy objects and whether MultiNetworkPolicy is switched on. It does not read AdminNetworkPolicy, BaselineAdminNetworkPolicy, EgressFirewall, firewalls or security groups outside the cluster, so an interface shown as having no policy VirtLens can see may still be restricted by one of them.",
+  "Rows": [
+    {
+      "ID": "data/archive-01/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress and egress",
+        "egress": "Selected by a policy",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "data",
+        "network": "Pod network",
+        "policies": "deny-all",
+        "reason": "The VM is not running: its policies are worked out from its template's labels, as they will apply when it starts.",
+        "status": "Stopped",
+        "vm": "archive-01"
+      }
+    },
+    {
+      "ID": "data/etl-01/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress and egress",
+        "egress": "Selected by a policy",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "data",
+        "network": "Pod network",
+        "policies": "deny-all",
+        "reason": null,
+        "status": "Running",
+        "vm": "etl-01"
+      }
+    },
+    {
+      "ID": "data/etl-01/net1",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "net1",
+        "nad": "data/vpc-vlan-205",
+        "namespace": "data",
+        "network": "Secondary network",
+        "policies": null,
+        "reason": "OVN-Kubernetes is documented to enforce MultiNetworkPolicy on a localnet network, but that has not been seen on a cluster. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+        "status": "Running",
+        "vm": "etl-01"
+      }
+    },
+    {
+      "ID": "data/etl-02/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress and egress",
+        "egress": "Selected by a policy",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "data",
+        "network": "Pod network",
+        "policies": "deny-all",
+        "reason": null,
+        "status": "Running",
+        "vm": "etl-02"
+      }
+    },
+    {
+      "ID": "data/etl-02/net1",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "net1",
+        "nad": "data/vpc-vlan-205",
+        "namespace": "data",
+        "network": "Secondary network",
+        "policies": null,
+        "reason": "OVN-Kubernetes is documented to enforce MultiNetworkPolicy on a localnet network, but that has not been seen on a cluster. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+        "status": "Running",
+        "vm": "etl-02"
+      }
+    },
+    {
+      "ID": "data/etl-02/net2",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "net2",
+        "nad": "data/data-l3",
+        "namespace": "data",
+        "network": "Secondary network",
+        "policies": null,
+        "reason": "A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+        "status": "Running",
+        "vm": "etl-02"
+      }
+    },
+    {
+      "ID": "data/etl-03/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress and egress",
+        "egress": "Selected by a policy",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "data",
+        "network": "Pod network",
+        "policies": "deny-all",
+        "reason": null,
+        "status": "ErrorUnschedulable",
+        "vm": "etl-03"
+      }
+    },
+    {
+      "ID": "data/import-01/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress and egress",
+        "egress": "Selected by a policy",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "data",
+        "network": "Pod network",
+        "policies": "deny-all",
+        "reason": "The VM is not running: its policies are worked out from its template's labels, as they will apply when it starts.",
+        "status": "DataVolumeError",
+        "vm": "import-01"
+      }
+    },
+    {
+      "ID": "data/svc-08/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress and egress",
+        "egress": "Selected by a policy",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "data",
+        "network": "Pod network",
+        "policies": "deny-all",
+        "reason": "The VM is not running: its policies are worked out from its template's labels, as they will apply when it starts.",
+        "status": "Stopped",
+        "vm": "svc-08"
+      }
+    },
+    {
+      "ID": "data/warehouse-01/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress and egress",
+        "egress": "Selected by a policy",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "data",
+        "network": "Pod network",
+        "policies": "deny-all",
+        "reason": null,
+        "status": "Running",
+        "vm": "warehouse-01"
+      }
+    },
+    {
+      "ID": "data/warehouse-01/net1",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "net1",
+        "nad": "data/vpc-vlan-205",
+        "namespace": "data",
+        "network": "Secondary network",
+        "policies": null,
+        "reason": "OVN-Kubernetes is documented to enforce MultiNetworkPolicy on a localnet network, but that has not been seen on a cluster. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+        "status": "Running",
+        "vm": "warehouse-01"
+      }
+    },
+    {
+      "ID": "dev/api-03/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "dev/dev-primary",
+        "namespace": "dev",
+        "network": "Primary UDN",
+        "policies": null,
+        "reason": null,
+        "status": "Running",
+        "vm": "api-03"
+      }
+    },
+    {
+      "ID": "dev/build-01/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "dev/dev-primary",
+        "namespace": "dev",
+        "network": "Primary UDN",
+        "policies": null,
+        "reason": null,
+        "status": "Running",
+        "vm": "build-01"
+      }
+    },
+    {
+      "ID": "dev/build-02/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "dev/dev-primary",
+        "namespace": "dev",
+        "network": "Primary UDN",
+        "policies": null,
+        "reason": null,
+        "status": "Paused",
+        "vm": "build-02"
+      }
+    },
+    {
+      "ID": "dev/custom-it-01/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "dev/dev-primary",
+        "namespace": "dev",
+        "network": "Primary UDN",
+        "policies": null,
+        "reason": "The VM is not running: its policies are worked out from its template's labels, as they will apply when it starts.",
+        "status": "Stopped",
+        "vm": "custom-it-01"
+      }
+    },
+    {
+      "ID": "dev/dev-01/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "dev/dev-primary",
+        "namespace": "dev",
+        "network": "Primary UDN",
+        "policies": null,
+        "reason": null,
+        "status": "Running",
+        "vm": "dev-01"
+      }
+    },
+    {
+      "ID": "dev/dev-02/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "dev/dev-primary",
+        "namespace": "dev",
+        "network": "Primary UDN",
+        "policies": null,
+        "reason": null,
+        "status": "Running",
+        "vm": "dev-02"
+      }
+    },
+    {
+      "ID": "dev/dev-03/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "dev/dev-primary",
+        "namespace": "dev",
+        "network": "Primary UDN",
+        "policies": null,
+        "reason": "The VM is not running: its policies are worked out from its template's labels, as they will apply when it starts.",
+        "status": "Stopped",
+        "vm": "dev-03"
+      }
+    },
+    {
+      "ID": "dev/dev-04/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "dev/dev-primary",
+        "namespace": "dev",
+        "network": "Primary UDN",
+        "policies": null,
+        "reason": "The VM is not running: its policies are worked out from its template's labels, as they will apply when it starts.",
+        "status": "Stopped",
+        "vm": "dev-04"
+      }
+    },
+    {
+      "ID": "dev/ingest-06/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "dev/dev-primary",
+        "namespace": "dev",
+        "network": "Primary UDN",
+        "policies": null,
+        "reason": null,
+        "status": "Running",
+        "vm": "ingest-06"
+      }
+    },
+    {
+      "ID": "dev/ingest-08/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "dev/dev-primary",
+        "namespace": "dev",
+        "network": "Primary UDN",
+        "policies": null,
+        "reason": null,
+        "status": "Running",
+        "vm": "ingest-08"
+      }
+    },
+    {
+      "ID": "dev/legacy-it-01/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "dev/dev-primary",
+        "namespace": "dev",
+        "network": "Primary UDN",
+        "policies": null,
+        "reason": "The VM is not running: its policies are worked out from its template's labels, as they will apply when it starts.",
+        "status": "Stopped",
+        "vm": "legacy-it-01"
+      }
+    },
+    {
+      "ID": "dev/mq-01/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "dev/dev-primary",
+        "namespace": "dev",
+        "network": "Primary UDN",
+        "policies": null,
+        "reason": null,
+        "status": "Running",
+        "vm": "mq-01"
+      }
+    },
+    {
+      "ID": "dev/pending-01/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "dev/dev-primary",
+        "namespace": "dev",
+        "network": "Primary UDN",
+        "policies": null,
+        "reason": "The VM is not running: its policies are worked out from its template's labels, as they will apply when it starts.",
+        "status": "WaitingForVolumeBinding",
+        "vm": "pending-01"
+      }
+    },
+    {
+      "ID": "dev/sandbox-01/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "dev/dev-primary",
+        "namespace": "dev",
+        "network": "Primary UDN",
+        "policies": null,
+        "reason": "The VM is not running: its policies are worked out from its template's labels, as they will apply when it starts.",
+        "status": "Stopped",
+        "vm": "sandbox-01"
+      }
+    },
+    {
+      "ID": "dev/test-win-01/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "dev/dev-primary",
+        "namespace": "dev",
+        "network": "Primary UDN",
+        "policies": null,
+        "reason": null,
+        "status": "Running",
+        "vm": "test-win-01"
+      }
+    },
+    {
+      "ID": "dev/test-win-02/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "dev/dev-primary",
+        "namespace": "dev",
+        "network": "Primary UDN",
+        "policies": null,
+        "reason": null,
+        "status": "Running",
+        "vm": "test-win-02"
+      }
+    },
+    {
+      "ID": "edge/app-06/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "edge/edge-primary",
+        "namespace": "edge",
+        "network": "Primary CUDN",
+        "policies": null,
+        "reason": null,
+        "status": "Running",
+        "vm": "app-06"
+      }
+    },
+    {
+      "ID": "edge/app-08/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "edge/edge-primary",
+        "namespace": "edge",
+        "network": "Primary CUDN",
+        "policies": null,
+        "reason": null,
+        "status": "Running",
+        "vm": "app-08"
+      }
+    },
+    {
+      "ID": "edge/gateway-01/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "edge/edge-primary",
+        "namespace": "edge",
+        "network": "Primary CUDN",
+        "policies": null,
+        "reason": null,
+        "status": "Running",
+        "vm": "gateway-01"
+      }
+    },
+    {
+      "ID": "edge/gateway-02/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "edge/edge-primary",
+        "namespace": "edge",
+        "network": "Primary CUDN",
+        "policies": null,
+        "reason": null,
+        "status": "Running",
+        "vm": "gateway-02"
+      }
+    },
+    {
+      "ID": "edge/ingest-09/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "edge/edge-primary",
+        "namespace": "edge",
+        "network": "Primary CUDN",
+        "policies": null,
+        "reason": null,
+        "status": "Running",
+        "vm": "ingest-09"
+      }
+    },
+    {
+      "ID": "edge/monitor-01/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "edge/edge-primary",
+        "namespace": "edge",
+        "network": "Primary CUDN",
+        "policies": null,
+        "reason": "The VM is not running: its policies are worked out from its template's labels, as they will apply when it starts.",
+        "status": "Stopped",
+        "vm": "monitor-01"
+      }
+    },
+    {
+      "ID": "edge/monitor-01/net1",
+      "Cells": {
+        "coverage": "Not known",
+        "denyAll": null,
+        "egress": null,
+        "ingress": null,
+        "interface": "net1",
+        "nad": "edge/vlan-300",
+        "namespace": "edge",
+        "network": "Secondary network",
+        "policies": null,
+        "reason": "The network attachment definition edge/vlan-300 was not read, so what kind of network this is is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+        "status": "Stopped",
+        "vm": "monitor-01"
+      }
+    },
+    {
+      "ID": "edge/mq-01/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "edge/edge-primary",
+        "namespace": "edge",
+        "network": "Primary CUDN",
+        "policies": null,
+        "reason": null,
+        "status": "Running",
+        "vm": "mq-01"
+      }
+    },
+    {
+      "ID": "edge/proxy-01/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "edge/edge-primary",
+        "namespace": "edge",
+        "network": "Primary CUDN",
+        "policies": null,
+        "reason": null,
+        "status": "Running",
+        "vm": "proxy-01"
+      }
+    },
+    {
+      "ID": "edge/proxy-02/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "edge/edge-primary",
+        "namespace": "edge",
+        "network": "Primary CUDN",
+        "policies": null,
+        "reason": null,
+        "status": "Stopped",
+        "vm": "proxy-02"
+      }
+    },
+    {
+      "ID": "edge/report-04/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "edge/edge-primary",
+        "namespace": "edge",
+        "network": "Primary CUDN",
+        "policies": null,
+        "reason": null,
+        "status": "Running",
+        "vm": "report-04"
+      }
+    },
+    {
+      "ID": "edge/report-08/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "edge/edge-primary",
+        "namespace": "edge",
+        "network": "Primary CUDN",
+        "policies": null,
+        "reason": null,
+        "status": "Running",
+        "vm": "report-08"
+      }
+    },
+    {
+      "ID": "prod/api-07/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress",
+        "egress": "No policy VirtLens can see",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "prod",
+        "network": "Pod network",
+        "policies": "allow-from-edge, default-deny-ingress",
+        "reason": null,
+        "status": "Running",
+        "vm": "api-07"
+      }
+    },
+    {
+      "ID": "prod/app-03/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress",
+        "egress": "No policy VirtLens can see",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "prod",
+        "network": "Pod network",
+        "policies": "allow-from-edge, default-deny-ingress",
+        "reason": null,
+        "status": "Running",
+        "vm": "app-03"
+      }
+    },
+    {
+      "ID": "prod/batch-01/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress",
+        "egress": "No policy VirtLens can see",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "prod",
+        "network": "Pod network",
+        "policies": "allow-from-edge, default-deny-ingress",
+        "reason": null,
+        "status": "Running",
+        "vm": "batch-01"
+      }
+    },
+    {
+      "ID": "prod/cache-01/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress",
+        "egress": "No policy VirtLens can see",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "prod",
+        "network": "Pod network",
+        "policies": "allow-from-edge, default-deny-ingress",
+        "reason": null,
+        "status": "Running",
+        "vm": "cache-01"
+      }
+    },
+    {
+      "ID": "prod/cache-01/net1",
+      "Cells": {
+        "coverage": "Not known",
+        "denyAll": null,
+        "egress": null,
+        "ingress": null,
+        "interface": "net1",
+        "nad": "prod/vlan-300",
+        "namespace": "prod",
+        "network": "Secondary network",
+        "policies": null,
+        "reason": "The network attachment definition prod/vlan-300 was not read, so what kind of network this is is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+        "status": "Running",
+        "vm": "cache-01"
+      }
+    },
+    {
+      "ID": "prod/db-01/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress",
+        "egress": "No policy VirtLens can see",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "prod",
+        "network": "Pod network",
+        "policies": "allow-from-edge, default-deny-ingress",
+        "reason": null,
+        "status": "Running",
+        "vm": "db-01"
+      }
+    },
+    {
+      "ID": "prod/db-01/net1",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "Selected by a policy",
+        "interface": "net1",
+        "nad": "prod/vpc-vlan-205",
+        "namespace": "prod",
+        "network": "Secondary network",
+        "policies": "prod-vlan-205",
+        "reason": "OVN-Kubernetes is documented to enforce MultiNetworkPolicy on a localnet network, but that has not been seen on a cluster. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+        "status": "Running",
+        "vm": "db-01"
+      }
+    },
+    {
+      "ID": "prod/db-02/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress",
+        "egress": "No policy VirtLens can see",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "prod",
+        "network": "Pod network",
+        "policies": "allow-from-edge, default-deny-ingress",
+        "reason": null,
+        "status": "Running",
+        "vm": "db-02"
+      }
+    },
+    {
+      "ID": "prod/db-02/net1",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "Selected by a policy",
+        "interface": "net1",
+        "nad": "prod/vpc-vlan-205",
+        "namespace": "prod",
+        "network": "Secondary network",
+        "policies": "prod-vlan-205",
+        "reason": "OVN-Kubernetes is documented to enforce MultiNetworkPolicy on a localnet network, but that has not been seen on a cluster. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+        "status": "Running",
+        "vm": "db-02"
+      }
+    },
+    {
+      "ID": "prod/jump-06/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress",
+        "egress": "No policy VirtLens can see",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "prod",
+        "network": "Pod network",
+        "policies": "allow-from-edge, default-deny-ingress",
+        "reason": null,
+        "status": "Running",
+        "vm": "jump-06"
+      }
+    },
+    {
+      "ID": "prod/legacy-app/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress",
+        "egress": "No policy VirtLens can see",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "prod",
+        "network": "Pod network",
+        "policies": "allow-from-edge, default-deny-ingress",
+        "reason": null,
+        "status": "Running",
+        "vm": "legacy-app"
+      }
+    },
+    {
+      "ID": "prod/legacy-app/net1",
+      "Cells": {
+        "coverage": "Not known",
+        "denyAll": null,
+        "egress": null,
+        "ingress": null,
+        "interface": "net1",
+        "nad": "prod/legacy-vlan-410",
+        "namespace": "prod",
+        "network": "Secondary network",
+        "policies": null,
+        "reason": "This network uses the \"cnv-bridge\" plugin. OVN-Kubernetes enforces MultiNetworkPolicy on its own networks; on others a separate component does, and VirtLens has not seen it enforced for a VM, so whether a policy applies is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+        "status": "Running",
+        "vm": "legacy-app"
+      }
+    },
+    {
+      "ID": "prod/mig-01/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress",
+        "egress": "No policy VirtLens can see",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "prod",
+        "network": "Pod network",
+        "policies": "allow-from-edge, default-deny-ingress",
+        "reason": null,
+        "status": "Migrating",
+        "vm": "mig-01"
+      }
+    },
+    {
+      "ID": "prod/queue-01/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress",
+        "egress": "No policy VirtLens can see",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "prod",
+        "network": "Pod network",
+        "policies": "allow-from-edge, default-deny-ingress",
+        "reason": null,
+        "status": "Running",
+        "vm": "queue-01"
+      }
+    },
+    {
+      "ID": "prod/report-01/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress",
+        "egress": "No policy VirtLens can see",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "prod",
+        "network": "Pod network",
+        "policies": "allow-from-edge, default-deny-ingress",
+        "reason": "The VM is not running: its policies are worked out from its template's labels, as they will apply when it starts.",
+        "status": "Stopped",
+        "vm": "report-01"
+      }
+    },
+    {
+      "ID": "prod/svc-06/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress",
+        "egress": "No policy VirtLens can see",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "prod",
+        "network": "Pod network",
+        "policies": "allow-from-edge, default-deny-ingress",
+        "reason": null,
+        "status": "Running",
+        "vm": "svc-06"
+      }
+    },
+    {
+      "ID": "prod/web-01/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress",
+        "egress": "No policy VirtLens can see",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "prod",
+        "network": "Pod network",
+        "policies": "allow-from-edge, default-deny-ingress",
+        "reason": null,
+        "status": "Running",
+        "vm": "web-01"
+      }
+    },
+    {
+      "ID": "prod/web-02/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress",
+        "egress": "No policy VirtLens can see",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "prod",
+        "network": "Pod network",
+        "policies": "allow-from-edge, default-deny-ingress",
+        "reason": null,
+        "status": "Running",
+        "vm": "web-02"
+      }
+    },
+    {
+      "ID": "prod/web-03/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress",
+        "egress": "No policy VirtLens can see",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "prod",
+        "network": "Pod network",
+        "policies": "allow-from-edge, default-deny-ingress",
+        "reason": null,
+        "status": "Running",
+        "vm": "web-03"
+      }
+    },
+    {
+      "ID": "prod/worker-08/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress",
+        "egress": "No policy VirtLens can see",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "prod",
+        "network": "Pod network",
+        "policies": "allow-from-edge, default-deny-ingress",
+        "reason": null,
+        "status": "Running",
+        "vm": "worker-08"
+      }
+    }
+  ]
+}

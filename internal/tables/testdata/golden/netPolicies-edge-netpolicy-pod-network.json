@@ -1,0 +1,108 @@
+{
+  "State": "ok",
+  "Message": "VirtLens reads NetworkPolicy and MultiNetworkPolicy objects and whether MultiNetworkPolicy is switched on. It does not read AdminNetworkPolicy, BaselineAdminNetworkPolicy, EgressFirewall, firewalls or security groups outside the cluster, so an interface shown as having no policy VirtLens can see may still be restricted by one of them.",
+  "Rows": [
+    {
+      "ID": "batch/batch-1/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": null,
+        "namespace": "batch",
+        "network": "Pod network",
+        "policies": null,
+        "reason": null,
+        "status": "Running",
+        "vm": "batch-1"
+      }
+    },
+    {
+      "ID": "data/cache-1/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": null,
+        "namespace": "data",
+        "network": "Pod network",
+        "policies": null,
+        "reason": null,
+        "status": "Running",
+        "vm": "cache-1"
+      }
+    },
+    {
+      "ID": "data/db-1/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "data",
+        "network": "Pod network",
+        "policies": "allow-db",
+        "reason": null,
+        "status": "Running",
+        "vm": "db-1"
+      }
+    },
+    {
+      "ID": "lookup/look-1/default",
+      "Cells": {
+        "coverage": "Not known",
+        "denyAll": null,
+        "egress": null,
+        "ingress": null,
+        "interface": "default",
+        "nad": null,
+        "namespace": "lookup",
+        "network": "Pod network",
+        "policies": null,
+        "reason": "by-vm-name selects pods by vm.kubevirt.io/name. KubeVirt may put such a label on the launcher pod, VirtLens does not read the pod's labels and the VM does not carry it, so whether the policy selects the VM is not known.",
+        "status": "Running",
+        "vm": "look-1"
+      }
+    },
+    {
+      "ID": "shop/legacy-1/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress and egress",
+        "egress": "Selected by a policy",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "shop",
+        "network": "Pod network",
+        "policies": "default-deny",
+        "reason": "The VM is not running: its policies are worked out from its template's labels, as they will apply when it starts.",
+        "status": "Stopped",
+        "vm": "legacy-1"
+      }
+    },
+    {
+      "ID": "shop/web-1/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress and egress",
+        "egress": "Selected by a policy",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "shop",
+        "network": "Pod network",
+        "policies": "default-deny",
+        "reason": null,
+        "status": "Running",
+        "vm": "web-1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+ "title": "Choose how people sign in to VirtLens",
+ "frames": [
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "px",
+   "icon": "Firewall",
+   "label": "Sign-in proxy",
+   "x": 0,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "cp",
+   "icon": "OpenShiftOperator",
+   "label": "Console plugin",
+   "x": 0,
+   "y": 117,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "pg",
+   "icon": "Key",
+   "label": "VirtLens's own\npage",
+   "x": 0,
+   "y": 234,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  },
+  {
+   "id": "kc",
+   "icon": "Code",
+   "label": "One kubeconfig",
+   "x": 0,
+   "y": 351,
+   "in": "vl",
+   "new": true,
+   "callout": 4
+  },
+  {
+   "id": "oa",
+   "icon": "IdentityAccessManagement",
+   "label": "OAuth server",
+   "x": 540,
+   "y": 0,
+   "in": "oc"
+  },
+  {
+   "id": "api",
+   "icon": "KubernetesAPIServer",
+   "label": "API server",
+   "x": 540,
+   "y": 234,
+   "in": "oc"
+  }
+ ],
+ "edges": [
+  {
+   "from": "px",
+   "to": "oa",
+   "label": "signs in with",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "cp",
+   "to": "api",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "pg",
+   "to": "api",
+   "label": "token",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "kc",
+   "to": "api",
+   "exit": "right",
+   "entry": "left"
+  }
+ ],
+ "legend": [
+  "Bold: the four ways to sign in",
+  "1  Sign-in proxy (route.enabled=true): people sign in with their cluster account through the cluster's OAuth server",
+  "2  Console plugin (consolePlugin.enabled=true): people are already signed in to the console, which sends their token",
+  "3  VirtLens's own page (virtlens serve --login): people paste an API token or a kubeconfig",
+  "4  One kubeconfig (virtlens serve --kubeconfig): nobody signs in, VirtLens uses the kubeconfig's user"
+ ]
+}

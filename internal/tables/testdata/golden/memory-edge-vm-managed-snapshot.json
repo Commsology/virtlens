@@ -1,0 +1,25 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "team/db-01",
+      "Cells": {
+        "console": null,
+        "guest": null,
+        "guestConfigured": null,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "team",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "db-01"
+      }
+    }
+  ]
+}

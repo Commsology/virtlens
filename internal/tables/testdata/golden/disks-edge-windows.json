@@ -1,0 +1,62 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "win/win-01/rootdisk",
+      "Cells": {
+        "accessModes": null,
+        "bootOrder": null,
+        "bus": "sata",
+        "cache": null,
+        "capacity": 85899345920,
+        "dedicatedIOThread": "No",
+        "device": "Disk",
+        "disk": "rootdisk",
+        "hotplug": "No",
+        "io": null,
+        "iopsRead": null,
+        "iopsWrite": null,
+        "latencyRead": null,
+        "latencyWrite": null,
+        "namespace": "win",
+        "node": "node-4",
+        "pvc": "win-01-root",
+        "storageClass": null,
+        "throughputRead": null,
+        "throughputWrite": null,
+        "vm": "win-01",
+        "volumeMode": null,
+        "volumeType": "persistentVolumeClaim"
+      }
+    },
+    {
+      "ID": "win/win-01/sysprep",
+      "Cells": {
+        "accessModes": null,
+        "bootOrder": null,
+        "bus": "sata",
+        "cache": null,
+        "capacity": null,
+        "dedicatedIOThread": "No",
+        "device": "CD-ROM",
+        "disk": "sysprep",
+        "hotplug": "No",
+        "io": null,
+        "iopsRead": null,
+        "iopsWrite": null,
+        "latencyRead": null,
+        "latencyWrite": null,
+        "namespace": "win",
+        "node": "node-4",
+        "pvc": null,
+        "storageClass": null,
+        "throughputRead": null,
+        "throughputWrite": null,
+        "vm": "win-01",
+        "volumeMode": null,
+        "volumeType": "sysprep"
+      }
+    }
+  ]
+}

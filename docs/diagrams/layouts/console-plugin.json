@@ -1,0 +1,67 @@
+{
+ "title": "Add the VirtLens section to the OpenShift console",
+ "frames": [
+  {
+   "id": "co",
+   "type": "enterprise",
+   "label": "OpenShift console",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "cs",
+   "icon": "Browser",
+   "label": "Console",
+   "x": 0,
+   "y": 0,
+   "in": "co",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "pl",
+   "icon": "OpenShiftOperator",
+   "label": "VirtLens plugin",
+   "x": 180,
+   "y": 0,
+   "in": "co",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "be",
+   "icon": "Code",
+   "label": "VirtLens\nback end",
+   "x": 439,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  }
+ ],
+ "edges": [
+  {
+   "from": "cs",
+   "to": "pl",
+   "label": "loads"
+  },
+  {
+   "from": "pl",
+   "to": "be",
+   "label": "calls"
+  }
+ ],
+ "legend": [
+  "Bold: the plugin path",
+  "1  The console loads the plugin",
+  "2  The plugin shows the VirtLens section",
+  "3  The plugin calls the VirtLens back end"
+ ]
+}

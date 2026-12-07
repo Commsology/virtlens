@@ -1,0 +1,54 @@
+{
+  "name": "virtlens-web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node -e \"import('node:fs').then(f=>f.writeFileSync('dist/.gitkeep',''))\"",
+    "lint": "eslint . && tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "gen:api": "openapi-typescript ../api/openapi.yaml -o src/api/schema.d.ts",
+    "notices": "node scripts/notices.mjs",
+    "build:manual-css": "sass --load-path=node_modules --style=compressed --no-source-map src/manual.scss ../internal/manual/assets/manual.css"
+  },
+  "dependencies": {
+    "@carbon/charts-react": "1.27.27",
+    "@carbon/icons-react": "11.92.0",
+    "@carbon/react": "1.121.0",
+    "@carbon/styles": "1.120.0",
+    "@xyflow/react": "12.12.1",
+    "elkjs": "0.13.0",
+    "openapi-fetch": "0.17.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.13",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "eslint": "10.15.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.14.0",
+    "jsdom": "31.0.1",
+    "openapi-typescript": "7.13.0",
+    "sass": "1.108.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.73.0",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
+  },
+  "overrides": {
+    "openapi-typescript": {
+      "typescript": "$typescript"
+    }
+  }
+}

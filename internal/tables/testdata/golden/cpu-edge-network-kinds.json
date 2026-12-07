@@ -1,0 +1,144 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "infra/b",
+      "Cells": {
+        "console": null,
+        "cores": 1,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "infra",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": 1,
+        "threads": 1,
+        "usage": null,
+        "vcpus": 1,
+        "vcpusConfigured": 1,
+        "vm": "b"
+      }
+    },
+    {
+      "ID": "infra/c",
+      "Cells": {
+        "console": null,
+        "cores": 1,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "infra",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": 1,
+        "threads": 1,
+        "usage": null,
+        "vcpus": 1,
+        "vcpusConfigured": 1,
+        "vm": "c"
+      }
+    },
+    {
+      "ID": "team/a",
+      "Cells": {
+        "console": null,
+        "cores": 1,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "team",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": 1,
+        "threads": 1,
+        "usage": null,
+        "vcpus": 1,
+        "vcpusConfigured": 1,
+        "vm": "a"
+      }
+    },
+    {
+      "ID": "team/v1",
+      "Cells": {
+        "console": null,
+        "cores": 1,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "team",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": 1,
+        "threads": 1,
+        "usage": null,
+        "vcpus": 1,
+        "vcpusConfigured": 1,
+        "vm": "v1"
+      }
+    },
+    {
+      "ID": "team/v2",
+      "Cells": {
+        "console": null,
+        "cores": 1,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "team",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": 1,
+        "threads": 1,
+        "usage": null,
+        "vcpus": 1,
+        "vcpusConfigured": 1,
+        "vm": "v2"
+      }
+    },
+    {
+      "ID": "team/v3",
+      "Cells": {
+        "console": null,
+        "cores": 1,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "team",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": 1,
+        "threads": 1,
+        "usage": null,
+        "vcpus": 1,
+        "vcpusConfigured": 1,
+        "vm": "v3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "infra/b/n",
+      "Cells": {
+        "binding": "bridge",
+        "infoSource": null,
+        "interfaceName": null,
+        "ipv4": null,
+        "ipv6": null,
+        "linkState": null,
+        "mac": null,
+        "model": null,
+        "nad": "infra/acme-localnet",
+        "name": "n",
+        "namespace": "infra",
+        "network": "Secondary network",
+        "node": null,
+        "primary": "Yes",
+        "queueCount": null,
+        "rx": null,
+        "tx": null,
+        "vm": "b"
+      }
+    },
+    {
+      "ID": "infra/c/n",
+      "Cells": {
+        "binding": "bridge",
+        "infoSource": null,
+        "interfaceName": null,
+        "ipv4": null,
+        "ipv6": null,
+        "linkState": null,
+        "mac": null,
+        "model": null,
+        "nad": "infra/acme-localnet",
+        "name": "n",
+        "namespace": "infra",
+        "network": "Secondary network",
+        "node": null,
+        "primary": "Yes",
+        "queueCount": null,
+        "rx": null,
+        "tx": null,
+        "vm": "c"
+      }
+    },
+    {
+      "ID": "team/a/n",
+      "Cells": {
+        "binding": "bridge",
+        "infoSource": null,
+        "interfaceName": null,
+        "ipv4": null,
+        "ipv6": null,
+        "linkState": null,
+        "mac": null,
+        "model": null,
+        "nad": "team/acme-localnet",
+        "name": "n",
+        "namespace": "team",
+        "network": "Secondary network",
+        "node": null,
+        "primary": "Yes",
+        "queueCount": null,
+        "rx": null,
+        "tx": null,
+        "vm": "a"
+      }
+    },
+    {
+      "ID": "team/v1/default",
+      "Cells": {
+        "binding": "l2bridge",
+        "infoSource": null,
+        "interfaceName": null,
+        "ipv4": null,
+        "ipv6": null,
+        "linkState": null,
+        "mac": null,
+        "model": null,
+        "nad": "team/payroll",
+        "name": "default",
+        "namespace": "team",
+        "network": "Primary UDN",
+        "node": null,
+        "primary": "Yes",
+        "queueCount": null,
+        "rx": null,
+        "tx": null,
+        "vm": "v1"
+      }
+    },
+    {
+      "ID": "team/v2/vlan",
+      "Cells": {
+        "binding": "bridge",
+        "infoSource": null,
+        "interfaceName": null,
+        "ipv4": null,
+        "ipv6": null,
+        "linkState": null,
+        "mac": null,
+        "model": null,
+        "nad": "team/vlan-205",
+        "name": "vlan",
+        "namespace": "team",
+        "network": "Secondary network",
+        "node": null,
+        "primary": "Yes",
+        "queueCount": null,
+        "rx": null,
+        "tx": null,
+        "vm": "v2"
+      }
+    },
+    {
+      "ID": "team/v3/default",
+      "Cells": {
+        "binding": "l2bridge",
+        "infoSource": null,
+        "interfaceName": null,
+        "ipv4": null,
+        "ipv6": null,
+        "linkState": null,
+        "mac": null,
+        "model": null,
+        "nad": "team/payroll",
+        "name": "default",
+        "namespace": "team",
+        "network": "Primary UDN",
+        "node": null,
+        "primary": "Yes",
+        "queueCount": null,
+        "rx": null,
+        "tx": null,
+        "vm": "v3"
+      }
+    },
+    {
+      "ID": "team/v3/vlan",
+      "Cells": {
+        "binding": "bridge",
+        "infoSource": null,
+        "interfaceName": null,
+        "ipv4": null,
+        "ipv6": null,
+        "linkState": null,
+        "mac": null,
+        "model": null,
+        "nad": "team/vlan-205",
+        "name": "vlan",
+        "namespace": "team",
+        "network": "Secondary network",
+        "node": null,
+        "primary": "No",
+        "queueCount": null,
+        "rx": null,
+        "tx": null,
+        "vm": "v3"
+      }
+    },
+    {
+      "ID": "team/v3/vlan2",
+      "Cells": {
+        "binding": "bridge",
+        "infoSource": null,
+        "interfaceName": null,
+        "ipv4": null,
+        "ipv6": null,
+        "linkState": null,
+        "mac": null,
+        "model": null,
+        "nad": "team/vlan-205",
+        "name": "vlan2",
+        "namespace": "team",
+        "network": "Secondary network",
+        "node": null,
+        "primary": "No",
+        "queueCount": null,
+        "rx": null,
+        "tx": null,
+        "vm": "v3"
+      }
+    }
+  ]
+}

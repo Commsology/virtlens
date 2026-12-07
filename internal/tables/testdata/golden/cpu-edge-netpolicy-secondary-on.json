@@ -1,0 +1,75 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "net/s1",
+      "Cells": {
+        "console": null,
+        "cores": 1,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "net",
+        "node": "node-1",
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": 1,
+        "threads": 1,
+        "usage": null,
+        "vcpus": 1,
+        "vcpusConfigured": 1,
+        "vm": "s1"
+      }
+    },
+    {
+      "ID": "net/s2",
+      "Cells": {
+        "console": null,
+        "cores": 1,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "net",
+        "node": "node-1",
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": 1,
+        "threads": 1,
+        "usage": null,
+        "vcpus": 1,
+        "vcpusConfigured": 1,
+        "vm": "s2"
+      }
+    },
+    {
+      "ID": "net/s3",
+      "Cells": {
+        "console": null,
+        "cores": 1,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "net",
+        "node": "node-1",
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": 1,
+        "threads": 1,
+        "usage": null,
+        "vcpus": 1,
+        "vcpusConfigured": 1,
+        "vm": "s3"
+      }
+    }
+  ]
+}

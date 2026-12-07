@@ -1,0 +1,67 @@
+{
+ "title": "Connect VirtLens to Prometheus and check its history",
+ "frames": [
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "pq",
+   "icon": "Code",
+   "label": "Metric\nqueries",
+   "x": 0,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "pr",
+   "icon": "Monitoring",
+   "label": "Prometheus",
+   "x": 298,
+   "y": 0,
+   "in": "oc",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "st",
+   "icon": "BlockVolume",
+   "label": "Storage claim",
+   "x": 518,
+   "y": 0,
+   "in": "oc",
+   "new": true,
+   "callout": 3
+  }
+ ],
+ "edges": [
+  {
+   "from": "pq",
+   "to": "pr",
+   "label": "queries"
+  },
+  {
+   "from": "pr",
+   "to": "st",
+   "label": "kept on"
+  }
+ ],
+ "legend": [
+  "Bold: where history comes from",
+  "1  VirtLens sends its own query templates",
+  "2  Prometheus keeps the history",
+  "3  A storage claim keeps it across restarts"
+ ]
+}

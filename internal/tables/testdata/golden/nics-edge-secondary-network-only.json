@@ -1,0 +1,52 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "net/sec-running/vlan10",
+      "Cells": {
+        "binding": "bridge",
+        "infoSource": null,
+        "interfaceName": null,
+        "ipv4": "198.51.100.10",
+        "ipv6": null,
+        "linkState": null,
+        "mac": null,
+        "model": "virtio",
+        "nad": "net/vlan10-nad",
+        "name": "vlan10",
+        "namespace": "net",
+        "network": "Secondary network",
+        "node": "node-3",
+        "primary": "Yes",
+        "queueCount": null,
+        "rx": null,
+        "tx": null,
+        "vm": "sec-running"
+      }
+    },
+    {
+      "ID": "net/sec-stopped/vlan10",
+      "Cells": {
+        "binding": "bridge",
+        "infoSource": null,
+        "interfaceName": null,
+        "ipv4": null,
+        "ipv6": null,
+        "linkState": null,
+        "mac": null,
+        "model": "virtio",
+        "nad": "net/vlan10-nad",
+        "name": "vlan10",
+        "namespace": "net",
+        "network": "Secondary network",
+        "node": null,
+        "primary": "Yes",
+        "queueCount": null,
+        "rx": null,
+        "tx": null,
+        "vm": "sec-stopped"
+      }
+    }
+  ]
+}

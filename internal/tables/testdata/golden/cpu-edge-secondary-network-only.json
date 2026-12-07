@@ -1,0 +1,75 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "net/sec-no-nic",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.edge.example.test/k8s/ns/net/kubevirt.io~v1~VirtualMachine/sec-no-nic",
+        "cores": 1,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "net",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": 1,
+        "threads": 1,
+        "usage": null,
+        "vcpus": 1,
+        "vcpusConfigured": 1,
+        "vm": "sec-no-nic"
+      }
+    },
+    {
+      "ID": "net/sec-running",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.edge.example.test/k8s/ns/net/kubevirt.io~v1~VirtualMachine/sec-running",
+        "cores": 2,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "net",
+        "node": "node-3",
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": 1,
+        "threads": 1,
+        "usage": null,
+        "vcpus": 2,
+        "vcpusConfigured": 2,
+        "vm": "sec-running"
+      }
+    },
+    {
+      "ID": "net/sec-stopped",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.edge.example.test/k8s/ns/net/kubevirt.io~v1~VirtualMachine/sec-stopped",
+        "cores": 2,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "net",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": 1,
+        "threads": 1,
+        "usage": null,
+        "vcpus": 2,
+        "vcpusConfigured": 2,
+        "vm": "sec-stopped"
+      }
+    }
+  ]
+}

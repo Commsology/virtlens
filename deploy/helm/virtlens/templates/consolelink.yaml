@@ -1,0 +1,17 @@
+{{- if .Values.consoleLink.enabled }}
+{{- if not .Values.route.enabled }}{{ fail "consoleLink.enabled needs route.enabled: the link points at the route" }}{{ end }}
+{{- $host := include "virtlens.routeHost" . }}
+{{- if not $host }}{{ fail "consoleLink.enabled needs route.host: the cluster's ingress domain could not be read" }}{{ end }}
+apiVersion: console.openshift.io/v1
+kind: ConsoleLink
+metadata:
+  name: virtlens-{{ .Release.Namespace }}
+  labels:
+    {{- include "virtlens.labels" . | nindent 4 }}
+spec:
+  text: {{ .Values.consoleLink.text | quote }}
+  href: {{ printf "https://%s" $host | quote }}
+  location: ApplicationMenu
+  applicationMenu:
+    section: {{ .Values.consoleLink.section | quote }}
+{{- end }}

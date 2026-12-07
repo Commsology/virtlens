@@ -1,0 +1,5711 @@
+{
+ "access": {
+  "table": "access",
+  "state": "ok",
+  "stateMessage": "This is what the role bindings VirtLens could read allow. It does not look at admission (a webhook or policy can refuse what a role allows), impersonation, authorizer webhooks or any other authorizer, SecurityContextConstraints (they are not RBAC), or the members of a group: the cluster does not know them, so a group is one row and a user's groups are not added to the user. Some subjects are authorised without a binding: the group system:masters and any other superuser the cluster treats as authorised outside RBAC, so a subject with no row is not known to have no access. \"named VMs only\" is slightly generous for view: a list of a resource limited by names is allowed only with a name field selector. The rights shown are not all there are: other subresources (unpause, softreboot, reset, freeze, addvolume, memorydump, usbredir and more) exist and are not shown. A binding with a cluster-wide role applies in every namespace and has the Namespace \"All namespaces\". 1 binding was read that gives no right over VMs; it is not listed.",
+  "total": 16,
+  "unfilteredTotal": 16,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "All namespaces/ClusterRoleBinding/vm-auditors/Group/audit/",
+    "cells": {
+     "binding": "vm-auditors",
+     "change": "no",
+     "console": "no",
+     "consoleLink": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/rbac.authorization.k8s.io~v1~ClusterRoleBinding/vm-auditors",
+     "create": "no",
+     "dataVolumes": "no",
+     "delete": "no",
+     "flags": "wildcard rule covering kubevirt.io",
+     "grantedBy": "ClusterRoleBinding",
+     "migrate": "no",
+     "namespace": "All namespaces",
+     "pause": "no",
+     "portforward": "no",
+     "reason": null,
+     "restart": "no",
+     "role": "vm-auditor",
+     "roleKind": "ClusterRole",
+     "snapshots": "no",
+     "start": "no",
+     "stop": "no",
+     "subject": "audit",
+     "subjectKind": "Group",
+     "subjectNamespace": null,
+     "view": "yes",
+     "vnc": "no"
+    }
+   },
+   {
+    "id": "All namespaces/ClusterRoleBinding/descheduler-migrate/ServiceAccount/descheduler/openshift-kube-descheduler-operator",
+    "cells": {
+     "binding": "descheduler-migrate",
+     "change": "no",
+     "console": "no",
+     "consoleLink": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/rbac.authorization.k8s.io~v1~ClusterRoleBinding/descheduler-migrate",
+     "create": "no",
+     "dataVolumes": "no",
+     "delete": "no",
+     "flags": "role kubevirt.io:migrate",
+     "grantedBy": "ClusterRoleBinding",
+     "migrate": "yes",
+     "namespace": "All namespaces",
+     "pause": "no",
+     "portforward": "no",
+     "reason": null,
+     "restart": "no",
+     "role": "kubevirt.io:migrate",
+     "roleKind": "ClusterRole",
+     "snapshots": "no",
+     "start": "no",
+     "stop": "no",
+     "subject": "descheduler",
+     "subjectKind": "ServiceAccount",
+     "subjectNamespace": "openshift-kube-descheduler-operator",
+     "view": "no",
+     "vnc": "no"
+    }
+   },
+   {
+    "id": "All namespaces/ClusterRoleBinding/hco-operator/ServiceAccount/hco-operator/openshift-cnv",
+    "cells": {
+     "binding": "hco-operator",
+     "change": "yes",
+     "console": "yes",
+     "consoleLink": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/rbac.authorization.k8s.io~v1~ClusterRoleBinding/hco-operator",
+     "create": "yes",
+     "dataVolumes": "yes",
+     "delete": "yes",
+     "flags": "rights over every resource",
+     "grantedBy": "ClusterRoleBinding",
+     "migrate": "yes",
+     "namespace": "All namespaces",
+     "pause": "yes",
+     "portforward": "yes",
+     "reason": null,
+     "restart": "yes",
+     "role": "cluster-admin",
+     "roleKind": "ClusterRole",
+     "snapshots": "yes",
+     "start": "yes",
+     "stop": "yes",
+     "subject": "hco-operator",
+     "subjectKind": "ServiceAccount",
+     "subjectNamespace": "openshift-cnv",
+     "view": "yes",
+     "vnc": "yes"
+    }
+   },
+   {
+    "id": "All namespaces/ClusterRoleBinding/cluster-admins/User/ops-lead/",
+    "cells": {
+     "binding": "cluster-admins",
+     "change": "yes",
+     "console": "yes",
+     "consoleLink": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/rbac.authorization.k8s.io~v1~ClusterRoleBinding/cluster-admins",
+     "create": "yes",
+     "dataVolumes": "yes",
+     "delete": "yes",
+     "flags": "rights over every resource",
+     "grantedBy": "ClusterRoleBinding",
+     "migrate": "yes",
+     "namespace": "All namespaces",
+     "pause": "yes",
+     "portforward": "yes",
+     "reason": null,
+     "restart": "yes",
+     "role": "cluster-admin",
+     "roleKind": "ClusterRole",
+     "snapshots": "yes",
+     "start": "yes",
+     "stop": "yes",
+     "subject": "ops-lead",
+     "subjectKind": "User",
+     "subjectNamespace": null,
+     "view": "yes",
+     "vnc": "yes"
+    }
+   },
+   {
+    "id": "All namespaces/ClusterRoleBinding/platform-vm-admins/Group/platform-sre/",
+    "cells": {
+     "binding": "platform-vm-admins",
+     "change": "yes",
+     "console": "yes",
+     "consoleLink": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/rbac.authorization.k8s.io~v1~ClusterRoleBinding/platform-vm-admins",
+     "create": "yes",
+     "dataVolumes": "no",
+     "delete": "yes",
+     "flags": "role kubevirt.io:admin",
+     "grantedBy": "ClusterRoleBinding",
+     "migrate": "no",
+     "namespace": "All namespaces",
+     "pause": "yes",
+     "portforward": "yes",
+     "reason": null,
+     "restart": "yes",
+     "role": "kubevirt.io:admin",
+     "roleKind": "ClusterRole",
+     "snapshots": "yes",
+     "start": "yes",
+     "stop": "yes",
+     "subject": "platform-sre",
+     "subjectKind": "Group",
+     "subjectNamespace": null,
+     "view": "yes",
+     "vnc": "yes"
+    }
+   }
+  ],
+  "facets": {
+   "change": {
+    "no": 6,
+    "yes": 10
+   },
+   "console": {
+    "named VMs only": 1,
+    "no": 5,
+    "yes": 10
+   },
+   "create": {
+    "no": 6,
+    "yes": 10
+   },
+   "dataVolumes": {
+    "no": 7,
+    "yes": 9
+   },
+   "delete": {
+    "no": 6,
+    "yes": 10
+   },
+   "grantedBy": {
+    "ClusterRoleBinding": 7,
+    "RoleBinding": 9
+   },
+   "migrate": {
+    "no": 10,
+    "yes": 6
+   },
+   "namespace": {
+    "All namespaces": 7,
+    "data": 2,
+    "dev": 3,
+    "edge": 1,
+    "prod": 3
+   },
+   "pause": {
+    "no": 6,
+    "yes": 10
+   },
+   "portforward": {
+    "no": 6,
+    "yes": 10
+   },
+   "restart": {
+    "no": 6,
+    "yes": 10
+   },
+   "roleKind": {
+    "ClusterRole": 15,
+    "Role": 1
+   },
+   "snapshots": {
+    "no": 6,
+    "yes": 10
+   },
+   "start": {
+    "no": 6,
+    "yes": 10
+   },
+   "stop": {
+    "no": 6,
+    "yes": 10
+   },
+   "subjectKind": {
+    "Group": 10,
+    "ServiceAccount": 3,
+    "User": 3
+   },
+   "subjectNamespace": {
+    "data": 1,
+    "openshift-cnv": 1,
+    "openshift-kube-descheduler-operator": 1
+   },
+   "view": {
+    "named VMs only": 1,
+    "no": 2,
+    "yes": 13
+   },
+   "vnc": {
+    "no": 6,
+    "yes": 10
+   }
+  }
+ },
+ "activity": {
+  "table": "activity",
+  "state": "ok",
+  "stateMessage": "Who did it is not known in this table: names come from the cluster's audit log, which VirtLens reads for one VM at a time, on the VM's page. The cluster keeps an event for about an hour, so earlier starts, stops and refusals show only where an object records them: migrations while the cluster keeps the object (the last five of each VM), snapshots and restores while they exist, and the VM's current run.",
+  "total": 143,
+  "unfilteredTotal": 143,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "data/archive-01/VM/1775303409/Created",
+    "cells": {
+     "auditId": null,
+     "basis": "Who did it is not known: the table does not read the audit log; the VM page does.",
+     "client": null,
+     "detail": "Created",
+     "initiator": null,
+     "namespace": "data",
+     "outcome": null,
+     "source": "VM",
+     "task": "Created",
+     "time": "2026-04-04T11:50:09Z",
+     "took": null,
+     "vm": "archive-01"
+    }
+   },
+   {
+    "id": "data/archive-01/VM/none/Stopped",
+    "cells": {
+     "auditId": null,
+     "basis": "Who did it is not known: the table does not read the audit log; the VM page does.",
+     "client": null,
+     "detail": "The VM records no stop time.",
+     "initiator": null,
+     "namespace": "data",
+     "outcome": null,
+     "source": "VM",
+     "task": "Stopped",
+     "time": null,
+     "took": null,
+     "vm": "archive-01"
+    }
+   },
+   {
+    "id": "data/etl-01/Pod event/1795024801/Event",
+    "cells": {
+     "auditId": null,
+     "basis": "Who did it is not known: the table does not read the audit log; the VM page does.",
+     "client": null,
+     "detail": "Started: Started container compute",
+     "initiator": null,
+     "namespace": "data",
+     "outcome": null,
+     "source": "Pod event",
+     "task": "Event",
+     "time": "2026-11-18T18:00:01Z",
+     "took": null,
+     "vm": "etl-01"
+    }
+   },
+   {
+    "id": "data/etl-01/Pod event/1795024800/Event",
+    "cells": {
+     "auditId": null,
+     "basis": "Who did it is not known: the table does not read the audit log; the VM page does.",
+     "client": null,
+     "detail": "Created: Created container compute",
+     "initiator": null,
+     "namespace": "data",
+     "outcome": null,
+     "source": "Pod event",
+     "task": "Event",
+     "time": "2026-11-18T18:00:00Z",
+     "took": null,
+     "vm": "etl-01"
+    }
+   },
+   {
+    "id": "data/etl-01/Instance/1792887127/Started",
+    "cells": {
+     "auditId": null,
+     "basis": "Who did it is not known: the table does not read the audit log; the VM page does.",
+     "client": null,
+     "detail": null,
+     "initiator": null,
+     "namespace": "data",
+     "outcome": "Succeeded",
+     "source": "Instance",
+     "task": "Started",
+     "time": "2026-10-25T00:12:07Z",
+     "took": 0,
+     "vm": "etl-01"
+    }
+   }
+  ],
+  "facets": {
+   "client": {},
+   "initiator": {
+    "The cluster": 4
+   },
+   "namespace": {
+    "data": 18,
+    "dev": 43,
+    "edge": 32,
+    "prod": 50
+   },
+   "outcome": {
+    "Failed": 7,
+    "In progress": 2,
+    "Succeeded": 54,
+    "Warning": 4
+   },
+   "source": {
+    "Event": 10,
+    "Instance": 39,
+    "Migration": 10,
+    "Migration and Event": 2,
+    "Pod event": 10,
+    "Snapshot": 12,
+    "VM": 60
+   },
+   "task": {
+    "Created": 50,
+    "Event": 15,
+    "Migration": 12,
+    "Snapshot": 12,
+    "Started": 44,
+    "Stopped": 10
+   }
+  }
+ },
+ "backups": {
+  "table": "backups",
+  "state": "ok",
+  "stateMessage": "VirtLens reads KubeVirt snapshots and OADP/Velero backups and schedules. It does not read Veeam, Cohesity, Kasten, IBM Cloud Backup and Recovery or Regional DR, so a VM shown as having no recent backup VirtLens can see may still be protected by one of them. A backup that selects a VM may not hold its disks: Velero and its KubeVirt plug-in decide, volume by volume, which disks are copied, and VirtLens does not read that. A snapshot or a completed backup covers a VM when it is at most 48 hours old.",
+  "total": 50,
+  "unfilteredTotal": 50,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "data/archive-01",
+    "cells": {
+     "backup": "weekly-data-20261119050000",
+     "backupPhase": "Failed",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/archive-01",
+     "coverage": "No recent backup VirtLens can see",
+     "lastCompleted": "2026-11-15T05:00:00Z",
+     "location": "ibm-cos-eu-de",
+     "namespace": "data",
+     "reason": null,
+     "schedule": "weekly-data",
+     "snapshot": null,
+     "snapshotAge": null,
+     "status": "Stopped",
+     "vm": "archive-01"
+    }
+   },
+   {
+    "id": "data/etl-01",
+    "cells": {
+     "backup": "weekly-data-20261119050000",
+     "backupPhase": "Failed",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-01",
+     "coverage": "No recent backup VirtLens can see",
+     "lastCompleted": "2026-11-15T05:00:00Z",
+     "location": "ibm-cos-eu-de",
+     "namespace": "data",
+     "reason": null,
+     "schedule": "weekly-data",
+     "snapshot": null,
+     "snapshotAge": null,
+     "status": "Running",
+     "vm": "etl-01"
+    }
+   },
+   {
+    "id": "data/etl-02",
+    "cells": {
+     "backup": "weekly-data-20261119050000",
+     "backupPhase": "Failed",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-02",
+     "coverage": "No recent backup VirtLens can see",
+     "lastCompleted": "2026-11-15T05:00:00Z",
+     "location": "ibm-cos-eu-de",
+     "namespace": "data",
+     "reason": null,
+     "schedule": "weekly-data",
+     "snapshot": null,
+     "snapshotAge": null,
+     "status": "Running",
+     "vm": "etl-02"
+    }
+   },
+   {
+    "id": "data/etl-03",
+    "cells": {
+     "backup": "weekly-data-20261119050000",
+     "backupPhase": "Failed",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-03",
+     "coverage": "No recent backup VirtLens can see",
+     "lastCompleted": "2026-11-15T05:00:00Z",
+     "location": "ibm-cos-eu-de",
+     "namespace": "data",
+     "reason": null,
+     "schedule": "weekly-data",
+     "snapshot": null,
+     "snapshotAge": null,
+     "status": "ErrorUnschedulable",
+     "vm": "etl-03"
+    }
+   },
+   {
+    "id": "data/import-01",
+    "cells": {
+     "backup": "weekly-data-20261119050000",
+     "backupPhase": "Failed",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/import-01",
+     "coverage": "No recent backup VirtLens can see",
+     "lastCompleted": "2026-11-15T05:00:00Z",
+     "location": "ibm-cos-eu-de",
+     "namespace": "data",
+     "reason": null,
+     "schedule": "weekly-data",
+     "snapshot": null,
+     "snapshotAge": null,
+     "status": "DataVolumeError",
+     "vm": "import-01"
+    }
+   }
+  ],
+  "facets": {
+   "backupPhase": {
+    "Completed": 16,
+    "Failed": 7
+   },
+   "coverage": {
+    "Backup": 15,
+    "No recent backup VirtLens can see": 33,
+    "Snapshot": 1,
+    "Snapshot and backup": 1
+   },
+   "location": {
+    "ibm-cos-eu-de": 23
+   },
+   "namespace": {
+    "data": 7,
+    "dev": 16,
+    "edge": 11,
+    "prod": 16
+   },
+   "status": {
+    "DataVolumeError": 1,
+    "ErrorUnschedulable": 1,
+    "Migrating": 1,
+    "Paused": 1,
+    "Running": 35,
+    "Stopped": 10,
+    "WaitingForVolumeBinding": 1
+   }
+  }
+ },
+ "capacity": {
+  "table": "capacity",
+  "state": "ok",
+  "total": 6,
+  "unfilteredTotal": 6,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "node-1",
+    "cells": {
+     "accepts": "Yes",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-1",
+     "cpuAllocated": 39000,
+     "cpuFree": 56500,
+     "cpuLimit": 95500,
+     "fitCustom": 28,
+     "fitLarge": 7,
+     "fitMedium": 14,
+     "fitSmall": 28,
+     "largest": "Yes",
+     "memAllocated": 148176371712,
+     "memFree": 457414017024,
+     "memLimit": 605590388736,
+     "node": "node-1"
+    }
+   },
+   {
+    "id": "node-2",
+    "cells": {
+     "accepts": "Yes",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-2",
+     "cpuAllocated": 33000,
+     "cpuFree": 62500,
+     "cpuLimit": 95500,
+     "fitCustom": 31,
+     "fitLarge": 7,
+     "fitMedium": 15,
+     "fitSmall": 31,
+     "largest": "No",
+     "memAllocated": 136365211648,
+     "memFree": 469225177088,
+     "memLimit": 605590388736,
+     "node": "node-2"
+    }
+   },
+   {
+    "id": "node-3",
+    "cells": {
+     "accepts": "Yes",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-3",
+     "cpuAllocated": 12000,
+     "cpuFree": 83500,
+     "cpuLimit": 95500,
+     "fitCustom": 41,
+     "fitLarge": 10,
+     "fitMedium": 20,
+     "fitSmall": 41,
+     "largest": "No",
+     "memAllocated": 64424509440,
+     "memFree": 541165879296,
+     "memLimit": 605590388736,
+     "node": "node-3"
+    }
+   },
+   {
+    "id": "node-4",
+    "cells": {
+     "accepts": "Yes",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-4",
+     "cpuAllocated": 29000,
+     "cpuFree": 66500,
+     "cpuLimit": 95500,
+     "fitCustom": 33,
+     "fitLarge": 8,
+     "fitMedium": 16,
+     "fitSmall": 33,
+     "largest": "No",
+     "memAllocated": 195421011968,
+     "memFree": 410169376768,
+     "memLimit": 605590388736,
+     "node": "node-4"
+    }
+   },
+   {
+    "id": "node-5",
+    "cells": {
+     "accepts": "Cordoned",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-5",
+     "cpuAllocated": 113000,
+     "cpuFree": 0,
+     "cpuLimit": 95500,
+     "fitCustom": 0,
+     "fitLarge": 0,
+     "fitMedium": 0,
+     "fitSmall": 0,
+     "largest": "No",
+     "memAllocated": 161061273600,
+     "memFree": 1050119503872,
+     "memLimit": 1211180777472,
+     "node": "node-5"
+    }
+   }
+  ],
+  "facets": {
+   "accepts": {
+    "Cordoned": 1,
+    "Tainted": 1,
+    "Yes": 4
+   },
+   "largest": {
+    "No": 5,
+    "Yes": 1
+   }
+  }
+ },
+ "cdroms": {
+  "table": "cdroms",
+  "state": "ok",
+  "total": 2,
+  "unfilteredTotal": 2,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "dev/dev-03/iso",
+    "cells": {
+     "bus": "sata",
+     "disk": "iso",
+     "hotplug": "No",
+     "image": "https://releases.ubuntu.com/24.04/ubuntu-24.04.2-live-server-amd64.iso",
+     "namespace": "dev",
+     "node": null,
+     "tray": "open",
+     "vm": "dev-03",
+     "volume": "dev-03-iso",
+     "volumeType": "dataVolume"
+    }
+   },
+   {
+    "id": "dev/dev-04/installer",
+    "cells": {
+     "bus": "sata",
+     "disk": "installer",
+     "hotplug": "No",
+     "image": "quay.io/containerdisks/fedora:42",
+     "namespace": "dev",
+     "node": null,
+     "tray": "closed",
+     "vm": "dev-04",
+     "volume": null,
+     "volumeType": "containerDisk"
+    }
+   }
+  ],
+  "facets": {
+   "bus": {
+    "sata": 2
+   },
+   "hotplug": {
+    "No": 2
+   },
+   "namespace": {
+    "dev": 2
+   },
+   "node": {},
+   "tray": {
+    "closed": 1,
+    "open": 1
+   },
+   "volumeType": {
+    "containerDisk": 1,
+    "dataVolume": 1
+   }
+  }
+ },
+ "certificates": {
+  "table": "certificates",
+  "state": "ok",
+  "stateMessage": "VirtLens does not read Secrets, because they hold private keys, so a certificate whose expiry is held only in one is shown as Not known.",
+  "total": 21,
+  "unfilteredTotal": 21,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "apiserver-serving",
+    "cells": {
+     "autoRenews": "Not known",
+     "console": null,
+     "daysLeft": null,
+     "issuer": null,
+     "kind": "API server serving certificate",
+     "name": "API server serving certificate",
+     "namespace": null,
+     "notAfter": null,
+     "reason": "Not read: expiry is held in Secrets, which VirtLens does not read, so VirtLens cannot tell whether it is close to expiry.",
+     "source": "Secrets (not read)",
+     "status": "Not known"
+    }
+   },
+   {
+    "id": "ingress-default",
+    "cells": {
+     "autoRenews": "Not known",
+     "console": null,
+     "daysLeft": null,
+     "issuer": null,
+     "kind": "Ingress default certificate",
+     "name": "Ingress default certificate",
+     "namespace": null,
+     "notAfter": null,
+     "reason": "Not read: expiry is held in Secrets, which VirtLens does not read, so VirtLens cannot tell whether it is close to expiry.",
+     "source": "Secret (not read)",
+     "status": "Not known"
+    }
+   },
+   {
+    "id": "kubevirt",
+    "cells": {
+     "autoRenews": "Yes",
+     "console": null,
+     "daysLeft": null,
+     "issuer": null,
+     "kind": "KubeVirt certificates",
+     "name": "KubeVirt's own certificates",
+     "namespace": null,
+     "notAfter": null,
+     "reason": "Not read: expiry is held in Secrets, which VirtLens does not read, so VirtLens cannot tell whether it is close to expiry. KubeVirt renews them itself. The HyperConverged object sets: ca certificates last 48h0m0s and are renewed 24h0m0s before they expire; server certificates last 24h0m0s and are renewed 12h0m0s before they expire.",
+     "source": "Secrets in openshift-cnv (not read)",
+     "status": "Not known"
+    }
+   },
+   {
+    "id": "apiserver-client",
+    "cells": {
+     "autoRenews": "Not known",
+     "console": null,
+     "daysLeft": 18,
+     "issuer": null,
+     "kind": "API server client certificates",
+     "name": "Client certificates shown to the API server",
+     "namespace": null,
+     "notAfter": null,
+     "reason": "An estimate: the first percentile of the remaining life of the client certificates shown to the API server in the last five minutes, interpolated by Prometheus from a histogram. It does not say whose certificate it is.",
+     "source": "Prometheus apiserver_client_certificate_expiration_seconds",
+     "status": "Valid (estimate)"
+    }
+   },
+   {
+    "id": "kubelet-client/node-1",
+    "cells": {
+     "autoRenews": "Yes",
+     "console": null,
+     "daysLeft": 21,
+     "issuer": null,
+     "kind": "Kubelet client certificate",
+     "name": "Kubelet client certificate, node-1",
+     "namespace": null,
+     "notAfter": "2026-12-10T09:00:00Z",
+     "reason": null,
+     "source": "Prometheus kubelet_certificate_manager_client_ttl_seconds",
+     "status": "Valid"
+    }
+   }
+  ],
+  "facets": {
+   "autoRenews": {
+    "Not known": 4,
+    "Yes": 17
+   },
+   "kind": {
+    "API server client certificates": 1,
+    "API server serving certificate": 1,
+    "Ingress default certificate": 1,
+    "KubeVirt certificates": 1,
+    "Kubelet client certificate": 6,
+    "Kubelet serving certificate": 6,
+    "cert-manager Certificate": 5
+   },
+   "namespace": {
+    "data": 1,
+    "dev": 1,
+    "edge": 1,
+    "prod": 2
+   },
+   "status": {
+    "Expires within 3 days": 1,
+    "Expires within 30 days": 1,
+    "Expires within 7 days": 1,
+    "Not known": 4,
+    "Renewal scheduled": 1,
+    "Valid": 12,
+    "Valid (estimate)": 1
+   }
+  }
+ },
+ "checkups": {
+  "table": "checkups",
+  "state": "ok",
+  "total": 7,
+  "unfilteredTotal": 7,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "data/kubevirt-vm-latency-checkup-config",
+    "cells": {
+     "checkup": "Network latency",
+     "completed": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/configmaps/kubevirt-vm-latency-checkup-config",
+     "failureReason": null,
+     "image": "registry.redhat.io/container-native-virtualization/vm-network-latency-checkup-rhel9:v4.21.0",
+     "madeBy": "Not VirtLens",
+     "name": "kubevirt-vm-latency-checkup-config",
+     "namespace": "data",
+     "reason": "Job failed: DeadlineExceeded. The Job ran past its deadline before the checkup wrote a result.",
+     "runId": null,
+     "started": "2026-11-18T07:00:04Z",
+     "state": "Timed out",
+     "succeeded": null,
+     "summary": null
+    }
+   },
+   {
+    "id": "dev/virtlens-latency-3d4e5f6a7b",
+    "cells": {
+     "checkup": "Network latency",
+     "completed": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/configmaps/virtlens-latency-3d4e5f6a7b",
+     "failureReason": null,
+     "image": "registry.redhat.io/container-native-virtualization/vm-network-latency-checkup-rhel9:v4.21.0",
+     "madeBy": "VirtLens",
+     "name": "virtlens-latency-3d4e5f6a7b",
+     "namespace": "dev",
+     "reason": null,
+     "runId": "3d4e5f6a7b",
+     "started": "2026-11-19T08:58:05Z",
+     "state": "Running",
+     "succeeded": null,
+     "summary": null
+    }
+   },
+   {
+    "id": "dev/virtlens-storage-4e5f6a7b8c",
+    "cells": {
+     "checkup": "Storage",
+     "completed": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/configmaps/virtlens-storage-4e5f6a7b8c",
+     "failureReason": null,
+     "image": "registry.redhat.io/container-native-virtualization/kubevirt-storage-checkup-rhel9:v4.19",
+     "madeBy": "VirtLens",
+     "name": "virtlens-storage-4e5f6a7b8c",
+     "namespace": "dev",
+     "reason": "The Job has not reported that the checkup started after 3m0s. Look at the Job's pod for an image that cannot be pulled or a pod that cannot be scheduled, and at the namespace's events for a quota or a missing service account.",
+     "runId": "4e5f6a7b8c",
+     "started": null,
+     "state": "Not started",
+     "succeeded": null,
+     "summary": null
+    }
+   },
+   {
+    "id": "edge/storage-checkup-config",
+    "cells": {
+     "checkup": "Storage",
+     "completed": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/configmaps/storage-checkup-config",
+     "failureReason": null,
+     "image": null,
+     "madeBy": "Not VirtLens",
+     "name": "storage-checkup-config",
+     "namespace": "edge",
+     "reason": "The checkup has not written a result and its Job is not there (cleaned up, or it was never made), so VirtLens cannot tell what happened.",
+     "runId": null,
+     "started": "2026-11-17T09:00:08Z",
+     "state": "Not known",
+     "succeeded": null,
+     "summary": null
+    }
+   },
+   {
+    "id": "prod/virtlens-latency-0a1b2c3d4e",
+    "cells": {
+     "checkup": "Network latency",
+     "completed": "2026-11-19T06:00:19Z",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/configmaps/virtlens-latency-0a1b2c3d4e",
+     "failureReason": null,
+     "image": "registry.redhat.io/container-native-virtualization/vm-network-latency-checkup-rhel9:v4.21.0",
+     "madeBy": "VirtLens",
+     "name": "virtlens-latency-0a1b2c3d4e",
+     "namespace": "prod",
+     "reason": null,
+     "runId": "0a1b2c3d4e",
+     "started": "2026-11-19T06:00:07Z",
+     "state": "Succeeded",
+     "succeeded": "true",
+     "summary": "min 0.135 ms, avg 0.177 ms, max 0.244 ms over 5 s, node-1 to node-2"
+    }
+   }
+  ],
+  "facets": {
+   "checkup": {
+    "Network latency": 4,
+    "Storage": 3
+   },
+   "madeBy": {
+    "Not VirtLens": 2,
+    "VirtLens": 5
+   },
+   "namespace": {
+    "data": 1,
+    "dev": 2,
+    "edge": 1,
+    "prod": 3
+   },
+   "state": {
+    "Failed": 1,
+    "Not known": 1,
+    "Not started": 1,
+    "Running": 1,
+    "Succeeded": 2,
+    "Timed out": 1
+   },
+   "succeeded": {
+    "false": 1,
+    "true": 2
+   }
+  }
+ },
+ "cpu": {
+  "table": "cpu",
+  "state": "ok",
+  "total": 50,
+  "unfilteredTotal": 50,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "data/archive-01",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/archive-01",
+     "cores": 2,
+     "dedicatedCPUs": "No",
+     "isolateEmulatorThread": "No",
+     "limits": null,
+     "maxSockets": null,
+     "model": "Cascadelake-Server-noTSX (cluster default)",
+     "namespace": "data",
+     "node": null,
+     "numa": "No",
+     "ready": null,
+     "requests": null,
+     "sockets": 1,
+     "threads": 1,
+     "usage": null,
+     "vcpus": 2,
+     "vcpusConfigured": 2,
+     "vm": "archive-01"
+    }
+   },
+   {
+    "id": "data/etl-01",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-01",
+     "cores": 4,
+     "dedicatedCPUs": "No",
+     "isolateEmulatorThread": "No",
+     "limits": null,
+     "maxSockets": null,
+     "model": "Cascadelake-Server-noTSX",
+     "namespace": "data",
+     "node": "node-3",
+     "numa": "No",
+     "ready": 1180,
+     "requests": null,
+     "sockets": 2,
+     "threads": 1,
+     "usage": 1893,
+     "vcpus": 8,
+     "vcpusConfigured": 8,
+     "vm": "etl-01"
+    }
+   },
+   {
+    "id": "data/etl-02",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-02",
+     "cores": 4,
+     "dedicatedCPUs": "No",
+     "isolateEmulatorThread": "No",
+     "limits": null,
+     "maxSockets": null,
+     "model": "Cascadelake-Server-noTSX",
+     "namespace": "data",
+     "node": "node-4",
+     "numa": "No",
+     "ready": 50,
+     "requests": null,
+     "sockets": 2,
+     "threads": 1,
+     "usage": 656,
+     "vcpus": 8,
+     "vcpusConfigured": 8,
+     "vm": "etl-02"
+    }
+   },
+   {
+    "id": "data/etl-03",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-03",
+     "cores": 8,
+     "dedicatedCPUs": "No",
+     "isolateEmulatorThread": "No",
+     "limits": null,
+     "maxSockets": null,
+     "model": "Cascadelake-Server-noTSX",
+     "namespace": "data",
+     "node": null,
+     "numa": "No",
+     "ready": null,
+     "requests": null,
+     "sockets": 4,
+     "threads": 1,
+     "usage": null,
+     "vcpus": 32,
+     "vcpusConfigured": 32,
+     "vm": "etl-03"
+    }
+   },
+   {
+    "id": "data/import-01",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/import-01",
+     "cores": 2,
+     "dedicatedCPUs": "No",
+     "isolateEmulatorThread": "No",
+     "limits": null,
+     "maxSockets": null,
+     "model": "Cascadelake-Server-noTSX (cluster default)",
+     "namespace": "data",
+     "node": null,
+     "numa": "No",
+     "ready": null,
+     "requests": null,
+     "sockets": 1,
+     "threads": 1,
+     "usage": null,
+     "vcpus": 2,
+     "vcpusConfigured": 2,
+     "vm": "import-01"
+    }
+   }
+  ],
+  "facets": {
+   "dedicatedCPUs": {
+    "No": 48,
+    "Yes": 1
+   },
+   "isolateEmulatorThread": {
+    "No": 48,
+    "Yes": 1
+   },
+   "model": {
+    "Cascadelake-Server-noTSX": 39,
+    "Cascadelake-Server-noTSX (cluster default)": 10
+   },
+   "namespace": {
+    "data": 7,
+    "dev": 16,
+    "edge": 11,
+    "prod": 16
+   },
+   "node": {
+    "node-1": 9,
+    "node-2": 8,
+    "node-3": 4,
+    "node-4": 6,
+    "node-5": 5,
+    "node-6": 6
+   },
+   "numa": {
+    "No": 49
+   }
+  }
+ },
+ "dataVolumes": {
+  "table": "dataVolumes",
+  "state": "ok",
+  "total": 39,
+  "unfilteredTotal": 39,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "data/archive-01-rootdisk",
+    "cells": {
+     "conditions": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/cdi.kubevirt.io~v1beta1~DataVolume/archive-01-rootdisk",
+     "created": "2026-09-21T19:54:51Z",
+     "name": "archive-01-rootdisk",
+     "namespace": "data",
+     "ownerVM": "archive-01",
+     "phase": "Succeeded",
+     "progress": "100.0%",
+     "restarts": null,
+     "size": 107374182400,
+     "source": "registry",
+     "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+    }
+   },
+   {
+    "id": "data/etl-01-rootdisk",
+    "cells": {
+     "conditions": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/cdi.kubevirt.io~v1beta1~DataVolume/etl-01-rootdisk",
+     "created": "2026-02-20T06:56:38Z",
+     "name": "etl-01-rootdisk",
+     "namespace": "data",
+     "ownerVM": "etl-01",
+     "phase": "Succeeded",
+     "progress": "100.0%",
+     "restarts": null,
+     "size": 53687091200,
+     "source": "registry",
+     "storageClass": "ibmc-vpc-block-10iops-tier"
+    }
+   },
+   {
+    "id": "data/etl-03-rootdisk",
+    "cells": {
+     "conditions": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/cdi.kubevirt.io~v1beta1~DataVolume/etl-03-rootdisk",
+     "created": "2026-08-07T23:18:21Z",
+     "name": "etl-03-rootdisk",
+     "namespace": "data",
+     "ownerVM": "etl-03",
+     "phase": "Succeeded",
+     "progress": "100.0%",
+     "restarts": null,
+     "size": 32212254720,
+     "source": "registry",
+     "storageClass": "ocs-storagecluster-cephfs"
+    }
+   },
+   {
+    "id": "data/import-01-rootdisk",
+    "cells": {
+     "conditions": "Running=False (Error: Unable to connect to the image source: connection refused)",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/cdi.kubevirt.io~v1beta1~DataVolume/import-01-rootdisk",
+     "created": "2026-02-07T16:19:25Z",
+     "name": "import-01-rootdisk",
+     "namespace": "data",
+     "ownerVM": "import-01",
+     "phase": "Failed",
+     "progress": "N/A",
+     "restarts": null,
+     "size": 53687091200,
+     "source": "registry",
+     "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+    }
+   },
+   {
+    "id": "data/svc-08-rootdisk",
+    "cells": {
+     "conditions": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/cdi.kubevirt.io~v1beta1~DataVolume/svc-08-rootdisk",
+     "created": "2026-02-08T08:44:22Z",
+     "name": "svc-08-rootdisk",
+     "namespace": "data",
+     "ownerVM": "svc-08",
+     "phase": "Succeeded",
+     "progress": "100.0%",
+     "restarts": null,
+     "size": 32212254720,
+     "source": "registry",
+     "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+    }
+   }
+  ],
+  "facets": {
+   "namespace": {
+    "data": 5,
+    "dev": 15,
+    "edge": 9,
+    "prod": 10
+   },
+   "phase": {
+    "Failed": 1,
+    "Succeeded": 37,
+    "WaitForFirstConsumer": 1
+   },
+   "source": {
+    "http": 1,
+    "registry": 38
+   },
+   "storageClass": {
+    "ibmc-vpc-block-10iops-tier": 9,
+    "ocs-storagecluster-ceph-rbd-virtualization": 20,
+    "ocs-storagecluster-cephfs": 10
+   }
+  }
+ },
+ "devices": {
+  "table": "devices",
+  "state": "ok",
+  "total": 4,
+  "unfilteredTotal": 4,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "data/etl-01/gpu/gpu1",
+    "cells": {
+     "kind": "GPU",
+     "name": "gpu1",
+     "namespace": "data",
+     "network": null,
+     "node": "node-3",
+     "permitted": "Yes",
+     "resource": "nvidia.com/GRID_T4-2Q",
+     "vm": "etl-01"
+    }
+   },
+   {
+    "id": "data/etl-02/gpu/gpu1",
+    "cells": {
+     "kind": "GPU",
+     "name": "gpu1",
+     "namespace": "data",
+     "network": null,
+     "node": "node-4",
+     "permitted": "Yes",
+     "resource": "nvidia.com/TU104GL_Tesla_T4",
+     "vm": "etl-02"
+    }
+   },
+   {
+    "id": "dev/dev-02/usb",
+    "cells": {
+     "kind": "USB client passthrough",
+     "name": "clientPassthrough",
+     "namespace": "dev",
+     "network": null,
+     "node": "node-5",
+     "permitted": "Not required",
+     "resource": null,
+     "vm": "dev-02"
+    }
+   },
+   {
+    "id": "prod/legacy-app/hostDevice/hsm0",
+    "cells": {
+     "kind": "Host device",
+     "name": "hsm0",
+     "namespace": "prod",
+     "network": null,
+     "node": "node-3",
+     "permitted": "No",
+     "resource": "vendor.example/hsm",
+     "vm": "legacy-app"
+    }
+   }
+  ],
+  "facets": {
+   "kind": {
+    "GPU": 2,
+    "Host device": 1,
+    "USB client passthrough": 1
+   },
+   "namespace": {
+    "data": 2,
+    "dev": 1,
+    "prod": 1
+   },
+   "node": {
+    "node-3": 2,
+    "node-4": 1,
+    "node-5": 1
+   },
+   "permitted": {
+    "No": 1,
+    "Not required": 1,
+    "Yes": 2
+   }
+  }
+ },
+ "disks": {
+  "table": "disks",
+  "state": "ok",
+  "total": 105,
+  "unfilteredTotal": 105,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "data/archive-01/rootdisk",
+    "cells": {
+     "accessModes": "ReadWriteMany",
+     "bootOrder": null,
+     "bus": "virtio",
+     "cache": null,
+     "capacity": 107374182400,
+     "dedicatedIOThread": "No",
+     "device": "Disk",
+     "disk": "rootdisk",
+     "hotplug": "No",
+     "io": null,
+     "iopsRead": null,
+     "iopsWrite": null,
+     "latencyRead": null,
+     "latencyWrite": null,
+     "namespace": "data",
+     "node": null,
+     "pvc": "archive-01-rootdisk",
+     "storageClass": "ocs-storagecluster-ceph-rbd-virtualization",
+     "throughputRead": null,
+     "throughputWrite": null,
+     "vm": "archive-01",
+     "volumeMode": "Block",
+     "volumeType": "dataVolume"
+    }
+   },
+   {
+    "id": "data/archive-01/cloudinitdisk",
+    "cells": {
+     "accessModes": null,
+     "bootOrder": null,
+     "bus": null,
+     "cache": null,
+     "capacity": null,
+     "dedicatedIOThread": null,
+     "device": null,
+     "disk": "cloudinitdisk",
+     "hotplug": "No",
+     "io": null,
+     "iopsRead": null,
+     "iopsWrite": null,
+     "latencyRead": null,
+     "latencyWrite": null,
+     "namespace": "data",
+     "node": null,
+     "pvc": null,
+     "storageClass": null,
+     "throughputRead": null,
+     "throughputWrite": null,
+     "vm": "archive-01",
+     "volumeMode": null,
+     "volumeType": "cloudInitNoCloud"
+    }
+   },
+   {
+    "id": "data/etl-01/rootdisk",
+    "cells": {
+     "accessModes": "ReadWriteOnce",
+     "bootOrder": null,
+     "bus": "virtio",
+     "cache": null,
+     "capacity": 53687091200,
+     "dedicatedIOThread": "No",
+     "device": "Disk",
+     "disk": "rootdisk",
+     "hotplug": "No",
+     "io": null,
+     "iopsRead": 2000,
+     "iopsWrite": 600,
+     "latencyRead": 151,
+     "latencyWrite": 392,
+     "namespace": "data",
+     "node": "node-3",
+     "pvc": "etl-01-rootdisk",
+     "storageClass": "ibmc-vpc-block-10iops-tier",
+     "throughputRead": null,
+     "throughputWrite": null,
+     "vm": "etl-01",
+     "volumeMode": "Block",
+     "volumeType": "dataVolume"
+    }
+   },
+   {
+    "id": "data/etl-01/cloudinitdisk",
+    "cells": {
+     "accessModes": null,
+     "bootOrder": null,
+     "bus": null,
+     "cache": null,
+     "capacity": null,
+     "dedicatedIOThread": null,
+     "device": null,
+     "disk": "cloudinitdisk",
+     "hotplug": "No",
+     "io": null,
+     "iopsRead": null,
+     "iopsWrite": null,
+     "latencyRead": null,
+     "latencyWrite": null,
+     "namespace": "data",
+     "node": "node-3",
+     "pvc": null,
+     "storageClass": null,
+     "throughputRead": null,
+     "throughputWrite": null,
+     "vm": "etl-01",
+     "volumeMode": null,
+     "volumeType": "cloudInitNoCloud"
+    }
+   },
+   {
+    "id": "data/etl-01/spool",
+    "cells": {
+     "accessModes": "ReadWriteOnce",
+     "bootOrder": null,
+     "bus": "scsi",
+     "cache": null,
+     "capacity": 214748364800,
+     "dedicatedIOThread": "No",
+     "device": "Disk",
+     "disk": "spool",
+     "hotplug": "No",
+     "io": null,
+     "iopsRead": 250,
+     "iopsWrite": 100,
+     "latencyRead": 81,
+     "latencyWrite": 425,
+     "namespace": "data",
+     "node": "node-3",
+     "pvc": "etl-01-spool",
+     "storageClass": "hostpath-csi",
+     "throughputRead": null,
+     "throughputWrite": null,
+     "vm": "etl-01",
+     "volumeMode": "Filesystem",
+     "volumeType": "persistentVolumeClaim"
+    }
+   }
+  ],
+  "facets": {
+   "bus": {
+    "sata": 2,
+    "scsi": 3,
+    "virtio": 50
+   },
+   "cache": {
+    "none": 1
+   },
+   "dedicatedIOThread": {
+    "No": 54,
+    "Yes": 1
+   },
+   "device": {
+    "CD-ROM": 2,
+    "Disk": 53
+   },
+   "hotplug": {
+    "No": 104,
+    "Yes": 1
+   },
+   "io": {
+    "native": 1
+   },
+   "namespace": {
+    "data": 15,
+    "dev": 34,
+    "edge": 22,
+    "prod": 34
+   },
+   "node": {
+    "node-1": 20,
+    "node-2": 16,
+    "node-3": 9,
+    "node-4": 12,
+    "node-5": 10,
+    "node-6": 12
+   },
+   "storageClass": {
+    "hostpath-csi": 1,
+    "ibmc-vpc-block-10iops-tier": 10,
+    "ocs-storagecluster-ceph-rbd-virtualization": 31,
+    "ocs-storagecluster-cephfs": 12
+   },
+   "volumeMode": {
+    "Block": 39,
+    "Filesystem": 15
+   },
+   "volumeType": {
+    "cloudInitNoCloud": 48,
+    "containerDisk": 1,
+    "dataVolume": 39,
+    "persistentVolumeClaim": 15,
+    "sysprep": 2
+   }
+  }
+ },
+ "drStatus": {
+  "table": "drStatus",
+  "state": "ok",
+  "stateMessage": "VirtLens reads Regional DR's volume replication groups and volume replications on this cluster, Kasten's policies and restore points, KubeVirt snapshots and OADP/Velero backups and schedules. It does not read the DRPlacementControl and DRPolicy objects (they are on the hub cluster), IBM Cloud Backup and Recovery's protection groups and recovery points (they are kept in IBM's service), or anything of Veeam, Cohesity, Trilio or RackWare, so a VM shown as having nothing may still be protected by one of them. A replication group that lists a VM's disk is not proof that the VM can be recovered, and VirtLens never states a recovery point objective: it shows the schedule interval and the time of the last sync. VirtLens reads a VM's disks from its definition (its volumes and data volume templates), not the volumes hot-plugged into it while it runs (status.volumeStatus), so a hot-plugged disk is not judged.",
+  "total": 50,
+  "unfilteredTotal": 50,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "data/archive-01",
+    "cells": {
+     "brs": "Not visible from the cluster",
+     "cloneDisks": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/archive-01",
+     "group": null,
+     "interval": null,
+     "kasten": "No policy selects it",
+     "kastenExport": null,
+     "kastenPolicies": null,
+     "kastenRestorePoint": null,
+     "lastSync": null,
+     "namespace": "data",
+     "oadp": "No recent backup VirtLens can see",
+     "oadpLast": "2026-11-15T05:00:00Z",
+     "protected": null,
+     "reason": null,
+     "regional": "No replication group lists its disks",
+     "role": null,
+     "seen": "No DR or backup VirtLens can see",
+     "status": "Stopped",
+     "vm": "archive-01"
+    }
+   },
+   {
+    "id": "data/etl-01",
+    "cells": {
+     "brs": "Not visible from the cluster",
+     "cloneDisks": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-01",
+     "group": null,
+     "interval": null,
+     "kasten": "A restore point, and no policy selects it",
+     "kastenExport": null,
+     "kastenPolicies": null,
+     "kastenRestorePoint": "2026-11-17T07:03:00Z",
+     "lastSync": null,
+     "namespace": "data",
+     "oadp": "No recent backup VirtLens can see",
+     "oadpLast": "2026-11-15T05:00:00Z",
+     "protected": null,
+     "reason": null,
+     "regional": "No replication group lists its disks",
+     "role": null,
+     "seen": "Kasten restore point",
+     "status": "Running",
+     "vm": "etl-01"
+    }
+   },
+   {
+    "id": "data/etl-02",
+    "cells": {
+     "brs": "Not visible from the cluster",
+     "cloneDisks": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-02",
+     "group": null,
+     "interval": null,
+     "kasten": "No policy selects it",
+     "kastenExport": null,
+     "kastenPolicies": null,
+     "kastenRestorePoint": null,
+     "lastSync": null,
+     "namespace": "data",
+     "oadp": "No recent backup VirtLens can see",
+     "oadpLast": "2026-11-15T05:00:00Z",
+     "protected": null,
+     "reason": null,
+     "regional": "No replication group lists its disks",
+     "role": null,
+     "seen": "No DR or backup VirtLens can see",
+     "status": "Running",
+     "vm": "etl-02"
+    }
+   },
+   {
+    "id": "data/etl-03",
+    "cells": {
+     "brs": "Not visible from the cluster",
+     "cloneDisks": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-03",
+     "group": null,
+     "interval": null,
+     "kasten": "No policy selects it",
+     "kastenExport": null,
+     "kastenPolicies": null,
+     "kastenRestorePoint": null,
+     "lastSync": null,
+     "namespace": "data",
+     "oadp": "No recent backup VirtLens can see",
+     "oadpLast": "2026-11-15T05:00:00Z",
+     "protected": null,
+     "reason": null,
+     "regional": "No replication group lists its disks",
+     "role": null,
+     "seen": "No DR or backup VirtLens can see",
+     "status": "ErrorUnschedulable",
+     "vm": "etl-03"
+    }
+   },
+   {
+    "id": "data/import-01",
+    "cells": {
+     "brs": "Not visible from the cluster",
+     "cloneDisks": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/import-01",
+     "group": null,
+     "interval": null,
+     "kasten": "No policy selects it",
+     "kastenExport": null,
+     "kastenPolicies": null,
+     "kastenRestorePoint": null,
+     "lastSync": null,
+     "namespace": "data",
+     "oadp": "No recent backup VirtLens can see",
+     "oadpLast": "2026-11-15T05:00:00Z",
+     "protected": null,
+     "reason": null,
+     "regional": "No replication group lists its disks",
+     "role": null,
+     "seen": "No DR or backup VirtLens can see",
+     "status": "DataVolumeError",
+     "vm": "import-01"
+    }
+   }
+  ],
+  "facets": {
+   "brs": {
+    "Not visible from the cluster": 50
+   },
+   "interval": {
+    "5m": 16
+   },
+   "kasten": {
+    "A policy selects it": 17,
+    "A policy selects it, but it takes no scheduled backups": 16,
+    "A restore point, and no policy selects it": 1,
+    "No policy selects it": 16
+   },
+   "namespace": {
+    "data": 7,
+    "dev": 16,
+    "edge": 11,
+    "prod": 16
+   },
+   "oadp": {
+    "Backup": 15,
+    "No recent backup VirtLens can see": 33,
+    "Snapshot": 1,
+    "Snapshot and backup": 1
+   },
+   "protected": {
+    "False": 1,
+    "True": 3
+   },
+   "regional": {
+    "Group covers its namespace but does not list its disks": 12,
+    "In a replication group": 3,
+    "No replication group lists its disks": 34,
+    "Some disks in a replication group": 1
+   },
+   "role": {
+    "Primary": 16
+   },
+   "seen": {
+    "Kasten policy": 1,
+    "Kasten policy, Backup": 12,
+    "Kasten restore point": 1,
+    "No DR or backup VirtLens can see": 31,
+    "Regional DR, Kasten policy, Backup": 3,
+    "Regional DR, Kasten policy, Snapshot, Backup": 1,
+    "Snapshot": 1
+   },
+   "status": {
+    "DataVolumeError": 1,
+    "ErrorUnschedulable": 1,
+    "Migrating": 1,
+    "Paused": 1,
+    "Running": 35,
+    "Stopped": 10,
+    "WaitingForVolumeBinding": 1
+   }
+  }
+ },
+ "drain": {
+  "table": "drain",
+  "state": "ok",
+  "total": 6,
+  "unfilteredTotal": 6,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "node-1",
+    "cells": {
+     "block": 0,
+     "blockedBy": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-1",
+     "migrate": 9,
+     "node": "node-1",
+     "room": "Yes",
+     "shutdown": 0,
+     "status": "Ready",
+     "unknown": 0,
+     "verdict": "Ready",
+     "vms": 9
+    }
+   },
+   {
+    "id": "node-2",
+    "cells": {
+     "block": 0,
+     "blockedBy": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-2",
+     "migrate": 8,
+     "node": "node-2",
+     "room": "Yes",
+     "shutdown": 0,
+     "status": "Ready",
+     "unknown": 0,
+     "verdict": "Ready",
+     "vms": 8
+    }
+   },
+   {
+    "id": "node-3",
+    "cells": {
+     "block": 0,
+     "blockedBy": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-3",
+     "migrate": 3,
+     "node": "node-3",
+     "room": "Yes",
+     "shutdown": 0,
+     "status": "Ready",
+     "unknown": 0,
+     "verdict": "Ready",
+     "vms": 3
+    }
+   },
+   {
+    "id": "node-4",
+    "cells": {
+     "block": 0,
+     "blockedBy": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-4",
+     "migrate": 5,
+     "node": "node-4",
+     "room": "Yes",
+     "shutdown": 1,
+     "status": "Ready",
+     "unknown": 0,
+     "verdict": "Shuts VMs down",
+     "vms": 6
+    }
+   },
+   {
+    "id": "node-5",
+    "cells": {
+     "block": 0,
+     "blockedBy": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-5",
+     "migrate": 4,
+     "node": "node-5",
+     "room": "No",
+     "shutdown": 1,
+     "status": "Ready, cordoned",
+     "unknown": 0,
+     "verdict": "No room",
+     "vms": 5
+    }
+   }
+  ],
+  "facets": {
+   "room": {
+    "No": 1,
+    "Yes": 5
+   },
+   "status": {
+    "Ready": 5,
+    "Ready, cordoned": 1
+   },
+   "verdict": {
+    "Blocked": 1,
+    "No room": 1,
+    "Ready": 3,
+    "Shuts VMs down": 1
+   }
+  }
+ },
+ "drainVMs": {
+  "table": "drainVMs",
+  "state": "ok",
+  "total": 37,
+  "unfilteredTotal": 37,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "data/etl-01",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-01",
+     "eviction": "LiveMigrate",
+     "liveMigratable": "Yes",
+     "memory": 51539607552,
+     "namespace": "data",
+     "node": "node-3",
+     "outcome": "Migrates",
+     "reason": "Eviction strategy LiveMigrate and it can be live-migrated.",
+     "vcpus": 8,
+     "vm": "etl-01"
+    }
+   },
+   {
+    "id": "data/etl-02",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-02",
+     "eviction": "LiveMigrate",
+     "liveMigratable": "Yes",
+     "memory": 51539607552,
+     "namespace": "data",
+     "node": "node-4",
+     "outcome": "Migrates",
+     "reason": "Eviction strategy LiveMigrate and it can be live-migrated.",
+     "vcpus": 8,
+     "vm": "etl-02"
+    }
+   },
+   {
+    "id": "data/warehouse-01",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/warehouse-01",
+     "eviction": "LiveMigrate",
+     "liveMigratable": "Yes",
+     "memory": 137438953472,
+     "namespace": "data",
+     "node": "node-5",
+     "outcome": "Migrates",
+     "reason": "Eviction strategy LiveMigrate and it can be live-migrated.",
+     "vcpus": 104,
+     "vm": "warehouse-01"
+    }
+   },
+   {
+    "id": "dev/api-03",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/api-03",
+     "eviction": "LiveMigrate",
+     "liveMigratable": "Yes",
+     "memory": 34359738368,
+     "namespace": "dev",
+     "node": "node-2",
+     "outcome": "Migrates",
+     "reason": "Eviction strategy LiveMigrate and it can be live-migrated.",
+     "vcpus": 4,
+     "vm": "api-03"
+    }
+   },
+   {
+    "id": "dev/build-01",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/build-01",
+     "eviction": "None",
+     "liveMigratable": "Yes",
+     "memory": 34359738368,
+     "namespace": "dev",
+     "node": "node-6",
+     "outcome": "Shuts down",
+     "reason": "Eviction strategy None: it is shut down, not moved.",
+     "vcpus": 8,
+     "vm": "build-01"
+    }
+   }
+  ],
+  "facets": {
+   "eviction": {
+    "LiveMigrate": 34,
+    "None": 3
+   },
+   "liveMigratable": {
+    "No": 1,
+    "Yes": 36
+   },
+   "namespace": {
+    "data": 3,
+    "dev": 10,
+    "edge": 9,
+    "prod": 15
+   },
+   "node": {
+    "node-1": 9,
+    "node-2": 8,
+    "node-3": 3,
+    "node-4": 6,
+    "node-5": 5,
+    "node-6": 6
+   },
+   "outcome": {
+    "Blocks the drain": 1,
+    "Migrates": 33,
+    "Shuts down": 3
+   }
+  }
+ },
+ "events": {
+  "table": "events",
+  "state": "ok",
+  "total": 25,
+  "unfilteredTotal": 25,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "prod/mig-01.a3261120b019",
+    "cells": {
+     "count": 2,
+     "kind": "VirtualMachineInstance",
+     "message": "VirtualMachineInstance is migrating.",
+     "namespace": "prod",
+     "object": "mig-01",
+     "reason": "Migrating",
+     "source": "virt-controller",
+     "time": "2026-11-19T08:58:00Z",
+     "type": "Normal",
+     "vm": "mig-01"
+    }
+   },
+   {
+    "id": "dev/pending-01.9d197522908d",
+    "cells": {
+     "count": 2,
+     "kind": "VirtualMachine",
+     "message": "waiting for first consumer to be created before binding",
+     "namespace": "dev",
+     "object": "pending-01",
+     "reason": "FailedBinding",
+     "source": "virt-controller",
+     "time": "2026-11-19T08:30:00Z",
+     "type": "Warning",
+     "vm": "pending-01"
+    }
+   },
+   {
+    "id": "prod/virt-launcher-web-02-4da6d.0d71204bbf43",
+    "cells": {
+     "count": 2,
+     "kind": "Pod",
+     "message": "Readiness probe failed: dial tcp [address]: connect: connection refused",
+     "namespace": "prod",
+     "object": "virt-launcher-web-02-4da6d",
+     "reason": "Unhealthy",
+     "source": "kubelet (node-2)",
+     "time": "2026-11-19T07:30:00Z",
+     "type": "Warning",
+     "vm": "web-02"
+    }
+   },
+   {
+    "id": "data/import-01.83781021fec0",
+    "cells": {
+     "count": 2,
+     "kind": "VirtualMachine",
+     "message": "Unable to connect to the image source: connection refused",
+     "namespace": "data",
+     "object": "import-01",
+     "reason": "Error",
+     "source": "virt-controller",
+     "time": "2026-11-19T07:00:00Z",
+     "type": "Warning",
+     "vm": "import-01"
+    }
+   },
+   {
+    "id": "prod/virt-launcher-web-01-4b1a1.fa656dc18940",
+    "cells": {
+     "count": 1,
+     "kind": "Pod",
+     "message": "Started container compute",
+     "namespace": "prod",
+     "object": "virt-launcher-web-01-4b1a1",
+     "reason": "Started",
+     "source": "kubelet (node-1)",
+     "time": "2026-11-19T06:00:01Z",
+     "type": "Normal",
+     "vm": "web-01"
+    }
+   }
+  ],
+  "facets": {
+   "kind": {
+    "DataVolume": 2,
+    "PersistentVolumeClaim": 1,
+    "Pod": 11,
+    "VirtualMachine": 3,
+    "VirtualMachineInstance": 7,
+    "VirtualMachineInstanceMigration": 1
+   },
+   "namespace": {
+    "data": 5,
+    "dev": 5,
+    "edge": 3,
+    "prod": 12
+   },
+   "reason": {
+    "Bound": 1,
+    "Created": 5,
+    "Error": 2,
+    "FailedBinding": 1,
+    "FailedMigration": 1,
+    "FailedScheduling": 1,
+    "Migrating": 1,
+    "Paused": 1,
+    "ProvisioningSucceeded": 1,
+    "Started": 9,
+    "SuccessfulCreate": 1,
+    "Unhealthy": 1
+   },
+   "type": {
+    "Normal": 19,
+    "Warning": 6
+   }
+  }
+ },
+ "findings": {
+  "table": "findings",
+  "state": "ok",
+  "stateMessage": "CT001 (certificate expiry) did not read the API server serving certificate, the ingress default certificate and KubeVirt's own certificates: their expiry is held in Secrets, which VirtLens does not read, so it cannot tell whether any is close to expiry. CT001 (certificate expiry) could not tell for 1 certificate: cert-manager has not issued it yet (status.notAfter is not set); its Ready condition says DoesNotExist (edge/new-tls). NW001 (VM interface with no network policy VirtLens can see) could not tell for 3 VM interfaces: The network attachment definition edge/vlan-300 was not read, so what kind of network this is is not known. The network attachment definition prod/vlan-300 was not read, so what kind of network this is is not known. This network uses the \"cnv-bridge\" plugin. OVN-Kubernetes enforces MultiNetworkPolicy on its own networks; on others a separate component does, and VirtLens has not seen it enforced for a VM, so whether a policy applies is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can. ST008 (storage class near full) could not tell for 1 storage class: Prometheus has no figures for its Ceph pool. VM011 could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), so it cannot say whether they run Windows. VM012 (CPU model) could not tell for 1 VM that set no CPU model: the cluster's default (the KubeVirt object) or the VM's preference could not be read. VM012 (virtio-rng) could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), because only Linux guests are checked. VM012 (virtio-rng) could not tell for 3 Linux VMs that name a preference.",
+  "total": 79,
+  "unfilteredTotal": 79,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "CT001/dev/legacy-tls",
+    "cells": {
+     "check": "CT001",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/cert-manager.io~v1~Certificate/legacy-tls",
+     "docUrl": "https://kubernetes.io/docs/tasks/tls/certificate-rotation/",
+     "fix": "Describe the Certificate and its issuer for the reason it is not renewed; cert-manager renews a certificate by itself once its issuer can sign. VirtLens reads the dates from the Certificate's status, never from the Secret that holds the certificate.",
+     "impact": "API, console or VM access fails at expiry.",
+     "kind": "platform",
+     "message": "cert-manager Certificate dev/legacy-tls expires in 5 days (2026-11-24T09:00:00Z). Its renewal is overdue: cert-manager was to renew it at 2026-11-16T09:00:00Z.",
+     "namespace": "dev",
+     "object": "legacy-tls",
+     "objectKind": "Certificate",
+     "related": null,
+     "severity": "error"
+    }
+   },
+   {
+    "id": "ST002/data/import-01-rootdisk",
+    "cells": {
+     "check": "ST002",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/cdi.kubevirt.io~v1beta1~DataVolume/import-01-rootdisk",
+     "docUrl": "https://kubevirt.io/monitoring/runbooks/CDIDataVolumeUnusualRestartCount.html",
+     "fix": "Read the data volume's conditions and the importer pod's log; fix the source address, the credentials or the storage class, then create the data volume again.",
+     "impact": "The VM that needs this disk cannot be created, or starts without its data.",
+     "kind": "storage",
+     "message": "Data volume data/import-01-rootdisk failed.",
+     "namespace": "data",
+     "object": "import-01-rootdisk",
+     "objectKind": "DataVolume",
+     "related": null,
+     "severity": "error"
+    }
+   },
+   {
+    "id": "VM001/data/etl-03",
+    "cells": {
+     "check": "VM001",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-03",
+     "docUrl": "https://kubevirt.io/monitoring/runbooks/VirtualMachineStuckInUnhealthyState.html",
+     "fix": "Free capacity on a node, lower what the VM asks for, or fix its node selector, then check that the VM is scheduled.",
+     "impact": "The VM cannot run, so whatever depends on it is down.",
+     "kind": "vm",
+     "message": "VM data/etl-03 cannot run: its status is ErrorUnschedulable, so no node can run it with the CPU, memory, devices or labels it asks for.",
+     "namespace": "data",
+     "object": "etl-03",
+     "objectKind": "VirtualMachine",
+     "related": null,
+     "severity": "error"
+    }
+   },
+   {
+    "id": "VM001/data/import-01",
+    "cells": {
+     "check": "VM001",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/import-01",
+     "docUrl": "https://kubevirt.io/monitoring/runbooks/VirtualMachineStuckInUnhealthyState.html",
+     "fix": "Open the VM's data volume and read its conditions; fix the source or the storage, then recreate the volume.",
+     "impact": "The VM cannot run, so whatever depends on it is down.",
+     "kind": "vm",
+     "message": "VM data/import-01 cannot run: its status is DataVolumeError, so a data volume it needs failed.",
+     "namespace": "data",
+     "object": "import-01",
+     "objectKind": "VirtualMachine",
+     "related": null,
+     "severity": "error"
+    }
+   },
+   {
+    "id": "VM002/prod/legacy-app",
+    "cells": {
+     "check": "VM002",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/legacy-app",
+     "docUrl": "https://kubevirt.io/user-guide/user_workloads/liveness_and_readiness_probes/",
+     "fix": "Open the console of the VM and check that the guest finished booting; read the VM's conditions for the reason it is not ready.",
+     "impact": "The guest may be down or hung even though the VM is on.",
+     "kind": "vm",
+     "message": "VM prod/legacy-app is running but has not been ready for 40 minutes.",
+     "namespace": "prod",
+     "object": "legacy-app",
+     "objectKind": "VirtualMachine",
+     "related": null,
+     "severity": "error"
+    }
+   }
+  ],
+  "facets": {
+   "check": {
+    "AC001": 3,
+    "BK001": 1,
+    "CT001": 3,
+    "DR001": 3,
+    "DR002": 1,
+    "ND002": 1,
+    "ND003": 1,
+    "ND005": 1,
+    "ND006": 1,
+    "NR001": 4,
+    "NR002": 1,
+    "NR003": 1,
+    "NW001": 2,
+    "PL002": 1,
+    "PL003": 1,
+    "PL005": 1,
+    "ST002": 1,
+    "ST003": 2,
+    "ST004": 6,
+    "ST005": 6,
+    "ST007": 2,
+    "ST008": 1,
+    "VM001": 2,
+    "VM002": 1,
+    "VM003": 1,
+    "VM004": 1,
+    "VM005": 4,
+    "VM006": 1,
+    "VM007": 1,
+    "VM008": 3,
+    "VM009": 3,
+    "VM010": 1,
+    "VM011": 1,
+    "VM012": 4,
+    "VM013": 2,
+    "VM014": 1,
+    "VM015": 2,
+    "VM016": 2,
+    "VM017": 3,
+    "VM018": 1,
+    "VM019": 1
+   },
+   "kind": {
+    "node": 7,
+    "platform": 10,
+    "snapshot": 13,
+    "storage": 10,
+    "vm": 39
+   },
+   "namespace": {
+    "data": 9,
+    "dev": 10,
+    "edge": 7,
+    "openshift-monitoring": 1,
+    "openshift-workload-availability": 1,
+    "prod": 18
+   },
+   "objectKind": {
+    "Alert": 1,
+    "CephCluster": 2,
+    "Certificate": 3,
+    "ClusterServiceVersion": 1,
+    "ConfigMap": 1,
+    "DataVolume": 1,
+    "Group": 2,
+    "HyperConverged": 1,
+    "Node": 6,
+    "NodeHealthCheck": 1,
+    "PersistentVolumeClaim": 1,
+    "PersistentVolumeClaims": 1,
+    "StorageClasses": 1,
+    "User": 1,
+    "VirtualMachine": 31,
+    "VirtualMachineSnapshot": 6,
+    "VirtualMachines": 13,
+    "VolumeSnapshotContent": 6
+   },
+   "severity": {
+    "error": 10,
+    "info": 19,
+    "warning": 50
+   }
+  }
+ },
+ "images": {
+  "table": "images",
+  "state": "ok",
+  "total": 4,
+  "unfilteredTotal": 4,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "openshift-virtualization-os-images/centos-stream9",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift-virtualization-os-images/cdi.kubevirt.io~v1beta1~DataSource/centos-stream9",
+     "created": "2026-07-13T19:58:39Z",
+     "cron": "centos-stream9-image-cron",
+     "importSource": "docker://quay.io/containerdisks/centos-stream:9",
+     "importsToKeep": 3,
+     "lastImport": "2026-11-18T01:56:05Z",
+     "name": "centos-stream9",
+     "namespace": "openshift-virtualization-os-images",
+     "ready": "Ready",
+     "schedule": "7 */12 * * *",
+     "size": 32212254720,
+     "source": "centos-stream9-aa937093",
+     "sourceKind": "pvc",
+     "usedBy": 0
+    }
+   },
+   {
+    "id": "openshift-virtualization-os-images/fedora",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift-virtualization-os-images/cdi.kubevirt.io~v1beta1~DataSource/fedora",
+     "created": "2026-05-26T16:42:02Z",
+     "cron": "fedora-image-cron",
+     "importSource": "docker://quay.io/containerdisks/fedora:latest",
+     "importsToKeep": 3,
+     "lastImport": "2026-11-18T22:12:01Z",
+     "name": "fedora",
+     "namespace": "openshift-virtualization-os-images",
+     "ready": "Ready",
+     "schedule": "18 */12 * * *",
+     "size": 32212254720,
+     "source": "fedora-ea9149b9",
+     "sourceKind": "pvc",
+     "usedBy": 0
+    }
+   },
+   {
+    "id": "openshift-virtualization-os-images/rhel9",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift-virtualization-os-images/cdi.kubevirt.io~v1beta1~DataSource/rhel9",
+     "created": "2026-06-07T17:57:47Z",
+     "cron": "rhel9-image-cron",
+     "importSource": "docker://registry.redhat.io/rhel9/rhel-guest-image:latest",
+     "importsToKeep": 3,
+     "lastImport": "2026-11-17T22:39:59Z",
+     "name": "rhel9",
+     "namespace": "openshift-virtualization-os-images",
+     "ready": "Ready",
+     "schedule": "2 */12 * * *",
+     "size": 32212254720,
+     "source": "rhel9-e701c53b",
+     "sourceKind": "pvc",
+     "usedBy": 0
+    }
+   },
+   {
+    "id": "openshift-virtualization-os-images/ubuntu-2404",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift-virtualization-os-images/cdi.kubevirt.io~v1beta1~DataSource/ubuntu-2404",
+     "created": "2026-08-13T00:06:26Z",
+     "cron": null,
+     "name": "ubuntu-2404",
+     "namespace": "openshift-virtualization-os-images",
+     "ready": "Not ready",
+     "source": "ubuntu-2404-golden",
+     "sourceKind": "snapshot",
+     "usedBy": 0
+    }
+   }
+  ],
+  "facets": {
+   "namespace": {
+    "openshift-virtualization-os-images": 4
+   },
+   "ready": {
+    "Not ready": 1,
+    "Ready": 3
+   },
+   "sourceKind": {
+    "pvc": 3,
+    "snapshot": 1
+   }
+  }
+ },
+ "licence": {
+  "table": "licence",
+  "state": "ok",
+  "total": 6,
+  "unfilteredTotal": 6,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "node-1",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-1",
+     "cores": 48,
+     "hyperthreading": "Yes",
+     "node": "node-1",
+     "osUnknownVMs": 0,
+     "rhelVMs": 4,
+     "sockets": null,
+     "vcpus": 39,
+     "vcpusUnknownVMs": 0,
+     "vms": 9,
+     "windowsVCPUs": 4,
+     "windowsVMs": 1
+    }
+   },
+   {
+    "id": "node-2",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-2",
+     "cores": 48,
+     "hyperthreading": "Yes",
+     "node": "node-2",
+     "osUnknownVMs": 0,
+     "rhelVMs": 4,
+     "sockets": null,
+     "vcpus": 33,
+     "vcpusUnknownVMs": 0,
+     "vms": 8,
+     "windowsVCPUs": 4,
+     "windowsVMs": 1
+    }
+   },
+   {
+    "id": "node-3",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-3",
+     "cores": 48,
+     "hyperthreading": "Yes",
+     "node": "node-3",
+     "osUnknownVMs": 0,
+     "rhelVMs": 3,
+     "sockets": null,
+     "vcpus": 13,
+     "vcpusUnknownVMs": 0,
+     "vms": 4,
+     "windowsVCPUs": 0,
+     "windowsVMs": 0
+    }
+   },
+   {
+    "id": "node-4",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-4",
+     "cores": 48,
+     "hyperthreading": "Yes",
+     "node": "node-4",
+     "osUnknownVMs": 0,
+     "rhelVMs": 4,
+     "sockets": null,
+     "vcpus": 25,
+     "vcpusUnknownVMs": 0,
+     "vms": 6,
+     "windowsVCPUs": 0,
+     "windowsVMs": 0
+    }
+   },
+   {
+    "id": "node-5",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-5",
+     "cores": 48,
+     "hyperthreading": "Yes",
+     "node": "node-5",
+     "osUnknownVMs": 0,
+     "rhelVMs": 1,
+     "sockets": null,
+     "vcpus": 113,
+     "vcpusUnknownVMs": 0,
+     "vms": 5,
+     "windowsVCPUs": 0,
+     "windowsVMs": 0
+    }
+   }
+  ],
+  "facets": {
+   "hyperthreading": {
+    "Yes": 6
+   }
+  }
+ },
+ "limits": {
+  "table": "limits",
+  "state": "ok",
+  "total": 7,
+  "unfilteredTotal": 7,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "data/container-ratios/Container/cpu",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/limitranges/container-ratios",
+     "default": null,
+     "defaultRequest": null,
+     "max": null,
+     "maxLimitRequestRatio": "10",
+     "min": null,
+     "name": "container-ratios",
+     "namespace": "data",
+     "resource": "cpu",
+     "type": "Container"
+    }
+   },
+   {
+    "id": "data/container-ratios/Container/memory",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/limitranges/container-ratios",
+     "default": null,
+     "defaultRequest": null,
+     "max": null,
+     "maxLimitRequestRatio": "4",
+     "min": null,
+     "name": "container-ratios",
+     "namespace": "data",
+     "resource": "memory",
+     "type": "Container"
+    }
+   },
+   {
+    "id": "dev/storage-limits/PersistentVolumeClaim/storage",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/limitranges/storage-limits",
+     "default": null,
+     "defaultRequest": null,
+     "max": "500Gi",
+     "maxLimitRequestRatio": null,
+     "min": "1Gi",
+     "name": "storage-limits",
+     "namespace": "dev",
+     "resource": "storage",
+     "type": "PersistentVolumeClaim"
+    }
+   },
+   {
+    "id": "edge/pod-limits/Pod/cpu",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/limitranges/pod-limits",
+     "default": null,
+     "defaultRequest": null,
+     "max": "16",
+     "maxLimitRequestRatio": null,
+     "min": null,
+     "name": "pod-limits",
+     "namespace": "edge",
+     "resource": "cpu",
+     "type": "Pod"
+    }
+   },
+   {
+    "id": "edge/pod-limits/Pod/memory",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/limitranges/pod-limits",
+     "default": null,
+     "defaultRequest": null,
+     "max": "128Gi",
+     "maxLimitRequestRatio": null,
+     "min": null,
+     "name": "pod-limits",
+     "namespace": "edge",
+     "resource": "memory",
+     "type": "Pod"
+    }
+   }
+  ],
+  "facets": {
+   "namespace": {
+    "data": 2,
+    "dev": 1,
+    "edge": 2,
+    "prod": 2
+   },
+   "resource": {
+    "cpu": 3,
+    "memory": 3,
+    "storage": 1
+   },
+   "type": {
+    "Container": 4,
+    "PersistentVolumeClaim": 1,
+    "Pod": 2
+   }
+  }
+ },
+ "memory": {
+  "table": "memory",
+  "state": "ok",
+  "total": 50,
+  "unfilteredTotal": 50,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "data/archive-01",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/archive-01",
+     "guest": 8589934592,
+     "guestConfigured": 8589934592,
+     "guestRequested": null,
+     "hostResident": null,
+     "hugepages": "none",
+     "limits": null,
+     "maxGuest": null,
+     "namespace": "data",
+     "overcommitPercent": 150,
+     "requests": null,
+     "used": null,
+     "usedReason": null,
+     "vm": "archive-01"
+    }
+   },
+   {
+    "id": "data/etl-01",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-01",
+     "guest": 51539607552,
+     "guestConfigured": 51539607552,
+     "guestRequested": 51539607552,
+     "hostResident": null,
+     "hugepages": "none",
+     "limits": null,
+     "maxGuest": null,
+     "namespace": "data",
+     "overcommitPercent": 150,
+     "requests": null,
+     "used": 27607015193,
+     "usedReason": null,
+     "vm": "etl-01"
+    }
+   },
+   {
+    "id": "data/etl-02",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-02",
+     "guest": 51539607552,
+     "guestConfigured": 51539607552,
+     "guestRequested": 51539607552,
+     "hostResident": null,
+     "hugepages": "none",
+     "limits": null,
+     "maxGuest": null,
+     "namespace": "data",
+     "overcommitPercent": 150,
+     "requests": null,
+     "used": 28388788808,
+     "usedReason": null,
+     "vm": "etl-02"
+    }
+   },
+   {
+    "id": "data/etl-03",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-03",
+     "guest": 549755813888,
+     "guestConfigured": 549755813888,
+     "guestRequested": null,
+     "hostResident": null,
+     "hugepages": "none",
+     "limits": null,
+     "maxGuest": null,
+     "namespace": "data",
+     "overcommitPercent": 150,
+     "requests": null,
+     "used": null,
+     "usedReason": "the guest reports no memory statistics; the host process size is in the Host process size column",
+     "vm": "etl-03"
+    }
+   },
+   {
+    "id": "data/import-01",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/import-01",
+     "guest": 8589934592,
+     "guestConfigured": 8589934592,
+     "guestRequested": null,
+     "hostResident": null,
+     "hugepages": "none",
+     "limits": null,
+     "maxGuest": null,
+     "namespace": "data",
+     "overcommitPercent": 150,
+     "requests": null,
+     "used": null,
+     "usedReason": null,
+     "vm": "import-01"
+    }
+   }
+  ],
+  "facets": {
+   "hugepages": {
+    "2Mi": 1,
+    "none": 48
+   },
+   "namespace": {
+    "data": 7,
+    "dev": 16,
+    "edge": 11,
+    "prod": 16
+   }
+  }
+ },
+ "migrations": {
+  "table": "migrations",
+  "state": "ok",
+  "total": 12,
+  "unfilteredTotal": 12,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "dev/kubevirt-migrate-vm-4c5f4",
+    "cells": {
+     "attempts": 1,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachineInstanceMigration/kubevirt-migrate-vm-4c5f4",
+     "crossCluster": "No",
+     "duration": 40,
+     "end": "2026-11-19T08:00:40Z",
+     "failureReason": null,
+     "failures": 0,
+     "mode": "PreCopy",
+     "name": "kubevirt-migrate-vm-4c5f4",
+     "namespace": "dev",
+     "phase": "Succeeded",
+     "reason": "Manual",
+     "sourceNode": "node-2",
+     "start": "2026-11-19T08:00:00Z",
+     "startBasis": "source node",
+     "targetNode": "node-2",
+     "vm": "api-03"
+    }
+   },
+   {
+    "id": "edge/kubevirt-migrate-vm-428b5",
+    "cells": {
+     "attempts": 4,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachineInstanceMigration/kubevirt-migrate-vm-428b5",
+     "crossCluster": "No",
+     "duration": 300,
+     "end": "2026-11-19T03:05:00Z",
+     "failureReason": "migration timed out after 150 seconds per GiB of data",
+     "failures": 4,
+     "mode": "PreCopy",
+     "name": "kubevirt-migrate-vm-428b5",
+     "namespace": "edge",
+     "phase": "Failed",
+     "reason": "Manual",
+     "sourceNode": "node-6",
+     "start": "2026-11-19T03:00:00Z",
+     "startBasis": "source node",
+     "targetNode": "node-3",
+     "vm": "gateway-01"
+    }
+   },
+   {
+    "id": "dev/kubevirt-migrate-vm-d7da4",
+    "cells": {
+     "attempts": 1,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachineInstanceMigration/kubevirt-migrate-vm-d7da4",
+     "crossCluster": "No",
+     "duration": 40,
+     "end": "2026-11-19T01:00:40Z",
+     "failureReason": null,
+     "failures": 0,
+     "mode": "PreCopy",
+     "name": "kubevirt-migrate-vm-d7da4",
+     "namespace": "dev",
+     "phase": "Succeeded",
+     "reason": "Manual",
+     "sourceNode": "node-1",
+     "start": "2026-11-19T01:00:00Z",
+     "startBasis": "source node",
+     "targetNode": "node-6",
+     "vm": "ingest-08"
+    }
+   },
+   {
+    "id": "edge/kubevirt-migrate-vm-2f483",
+    "cells": {
+     "attempts": 1,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachineInstanceMigration/kubevirt-migrate-vm-2f483",
+     "crossCluster": "No",
+     "duration": 40,
+     "end": "2026-11-18T18:00:40Z",
+     "failureReason": null,
+     "failures": 0,
+     "mode": "PreCopy",
+     "name": "kubevirt-migrate-vm-2f483",
+     "namespace": "edge",
+     "phase": "Succeeded",
+     "reason": "Manual",
+     "sourceNode": "node-5",
+     "start": "2026-11-18T18:00:00Z",
+     "startBasis": "source node",
+     "targetNode": "node-2",
+     "vm": "app-06"
+    }
+   },
+   {
+    "id": "edge/kubevirt-migrate-vm-0efdb",
+    "cells": {
+     "attempts": 4,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachineInstanceMigration/kubevirt-migrate-vm-0efdb",
+     "crossCluster": "No",
+     "duration": 300,
+     "end": "2026-11-18T11:05:00Z",
+     "failureReason": "migration timed out after 150 seconds per GiB of data",
+     "failures": 4,
+     "mode": "PreCopy",
+     "name": "kubevirt-migrate-vm-0efdb",
+     "namespace": "edge",
+     "phase": "Failed",
+     "reason": "Manual",
+     "sourceNode": "node-6",
+     "start": "2026-11-18T11:00:00Z",
+     "startBasis": "source node",
+     "targetNode": "node-3",
+     "vm": "gateway-01"
+    }
+   }
+  ],
+  "facets": {
+   "crossCluster": {
+    "No": 12
+   },
+   "mode": {
+    "PreCopy": 12
+   },
+   "namespace": {
+    "dev": 3,
+    "edge": 5,
+    "prod": 4
+   },
+   "phase": {
+    "Failed": 5,
+    "Running": 1,
+    "Succeeded": 6
+   },
+   "reason": {
+    "Evacuation": 2,
+    "Manual": 8,
+    "Workload update": 2
+   },
+   "sourceNode": {
+    "node-1": 1,
+    "node-2": 4,
+    "node-4": 2,
+    "node-5": 1,
+    "node-6": 4
+   },
+   "startBasis": {
+    "source node": 12
+   },
+   "targetNode": {
+    "node-1": 2,
+    "node-2": 3,
+    "node-3": 4,
+    "node-4": 1,
+    "node-6": 2
+   }
+  }
+ },
+ "mtv": {
+  "table": "mtv",
+  "state": "ok",
+  "total": 12,
+  "unfilteredTotal": 12,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "Plan/openshift-mtv/move-erp",
+    "cells": {
+     "completed": null,
+     "conditions": "Executing=True",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift-mtv/forklift.konveyor.io~v1beta1~Plan/move-erp",
+     "failed": 0,
+     "kind": "Plan",
+     "message": null,
+     "migrations": 1,
+     "name": "move-erp",
+     "namespace": "openshift-mtv",
+     "phase": "Running",
+     "plan": null,
+     "source": "vcenter-prod",
+     "sourceType": "vsphere",
+     "started": "2026-11-19T08:20:00Z",
+     "succeeded": 0,
+     "target": "host",
+     "vmCount": 1,
+     "warm": "No"
+    }
+   },
+   {
+    "id": "Plan/openshift-mtv/wave-1-web",
+    "cells": {
+     "completed": "2026-11-13T03:00:00Z",
+     "conditions": "Succeeded=True",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift-mtv/forklift.konveyor.io~v1beta1~Plan/wave-1-web",
+     "failed": 0,
+     "kind": "Plan",
+     "message": null,
+     "migrations": 1,
+     "name": "wave-1-web",
+     "namespace": "openshift-mtv",
+     "phase": "Succeeded",
+     "plan": null,
+     "source": "vcenter-prod",
+     "sourceType": "vsphere",
+     "started": "2026-11-12T17:00:00Z",
+     "succeeded": 3,
+     "target": "host",
+     "vmCount": 3,
+     "warm": "Yes"
+    }
+   },
+   {
+    "id": "Plan/openshift-mtv/wave-2-db",
+    "cells": {
+     "completed": "2026-11-15T05:00:00Z",
+     "conditions": "Failed=True",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift-mtv/forklift.konveyor.io~v1beta1~Plan/wave-2-db",
+     "failed": 1,
+     "kind": "Plan",
+     "message": "see the MTV plan in the console for details",
+     "migrations": 1,
+     "name": "wave-2-db",
+     "namespace": "openshift-mtv",
+     "phase": "Failed",
+     "plan": null,
+     "source": "vcenter-prod",
+     "sourceType": "vsphere",
+     "started": "2026-11-14T19:00:00Z",
+     "succeeded": 1,
+     "target": "host",
+     "vmCount": 2,
+     "warm": "No"
+    }
+   },
+   {
+    "id": "Plan/openshift-mtv/wave-3-batch",
+    "cells": {
+     "completed": null,
+     "conditions": "Executing=True",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift-mtv/forklift.konveyor.io~v1beta1~Plan/wave-3-batch",
+     "failed": 0,
+     "kind": "Plan",
+     "message": null,
+     "migrations": 1,
+     "name": "wave-3-batch",
+     "namespace": "openshift-mtv",
+     "phase": "Running",
+     "plan": null,
+     "source": "vcenter-prod",
+     "sourceType": "vsphere",
+     "started": "2026-11-19T06:00:00Z",
+     "succeeded": 1,
+     "target": "host",
+     "vmCount": 4,
+     "warm": "No"
+    }
+   },
+   {
+    "id": "Plan/openshift-mtv/wave-4-legacy",
+    "cells": {
+     "completed": null,
+     "conditions": "Ready=True",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift-mtv/forklift.konveyor.io~v1beta1~Plan/wave-4-legacy",
+     "failed": null,
+     "kind": "Plan",
+     "message": null,
+     "migrations": 0,
+     "name": "wave-4-legacy",
+     "namespace": "openshift-mtv",
+     "phase": "Ready",
+     "plan": null,
+     "source": "esxi-lab",
+     "sourceType": "vsphere",
+     "started": null,
+     "succeeded": null,
+     "target": "host",
+     "vmCount": 5,
+     "warm": "No"
+    }
+   }
+  ],
+  "facets": {
+   "kind": {
+    "Migration": 4,
+    "Plan": 5,
+    "Provider": 3
+   },
+   "namespace": {
+    "openshift-mtv": 12
+   },
+   "phase": {
+    "ConnectionFailed": 1,
+    "Failed": 2,
+    "Ready": 3,
+    "Running": 3,
+    "Succeeded": 2
+   },
+   "source": {
+    "esxi-lab": 1,
+    "vcenter-prod": 8
+   },
+   "sourceType": {
+    "openshift": 1,
+    "vsphere": 11
+   },
+   "target": {
+    "host": 9
+   },
+   "warm": {
+    "No": 7,
+    "Yes": 2
+   }
+  }
+ },
+ "netPolicies": {
+  "table": "netPolicies",
+  "state": "ok",
+  "stateMessage": "VirtLens reads NetworkPolicy and MultiNetworkPolicy objects and whether MultiNetworkPolicy is switched on. It does not read AdminNetworkPolicy, BaselineAdminNetworkPolicy, EgressFirewall, firewalls or security groups outside the cluster, so an interface shown as having no policy VirtLens can see may still be restricted by one of them.",
+  "total": 59,
+  "unfilteredTotal": 59,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "data/archive-01/default",
+    "cells": {
+     "coverage": "Policy selects it",
+     "denyAll": "Ingress and egress",
+     "egress": "Selected by a policy",
+     "ingress": "Selected by a policy",
+     "interface": "default",
+     "nad": null,
+     "namespace": "data",
+     "network": "Pod network",
+     "policies": "deny-all",
+     "reason": "The VM is not running: its policies are worked out from its template's labels, as they will apply when it starts.",
+     "status": "Stopped",
+     "vm": "archive-01"
+    }
+   },
+   {
+    "id": "data/etl-01/default",
+    "cells": {
+     "coverage": "Policy selects it",
+     "denyAll": "Ingress and egress",
+     "egress": "Selected by a policy",
+     "ingress": "Selected by a policy",
+     "interface": "default",
+     "nad": null,
+     "namespace": "data",
+     "network": "Pod network",
+     "policies": "deny-all",
+     "reason": null,
+     "status": "Running",
+     "vm": "etl-01"
+    }
+   },
+   {
+    "id": "data/etl-01/net1",
+    "cells": {
+     "coverage": "No policy VirtLens can see",
+     "denyAll": "None",
+     "egress": "No policy VirtLens can see",
+     "ingress": "No policy VirtLens can see",
+     "interface": "net1",
+     "nad": "data/vpc-vlan-205",
+     "namespace": "data",
+     "network": "Secondary network",
+     "policies": null,
+     "reason": "OVN-Kubernetes is documented to enforce MultiNetworkPolicy on a localnet network, but that has not been seen on a cluster. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+     "status": "Running",
+     "vm": "etl-01"
+    }
+   },
+   {
+    "id": "data/etl-02/default",
+    "cells": {
+     "coverage": "Policy selects it",
+     "denyAll": "Ingress and egress",
+     "egress": "Selected by a policy",
+     "ingress": "Selected by a policy",
+     "interface": "default",
+     "nad": null,
+     "namespace": "data",
+     "network": "Pod network",
+     "policies": "deny-all",
+     "reason": null,
+     "status": "Running",
+     "vm": "etl-02"
+    }
+   },
+   {
+    "id": "data/etl-02/net1",
+    "cells": {
+     "coverage": "No policy VirtLens can see",
+     "denyAll": "None",
+     "egress": "No policy VirtLens can see",
+     "ingress": "No policy VirtLens can see",
+     "interface": "net1",
+     "nad": "data/vpc-vlan-205",
+     "namespace": "data",
+     "network": "Secondary network",
+     "policies": null,
+     "reason": "OVN-Kubernetes is documented to enforce MultiNetworkPolicy on a localnet network, but that has not been seen on a cluster. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+     "status": "Running",
+     "vm": "etl-02"
+    }
+   }
+  ],
+  "facets": {
+   "coverage": {
+    "No policy VirtLens can see": 31,
+    "Not known": 3,
+    "Policy selects it": 25
+   },
+   "denyAll": {
+    "Ingress": 16,
+    "Ingress and egress": 7,
+    "None": 33
+   },
+   "egress": {
+    "No policy VirtLens can see": 49,
+    "Selected by a policy": 7
+   },
+   "ingress": {
+    "No policy VirtLens can see": 31,
+    "Selected by a policy": 25
+   },
+   "namespace": {
+    "data": 11,
+    "dev": 16,
+    "edge": 12,
+    "prod": 20
+   },
+   "network": {
+    "Pod network": 23,
+    "Primary CUDN": 11,
+    "Primary UDN": 16,
+    "Secondary network": 9
+   },
+   "status": {
+    "DataVolumeError": 1,
+    "ErrorUnschedulable": 1,
+    "Migrating": 1,
+    "Paused": 1,
+    "Running": 43,
+    "Stopped": 11,
+    "WaitingForVolumeBinding": 1
+   }
+  }
+ },
+ "networks": {
+  "table": "networks",
+  "state": "ok",
+  "total": 10,
+  "unfilteredTotal": 10,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "CUDN/edge-primary",
+    "cells": {
+     "conditions": "NetworkCreated=True",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/k8s.ovn.org~v1~ClusterUserDefinedNetwork/edge-primary",
+     "created": "2026-10-20T09:00:00Z",
+     "kind": "CUDN",
+     "managedBy": null,
+     "mtu": 8900,
+     "name": "edge-primary",
+     "namespaces": "edge",
+     "physicalNetwork": null,
+     "plugin": "ovn-k8s-cni-overlay",
+     "ref": "edge-primary",
+     "role": "primary",
+     "status": "Ready",
+     "subnets": "172.31.16.0/22",
+     "topology": "layer2",
+     "vmCount": 11
+    }
+   },
+   {
+    "id": "CUDN/vpc-vlan-205",
+    "cells": {
+     "conditions": "NetworkCreated=True",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/k8s.ovn.org~v1~ClusterUserDefinedNetwork/vpc-vlan-205",
+     "created": "2026-10-14T09:00:00Z",
+     "kind": "CUDN",
+     "managedBy": null,
+     "name": "vpc-vlan-205",
+     "namespaces": "data, prod",
+     "physicalNetwork": "vpc-vlans",
+     "plugin": "ovn-k8s-cni-overlay",
+     "ref": "vpc-vlan-205",
+     "role": "secondary",
+     "status": "Ready",
+     "subnets": "none",
+     "topology": "localnet",
+     "vlan": 205,
+     "vmCount": 5
+    }
+   },
+   {
+    "id": "NAD/data/data-l3",
+    "cells": {
+     "bridge": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/k8s.cni.cncf.io~v1~NetworkAttachmentDefinition/data-l3",
+     "created": "2026-10-01T09:00:00Z",
+     "kind": "NAD",
+     "managedBy": "UDN data-l3",
+     "mtu": 8900,
+     "name": "data-l3",
+     "namespaces": "data",
+     "physicalNetwork": null,
+     "plugin": "ovn-k8s-cni-overlay",
+     "ref": "data/data-l3",
+     "role": "secondary",
+     "subnets": "10.150.0.0/16/24",
+     "topology": "layer3",
+     "vlan": null,
+     "vmCount": 1
+    }
+   },
+   {
+    "id": "NAD/data/vpc-vlan-205",
+    "cells": {
+     "bridge": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/k8s.cni.cncf.io~v1~NetworkAttachmentDefinition/vpc-vlan-205",
+     "created": "2026-10-22T09:00:00Z",
+     "kind": "NAD",
+     "managedBy": "CUDN vpc-vlan-205",
+     "mtu": null,
+     "name": "vpc-vlan-205",
+     "namespaces": "data",
+     "physicalNetwork": "vpc-vlans",
+     "plugin": "ovn-k8s-cni-overlay",
+     "ref": "data/vpc-vlan-205",
+     "role": "secondary",
+     "subnets": "none",
+     "topology": "localnet",
+     "vlan": 205,
+     "vmCount": 3
+    }
+   },
+   {
+    "id": "NAD/dev/dev-primary",
+    "cells": {
+     "bridge": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/k8s.cni.cncf.io~v1~NetworkAttachmentDefinition/dev-primary",
+     "created": "2026-10-03T09:00:00Z",
+     "kind": "NAD",
+     "managedBy": "UDN dev-primary",
+     "mtu": 8900,
+     "name": "dev-primary",
+     "namespaces": "dev",
+     "physicalNetwork": null,
+     "plugin": "ovn-k8s-cni-overlay",
+     "ref": "dev/dev-primary",
+     "role": "primary",
+     "subnets": "172.31.8.0/22",
+     "topology": "layer2",
+     "vlan": null,
+     "vmCount": 16
+    }
+   }
+  ],
+  "facets": {
+   "bridge": {
+    "br-legacy": 1
+   },
+   "kind": {
+    "CUDN": 2,
+    "NAD": 6,
+    "UDN": 2
+   },
+   "physicalNetwork": {
+    "vpc-vlans": 3
+   },
+   "plugin": {
+    "cnv-bridge": 1,
+    "ovn-k8s-cni-overlay": 9
+   },
+   "role": {
+    "primary": 4,
+    "secondary": 6
+   },
+   "status": {
+    "Ready": 4
+   },
+   "topology": {
+    "bridge": 1,
+    "layer2": 4,
+    "layer3": 2,
+    "localnet": 3
+   }
+  }
+ },
+ "nics": {
+  "table": "nics",
+  "state": "ok",
+  "total": 59,
+  "unfilteredTotal": 59,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "data/archive-01/default",
+    "cells": {
+     "binding": "masquerade",
+     "infoSource": null,
+     "interfaceName": null,
+     "ipv4": null,
+     "ipv6": null,
+     "linkState": null,
+     "mac": "02:00:00:5a:c8:02",
+     "model": "virtio",
+     "nad": null,
+     "name": "default",
+     "namespace": "data",
+     "network": "Pod network",
+     "node": null,
+     "primary": "Yes",
+     "queueCount": null,
+     "rx": null,
+     "tx": null,
+     "vm": "archive-01"
+    }
+   },
+   {
+    "id": "data/etl-01/default",
+    "cells": {
+     "binding": "masquerade",
+     "infoSource": "domain, guest-agent, multus-status",
+     "interfaceName": "enp1s0",
+     "ipv4": "10.129.2.90",
+     "ipv6": null,
+     "linkState": "up",
+     "mac": "02:00:00:42:ca:b7",
+     "model": "virtio",
+     "nad": null,
+     "name": "default",
+     "namespace": "data",
+     "network": "Pod network",
+     "node": "node-3",
+     "primary": "Yes",
+     "queueCount": 1,
+     "rx": 3709565,
+     "tx": 2700697,
+     "vm": "etl-01"
+    }
+   },
+   {
+    "id": "data/etl-01/net1",
+    "cells": {
+     "binding": "bridge",
+     "infoSource": "domain, guest-agent, multus-status",
+     "interfaceName": "enp2s0",
+     "ipv4": "10.205.4.31",
+     "ipv6": null,
+     "linkState": "up",
+     "mac": "02:00:00:8f:e7:df",
+     "model": "virtio",
+     "nad": "data/vpc-vlan-205",
+     "name": "net1",
+     "namespace": "data",
+     "network": "Secondary network",
+     "node": "node-3",
+     "primary": "No",
+     "queueCount": 1,
+     "rx": 3709565,
+     "tx": 2700697,
+     "vm": "etl-01"
+    }
+   },
+   {
+    "id": "data/etl-02/default",
+    "cells": {
+     "binding": "masquerade",
+     "infoSource": "domain, guest-agent, multus-status",
+     "interfaceName": "enp1s0",
+     "ipv4": "10.130.2.91",
+     "ipv6": null,
+     "linkState": "up",
+     "mac": "02:00:00:d9:f2:6e",
+     "model": "virtio",
+     "nad": null,
+     "name": "default",
+     "namespace": "data",
+     "network": "Pod network",
+     "node": "node-4",
+     "primary": "Yes",
+     "queueCount": 1,
+     "rx": 2417329,
+     "tx": 4357012,
+     "vm": "etl-02"
+    }
+   },
+   {
+    "id": "data/etl-02/net1",
+    "cells": {
+     "binding": "bridge",
+     "infoSource": "domain, guest-agent, multus-status",
+     "interfaceName": "enp2s0",
+     "ipv4": "10.205.4.32",
+     "ipv6": null,
+     "linkState": "up",
+     "mac": "02:00:00:ed:07:72",
+     "model": "virtio",
+     "nad": "data/vpc-vlan-205",
+     "name": "net1",
+     "namespace": "data",
+     "network": "Secondary network",
+     "node": "node-4",
+     "primary": "No",
+     "queueCount": 1,
+     "rx": 2417329,
+     "tx": 4357012,
+     "vm": "etl-02"
+    }
+   }
+  ],
+  "facets": {
+   "binding": {
+    "bridge": 9,
+    "l2bridge": 16,
+    "masquerade": 23,
+    "passt": 11
+   },
+   "infoSource": {
+    "domain, guest-agent, multus-status": 43,
+    "domain, multus-status": 3
+   },
+   "linkState": {
+    "up": 46
+   },
+   "model": {
+    "virtio": 59
+   },
+   "namespace": {
+    "data": 11,
+    "dev": 16,
+    "edge": 12,
+    "prod": 20
+   },
+   "network": {
+    "Pod network": 23,
+    "Primary CUDN": 11,
+    "Primary UDN": 16,
+    "Secondary network": 9
+   },
+   "node": {
+    "node-1": 10,
+    "node-2": 8,
+    "node-3": 6,
+    "node-4": 9,
+    "node-5": 7,
+    "node-6": 6
+   },
+   "primary": {
+    "No": 9,
+    "Yes": 50
+   }
+  }
+ },
+ "nodeNetwork": {
+  "table": "nodeNetwork",
+  "state": "ok",
+  "total": 12,
+  "unfilteredTotal": 12,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "node-1.br-eth1-localnet",
+    "cells": {
+     "bridgeMappings": "vpc-vlans: br-eth1",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/node-1.br-eth1-localnet",
+     "interfaces": "br-eth1 (ovs-bridge)",
+     "lastChange": "2026-10-29T09:01:00Z",
+     "message": "successfully reconciled",
+     "node": "node-1",
+     "nodeSelector": "node-role.kubernetes.io/worker",
+     "policy": "br-eth1-localnet",
+     "policyStatus": "Degraded",
+     "reason": "SuccessfullyConfigured",
+     "status": "Available"
+    }
+   },
+   {
+    "id": "node-1.eth1-jumbo",
+    "cells": {
+     "bridgeMappings": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/node-1.eth1-jumbo",
+     "interfaces": "eth1 (ethernet)",
+     "lastChange": "2026-10-03T09:01:00Z",
+     "message": "successfully reconciled",
+     "node": "node-1",
+     "nodeSelector": "node-role.kubernetes.io/worker",
+     "policy": "eth1-jumbo",
+     "policyStatus": "Available",
+     "reason": "SuccessfullyConfigured",
+     "status": "Available"
+    }
+   },
+   {
+    "id": "node-2.br-eth1-localnet",
+    "cells": {
+     "bridgeMappings": "vpc-vlans: br-eth1",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/node-2.br-eth1-localnet",
+     "interfaces": "br-eth1 (ovs-bridge)",
+     "lastChange": "2026-10-29T09:02:00Z",
+     "message": "successfully reconciled",
+     "node": "node-2",
+     "nodeSelector": "node-role.kubernetes.io/worker",
+     "policy": "br-eth1-localnet",
+     "policyStatus": "Degraded",
+     "reason": "SuccessfullyConfigured",
+     "status": "Available"
+    }
+   },
+   {
+    "id": "node-2.eth1-jumbo",
+    "cells": {
+     "bridgeMappings": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/node-2.eth1-jumbo",
+     "interfaces": "eth1 (ethernet)",
+     "lastChange": "2026-10-03T09:02:00Z",
+     "message": "successfully reconciled",
+     "node": "node-2",
+     "nodeSelector": "node-role.kubernetes.io/worker",
+     "policy": "eth1-jumbo",
+     "policyStatus": "Available",
+     "reason": "SuccessfullyConfigured",
+     "status": "Available"
+    }
+   },
+   {
+    "id": "node-3.br-eth1-localnet",
+    "cells": {
+     "bridgeMappings": "vpc-vlans: br-eth1",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/node-3.br-eth1-localnet",
+     "interfaces": "br-eth1 (ovs-bridge)",
+     "lastChange": "2026-10-29T09:03:00Z",
+     "message": "successfully reconciled",
+     "node": "node-3",
+     "nodeSelector": "node-role.kubernetes.io/worker",
+     "policy": "br-eth1-localnet",
+     "policyStatus": "Degraded",
+     "reason": "SuccessfullyConfigured",
+     "status": "Available"
+    }
+   }
+  ],
+  "facets": {
+   "node": {
+    "node-1": 2,
+    "node-2": 2,
+    "node-3": 2,
+    "node-4": 2,
+    "node-5": 2,
+    "node-6": 2
+   },
+   "policyStatus": {
+    "Available": 6,
+    "Degraded": 6
+   },
+   "reason": {
+    "FailedToConfigure": 1,
+    "SuccessfullyConfigured": 11
+   },
+   "status": {
+    "Available": 11,
+    "Failing": 1
+   }
+  }
+ },
+ "nodeNics": {
+  "table": "nodeNics",
+  "state": "ok",
+  "total": 39,
+  "unfilteredTotal": 39,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "node-1/bond0",
+    "cells": {
+     "baseInterface": null,
+     "bondMode": "802.3ad",
+     "controller": null,
+     "ipv4": null,
+     "ipv6": null,
+     "mac": "02:00:00:b7:23:52",
+     "mtu": 9000,
+     "name": "bond0",
+     "node": "node-1",
+     "ports": "eth2, eth3",
+     "speed": null,
+     "state": "up",
+     "type": "bond",
+     "updated": "2026-11-19T08:59:33Z",
+     "vlanId": null
+    }
+   },
+   {
+    "id": "node-1/bond0.205",
+    "cells": {
+     "baseInterface": "bond0",
+     "bondMode": null,
+     "controller": null,
+     "ipv4": null,
+     "ipv6": null,
+     "mac": null,
+     "mtu": 9000,
+     "name": "bond0.205",
+     "node": "node-1",
+     "ports": null,
+     "speed": null,
+     "state": "up",
+     "type": "vlan",
+     "updated": "2026-11-19T08:59:33Z",
+     "vlanId": 205
+    }
+   },
+   {
+    "id": "node-1/br-eth1",
+    "cells": {
+     "baseInterface": null,
+     "bondMode": null,
+     "controller": null,
+     "ipv4": null,
+     "ipv6": null,
+     "mac": "02:00:00:36:ca:3d",
+     "mtu": 9000,
+     "name": "br-eth1",
+     "node": "node-1",
+     "ports": "eth1",
+     "speed": null,
+     "state": "up",
+     "type": "ovs-bridge",
+     "updated": "2026-11-19T08:59:33Z",
+     "vlanId": null
+    }
+   },
+   {
+    "id": "node-1/eth0",
+    "cells": {
+     "baseInterface": null,
+     "bondMode": null,
+     "controller": null,
+     "ipv4": "10.240.0.4/24",
+     "ipv6": "fd00:240::4/64",
+     "mac": "02:00:00:0a:d0:05",
+     "mtu": 1500,
+     "name": "eth0",
+     "node": "node-1",
+     "ports": null,
+     "speed": 25000,
+     "state": "up",
+     "type": "ethernet",
+     "updated": "2026-11-19T08:59:33Z",
+     "vlanId": null
+    }
+   },
+   {
+    "id": "node-1/eth1",
+    "cells": {
+     "baseInterface": null,
+     "bondMode": null,
+     "controller": "br-eth1",
+     "ipv4": null,
+     "ipv6": null,
+     "mac": "02:00:00:e2:df:fe",
+     "mtu": 9000,
+     "name": "eth1",
+     "node": "node-1",
+     "ports": null,
+     "speed": 25000,
+     "state": "up",
+     "type": "ethernet",
+     "updated": "2026-11-19T08:59:33Z",
+     "vlanId": null
+    }
+   }
+  ],
+  "facets": {
+   "bondMode": {
+    "802.3ad": 4
+   },
+   "node": {
+    "node-1": 8,
+    "node-2": 8,
+    "node-3": 8,
+    "node-4": 8,
+    "node-5": 5,
+    "node-6": 2
+   },
+   "state": {
+    "down": 1,
+    "up": 38
+   },
+   "type": {
+    "bond": 4,
+    "ethernet": 20,
+    "loopback": 6,
+    "ovs-bridge": 5,
+    "vlan": 4
+   }
+  }
+ },
+ "nodeRemediation": {
+  "table": "nodeRemediation",
+  "state": "ok",
+  "total": 5,
+  "unfilteredTotal": 5,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "NodeHealthCheck/node-3-fence",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/remediation.medik8s.io~v1alpha1~NodeHealthCheck/node-3-fence",
+     "healthy": 0,
+     "kind": "NodeHealthCheck",
+     "name": "node-3-fence",
+     "namespace": null,
+     "observed": 0,
+     "reason": "Remediation template not found: \"fenceagentsremediationtemplates.fence-agents-remediation.medik8s.io \\\"far-node-3\\\" not found\"",
+     "remediating": 0,
+     "remediator": "FenceAgentsRemediationTemplate",
+     "selector": "kubernetes.io/hostname=node-3",
+     "state": "Disabled",
+     "threshold": "min healthy 1",
+     "unhealthy": "Ready=False for 300s; Ready=Unknown for 300s",
+     "vms": 4,
+     "workerNames": "node-3",
+     "workers": 1
+    }
+   },
+   {
+    "id": "NodeHealthCheck/workers-zones-1-2",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/remediation.medik8s.io~v1alpha1~NodeHealthCheck/workers-zones-1-2",
+     "healthy": 4,
+     "kind": "NodeHealthCheck",
+     "name": "workers-zones-1-2",
+     "namespace": null,
+     "observed": 4,
+     "reason": null,
+     "remediating": 0,
+     "remediator": "SelfNodeRemediationTemplate",
+     "selector": "topology.kubernetes.io/zone in (demo-region-1, demo-region-2)",
+     "state": "Enabled",
+     "threshold": "min healthy 51%",
+     "unhealthy": "Ready=False for 300s; Ready=Unknown for 300s",
+     "vms": 28,
+     "workerNames": "node-1, node-2, node-4, node-5",
+     "workers": 4
+    }
+   },
+   {
+    "id": "MachineHealthCheck/openshift-machine-api/machine-api-termination-handler",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift-machine-api/machine.openshift.io~v1beta1~MachineHealthCheck/machine-api-termination-handler",
+     "healthy": null,
+     "kind": "MachineHealthCheck",
+     "name": "machine-api-termination-handler",
+     "namespace": "openshift-machine-api",
+     "observed": null,
+     "reason": null,
+     "remediating": null,
+     "remediator": null,
+     "selector": "machine.openshift.io/interruptible-instance",
+     "state": null,
+     "threshold": "max unhealthy 100%",
+     "unhealthy": "Terminating=True for 0s",
+     "vms": null,
+     "workerNames": null,
+     "workers": null
+    }
+   },
+   {
+    "id": "Node/node-3",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-3",
+     "healthy": null,
+     "kind": "Node",
+     "name": "node-3",
+     "namespace": null,
+     "observed": null,
+     "reason": "NodeHealthCheck node-3-fence is disabled: Remediation template not found: \"fenceagentsremediationtemplates.fence-agents-remediation.medik8s.io \\\"far-node-3\\\" not found\"; no MachineHealthCheck selects a Machine.",
+     "remediating": null,
+     "remediator": null,
+     "selector": null,
+     "state": "Not covered",
+     "threshold": null,
+     "unhealthy": null,
+     "vms": 4,
+     "workerNames": null,
+     "workers": null
+    }
+   },
+   {
+    "id": "Node/node-6",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-6",
+     "healthy": null,
+     "kind": "Node",
+     "name": "node-6",
+     "namespace": null,
+     "observed": null,
+     "reason": "no NodeHealthCheck selects it; no MachineHealthCheck selects a Machine.",
+     "remediating": null,
+     "remediator": null,
+     "selector": null,
+     "state": "Not covered",
+     "threshold": null,
+     "unhealthy": null,
+     "vms": 6,
+     "workerNames": null,
+     "workers": null
+    }
+   }
+  ],
+  "facets": {
+   "kind": {
+    "MachineHealthCheck": 1,
+    "Node": 2,
+    "NodeHealthCheck": 2
+   },
+   "namespace": {
+    "openshift-machine-api": 1
+   },
+   "remediator": {
+    "FenceAgentsRemediationTemplate": 1,
+    "SelfNodeRemediationTemplate": 1
+   },
+   "state": {
+    "Disabled": 1,
+    "Enabled": 1,
+    "Not covered": 2
+   }
+  }
+ },
+ "nodes": {
+  "table": "nodes",
+  "state": "ok",
+  "total": 6,
+  "unfilteredTotal": 6,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "node-1",
+    "cells": {
+     "conditions": "none",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-1",
+     "cores": 48,
+     "cpuAllocatable": 95500,
+     "cpuCapacity": 96000,
+     "cpuModel": "Cascadelake-Server-noTSX",
+     "cpuOvercommit": 41,
+     "cpuUsage": 3400,
+     "findings": 0,
+     "findingsPartial": null,
+     "instanceType": "bx2d-metal-96x384",
+     "kernel": "5.14.0-570.el9.x86_64",
+     "kubeletVersion": "v1.34.2",
+     "memAllocatable": 403726925824,
+     "memAllocated": 148176371712,
+     "memCapacity": 403701760000,
+     "memOvercommit": 37,
+     "memUsage": 7500,
+     "name": "node-1",
+     "osImage": "Red Hat Enterprise Linux CoreOS 9.6.20260101-0",
+     "roles": "worker",
+     "schedulableForVMs": "Yes",
+     "sockets": null,
+     "status": "Ready",
+     "taints": "none",
+     "vcpuAllocated": 39,
+     "virtHandler": "Ready",
+     "vmCount": 9,
+     "zone": "demo-region-1"
+    }
+   },
+   {
+    "id": "node-2",
+    "cells": {
+     "conditions": "none",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-2",
+     "cores": 48,
+     "cpuAllocatable": 95500,
+     "cpuCapacity": 96000,
+     "cpuModel": "Cascadelake-Server-noTSX",
+     "cpuOvercommit": 35,
+     "cpuUsage": 4800,
+     "findings": 0,
+     "findingsPartial": null,
+     "instanceType": "bx2d-metal-96x384",
+     "kernel": "5.14.0-570.el9.x86_64",
+     "kubeletVersion": "v1.34.2",
+     "memAllocatable": 403726925824,
+     "memAllocated": 136365211648,
+     "memCapacity": 403701760000,
+     "memOvercommit": 34,
+     "memUsage": 7000,
+     "name": "node-2",
+     "osImage": "Red Hat Enterprise Linux CoreOS 9.6.20260101-0",
+     "roles": "worker",
+     "schedulableForVMs": "Yes",
+     "sockets": null,
+     "status": "Ready",
+     "taints": "none",
+     "vcpuAllocated": 33,
+     "virtHandler": "Ready",
+     "vmCount": 8,
+     "zone": "demo-region-2"
+    }
+   },
+   {
+    "id": "node-3",
+    "cells": {
+     "conditions": "none",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-3",
+     "cores": 48,
+     "cpuAllocatable": 95500,
+     "cpuCapacity": 96000,
+     "cpuModel": "Cascadelake-Server-noTSX",
+     "cpuOvercommit": 13,
+     "cpuUsage": 5100,
+     "findings": 2,
+     "findingsPartial": null,
+     "instanceType": "bx2d-metal-96x384",
+     "kernel": "5.14.0-570.el9.x86_64",
+     "kubeletVersion": "v1.34.2",
+     "memAllocatable": 403726925824,
+     "memAllocated": 64424509440,
+     "memCapacity": 403701760000,
+     "memOvercommit": 16,
+     "memUsage": 7400,
+     "name": "node-3",
+     "osImage": "Red Hat Enterprise Linux CoreOS 9.6.20260101-0",
+     "roles": "worker",
+     "schedulableForVMs": "Yes",
+     "sockets": null,
+     "status": "Ready",
+     "taints": "none",
+     "vcpuAllocated": 12,
+     "virtHandler": "Ready",
+     "vmCount": 3,
+     "zone": "demo-region-3"
+    }
+   },
+   {
+    "id": "node-4",
+    "cells": {
+     "conditions": "none",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-4",
+     "cores": 48,
+     "cpuAllocatable": 95500,
+     "cpuCapacity": 96000,
+     "cpuModel": "Cascadelake-Server-noTSX",
+     "cpuOvercommit": 30,
+     "cpuUsage": 2900,
+     "findings": 0,
+     "findingsPartial": null,
+     "instanceType": "bx2d-metal-96x384",
+     "kernel": "5.14.0-570.el9.x86_64",
+     "kubeletVersion": "v1.34.2",
+     "memAllocatable": 403726925824,
+     "memAllocated": 195421011968,
+     "memCapacity": 403701760000,
+     "memOvercommit": 48,
+     "memUsage": 4700,
+     "name": "node-4",
+     "osImage": "Red Hat Enterprise Linux CoreOS 9.6.20260101-0",
+     "roles": "worker",
+     "schedulableForVMs": "Yes",
+     "sockets": null,
+     "status": "Ready",
+     "taints": "none",
+     "vcpuAllocated": 29,
+     "virtHandler": "Ready",
+     "vmCount": 7,
+     "zone": "demo-region-1"
+    }
+   },
+   {
+    "id": "node-5",
+    "cells": {
+     "conditions": "MemoryPressure",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-5",
+     "cores": 48,
+     "cpuAllocatable": 95500,
+     "cpuCapacity": 96000,
+     "cpuModel": "Cascadelake-Server-noTSX",
+     "cpuOvercommit": 118,
+     "cpuUsage": 3200,
+     "findings": 3,
+     "findingsPartial": null,
+     "instanceType": "mx2d-metal-96x768",
+     "kernel": "5.14.0-570.el9.x86_64",
+     "kubeletVersion": "v1.34.2",
+     "memAllocatable": 807453851648,
+     "memAllocated": 161061273600,
+     "memCapacity": 807403520000,
+     "memOvercommit": 20,
+     "memUsage": 6200,
+     "name": "node-5",
+     "osImage": "Red Hat Enterprise Linux CoreOS 9.6.20260101-0",
+     "roles": "worker",
+     "schedulableForVMs": "No",
+     "sockets": null,
+     "status": "Ready, cordoned",
+     "taints": "none",
+     "vcpuAllocated": 113,
+     "virtHandler": "Ready",
+     "vmCount": 5,
+     "zone": "demo-region-2"
+    }
+   }
+  ],
+  "facets": {
+   "cpuModel": {
+    "Cascadelake-Server-noTSX": 6
+   },
+   "findingsPartial": {},
+   "instanceType": {
+    "bx2d-metal-96x384": 4,
+    "mx2d-metal-96x768": 2
+   },
+   "kernel": {
+    "5.14.0-570.el9.x86_64": 6
+   },
+   "kubeletVersion": {
+    "v1.34.2": 6
+   },
+   "osImage": {
+    "Red Hat Enterprise Linux CoreOS 9.6.20260101-0": 6
+   },
+   "roles": {
+    "worker": 6
+   },
+   "schedulableForVMs": {
+    "No": 1,
+    "Yes": 5
+   },
+   "status": {
+    "Ready": 5,
+    "Ready, cordoned": 1
+   },
+   "virtHandler": {
+    "Ready": 6
+   },
+   "zone": {
+    "demo-region-1": 2,
+    "demo-region-2": 2,
+    "demo-region-3": 2
+   }
+  }
+ },
+ "operators": {
+  "table": "operators",
+  "state": "ok",
+  "total": 26,
+  "unfilteredTotal": 26,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "Operator/HyperConverged/openshift-cnv/kubevirt-hyperconverged",
+    "cells": {
+     "conditions": "Available=True, Progressing=False, Degraded=False, Upgradeable=True",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift-cnv/hco.kubevirt.io~v1beta1~HyperConverged/kubevirt-hyperconverged",
+     "csv": "kubevirt-hyperconverged-operator.v4.21.17",
+     "installed": "Installed",
+     "kind": "HyperConverged",
+     "message": null,
+     "name": "kubevirt-hyperconverged",
+     "namespace": "openshift-cnv",
+     "operator": "OpenShift Virtualization",
+     "phase": null,
+     "status": "Available",
+     "version": "4.21.17"
+    }
+   },
+   {
+    "id": "Operator/KubeVirt/openshift-cnv/kubevirt-kubevirt-hyperconverged",
+    "cells": {
+     "conditions": "Available=True, Progressing=False, Degraded=False",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift-cnv/kubevirt.io~v1~KubeVirt/kubevirt-kubevirt-hyperconverged",
+     "csv": "kubevirt-hyperconverged-operator.v4.21.17",
+     "installed": "Installed",
+     "kind": "KubeVirt",
+     "message": null,
+     "name": "kubevirt-kubevirt-hyperconverged",
+     "namespace": "openshift-cnv",
+     "operator": "OpenShift Virtualization",
+     "phase": "Deployed",
+     "status": "Available",
+     "version": "4.21.17"
+    }
+   },
+   {
+    "id": "Operator/CDI/cdi-kubevirt-hyperconverged",
+    "cells": {
+     "conditions": "Available=True, Progressing=True, Degraded=False",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/cdi.kubevirt.io~v1beta1~CDI/cdi-kubevirt-hyperconverged",
+     "csv": "kubevirt-hyperconverged-operator.v4.21.17",
+     "installed": "Installed",
+     "kind": "CDI",
+     "message": "Deploying CDI apiserver and uploadproxy",
+     "name": "cdi-kubevirt-hyperconverged",
+     "namespace": null,
+     "operator": "OpenShift Virtualization",
+     "phase": "Deployed",
+     "status": "Progressing",
+     "version": "4.21.17"
+    }
+   },
+   {
+    "id": "Operator/SSP/openshift-cnv/ssp-kubevirt-hyperconverged",
+    "cells": {
+     "conditions": "Available=True, Progressing=False, Degraded=False",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift-cnv/ssp.kubevirt.io~v1beta2~SSP/ssp-kubevirt-hyperconverged",
+     "csv": "kubevirt-hyperconverged-operator.v4.21.17",
+     "installed": "Installed",
+     "kind": "SSP",
+     "message": null,
+     "name": "ssp-kubevirt-hyperconverged",
+     "namespace": "openshift-cnv",
+     "operator": "OpenShift Virtualization",
+     "phase": "Deployed",
+     "status": "Available",
+     "version": "4.21.17"
+    }
+   },
+   {
+    "id": "Operator/NetworkAddonsConfig/cluster",
+    "cells": {
+     "conditions": "Available=True, Progressing=False, Degraded=False",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/networkaddonsoperator.network.kubevirt.io~v1~NetworkAddonsConfig/cluster",
+     "csv": "kubevirt-hyperconverged-operator.v4.21.17",
+     "installed": "Installed",
+     "kind": "NetworkAddonsConfig",
+     "message": null,
+     "name": "cluster",
+     "namespace": null,
+     "operator": "OpenShift Virtualization",
+     "phase": null,
+     "status": "Available",
+     "version": "4.21.17"
+    }
+   }
+  ],
+  "facets": {
+   "installed": {
+    "Installed": 26
+   },
+   "kind": {
+    "CDI": 1,
+    "ClusterServiceVersion": 11,
+    "DataProtectionApplication": 1,
+    "Descheduler": 1,
+    "FenceAgentsRemediationTemplate": 1,
+    "ForkliftController": 1,
+    "HostPathProvisioner": 1,
+    "HyperConverged": 1,
+    "KubeVirt": 1,
+    "NMState": 1,
+    "NetworkAddonsConfig": 1,
+    "NodeHealthCheck": 2,
+    "NodeMaintenance": 1,
+    "SSP": 1,
+    "SelfNodeRemediationTemplate": 1
+   },
+   "namespace": {
+    "openshift-adp": 2,
+    "openshift-cnv": 4,
+    "openshift-kube-descheduler-operator": 2,
+    "openshift-local-storage": 1,
+    "openshift-mtv": 2,
+    "openshift-nmstate": 1,
+    "openshift-operators": 1,
+    "openshift-storage": 1,
+    "openshift-workload-availability": 5
+   },
+   "operator": {
+    "Fence Agents Remediation": 2,
+    "Kube Descheduler": 2,
+    "Migration Toolkit for Virtualization": 2,
+    "NMState": 2,
+    "Node Health Check": 3,
+    "Node Maintenance": 2,
+    "OADP": 2,
+    "OpenShift Virtualization": 7,
+    "Self Node Remediation": 2
+   },
+   "phase": {
+    "Deployed": 3,
+    "Disabled": 1,
+    "Enabled": 1,
+    "Failed": 1,
+    "Running": 1,
+    "Succeeded": 10
+   },
+   "status": {
+    "Available": 17,
+    "Degraded": 3,
+    "Progressing": 1
+   }
+  }
+ },
+ "partitions": {
+  "table": "partitions",
+  "state": "ok",
+  "total": 90,
+  "unfilteredTotal": 90,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "data/archive-01",
+    "cells": {
+     "capacity": null,
+     "diskName": null,
+     "free": null,
+     "freePct": null,
+     "fsType": null,
+     "mountPoint": null,
+     "namespace": "data",
+     "note": "VM not running: the guest agent reports only while the VM runs.",
+     "source": null,
+     "used": null,
+     "vm": "archive-01"
+    }
+   },
+   {
+    "id": "data/etl-01//",
+    "cells": {
+     "capacity": 42949672960,
+     "diskName": "vda4",
+     "free": 21474836510,
+     "freePct": 5000,
+     "fsType": "xfs",
+     "mountPoint": "/",
+     "namespace": "data",
+     "note": null,
+     "source": "Guest agent",
+     "used": 21474836450,
+     "vm": "etl-01"
+    }
+   },
+   {
+    "id": "data/etl-01//boot",
+    "cells": {
+     "capacity": 1073741824,
+     "diskName": "vda3",
+     "free": 837518628,
+     "freePct": 7800,
+     "fsType": "xfs",
+     "mountPoint": "/boot",
+     "namespace": "data",
+     "note": null,
+     "source": "Guest agent",
+     "used": 236223196,
+     "vm": "etl-01"
+    }
+   },
+   {
+    "id": "data/etl-01//var/lib/data",
+    "cells": {
+     "capacity": 536870912000,
+     "diskName": "vdb",
+     "free": 343597383680,
+     "freePct": 6400,
+     "fsType": "xfs",
+     "mountPoint": "/var/lib/data",
+     "namespace": "data",
+     "note": null,
+     "source": "Guest agent",
+     "used": 193273528320,
+     "vm": "etl-01"
+    }
+   },
+   {
+    "id": "data/etl-02//",
+    "cells": {
+     "capacity": 42949672960,
+     "diskName": "vda4",
+     "free": 15891379033,
+     "freePct": 3700,
+     "fsType": "xfs",
+     "mountPoint": "/",
+     "namespace": "data",
+     "note": null,
+     "source": "Guest agent",
+     "used": 27058293927,
+     "vm": "etl-02"
+    }
+   }
+  ],
+  "facets": {
+   "fsType": {
+    "NTFS": 1,
+    "ext4": 22,
+    "xfs": 53
+   },
+   "namespace": {
+    "data": 13,
+    "dev": 24,
+    "edge": 21,
+    "prod": 32
+   },
+   "source": {
+    "Guest agent": 76
+   }
+  }
+ },
+ "pvcs": {
+  "table": "pvcs",
+  "state": "ok",
+  "total": 65,
+  "unfilteredTotal": 65,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "data/archive-01-rootdisk",
+    "cells": {
+     "accessModes": "ReadWriteMany",
+     "capacity": 107374182400,
+     "category": "VM disk",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/persistentvolumeclaims/archive-01-rootdisk",
+     "created": "2026-09-28T10:06:59Z",
+     "dataVolume": "archive-01-rootdisk",
+     "freesSpaceOnDelete": "Yes",
+     "name": "archive-01-rootdisk",
+     "namespace": "data",
+     "orphan": "No",
+     "orphanReason": "Used by VM archive-01.",
+     "pv": "pvc-2a2ab404-f34d-40af-8314-5bfa57ab4916",
+     "requested": 107374182400,
+     "status": "Bound",
+     "storageClass": "ocs-storagecluster-ceph-rbd-virtualization",
+     "used": null,
+     "usedReason": "block volume: the driver cannot see what the guest wrote",
+     "vm": "archive-01",
+     "volumeMode": "Block"
+    }
+   },
+   {
+    "id": "data/etl-01-rootdisk",
+    "cells": {
+     "accessModes": "ReadWriteOnce",
+     "capacity": 53687091200,
+     "category": "VM disk",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/persistentvolumeclaims/etl-01-rootdisk",
+     "created": "2026-01-30T08:20:38Z",
+     "dataVolume": "etl-01-rootdisk",
+     "freesSpaceOnDelete": "Yes",
+     "name": "etl-01-rootdisk",
+     "namespace": "data",
+     "orphan": "No",
+     "orphanReason": "Used by VM etl-01.",
+     "pv": "pvc-1b09bcc9-60a3-466b-8118-7f34e80c539a",
+     "requested": 53687091200,
+     "status": "Bound",
+     "storageClass": "ibmc-vpc-block-10iops-tier",
+     "used": null,
+     "usedReason": "block volume: the driver cannot see what the guest wrote",
+     "vm": "etl-01",
+     "volumeMode": "Block"
+    }
+   },
+   {
+    "id": "data/etl-01-spool",
+    "cells": {
+     "accessModes": "ReadWriteOnce",
+     "capacity": 214748364800,
+     "category": "VM disk",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/persistentvolumeclaims/etl-01-spool",
+     "created": "2026-09-20T09:00:00Z",
+     "dataVolume": null,
+     "freesSpaceOnDelete": "Yes",
+     "name": "etl-01-spool",
+     "namespace": "data",
+     "orphan": "No",
+     "orphanReason": "Used by VM etl-01.",
+     "pv": "pvc-ab0dd519-816f-4073-8517-3a98f59ae39f",
+     "requested": 214748364800,
+     "status": "Bound",
+     "storageClass": "hostpath-csi",
+     "used": 80173613346,
+     "usedReason": null,
+     "vm": "etl-01",
+     "volumeMode": "Filesystem"
+    }
+   },
+   {
+    "id": "data/etl-02-rootdisk",
+    "cells": {
+     "accessModes": "ReadWriteMany",
+     "capacity": 32212254720,
+     "category": "VM disk",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/persistentvolumeclaims/etl-02-rootdisk",
+     "created": "2026-10-26T16:53:18Z",
+     "dataVolume": null,
+     "freesSpaceOnDelete": "Yes",
+     "name": "etl-02-rootdisk",
+     "namespace": "data",
+     "orphan": "No",
+     "orphanReason": "Used by VM etl-02.",
+     "pv": "pvc-824fd334-3705-4062-89de-a568c049d76a",
+     "requested": 32212254720,
+     "status": "Bound",
+     "storageClass": "ocs-storagecluster-ceph-rbd-virtualization",
+     "used": null,
+     "usedReason": "block volume: the driver cannot see what the guest wrote",
+     "vm": "etl-02",
+     "volumeMode": "Block"
+    }
+   },
+   {
+    "id": "data/etl-03-rootdisk",
+    "cells": {
+     "accessModes": "ReadWriteMany",
+     "capacity": 32212254720,
+     "category": "VM disk",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/persistentvolumeclaims/etl-03-rootdisk",
+     "created": "2026-06-22T21:40:28Z",
+     "dataVolume": "etl-03-rootdisk",
+     "freesSpaceOnDelete": "Yes",
+     "name": "etl-03-rootdisk",
+     "namespace": "data",
+     "orphan": "No",
+     "orphanReason": "Used by VM etl-03.",
+     "pv": "pvc-bc7c7a1a-af0c-4450-8fe4-96ab9cd5383c",
+     "requested": 32212254720,
+     "status": "Bound",
+     "storageClass": "ocs-storagecluster-cephfs",
+     "used": 22138952396,
+     "usedReason": null,
+     "vm": "etl-03",
+     "volumeMode": "Filesystem"
+    }
+   }
+  ],
+  "facets": {
+   "category": {
+    "App data": 3,
+    "Export": 1,
+    "Golden image": 3,
+    "Hotplug": 1,
+    "VM disk": 56,
+    "VM state": 1
+   },
+   "freesSpaceOnDelete": {
+    "No": 2,
+    "Yes": 63
+   },
+   "namespace": {
+    "data": 12,
+    "dev": 18,
+    "edge": 11,
+    "openshift-virtualization-os-images": 3,
+    "prod": 21
+   },
+   "orphan": {
+    "No": 62,
+    "Review": 2,
+    "Yes": 1
+   },
+   "status": {
+    "Bound": 64,
+    "Pending": 1
+   },
+   "storageClass": {
+    "hostpath-csi": 1,
+    "ibmc-vpc-block-10iops-tier": 11,
+    "ocs-storagecluster-ceph-rbd-virtualization": 39,
+    "ocs-storagecluster-cephfs": 14
+   },
+   "volumeMode": {
+    "Block": 47,
+    "Filesystem": 18
+   }
+  }
+ },
+ "quotas": {
+  "table": "quotas",
+  "state": "ok",
+  "total": 12,
+  "unfilteredTotal": 12,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "data/compute/count/virtualmachines.kubevirt.io",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/resourcequotas/compute",
+     "hard": "40",
+     "name": "compute",
+     "namespace": "data",
+     "percent": 1750,
+     "resource": "count/virtualmachines.kubevirt.io",
+     "scopes": null,
+     "used": "7"
+    }
+   },
+   {
+    "id": "data/compute/pods",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/resourcequotas/compute",
+     "hard": "100",
+     "name": "compute",
+     "namespace": "data",
+     "percent": 300,
+     "resource": "pods",
+     "scopes": null,
+     "used": "3"
+    }
+   },
+   {
+    "id": "data/compute/requests.cpu",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/resourcequotas/compute",
+     "hard": "118",
+     "name": "compute",
+     "namespace": "data",
+     "percent": 10169,
+     "resource": "requests.cpu",
+     "scopes": null,
+     "used": "120"
+    }
+   },
+   {
+    "id": "data/compute/requests.memory",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/resourcequotas/compute",
+     "hard": "208Gi",
+     "name": "compute",
+     "namespace": "data",
+     "percent": 10769,
+     "resource": "requests.memory",
+     "scopes": null,
+     "used": "224Gi"
+    }
+   },
+   {
+    "id": "dev/compute/count/virtualmachines.kubevirt.io",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/resourcequotas/compute",
+     "hard": "40",
+     "name": "compute",
+     "namespace": "dev",
+     "percent": 4000,
+     "resource": "count/virtualmachines.kubevirt.io",
+     "scopes": null,
+     "used": "16"
+    }
+   }
+  ],
+  "facets": {
+   "namespace": {
+    "data": 4,
+    "dev": 4,
+    "prod": 4
+   },
+   "resource": {
+    "count/virtualmachines.kubevirt.io": 3,
+    "pods": 3,
+    "requests.cpu": 3,
+    "requests.memory": 3
+   }
+  }
+ },
+ "rightsize": {
+  "table": "rightsize",
+  "state": "ok",
+  "stateMessage": "Sample usage made up by the demo; none of it was read from a cluster.",
+  "total": 50,
+  "unfilteredTotal": 50,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "data/archive-01",
+    "cells": {
+     "basis": "Not running now, so no CPU or memory suggestion.",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/archive-01",
+     "cpuP95": null,
+     "cpuP95Percent": null,
+     "lifecycle": "Stopped, since not known",
+     "memUsed": null,
+     "memUsedPercent": null,
+     "memory": 8589934592,
+     "memorySuggestion": null,
+     "namespace": "data",
+     "status": "Stopped",
+     "stoppedFor": null,
+     "suggestions": "None",
+     "vcpuSuggestion": null,
+     "vcpus": 2,
+     "vm": "archive-01"
+    }
+   },
+   {
+    "id": "data/etl-01",
+    "cells": {
+     "basis": "Samples cover 96 % of the 7-day window",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-01",
+     "cpuP95": 2555,
+     "cpuP95Percent": 3194,
+     "lifecycle": "Not stopped",
+     "memUsed": 26226664433,
+     "memUsedPercent": 5089,
+     "memory": 51539607552,
+     "memorySuggestion": "Within threshold",
+     "namespace": "data",
+     "status": "Running",
+     "stoppedFor": null,
+     "suggestions": "None",
+     "vcpuSuggestion": "Within threshold",
+     "vcpus": 8,
+     "vm": "etl-01"
+    }
+   },
+   {
+    "id": "data/etl-02",
+    "cells": {
+     "basis": "Samples cover 99 % of the 7-day window",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-02",
+     "cpuP95": 885,
+     "cpuP95Percent": 1106,
+     "lifecycle": "Not stopped",
+     "memUsed": 26969349367,
+     "memUsedPercent": 5233,
+     "memory": 51539607552,
+     "memorySuggestion": "Within threshold",
+     "namespace": "data",
+     "status": "Running",
+     "stoppedFor": null,
+     "suggestions": "Fewer vCPUs",
+     "vcpuSuggestion": "Fewer vCPUs",
+     "vcpus": 8,
+     "vm": "etl-02"
+    }
+   },
+   {
+    "id": "data/etl-03",
+    "cells": {
+     "basis": "Not running now, so no CPU or memory suggestion.",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-03",
+     "cpuP95": null,
+     "cpuP95Percent": null,
+     "lifecycle": "Not stopped",
+     "memUsed": null,
+     "memUsedPercent": null,
+     "memory": 549755813888,
+     "memorySuggestion": null,
+     "namespace": "data",
+     "status": "ErrorUnschedulable",
+     "stoppedFor": null,
+     "suggestions": "None",
+     "vcpuSuggestion": null,
+     "vcpus": 32,
+     "vm": "etl-03"
+    }
+   },
+   {
+    "id": "data/import-01",
+    "cells": {
+     "basis": "Not running now, so no CPU or memory suggestion.",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/import-01",
+     "cpuP95": null,
+     "cpuP95Percent": null,
+     "lifecycle": "Not stopped",
+     "memUsed": null,
+     "memUsedPercent": null,
+     "memory": 8589934592,
+     "memorySuggestion": null,
+     "namespace": "data",
+     "status": "DataVolumeError",
+     "stoppedFor": null,
+     "suggestions": "None",
+     "vcpuSuggestion": null,
+     "vcpus": 2,
+     "vm": "import-01"
+    }
+   }
+  ],
+  "facets": {
+   "lifecycle": {
+    "Not stopped": 40,
+    "Stopped": 1,
+    "Stopped, since not known": 9
+   },
+   "memorySuggestion": {
+    "Less memory": 7,
+    "Within threshold": 29
+   },
+   "namespace": {
+    "data": 7,
+    "dev": 16,
+    "edge": 11,
+    "prod": 16
+   },
+   "status": {
+    "DataVolumeError": 1,
+    "ErrorUnschedulable": 1,
+    "Migrating": 1,
+    "Paused": 1,
+    "Running": 35,
+    "Stopped": 10,
+    "WaitingForVolumeBinding": 1
+   },
+   "vcpuSuggestion": {
+    "Fewer vCPUs": 3,
+    "Within threshold": 33
+   }
+  }
+ },
+ "showback": {
+  "table": "showback",
+  "state": "ok",
+  "total": 4,
+  "unfilteredTotal": 4,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "data",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/namespaces/data",
+     "memory": 240518168576,
+     "namespace": "data",
+     "storage": 558345748480,
+     "storageUnknownVMs": 0,
+     "vcpus": 120,
+     "vcpusUnknownVMs": 0,
+     "vms": 7,
+     "vmsRunning": 3
+    }
+   },
+   {
+    "id": "dev",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/namespaces/dev",
+     "memory": 206158430208,
+     "namespace": "dev",
+     "storage": null,
+     "storageUnknownVMs": 1,
+     "vcpus": 39,
+     "vcpusUnknownVMs": 0,
+     "vms": 16,
+     "vmsRunning": 10
+    }
+   },
+   {
+    "id": "edge",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/namespaces/edge",
+     "memory": 61203283968,
+     "namespace": "edge",
+     "storage": 1148903751680,
+     "storageUnknownVMs": 0,
+     "vcpus": 35,
+     "vcpusUnknownVMs": 0,
+     "vms": 11,
+     "vmsRunning": 9
+    }
+   },
+   {
+    "id": "prod",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/namespaces/prod",
+     "memory": 274877906944,
+     "namespace": "prod",
+     "storage": 2512555868160,
+     "storageUnknownVMs": 0,
+     "vcpus": 60,
+     "vcpusUnknownVMs": 0,
+     "vms": 16,
+     "vmsRunning": 15
+    }
+   }
+  ],
+  "facets": {}
+ },
+ "snapshotContents": {
+  "table": "snapshotContents",
+  "state": "ok",
+  "total": 8,
+  "unfilteredTotal": 8,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "snapcontent-4de3c226-3639-45c0-8ebe-b47959ef2dfa",
+    "cells": {
+     "age": 8629200,
+     "class": "ibmc-vpc-block-snapclass",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-4de3c226-3639-45c0-8ebe-b47959ef2dfa",
+     "created": "2026-08-11T12:00:00Z",
+     "deletionPolicy": "Retain",
+     "driver": "vpc.block.csi.ibm.io",
+     "error": null,
+     "freesSpace": "No",
+     "name": "snapcontent-4de3c226-3639-45c0-8ebe-b47959ef2dfa",
+     "ready": "Ready",
+     "reason": "The VolumeSnapshot data/warehouse-pre-load does not exist.",
+     "size": 214748364800,
+     "snapshot": "data/warehouse-pre-load",
+     "snapshotHandle": "r010-5566ba9b-bb47-4172-8125-c7d0b24431f7",
+     "sourceNamespace": "data",
+     "status": "Orphan"
+    }
+   },
+   {
+    "id": "snapcontent-75d03bcc-2cb7-42e4-8cf7-035f921c00c0",
+    "cells": {
+     "age": 2667600,
+     "class": "ocs-storagecluster-rbdplugin-snapclass-retain",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-75d03bcc-2cb7-42e4-8cf7-035f921c00c0",
+     "created": "2026-10-19T12:00:00Z",
+     "deletionPolicy": "Retain",
+     "driver": "openshift-storage.rbd.csi.ceph.com",
+     "error": null,
+     "freesSpace": "No",
+     "name": "snapcontent-75d03bcc-2cb7-42e4-8cf7-035f921c00c0",
+     "ready": "Ready",
+     "reason": "The VolumeSnapshot prod/db-01-nightly-7 does not exist.",
+     "size": 107374182400,
+     "snapshot": "prod/db-01-nightly-7",
+     "snapshotHandle": "0001-0011-openshift-storage-0000000000000001-a24fa2a9-c0d5-41d0-8455-7dad72808602",
+     "sourceNamespace": "prod",
+     "status": "Orphan"
+    }
+   },
+   {
+    "id": "snapcontent-7a82bbb0-ee98-467a-8336-7fa7e9538a0a",
+    "cells": {
+     "age": 1173600,
+     "class": "ocs-storagecluster-rbdplugin-snapclass",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-7a82bbb0-ee98-467a-8336-7fa7e9538a0a",
+     "created": "2026-11-05T19:00:00Z",
+     "deletionPolicy": "Delete",
+     "driver": "openshift-storage.rbd.csi.ceph.com",
+     "error": null,
+     "freesSpace": "Yes",
+     "name": "snapcontent-7a82bbb0-ee98-467a-8336-7fa7e9538a0a",
+     "ready": "Ready",
+     "reason": "The VolumeSnapshot dev/build-01-snap does not exist. The controller would normally have deleted it already: check the driver.",
+     "size": 53687091200,
+     "snapshot": "dev/build-01-snap",
+     "snapshotHandle": "0001-0011-openshift-storage-0000000000000001-b56fc3b5-d93a-4316-8529-32aaac62d2be",
+     "sourceNamespace": "dev",
+     "status": "Orphan"
+    }
+   },
+   {
+    "id": "snapcontent-a7211481-56fa-412f-8942-4623c0d6409e",
+    "cells": {
+     "age": 4154400,
+     "class": "ocs-storagecluster-cephfsplugin-snapclass",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-a7211481-56fa-412f-8942-4623c0d6409e",
+     "created": "2026-10-02T07:00:00Z",
+     "deletionPolicy": "Delete",
+     "driver": "openshift-storage.cephfs.csi.ceph.com",
+     "error": null,
+     "freesSpace": "Yes",
+     "name": "snapcontent-a7211481-56fa-412f-8942-4623c0d6409e",
+     "ready": "Ready",
+     "reason": "The VolumeSnapshot edge/kiosk-12-golden does not exist. The controller would normally have deleted it already: check the driver.",
+     "size": 21474836480,
+     "snapshot": "edge/kiosk-12-golden",
+     "snapshotHandle": "0001-0011-openshift-storage-0000000000000001-b4a29614-b250-419c-87f5-7c488e5d830a",
+     "sourceNamespace": "edge",
+     "status": "Orphan"
+    }
+   },
+   {
+    "id": "snapcontent-c6fe781c-a4a5-4253-8aab-d92c0bac05f8",
+    "cells": {
+     "age": 270000,
+     "class": "ocs-storagecluster-rbdplugin-snapclass",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-c6fe781c-a4a5-4253-8aab-d92c0bac05f8",
+     "created": "2026-11-16T06:00:00Z",
+     "deletionPolicy": "Delete",
+     "driver": "openshift-storage.rbd.csi.ceph.com",
+     "error": null,
+     "freesSpace": null,
+     "name": "snapcontent-c6fe781c-a4a5-4253-8aab-d92c0bac05f8",
+     "ready": "Ready",
+     "reason": "Pre-provisioned: the VolumeSnapshot data/restore-source has not been created yet.",
+     "size": 42949672960,
+     "snapshot": "data/restore-source",
+     "snapshotHandle": "0001-0011-openshift-storage-0000000000000001-4c9d72d7-580b-403f-8729-dab8a1f64573",
+     "sourceNamespace": "data",
+     "status": "Waiting to be bound"
+    }
+   }
+  ],
+  "facets": {
+   "class": {
+    "ibmc-vpc-block-snapclass": 1,
+    "ocs-storagecluster-cephfsplugin-snapclass": 1,
+    "ocs-storagecluster-rbdplugin-snapclass": 3,
+    "ocs-storagecluster-rbdplugin-snapclass-retain": 3
+   },
+   "deletionPolicy": {
+    "Delete": 4,
+    "Retain": 4
+   },
+   "driver": {
+    "openshift-storage.cephfs.csi.ceph.com": 1,
+    "openshift-storage.rbd.csi.ceph.com": 6,
+    "vpc.block.csi.ibm.io": 1
+   },
+   "freesSpace": {
+    "No": 4,
+    "Yes": 2
+   },
+   "ready": {
+    "Ready": 8
+   },
+   "sourceNamespace": {
+    "data": 2,
+    "dev": 2,
+    "edge": 1,
+    "ml-sandbox": 1,
+    "prod": 2
+   },
+   "status": {
+    "Being deleted": 1,
+    "Orphan": 6,
+    "Waiting to be bound": 1
+   }
+  },
+  "totals": [
+   {
+    "key": "class",
+    "label": "Snapshot class",
+    "groups": [
+     {
+      "value": "ibmc-vpc-block-snapclass",
+      "rows": 1,
+      "bytes": 214748364800,
+      "unknownSize": 0,
+      "freesBytes": 0
+     },
+     {
+      "value": "ocs-storagecluster-cephfsplugin-snapclass",
+      "rows": 1,
+      "bytes": 21474836480,
+      "unknownSize": 0,
+      "freesBytes": 21474836480
+     },
+     {
+      "value": "ocs-storagecluster-rbdplugin-snapclass",
+      "rows": 1,
+      "bytes": 53687091200,
+      "unknownSize": 0,
+      "freesBytes": 53687091200
+     },
+     {
+      "value": "ocs-storagecluster-rbdplugin-snapclass-retain",
+      "rows": 3,
+      "bytes": 139586437120,
+      "unknownSize": 1,
+      "freesBytes": 0
+     }
+    ]
+   },
+   {
+    "key": "driver",
+    "label": "Driver",
+    "groups": [
+     {
+      "value": "openshift-storage.cephfs.csi.ceph.com",
+      "rows": 1,
+      "bytes": 21474836480,
+      "unknownSize": 0,
+      "freesBytes": 21474836480
+     },
+     {
+      "value": "openshift-storage.rbd.csi.ceph.com",
+      "rows": 4,
+      "bytes": 193273528320,
+      "unknownSize": 1,
+      "freesBytes": 53687091200
+     },
+     {
+      "value": "vpc.block.csi.ibm.io",
+      "rows": 1,
+      "bytes": 214748364800,
+      "unknownSize": 0,
+      "freesBytes": 0
+     }
+    ]
+   },
+   {
+    "key": "sourceNamespace",
+    "label": "Source namespace",
+    "groups": [
+     {
+      "value": "data",
+      "rows": 1,
+      "bytes": 214748364800,
+      "unknownSize": 0,
+      "freesBytes": 0
+     },
+     {
+      "value": "dev",
+      "rows": 1,
+      "bytes": 53687091200,
+      "unknownSize": 0,
+      "freesBytes": 53687091200
+     },
+     {
+      "value": "edge",
+      "rows": 1,
+      "bytes": 21474836480,
+      "unknownSize": 0,
+      "freesBytes": 21474836480
+     },
+     {
+      "value": "ml-sandbox",
+      "rows": 1,
+      "bytes": null,
+      "unknownSize": 1,
+      "freesBytes": 0
+     },
+     {
+      "value": "prod",
+      "rows": 2,
+      "bytes": 139586437120,
+      "unknownSize": 0,
+      "freesBytes": 0
+     }
+    ]
+   }
+  ]
+ },
+ "snapshots": {
+  "table": "snapshots",
+  "state": "ok",
+  "total": 20,
+  "unfilteredTotal": 20,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "VMSnapshot/dev/build-01-snap-6",
+    "cells": {
+     "age": 3426045,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/snapshot.kubevirt.io~v1beta1~VirtualMachineSnapshot/build-01-snap-6",
+     "content": null,
+     "created": "2026-10-10T17:19:15Z",
+     "deletionPolicy": "Delete",
+     "error": null,
+     "indications": "Online, GuestAgent",
+     "kind": "VMSnapshot",
+     "name": "build-01-snap-6",
+     "namespace": "dev",
+     "phase": "Succeeded",
+     "ready": "Ready",
+     "size": 53687091200,
+     "snapshotClass": "ocs-storagecluster-rbdplugin-snapclass",
+     "sourcePVC": "build-01-rootdisk",
+     "vm": "build-01",
+     "vmSnapshot": null
+    }
+   },
+   {
+    "id": "VMSnapshot/dev/build-01-snap-nightly",
+    "cells": {
+     "age": 10800,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/snapshot.kubevirt.io~v1beta1~VirtualMachineSnapshot/build-01-snap-nightly",
+     "content": null,
+     "created": "2026-11-19T06:00:00Z",
+     "deletionPolicy": "Delete",
+     "error": null,
+     "indications": "Online, NoGuestAgent",
+     "kind": "VMSnapshot",
+     "name": "build-01-snap-nightly",
+     "namespace": "dev",
+     "phase": "Succeeded",
+     "ready": "Ready",
+     "size": 53687091200,
+     "snapshotClass": "ocs-storagecluster-rbdplugin-snapclass",
+     "sourcePVC": "build-01-rootdisk",
+     "vm": "build-01",
+     "vmSnapshot": null
+    }
+   },
+   {
+    "id": "VMSnapshot/edge/ingest-09-snap-1",
+    "cells": {
+     "age": 3752514,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/snapshot.kubevirt.io~v1beta1~VirtualMachineSnapshot/ingest-09-snap-1",
+     "content": null,
+     "created": "2026-10-06T22:38:06Z",
+     "deletionPolicy": "Retain",
+     "error": null,
+     "indications": "Online, GuestAgent",
+     "kind": "VMSnapshot",
+     "name": "ingest-09-snap-1",
+     "namespace": "edge",
+     "phase": "Succeeded",
+     "ready": "Ready",
+     "size": 32212254720,
+     "snapshotClass": "ibmc-vpc-block-snapclass",
+     "sourcePVC": "ingest-09-rootdisk",
+     "vm": "ingest-09",
+     "vmSnapshot": null
+    }
+   },
+   {
+    "id": "VMSnapshot/edge/report-08-snap-3",
+    "cells": {
+     "age": 3860116,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/snapshot.kubevirt.io~v1beta1~VirtualMachineSnapshot/report-08-snap-3",
+     "content": null,
+     "created": "2026-10-05T16:44:44Z",
+     "deletionPolicy": "Delete",
+     "error": null,
+     "indications": "Online, NoGuestAgent",
+     "kind": "VMSnapshot",
+     "name": "report-08-snap-3",
+     "namespace": "edge",
+     "phase": "Succeeded",
+     "ready": "Ready",
+     "size": 214748364800,
+     "snapshotClass": "ocs-storagecluster-cephfsplugin-snapclass",
+     "sourcePVC": "report-08-rootdisk",
+     "vm": "report-08",
+     "vmSnapshot": null
+    }
+   },
+   {
+    "id": "VMSnapshot/prod/legacy-app-snap-4",
+    "cells": {
+     "age": 3253962,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/snapshot.kubevirt.io~v1beta1~VirtualMachineSnapshot/legacy-app-snap-4",
+     "content": null,
+     "created": "2026-10-12T17:07:18Z",
+     "deletionPolicy": "Delete",
+     "error": null,
+     "indications": "Online, GuestAgent",
+     "kind": "VMSnapshot",
+     "name": "legacy-app-snap-4",
+     "namespace": "prod",
+     "phase": "Succeeded",
+     "ready": "Ready",
+     "size": 214748364800,
+     "snapshotClass": "ibmc-vpc-block-snapclass",
+     "sourcePVC": "legacy-app-rootdisk",
+     "vm": "legacy-app",
+     "vmSnapshot": null
+    }
+   }
+  ],
+  "facets": {
+   "deletionPolicy": {
+    "Delete": 15,
+    "Retain": 5
+   },
+   "kind": {
+    "VMSnapshot": 9,
+    "VolumeSnapshot": 11
+   },
+   "namespace": {
+    "data": 1,
+    "dev": 6,
+    "edge": 4,
+    "prod": 9
+   },
+   "phase": {
+    "Failed": 1,
+    "Succeeded": 8
+   },
+   "ready": {
+    "Not ready": 2,
+    "Ready": 18
+   },
+   "snapshotClass": {
+    "ibmc-vpc-block-snapclass": 6,
+    "ocs-storagecluster-cephfsplugin-snapclass": 3,
+    "ocs-storagecluster-rbdplugin-snapclass": 10
+   }
+  }
+ },
+ "storageClasses": {
+  "table": "storageClasses",
+  "state": "ok",
+  "total": 5,
+  "unfilteredTotal": 5,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "hostpath-csi",
+    "cells": {
+     "accessModes": "ReadWriteOnce (Block)",
+     "allowExpansion": null,
+     "capacity": null,
+     "cloneStrategy": "copy",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/storage.k8s.io~v1~StorageClass/hostpath-csi",
+     "default": "No",
+     "free": null,
+     "name": "hostpath-csi",
+     "provisioner": "kubevirt.io.hostpath-provisioner",
+     "pvcCount": 1,
+     "reclaimPolicy": "Delete",
+     "requested": 214748364800,
+     "used": null,
+     "virtDefault": "No",
+     "volumeBindingMode": "WaitForFirstConsumer",
+     "volumeMode": "Block"
+    }
+   },
+   {
+    "id": "ibmc-vpc-block-10iops-tier",
+    "cells": {
+     "accessModes": "ReadWriteOnce (Block)",
+     "allowExpansion": "Yes",
+     "capacity": null,
+     "cloneStrategy": "copy",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/storage.k8s.io~v1~StorageClass/ibmc-vpc-block-10iops-tier",
+     "default": "No",
+     "free": null,
+     "name": "ibmc-vpc-block-10iops-tier",
+     "provisioner": "vpc.block.csi.ibm.io",
+     "pvcCount": 11,
+     "reclaimPolicy": "Delete",
+     "requested": 1030792151040,
+     "used": null,
+     "virtDefault": "No",
+     "volumeBindingMode": "WaitForFirstConsumer",
+     "volumeMode": "Block"
+    }
+   },
+   {
+    "id": "ocs-storagecluster-ceph-rbd",
+    "cells": {
+     "accessModes": "ReadWriteMany (Block), ReadWriteOnce (Filesystem)",
+     "allowExpansion": "Yes",
+     "capacity": 10995116277760,
+     "cloneStrategy": "csi-clone",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/storage.k8s.io~v1~StorageClass/ocs-storagecluster-ceph-rbd",
+     "default": "No",
+     "free": 1649267441664,
+     "name": "ocs-storagecluster-ceph-rbd",
+     "pool": "openshift-storage/ocs-storagecluster-cephblockpool",
+     "poolNote": "Shares Ceph pool openshift-storage/ocs-storagecluster-cephblockpool with ocs-storagecluster-ceph-rbd-virtualization. Usage is the pool's, so it counts every class's data, and the classes' percentages add up to more than 100 %.",
+     "provisioner": "openshift-storage.rbd.csi.ceph.com",
+     "pvcCount": 0,
+     "reclaimPolicy": "Delete",
+     "requested": 0,
+     "sharedPoolWith": "ocs-storagecluster-ceph-rbd-virtualization",
+     "used": 9345848836096,
+     "virtDefault": "No",
+     "volumeBindingMode": "Immediate",
+     "volumeMode": "Block, Filesystem"
+    }
+   },
+   {
+    "id": "ocs-storagecluster-ceph-rbd-virtualization",
+    "cells": {
+     "accessModes": "ReadWriteMany (Block), ReadWriteOnce (Filesystem)",
+     "allowExpansion": "Yes",
+     "capacity": 10995116277760,
+     "cloneStrategy": "csi-clone",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/storage.k8s.io~v1~StorageClass/ocs-storagecluster-ceph-rbd-virtualization",
+     "default": "Yes",
+     "free": 1649267441664,
+     "name": "ocs-storagecluster-ceph-rbd-virtualization",
+     "pool": "openshift-storage/ocs-storagecluster-cephblockpool",
+     "poolNote": "Shares Ceph pool openshift-storage/ocs-storagecluster-cephblockpool with ocs-storagecluster-ceph-rbd. Usage is the pool's, so it counts every class's data, and the classes' percentages add up to more than 100 %.",
+     "provisioner": "openshift-storage.rbd.csi.ceph.com",
+     "pvcCount": 39,
+     "reclaimPolicy": "Delete",
+     "requested": 4078081933312,
+     "sharedPoolWith": "ocs-storagecluster-ceph-rbd",
+     "used": 9345848836096,
+     "virtDefault": "Yes",
+     "volumeBindingMode": "Immediate",
+     "volumeMode": "Block, Filesystem"
+    }
+   },
+   {
+    "id": "ocs-storagecluster-cephfs",
+    "cells": {
+     "accessModes": "ReadWriteMany (Filesystem)",
+     "allowExpansion": "Yes",
+     "capacity": null,
+     "cloneStrategy": "copy",
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/storage.k8s.io~v1~StorageClass/ocs-storagecluster-cephfs",
+     "default": "No",
+     "free": null,
+     "name": "ocs-storagecluster-cephfs",
+     "pool": "openshift-storage/ocs-storagecluster-cephfilesystem",
+     "provisioner": "openshift-storage.cephfs.csi.ceph.com",
+     "pvcCount": 14,
+     "reclaimPolicy": "Delete",
+     "requested": 2007897210880,
+     "sharedPoolWith": "none",
+     "used": null,
+     "virtDefault": "No",
+     "volumeBindingMode": "Immediate",
+     "volumeMode": "Filesystem"
+    }
+   }
+  ],
+  "facets": {
+   "allowExpansion": {
+    "Yes": 4
+   },
+   "cloneStrategy": {
+    "copy": 3,
+    "csi-clone": 2
+   },
+   "default": {
+    "No": 4,
+    "Yes": 1
+   },
+   "provisioner": {
+    "kubevirt.io.hostpath-provisioner": 1,
+    "openshift-storage.cephfs.csi.ceph.com": 1,
+    "openshift-storage.rbd.csi.ceph.com": 2,
+    "vpc.block.csi.ibm.io": 1
+   },
+   "reclaimPolicy": {
+    "Delete": 5
+   },
+   "virtDefault": {
+    "No": 4,
+    "Yes": 1
+   },
+   "volumeBindingMode": {
+    "Immediate": 3,
+    "WaitForFirstConsumer": 2
+   }
+  }
+ },
+ "templates": {
+  "table": "templates",
+  "state": "ok",
+  "total": 18,
+  "unfilteredTotal": 18,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "Template/openshift/centos7-server-small",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/centos7-server-small",
+     "created": "2026-03-26T19:00:15Z",
+     "deprecated": "Yes",
+     "flavor": "small",
+     "kind": "Template",
+     "memory": 2147483648,
+     "name": "centos7-server-small",
+     "namespace": "openshift",
+     "os": "CentOS Linux 7 or higher",
+     "usedBy": 0,
+     "vcpus": 1,
+     "workload": "server"
+    }
+   },
+   {
+    "id": "Template/openshift/fedora-server-small",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/fedora-server-small",
+     "created": "2026-03-28T11:36:25Z",
+     "deprecated": "No",
+     "flavor": "small",
+     "kind": "Template",
+     "memory": 2147483648,
+     "name": "fedora-server-small",
+     "namespace": "openshift",
+     "os": "Fedora Linux",
+     "usedBy": 0,
+     "vcpus": 1,
+     "workload": "server"
+    }
+   },
+   {
+    "id": "Template/openshift/rhel8-server-medium",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel8-server-medium",
+     "created": "2026-04-14T03:10:19Z",
+     "deprecated": "No",
+     "flavor": "medium",
+     "kind": "Template",
+     "memory": 4294967296,
+     "name": "rhel8-server-medium",
+     "namespace": "openshift",
+     "os": "Red Hat Enterprise Linux 8.0 or higher",
+     "usedBy": 0,
+     "vcpus": 1,
+     "workload": "server"
+    }
+   },
+   {
+    "id": "Template/openshift/rhel9-server-large",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel9-server-large",
+     "created": "2026-04-08T15:51:54Z",
+     "deprecated": "No",
+     "flavor": "large",
+     "kind": "Template",
+     "memory": 8589934592,
+     "name": "rhel9-server-large",
+     "namespace": "openshift",
+     "os": "Red Hat Enterprise Linux 9.0 or higher",
+     "usedBy": 0,
+     "vcpus": 2,
+     "workload": "server"
+    }
+   },
+   {
+    "id": "Template/openshift/rhel9-server-medium",
+    "cells": {
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel9-server-medium",
+     "created": "2026-04-06T03:12:12Z",
+     "deprecated": "No",
+     "flavor": "medium",
+     "kind": "Template",
+     "memory": 4294967296,
+     "name": "rhel9-server-medium",
+     "namespace": "openshift",
+     "os": "Red Hat Enterprise Linux 9.0 or higher",
+     "usedBy": 0,
+     "vcpus": 1,
+     "workload": "server"
+    }
+   }
+  ],
+  "facets": {
+   "deprecated": {
+    "No": 17,
+    "Yes": 1
+   },
+   "flavor": {
+    "large": 1,
+    "medium": 4,
+    "small": 3
+   },
+   "kind": {
+    "Cluster instance type": 3,
+    "Cluster preference": 5,
+    "Instance type": 1,
+    "Preference": 1,
+    "Template": 8
+   },
+   "namespace": {
+    "dev": 2,
+    "openshift": 7,
+    "prod": 1
+   },
+   "workload": {
+    "server": 8
+   }
+  }
+ },
+ "vms": {
+  "table": "vms",
+  "state": "ok",
+  "total": 50,
+  "unfilteredTotal": 50,
+  "page": 1,
+  "pageSize": 5,
+  "rows": [
+   {
+    "id": "data/archive-01",
+    "cells": {
+     "agent": null,
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/archive-01",
+     "cpuReady": null,
+     "cpuUsage": null,
+     "created": "2026-04-04T11:50:09Z",
+     "disks": 1,
+     "evictionStrategy": "LiveMigrate",
+     "firmware": "bios",
+     "hostname": "archive-01",
+     "instancetype": null,
+     "iopsRead": null,
+     "iopsWrite": null,
+     "ip": null,
+     "ips": null,
+     "labels": "app=archive-01",
+     "liveMigratable": null,
+     "machineType": null,
+     "memUsage": null,
+     "memory": 8589934592,
+     "memoryConfigured": 8589934592,
+     "name": "archive-01",
+     "namespace": "data",
+     "netRx": null,
+     "netTx": null,
+     "nics": 1,
+     "node": null,
+     "os": null,
+     "osConfigured": null,
+     "preference": null,
+     "restartRequired": "No",
+     "runStrategy": "Halted",
+     "source": "Created",
+     "started": null,
+     "status": "Stopped",
+     "storage": 107374182400,
+     "storageLiveMigratable": null,
+     "storageUncounted": null,
+     "tpm": "No",
+     "uid": "49adb9ea-0040-4ba4-862d-d973e5731ad2",
+     "uptime": null,
+     "vcpus": 2,
+     "vcpusConfigured": 2
+    }
+   },
+   {
+    "id": "data/etl-01",
+    "cells": {
+     "agent": "Connected",
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-01",
+     "cpuReady": 1180,
+     "cpuUsage": 1893,
+     "created": "2025-11-21T16:39:55Z",
+     "disks": 2,
+     "evictionStrategy": "LiveMigrate",
+     "firmware": "bios",
+     "hostname": "etl-01",
+     "instancetype": null,
+     "iopsRead": 2250,
+     "iopsWrite": 700,
+     "ip": "10.129.2.90",
+     "ips": "10.129.2.90, 10.205.4.31",
+     "labels": "app=etl-01",
+     "liveMigratable": "Yes",
+     "machineType": "pc-q35-rhel9.6.0",
+     "memUsage": 27607015193,
+     "memory": 51539607552,
+     "memoryConfigured": 51539607552,
+     "name": "etl-01",
+     "namespace": "data",
+     "netRx": 7419130,
+     "netTx": 5401394,
+     "nics": 2,
+     "node": "node-3",
+     "os": "Red Hat Enterprise Linux 9.6",
+     "osConfigured": null,
+     "preference": null,
+     "restartRequired": "No",
+     "runStrategy": "Always",
+     "source": "Created",
+     "started": "2026-10-25T00:12:07Z",
+     "status": "Running",
+     "storage": 268435456000,
+     "storageLiveMigratable": null,
+     "storageUncounted": null,
+     "tpm": "No",
+     "uid": "d225280e-b1de-420f-83a4-4d4abfd1a508",
+     "uptime": 2191673,
+     "vcpus": 8,
+     "vcpusConfigured": 8
+    }
+   },
+   {
+    "id": "data/etl-02",
+    "cells": {
+     "agent": "Connected",
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-02",
+     "cpuReady": 50,
+     "cpuUsage": 656,
+     "created": "2026-08-22T14:13:09Z",
+     "disks": 1,
+     "evictionStrategy": "LiveMigrate",
+     "firmware": "bios",
+     "hostname": "etl-02",
+     "instancetype": null,
+     "iopsRead": 18100,
+     "iopsWrite": 6000,
+     "ip": "10.130.2.91",
+     "ips": "10.130.2.91, 10.205.4.32, 10.150.3.7",
+     "labels": "app=etl-02",
+     "liveMigratable": "Yes",
+     "machineType": "pc-q35-rhel9.6.0",
+     "memUsage": 28388788808,
+     "memory": 51539607552,
+     "memoryConfigured": 51539607552,
+     "name": "etl-02",
+     "namespace": "data",
+     "netRx": 7251987,
+     "netTx": 13071036,
+     "nics": 3,
+     "node": "node-4",
+     "os": "Red Hat Enterprise Linux 9.6",
+     "osConfigured": null,
+     "preference": null,
+     "restartRequired": "No",
+     "runStrategy": "Always",
+     "source": "Created",
+     "started": "2026-10-21T17:11:45Z",
+     "status": "Running",
+     "storage": 32212254720,
+     "storageLiveMigratable": null,
+     "storageUncounted": null,
+     "tpm": "No",
+     "uid": "b9c6d487-9626-4d4b-8131-77eda652dbae",
+     "uptime": 2476095,
+     "vcpus": 8,
+     "vcpusConfigured": 8
+    }
+   },
+   {
+    "id": "data/etl-03",
+    "cells": {
+     "agent": "Not connected",
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-03",
+     "cpuReady": null,
+     "cpuUsage": null,
+     "created": "2026-10-31T15:24:56Z",
+     "disks": 1,
+     "evictionStrategy": "LiveMigrate",
+     "firmware": "bios",
+     "hostname": "etl-03",
+     "instancetype": null,
+     "iopsRead": null,
+     "iopsWrite": null,
+     "ip": null,
+     "ips": null,
+     "labels": "app=etl-03",
+     "liveMigratable": null,
+     "machineType": null,
+     "memUsage": null,
+     "memory": 549755813888,
+     "memoryConfigured": 549755813888,
+     "name": "etl-03",
+     "namespace": "data",
+     "netRx": null,
+     "netTx": null,
+     "nics": 1,
+     "node": null,
+     "os": null,
+     "osConfigured": null,
+     "preference": null,
+     "restartRequired": "No",
+     "runStrategy": "Always",
+     "source": "Created",
+     "started": null,
+     "status": "ErrorUnschedulable",
+     "storage": 32212254720,
+     "storageLiveMigratable": null,
+     "storageUncounted": null,
+     "tpm": "No",
+     "uid": "a1122f71-1cf4-4a03-86d8-e2314724f2c8",
+     "uptime": null,
+     "vcpus": 32,
+     "vcpusConfigured": 32
+    }
+   },
+   {
+    "id": "data/import-01",
+    "cells": {
+     "agent": null,
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/import-01",
+     "cpuReady": null,
+     "cpuUsage": null,
+     "created": "2026-10-20T22:06:16Z",
+     "disks": 1,
+     "evictionStrategy": "LiveMigrate",
+     "firmware": "bios",
+     "hostname": "import-01",
+     "instancetype": null,
+     "iopsRead": null,
+     "iopsWrite": null,
+     "ip": null,
+     "ips": null,
+     "labels": "app=import-01",
+     "liveMigratable": null,
+     "machineType": null,
+     "memUsage": null,
+     "memory": 8589934592,
+     "memoryConfigured": 8589934592,
+     "name": "import-01",
+     "namespace": "data",
+     "netRx": null,
+     "netTx": null,
+     "nics": 1,
+     "node": null,
+     "os": null,
+     "osConfigured": null,
+     "preference": null,
+     "restartRequired": "No",
+     "runStrategy": "Always",
+     "source": "Created",
+     "started": null,
+     "status": "DataVolumeError",
+     "storage": 53687091200,
+     "storageLiveMigratable": null,
+     "storageUncounted": null,
+     "tpm": "No",
+     "uid": "997cffdf-a6a4-4742-88b7-3a918e939906",
+     "uptime": null,
+     "vcpus": 2,
+     "vcpusConfigured": 2
+    }
+   }
+  ],
+  "facets": {
+   "agent": {
+    "Connected": 36,
+    "Not connected": 3
+   },
+   "evictionStrategy": {
+    "LiveMigrate": 46,
+    "None": 4
+   },
+   "firmware": {
+    "bios": 47
+   },
+   "liveMigratable": {
+    "No": 1,
+    "Yes": 37
+   },
+   "machineType": {
+    "pc-q35-rhel8.6.0": 1,
+    "pc-q35-rhel9.6.0": 37
+   },
+   "namespace": {
+    "data": 7,
+    "dev": 16,
+    "edge": 11,
+    "prod": 16
+   },
+   "node": {
+    "node-1": 9,
+    "node-2": 8,
+    "node-3": 4,
+    "node-4": 6,
+    "node-5": 5,
+    "node-6": 6
+   },
+   "restartRequired": {
+    "No": 49,
+    "Yes": 1
+   },
+   "runStrategy": {
+    "Always": 39,
+    "Halted": 9,
+    "Manual": 2
+   },
+   "status": {
+    "DataVolumeError": 1,
+    "ErrorUnschedulable": 1,
+    "Migrating": 1,
+    "Paused": 1,
+    "Running": 35,
+    "Stopped": 10,
+    "WaitingForVolumeBinding": 1
+   },
+   "storageLiveMigratable": {},
+   "storageUncounted": {
+    "Yes": 1
+   },
+   "tpm": {
+    "No": 47
+   }
+  }
+ }
+}

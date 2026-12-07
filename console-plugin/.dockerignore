@@ -1,0 +1,4 @@
+node_modules
+dist
+# The harness that draws the pages for screenshots is for development only.
+dev-harness

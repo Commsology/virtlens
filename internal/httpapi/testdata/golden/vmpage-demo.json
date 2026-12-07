@@ -1,0 +1,332 @@
+{
+  "data/etl-01": {
+    "detail": {
+      "cells": {
+        "agent": "Connected",
+        "annotations": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-01",
+        "cpuReady": 1180,
+        "cpuUsage": 1893,
+        "created": "2025-11-21T16:39:55Z",
+        "disks": 2,
+        "evictionStrategy": "LiveMigrate",
+        "firmware": "bios",
+        "hostname": "etl-01",
+        "instancetype": null,
+        "iopsRead": 2250,
+        "iopsWrite": 700,
+        "ip": "10.129.2.90",
+        "ips": "10.129.2.90, 10.205.4.31",
+        "labels": "app=etl-01",
+        "liveMigratable": "Yes",
+        "machineType": "pc-q35-rhel9.6.0",
+        "memUsage": 27607015193,
+        "memory": 51539607552,
+        "memoryConfigured": 51539607552,
+        "name": "etl-01",
+        "namespace": "data",
+        "netRx": 7419130,
+        "netTx": 5401394,
+        "nics": 2,
+        "node": "node-3",
+        "os": "Red Hat Enterprise Linux 9.6",
+        "osConfigured": null,
+        "preference": null,
+        "restartRequired": "No",
+        "runStrategy": "Always",
+        "source": "Created",
+        "started": "2026-10-25T00:12:07Z",
+        "status": "Running",
+        "storage": 268435456000,
+        "storageLiveMigratable": null,
+        "storageUncounted": null,
+        "tpm": "No",
+        "uid": "d225280e-b1de-420f-83a4-4d4abfd1a508",
+        "uptime": 2191673,
+        "vcpus": 8,
+        "vcpusConfigured": 8
+      },
+      "disks": [
+        {
+          "bus": "virtio",
+          "capacityBytes": 53687091200,
+          "name": "rootdisk",
+          "source": "etl-01-rootdisk",
+          "type": "dataVolume"
+        },
+        {
+          "bus": "scsi",
+          "capacityBytes": 214748364800,
+          "name": "spool",
+          "source": "etl-01-spool",
+          "type": "persistentVolumeClaim"
+        }
+      ],
+      "id": "data/etl-01",
+      "lastMigration": null,
+      "nics": [
+        {
+          "binding": "masquerade",
+          "ips": [
+            "10.129.2.90"
+          ],
+          "mac": "02:00:00:42:ca:b7",
+          "model": "virtio",
+          "name": "default",
+          "network": "Pod network"
+        },
+        {
+          "binding": "bridge",
+          "ips": [
+            "10.205.4.31"
+          ],
+          "mac": "02:00:00:8f:e7:df",
+          "model": "virtio",
+          "name": "net1",
+          "network": "vpc-vlan-205"
+        }
+      ],
+      "notes": [],
+      "snapshots": [],
+      "topology": {
+        "cores": 4,
+        "sockets": 2,
+        "threads": 1
+      }
+    },
+    "metrics": {
+      "availability": {
+        "percent": null,
+        "reason": "This server shows recorded data, which holds no history.",
+        "state": "not_known"
+      },
+      "dials": {
+        "cpu": {
+          "max": 8,
+          "unit": "cores",
+          "value": 1.893
+        },
+        "cpuReady": {
+          "max": null,
+          "unit": "percent",
+          "value": 11.8
+        },
+        "iopsRead": {
+          "max": null,
+          "unit": "ops/s",
+          "value": 22.5
+        },
+        "iopsWrite": {
+          "max": null,
+          "unit": "ops/s",
+          "value": 7
+        },
+        "latencyRead": {
+          "max": null,
+          "unit": "ms",
+          "value": 1.4322222222222223
+        },
+        "latencyWrite": {
+          "max": null,
+          "unit": "ms",
+          "value": 3.967142857142857
+        },
+        "memory": {
+          "max": 51539607552,
+          "unit": "bytes",
+          "value": 27607015193
+        },
+        "netRx": {
+          "max": null,
+          "unit": "bytes/s",
+          "value": 7419130
+        },
+        "netTx": {
+          "max": null,
+          "unit": "bytes/s",
+          "value": 5401394
+        },
+        "storage": {
+          "max": null,
+          "reason": "The claim etl-01-rootdisk is a block volume: the driver cannot see what the guest wrote.",
+          "unit": "bytes",
+          "value": null
+        }
+      },
+      "loading": false,
+      "range": "1h",
+      "running": true,
+      "series": {
+        "data": {},
+        "reason": "This server shows recorded data, which holds no history.",
+        "state": "unavailable",
+        "stepSeconds": 60
+      }
+    }
+  },
+  "dev/api-03": {
+    "detail": {
+      "cells": {
+        "agent": "Connected",
+        "annotations": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/api-03",
+        "cpuReady": 70,
+        "cpuUsage": 1101,
+        "created": "2025-11-26T09:28:17Z",
+        "disks": 1,
+        "evictionStrategy": "LiveMigrate",
+        "firmware": "bios",
+        "hostname": "api-03",
+        "instancetype": null,
+        "iopsRead": 20200,
+        "iopsWrite": 6700,
+        "ip": "172.31.8.10",
+        "ips": "172.31.8.10",
+        "labels": "app=api-03",
+        "liveMigratable": "Yes",
+        "machineType": "pc-q35-rhel9.6.0",
+        "memUsage": 19972060278,
+        "memory": 34359738368,
+        "memoryConfigured": 34359738368,
+        "name": "api-03",
+        "namespace": "dev",
+        "netRx": 2062866,
+        "netTx": 2806022,
+        "nics": 1,
+        "node": "node-2",
+        "os": "Red Hat Enterprise Linux 8.10",
+        "osConfigured": null,
+        "preference": null,
+        "restartRequired": "No",
+        "runStrategy": "Always",
+        "source": "Created",
+        "started": "2026-10-20T01:45:17Z",
+        "status": "Running",
+        "storage": 214748364800,
+        "storageLiveMigratable": null,
+        "storageUncounted": null,
+        "tpm": "No",
+        "uid": "0e484f71-1d23-4255-8abb-756252180950",
+        "uptime": 2618083,
+        "vcpus": 4,
+        "vcpusConfigured": 4
+      },
+      "disks": [
+        {
+          "bus": "virtio",
+          "capacityBytes": 214748364800,
+          "name": "rootdisk",
+          "source": "api-03-rootdisk",
+          "type": "dataVolume"
+        }
+      ],
+      "id": "dev/api-03",
+      "lastMigration": {
+        "attempts": 1,
+        "crossCluster": "No",
+        "duration": 40,
+        "end": "2026-11-19T08:00:40Z",
+        "failureReason": null,
+        "failures": 0,
+        "mode": "PreCopy",
+        "name": "kubevirt-migrate-vm-4c5f4",
+        "namespace": "dev",
+        "phase": "Succeeded",
+        "reason": "Manual",
+        "sourceNode": "node-2",
+        "start": "2026-11-19T08:00:00Z",
+        "startBasis": "source node",
+        "targetNode": "node-2",
+        "vm": "api-03"
+      },
+      "nics": [
+        {
+          "binding": "plugin l2bridge",
+          "ips": [
+            "172.31.8.10"
+          ],
+          "mac": "02:00:00:81:78:3f",
+          "model": "virtio",
+          "name": "default",
+          "network": "Pod network"
+        }
+      ],
+      "notes": [],
+      "snapshots": [],
+      "topology": {
+        "cores": 4,
+        "sockets": 1,
+        "threads": 1
+      }
+    },
+    "metrics": {
+      "availability": {
+        "percent": null,
+        "reason": "This server shows recorded data, which holds no history.",
+        "state": "not_known"
+      },
+      "dials": {
+        "cpu": {
+          "max": 4,
+          "unit": "cores",
+          "value": 1.101
+        },
+        "cpuReady": {
+          "max": null,
+          "unit": "percent",
+          "value": 0.7
+        },
+        "iopsRead": {
+          "max": null,
+          "unit": "ops/s",
+          "value": 202
+        },
+        "iopsWrite": {
+          "max": null,
+          "unit": "ops/s",
+          "value": 67
+        },
+        "latencyRead": {
+          "max": null,
+          "unit": "ms",
+          "value": 1.75
+        },
+        "latencyWrite": {
+          "max": null,
+          "unit": "ms",
+          "value": 3.53
+        },
+        "memory": {
+          "max": 34359738368,
+          "unit": "bytes",
+          "value": 19972060278
+        },
+        "netRx": {
+          "max": null,
+          "unit": "bytes/s",
+          "value": 2062866
+        },
+        "netTx": {
+          "max": null,
+          "unit": "bytes/s",
+          "value": 2806022
+        },
+        "storage": {
+          "max": null,
+          "reason": "The claim api-03-rootdisk is a block volume: the driver cannot see what the guest wrote.",
+          "unit": "bytes",
+          "value": null
+        }
+      },
+      "loading": false,
+      "range": "1h",
+      "running": true,
+      "series": {
+        "data": {},
+        "reason": "This server shows recorded data, which holds no history.",
+        "state": "unavailable",
+        "stepSeconds": 60
+      }
+    }
+  }
+}

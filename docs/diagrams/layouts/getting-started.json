@@ -1,0 +1,84 @@
+{
+ "title": "Start VirtLens and sign in",
+ "frames": [
+  {
+   "id": "br",
+   "type": "public",
+   "label": "Your computer",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster or demo data",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "u",
+   "icon": "User",
+   "label": "You",
+   "x": 0,
+   "y": 0,
+   "in": "br"
+  },
+  {
+   "id": "srv",
+   "icon": "Code",
+   "label": "virtlens serve",
+   "x": 259,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "si",
+   "icon": "Browser",
+   "label": "Sign-in page",
+   "x": 439,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "api",
+   "icon": "KubernetesAPIServer",
+   "label": "API server",
+   "x": 698,
+   "y": 0,
+   "in": "oc"
+  }
+ ],
+ "edges": [
+  {
+   "from": "u",
+   "to": "srv",
+   "label": "you run"
+  },
+  {
+   "from": "srv",
+   "to": "si",
+   "label": "serves"
+  },
+  {
+   "from": "si",
+   "to": "api",
+   "label": "token reads"
+  }
+ ],
+ "legend": [
+  "Bold: what you start",
+  "1  virtlens serve starts the web interface",
+  "2  The sign-in page takes a token or a login"
+ ]
+}

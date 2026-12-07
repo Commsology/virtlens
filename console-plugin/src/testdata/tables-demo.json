@@ -1,0 +1,5989 @@
+{
+ "groups": [
+  "Inventory",
+  "Storage",
+  "Network",
+  "Platform",
+  "Reports"
+ ],
+ "tables": [
+  {
+   "id": "vms",
+   "title": "Virtual machines",
+   "group": "Inventory",
+   "columns": [
+    {
+     "key": "name",
+     "label": "VM",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The name of the VM."
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace the VM is in."
+    },
+    {
+     "key": "status",
+     "label": "Status",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The VM's printable status as OpenShift reports it."
+    },
+    {
+     "key": "vcpus",
+     "label": "vCPUs",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Running vCPUs when the VM runs; configured vCPUs otherwise."
+    },
+    {
+     "key": "memory",
+     "label": "Memory",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Memory the guest has now when the VM runs; configured memory otherwise."
+    },
+    {
+     "key": "node",
+     "label": "Node",
+     "type": "link",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The node the VM runs on. Empty when the VM is not running. Opens the node in the Nodes table.",
+     "linkTable": "nodes",
+     "linkColumn": "name"
+    },
+    {
+     "key": "ip",
+     "label": "Primary IP",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The first address that is not link-local, on the primary network when there is one. Needs a running VM."
+    },
+    {
+     "key": "os",
+     "label": "Guest OS",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "From the guest agent when it is connected; otherwise from the VM's template or preference."
+    },
+    {
+     "key": "agent",
+     "label": "Guest agent",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Whether the QEMU guest agent is connected. Empty when the VM is not running."
+    },
+    {
+     "key": "cpuUsage",
+     "label": "CPU used",
+     "type": "cores",
+     "unit": "cores",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "CPU the VM used over the last five minutes, in cores, from Prometheus. Empty when the VM is not running or Prometheus has no figure for it. Empty when the VM is not running or Prometheus has no figure for it."
+    },
+    {
+     "key": "cpuReady",
+     "label": "CPU ready %",
+     "type": "ratio",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "How long the VM's vCPUs waited in the host's run queue for a CPU, as a percent of one vCPU's time, over the last five minutes. Linux guests show the same wait as steal time; VMware calls it ready time. Empty when the VM is not running or Prometheus has no figure for it."
+    },
+    {
+     "key": "memUsage",
+     "label": "Memory used",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Memory in use inside the guest, from its own counters (the guest's total memory minus its MemAvailable, which counts reclaimable cache as free). Not known when the guest reports no such counters: the size of the VM's process on the host is not the guest's memory, and is in the Memory table's Host process size column. Empty when the VM is not running or Prometheus has no figure for it."
+    },
+    {
+     "key": "netRx",
+     "label": "Network in (per second)",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Bytes the VM's network interfaces received each second, over the last five minutes, added up. Empty when the VM is not running or Prometheus has no figure for it."
+    },
+    {
+     "key": "netTx",
+     "label": "Network out (per second)",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Bytes the VM's network interfaces sent each second, over the last five minutes, added up. Empty when the VM is not running or Prometheus has no figure for it."
+    },
+    {
+     "key": "iopsRead",
+     "label": "Read IOPS",
+     "type": "ratio",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Read operations each second over the last five minutes, added up over the VM's drives. Empty when the VM is not running or Prometheus has no figure for it."
+    },
+    {
+     "key": "iopsWrite",
+     "label": "Write IOPS",
+     "type": "ratio",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Write operations each second over the last five minutes, added up over the VM's drives. Empty when the VM is not running or Prometheus has no figure for it."
+    },
+    {
+     "key": "vcpusConfigured",
+     "label": "vCPUs configured",
+     "type": "int",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "vCPUs the VM is set to have: its own setting, else its instance type's, taken from the revision the VM names when it can be read, else from the live instance type, which may have changed since. Differs from vCPUs while a change waits for the guest or cannot be applied."
+    },
+    {
+     "key": "memoryConfigured",
+     "label": "Memory configured",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Memory the VM is set to have, from its own setting or its instance type (the revision the VM names when it can be read, else the live instance type). Differs from Memory while a change waits for the guest."
+    },
+    {
+     "key": "storage",
+     "label": "Provisioned storage",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Size of the VM's disks that hold data: data volumes, claims and empty disks. From the running instance when there is one, else from the requested size. Cloud-init, config map, secret and similar volumes are not storage and add nothing, so a VM with only those has 0, as has a VM with no volumes. Not known when one of those disks has no readable size, and when the only storage the VM has is of a kind with no readable size (container disk, host disk). When a VM has such a disk beside sized ones the total is shown as N+ (at least that much): that disk is not counted.",
+     "lowerBoundColumn": "storageUncounted"
+    },
+    {
+     "key": "storageUncounted",
+     "label": "Storage may be more",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Yes when the VM has a disk of a kind with no readable size (container disk, host disk), so its Provisioned storage leaves that disk out. A VM whose only storage is of that kind has no Provisioned storage figure at all and is Yes too, so filtering on Yes also returns VMs whose storage is not known."
+    },
+    {
+     "key": "disks",
+     "label": "Disks",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Number of disks in the VM's spec."
+    },
+    {
+     "key": "nics",
+     "label": "NICs",
+     "type": "int",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Number of network interfaces. A VM that lists none gets the default pod network unless it turns that off."
+    },
+    {
+     "key": "ips",
+     "label": "All IPs",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "Every address the guest reports, link-local ones left out. Needs a running VM with the guest agent."
+    },
+    {
+     "key": "osConfigured",
+     "label": "OS from template",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The OS the VM's template, preference or instance says it is for, whatever the guest reports."
+    },
+    {
+     "key": "hostname",
+     "label": "Hostname",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The hostname in the VM's spec, else the VM's name. The name the guest itself reports needs the guest agent read, which is not done yet."
+    },
+    {
+     "key": "runStrategy",
+     "label": "Run strategy",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The run strategy that says when the VM runs: Always, RerunOnFailure, Manual, Halted or Once. Older VMs say running true or false, shown as Always or Halted."
+    },
+    {
+     "key": "evictionStrategy",
+     "label": "Eviction strategy",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "What happens to the VM when its node is drained. When the VM does not set it, the running instance's value is shown, marked as the cluster default."
+    },
+    {
+     "key": "liveMigratable",
+     "label": "Live-migratable",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Whether the running VM can move to another node while it runs. The reason when not is in the VM's drawer."
+    },
+    {
+     "key": "storageLiveMigratable",
+     "label": "Storage migratable",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Whether the running VM's storage can move to another storage class while it runs."
+    },
+    {
+     "key": "instancetype",
+     "label": "Instance type",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The instance type the VM is sized by, if any."
+    },
+    {
+     "key": "preference",
+     "label": "Preference",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The preference the VM takes its defaults from, if any."
+    },
+    {
+     "key": "machineType",
+     "label": "Machine type",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The virtual machine type. The running instance's, else the one in the VM's spec."
+    },
+    {
+     "key": "firmware",
+     "label": "Firmware",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "bios, efi or efi with secure boot. Empty when a preference may decide it and the VM is not running."
+    },
+    {
+     "key": "tpm",
+     "label": "vTPM",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Whether the VM has a virtual TPM, and whether its state persists."
+    },
+    {
+     "key": "source",
+     "label": "Source",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "Where the VM came from: a template, an MTV migration, a clone of a disk or snapshot, or created directly."
+    },
+    {
+     "key": "created",
+     "label": "Created",
+     "type": "time",
+     "default": false,
+     "filter": "none",
+     "sort": true,
+     "help": "When the VM object was created."
+    },
+    {
+     "key": "started",
+     "label": "Started",
+     "type": "time",
+     "default": false,
+     "filter": "none",
+     "sort": true,
+     "help": "When the running instance reached Running. Empty when the VM is not running."
+    },
+    {
+     "key": "uptime",
+     "label": "Uptime",
+     "type": "duration",
+     "unit": "seconds",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Time from Started to when the cluster was read. Empty when the VM is not running."
+    },
+    {
+     "key": "labels",
+     "label": "Labels",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The VM's own labels. Labels the platform sets (kubevirt.io/, vm.kubevirt.io/, kubemacpool.io/, app.kubernetes.io/managed-by) are left out."
+    },
+    {
+     "key": "annotations",
+     "label": "Annotations",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The VM's annotations."
+    },
+    {
+     "key": "restartRequired",
+     "label": "Restart needed",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Whether a change to the VM waits for a restart."
+    },
+    {
+     "key": "uid",
+     "label": "UID",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The firmware UUID when the VM sets one, else the object's UID."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the VM in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "nodes",
+   "title": "Nodes",
+   "group": "Inventory",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Node",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The node's name."
+    },
+    {
+     "key": "roles",
+     "label": "Roles",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "From the node-role labels. None when the node has no role label."
+    },
+    {
+     "key": "status",
+     "label": "Status",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The node's Ready condition. Cordoned means no new VMs are placed here."
+    },
+    {
+     "key": "cpuCapacity",
+     "label": "CPU capacity",
+     "type": "cores",
+     "unit": "cores",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Logical processors the node reports."
+    },
+    {
+     "key": "cpuAllocatable",
+     "label": "CPU allocatable",
+     "type": "cores",
+     "unit": "cores",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "What is left for workloads after the node's own reservations. Overcommit is measured against this."
+    },
+    {
+     "key": "sockets",
+     "label": "Sockets",
+     "type": "int",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Physical CPU sockets. No source VirtLens may use gives this number, so it is not known."
+    },
+    {
+     "key": "cores",
+     "label": "Cores",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Physical cores on the whole node. Worked out only for a bare metal profile whose name gives its logical processors, when the node says whether hyper-threading is on. Otherwise not known."
+    },
+    {
+     "key": "memCapacity",
+     "label": "Memory capacity",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The memory the node reports."
+    },
+    {
+     "key": "memAllocatable",
+     "label": "Memory allocatable",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "What is left for workloads after the node's own reservations."
+    },
+    {
+     "key": "vmCount",
+     "label": "VMs",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Running instances on the node, counting any that are starting. A VM that is migrating counts on both nodes until the migration ends. Not known unless you may read the VMs of every namespace."
+    },
+    {
+     "key": "vcpuAllocated",
+     "label": "vCPUs allocated",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The vCPUs the instances on this node run with now, not the configured ones. A VM that is migrating counts on both nodes until the migration ends. Not known unless you may read the VMs of every namespace."
+    },
+    {
+     "key": "cpuOvercommit",
+     "label": "CPU overcommit",
+     "type": "ratio",
+     "unit": "ratio",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "vCPUs allocated divided by allocatable cores. A value greater than 1 means more vCPUs than cores. A VM that is migrating counts on both nodes until the migration ends. Not known unless you may read the VMs of every namespace."
+    },
+    {
+     "key": "memAllocated",
+     "label": "Memory allocated",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "The memory the guests on this node have now. A VM that is migrating counts on both nodes until the migration ends. Not known unless you may read the VMs of every namespace."
+    },
+    {
+     "key": "memOvercommit",
+     "label": "Memory overcommit",
+     "type": "ratio",
+     "unit": "ratio",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Memory allocated divided by allocatable memory. A VM that is migrating counts on both nodes until the migration ends. Not known unless you may read the VMs of every namespace."
+    },
+    {
+     "key": "cpuUsage",
+     "label": "CPU used %",
+     "type": "ratio",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The share of the node's CPU time that was not idle over the last five minutes, from the node's own exporter. Empty unless you may read cluster-wide metrics, and when Prometheus has no figure for the node."
+    },
+    {
+     "key": "memUsage",
+     "label": "Memory used %",
+     "type": "ratio",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "One minus the node's MemAvailable divided by its MemTotal, from the node's own exporter. MemAvailable is the kernel's estimate of the memory that can be given to new applications without swapping; it counts reclaimable page cache and reclaimable kernel memory as available, so a node with a large file cache shows a low figure. Empty unless you may read cluster-wide metrics, and when Prometheus has no figure for the node."
+    },
+    {
+     "key": "schedulableForVMs",
+     "label": "Schedulable for VMs",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The kubevirt.io/schedulable label: whether virt-handler says VMs may start here."
+    },
+    {
+     "key": "taints",
+     "label": "Taints",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The taints on the node, as key=value:Effect (key:Effect when the taint has no value)."
+    },
+    {
+     "key": "kubeletVersion",
+     "label": "Kubelet version",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The kubelet version the node reports."
+    },
+    {
+     "key": "osImage",
+     "label": "OS image",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The operating system image the node reports."
+    },
+    {
+     "key": "kernel",
+     "label": "Kernel",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The kernel version the node reports."
+    },
+    {
+     "key": "zone",
+     "label": "Zone",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The topology.kubernetes.io/zone label."
+    },
+    {
+     "key": "instanceType",
+     "label": "Instance type",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The node.kubernetes.io/instance-type label; on ROVS the bare metal profile."
+    },
+    {
+     "key": "cpuModel",
+     "label": "CPU model",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The host CPU model KubeVirt found, from the host-model-cpu label."
+    },
+    {
+     "key": "virtHandler",
+     "label": "virt-handler",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Whether virt-handler, the pod that starts and migrates VMs on a node, is running and ready here. Not known if you may not read pods in openshift-cnv."
+    },
+    {
+     "key": "findings",
+     "label": "Findings",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "How many health findings are about this node. 0 only when every check that concerns nodes could run. With some that could not, a count is shown as N+ (there may be more) and a node with none found is not known: nothing found is not the same as nothing wrong. The Health view says which checks could not run.",
+     "lowerBoundColumn": "findingsPartial"
+    },
+    {
+     "key": "findingsPartial",
+     "label": "Findings may be more",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Yes when some check that concerns nodes could not run, so the node's Findings count is a lower bound."
+    },
+    {
+     "key": "conditions",
+     "label": "Conditions",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "Memory, disk or PID pressure, or network unavailable, when the node reports it."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the node in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "disks",
+   "title": "Disks",
+   "group": "Storage",
+   "columns": [
+    {
+     "key": "vm",
+     "label": "VM",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Opens the VM's page.",
+     "linkTable": "vms",
+     "linkColumn": "name"
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace the VM is in."
+    },
+    {
+     "key": "disk",
+     "label": "Disk",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The name of the volume in the VM's spec."
+    },
+    {
+     "key": "device",
+     "label": "Device",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "How the guest sees the volume: a disk, a CD-ROM or a LUN. Empty for a volume with no disk entry, such as a config map."
+    },
+    {
+     "key": "bus",
+     "label": "Bus",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "virtio, sata or scsi. Empty for a VM that is not running and leaves it to its preference."
+    },
+    {
+     "key": "cache",
+     "label": "Cache",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The cache mode the VM asks for. Empty when it asks for none, and the hypervisor picks."
+    },
+    {
+     "key": "io",
+     "label": "I/O mode",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "native or threads. Empty when the VM asks for none, and the hypervisor picks."
+    },
+    {
+     "key": "bootOrder",
+     "label": "Boot order",
+     "type": "int",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Where the volume comes in the boot order. Empty when the VM sets none."
+    },
+    {
+     "key": "volumeType",
+     "label": "Volume type",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "What backs the volume, as the VM's spec names it: dataVolume, persistentVolumeClaim, containerDisk, cloudInitNoCloud, emptyDisk and so on."
+    },
+    {
+     "key": "pvc",
+     "label": "PVC",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The persistent volume claim behind the volume. A data volume's claim has the data volume's name."
+    },
+    {
+     "key": "storageClass",
+     "label": "Storage class",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "From the claim; from the data volume or the VM's data volume template while the claim does not exist. Not known when none of them is readable or names one."
+    },
+    {
+     "key": "capacity",
+     "label": "Capacity",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The claim's size. While a claim is still binding, the size that was asked for. When claims cannot be read, the running instance's size, else the size requested. Empty when no source gives a size."
+    },
+    {
+     "key": "iopsRead",
+     "label": "Read IOPS",
+     "type": "ratio",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Read operations each second over the last five minutes. Empty when the VM is not running or Prometheus has no figure for the drive. Matched to the drive of the same name."
+    },
+    {
+     "key": "iopsWrite",
+     "label": "Write IOPS",
+     "type": "ratio",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Write operations each second over the last five minutes. Empty when the VM is not running or Prometheus has no figure for the drive. Matched to the drive of the same name."
+    },
+    {
+     "key": "latencyRead",
+     "label": "Read latency (ms)",
+     "type": "ratio",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Average time a read took over the last five minutes, in milliseconds. Empty when the drive did fewer than one read a second, because the average of almost nothing says nothing. Matched to the drive of the same name."
+    },
+    {
+     "key": "latencyWrite",
+     "label": "Write latency (ms)",
+     "type": "ratio",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Average time a write took over the last five minutes, in milliseconds. Empty when the drive did fewer than one write a second. Matched to the drive of the same name."
+    },
+    {
+     "key": "throughputRead",
+     "label": "Read throughput (per second)",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Bytes read each second over the last five minutes. Empty when the VM is not running or Prometheus has no figure for it. Matched to the drive of the same name."
+    },
+    {
+     "key": "throughputWrite",
+     "label": "Write throughput (per second)",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Bytes written each second over the last five minutes. Empty when the VM is not running or Prometheus has no figure for it. Matched to the drive of the same name."
+    },
+    {
+     "key": "volumeMode",
+     "label": "Volume mode",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Filesystem or Block."
+    },
+    {
+     "key": "accessModes",
+     "label": "Access modes",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The claim's access modes. ReadWriteMany is what live migration needs."
+    },
+    {
+     "key": "hotplug",
+     "label": "Hot-plug",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Yes for a volume added to a VM that was already running: the instance reports it as hot-plugged, or the VM marks it hot-pluggable. A volume added without --persist is only in the instance and is listed all the same."
+    },
+    {
+     "key": "dedicatedIOThread",
+     "label": "Dedicated I/O thread",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Whether the disk has an I/O thread of its own. Empty for a volume with no disk entry."
+    },
+    {
+     "key": "node",
+     "label": "Node",
+     "type": "link",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The node the VM runs on. Empty when the VM is not running. Opens the node in the Nodes table.",
+     "linkTable": "nodes",
+     "linkColumn": "name"
+    }
+   ]
+  },
+  {
+   "id": "nics",
+   "title": "Network interfaces",
+   "group": "Network",
+   "columns": [
+    {
+     "key": "vm",
+     "label": "VM",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The VM the interface belongs to. Opens the VM's page.",
+     "linkTable": "vms",
+     "linkColumn": "name"
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The VM's namespace."
+    },
+    {
+     "key": "name",
+     "label": "Interface",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The interface's name in the VM's spec. A VM that lists none has one, named default, on the pod network."
+    },
+    {
+     "key": "model",
+     "label": "Model",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The virtual device model, such as virtio or e1000e. Empty when the VM leaves it to the default."
+    },
+    {
+     "key": "binding",
+     "label": "Binding",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "How the interface connects the guest to the network: masquerade, bridge, sriov, macvtap, passt, slirp, or the name of a binding plugin such as l2bridge. The VM's own setting, else the running instance's. Empty when neither names one."
+    },
+    {
+     "key": "network",
+     "label": "Network",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Pod network, a primary user-defined network (UDN or CUDN) that replaces it, or a secondary network. A pod network shows as a primary user-defined network only when its namespace's network attachment definitions or UDNs could be read."
+    },
+    {
+     "key": "nad",
+     "label": "Network attachment",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The network attachment definition the interface uses, as namespace/name. Empty on the plain pod network. Opens it in the Networks table.",
+     "linkTable": "networks",
+     "linkColumn": "ref"
+    },
+    {
+     "key": "mac",
+     "label": "MAC address",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The address the VM sets, else the one the running instance reports."
+    },
+    {
+     "key": "ipv4",
+     "label": "IPv4",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Addresses the running VM reports on this interface, link-local ones left out. Needs a running VM."
+    },
+    {
+     "key": "ipv6",
+     "label": "IPv6",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Routable IPv6 addresses the running VM reports on this interface. Link-local (fe80::) addresses are left out. Needs a running VM."
+    },
+    {
+     "key": "primary",
+     "label": "Primary",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Yes for the interface on the VM's main network: the multus network marked default, else the pod network, else the first interface. The VMs table's Primary IP comes from it."
+    },
+    {
+     "key": "linkState",
+     "label": "Link state",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "up or down, as the running instance reports it."
+    },
+    {
+     "key": "interfaceName",
+     "label": "Guest interface",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The interface's name inside the guest. Needs the guest agent."
+    },
+    {
+     "key": "infoSource",
+     "label": "Info source",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Where the running instance's facts about the interface came from: domain, guest-agent, multus-status."
+    },
+    {
+     "key": "queueCount",
+     "label": "Queues",
+     "type": "int",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "The number of queues the running interface has."
+    },
+    {
+     "key": "rx",
+     "label": "Received (per second)",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Bytes this interface received each second over the last five minutes. Empty when the VM is not running or Prometheus has no figure under this interface's name."
+    },
+    {
+     "key": "tx",
+     "label": "Sent (per second)",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Bytes this interface sent each second over the last five minutes. Empty when the VM is not running or Prometheus has no figure under this interface's name."
+    },
+    {
+     "key": "node",
+     "label": "Node",
+     "type": "link",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The node the VM runs on. Empty when the VM is not running.",
+     "linkTable": "nodes",
+     "linkColumn": "name"
+    }
+   ]
+  },
+  {
+   "id": "networks",
+   "title": "Networks",
+   "group": "Network",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Name",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The name of the network object."
+    },
+    {
+     "key": "kind",
+     "label": "Kind",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "NAD is a network attachment definition, UDN a user-defined network in one namespace, CUDN a cluster user-defined network that can span namespaces."
+    },
+    {
+     "key": "namespaces",
+     "label": "Namespaces",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The namespace of a NAD or UDN. For a CUDN, the namespaces it has made a NAD in; not known when the NADs could not be read."
+    },
+    {
+     "key": "topology",
+     "label": "Topology",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "layer2, layer3 or localnet for an OVN-Kubernetes network; bridge, macvlan or sriov for other NADs. Empty when a NAD's plugin is none of these."
+    },
+    {
+     "key": "role",
+     "label": "Role",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "primary networks replace the pod network; secondary ones are extra interfaces. \"primary (cluster default)\" is the platform's own OVN-Kubernetes network that carries the pod network: a NetworkPolicy polices it."
+    },
+    {
+     "key": "subnets",
+     "label": "Subnets",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The address pool: the subnets of an OVN-Kubernetes network, or the range of a NAD's IPAM. None when the network gives out no addresses, so the guest uses its own or DHCP outside."
+    },
+    {
+     "key": "mtu",
+     "label": "MTU",
+     "type": "int",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Empty when the network does not set one: it then uses the cluster's OVN MTU, or the plugin's default."
+    },
+    {
+     "key": "physicalNetwork",
+     "label": "Physical network",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The physical network name of a localnet network, which an NNCP's bridge mapping connects to a bridge on each node."
+    },
+    {
+     "key": "bridge",
+     "label": "Bridge",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The bridge of a bridge NAD, or the parent interface of a macvlan one."
+    },
+    {
+     "key": "vlan",
+     "label": "VLAN",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The VLAN ID, when the network sets one."
+    },
+    {
+     "key": "vmCount",
+     "label": "VMs",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "VMs with at least one interface on the network, counted once each. A primary network counts the VMs on the pod network of its namespace. Not known unless you may read the VMs of every namespace."
+    },
+    {
+     "key": "status",
+     "label": "Status",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Ready when every condition of a UDN or CUDN is true. A NAD has no status."
+    },
+    {
+     "key": "conditions",
+     "label": "Conditions",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The conditions of a UDN or CUDN, as type=status."
+    },
+    {
+     "key": "managedBy",
+     "label": "Managed by",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "For a NAD, the UDN or CUDN that made it, or none when it was made by hand. Edit the UDN or CUDN, not its NADs."
+    },
+    {
+     "key": "plugin",
+     "label": "Plugin",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The CNI plugin of the NAD's config; UDNs and CUDNs are built on the OVN-Kubernetes plugin."
+    },
+    {
+     "key": "ref",
+     "label": "Reference",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "namespace/name of a NAD or UDN, or the name of a CUDN. What the Network attachment column of the Network interfaces table links to."
+    },
+    {
+     "key": "created",
+     "label": "Created",
+     "type": "time",
+     "default": false,
+     "filter": "none",
+     "sort": true,
+     "help": "When the network object was created."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the network in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "netPolicies",
+   "title": "Network policy coverage",
+   "group": "Reports",
+   "columns": [
+    {
+     "key": "vm",
+     "label": "VM",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The VM the interface belongs to. Opens the VM's page.",
+     "linkTable": "vms",
+     "linkColumn": "name"
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The VM's namespace."
+    },
+    {
+     "key": "interface",
+     "label": "Interface",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The interface's name in the VM's spec. A VM that lists none has one, named default, on the pod network."
+    },
+    {
+     "key": "status",
+     "label": "VM status",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The VM's status. A VM that is not running is judged by the labels of its template, as its policies will apply when it starts."
+    },
+    {
+     "key": "network",
+     "label": "Network",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Pod network, a primary user-defined network that replaces it (a NetworkPolicy polices both), or a secondary network (a NetworkPolicy does not police it; only a MultiNetworkPolicy can, where it is switched on). Empty when the network attachment definitions could not be read."
+    },
+    {
+     "key": "nad",
+     "label": "Network attachment",
+     "type": "link",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The network attachment definition the interface uses, as namespace/name. Opens it in the Networks table.",
+     "linkTable": "networks",
+     "linkColumn": "ref"
+    },
+    {
+     "key": "coverage",
+     "label": "Coverage",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Policy selects it: a NetworkPolicy (pod network, primary network) or a MultiNetworkPolicy that names the network (secondary network) selects the VM's launcher pod. No policy VirtLens can see: none does. That does not mean the interface is unrestricted. VirtLens reads NetworkPolicy and MultiNetworkPolicy objects and whether MultiNetworkPolicy is switched on. It does not read AdminNetworkPolicy, BaselineAdminNetworkPolicy, EgressFirewall, firewalls or security groups outside the cluster, so an interface shown as having no policy VirtLens can see may still be restricted by one of them. Not enforceable here: a secondary network where MultiNetworkPolicy is switched off. Not known: the answer needs something VirtLens could not read, and the reason column says what."
+    },
+    {
+     "key": "policies",
+     "label": "Policies",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The policies that select the interface, by name. NetworkPolicies for the pod network and primary networks, MultiNetworkPolicies for a secondary network; the one kind is never listed for the other."
+    },
+    {
+     "key": "ingress",
+     "label": "Ingress",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Selected by a policy when a policy that selects the interface names ingress in its policy types (no types means ingress). The policy's rules are not read, so a policy that allows everything counts the same as one that allows little. Otherwise no policy VirtLens can see selects ingress."
+    },
+    {
+     "key": "egress",
+     "label": "Egress",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Selected by a policy when a policy that selects the interface names egress in its policy types (no types means egress only when the policy has egress rules). The policy's rules are not read. Otherwise no policy VirtLens can see selects egress."
+    },
+    {
+     "key": "denyAll",
+     "label": "Deny-all policy",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Ingress, Egress or Ingress and egress when a policy that selects the interface names that direction and has no rule for it, so it allows nothing that way. None when no such policy is seen."
+    },
+    {
+     "key": "reason",
+     "label": "Reason",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Why the coverage is not known or not enforceable here, or a caution about a known one. Empty otherwise."
+    }
+   ]
+  },
+  {
+   "id": "nodeNetwork",
+   "title": "Node network policies",
+   "group": "Network",
+   "columns": [
+    {
+     "key": "policy",
+     "label": "Policy",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The NodeNetworkConfigurationPolicy, which sets the network of every node its selector matches."
+    },
+    {
+     "key": "node",
+     "label": "Node",
+     "type": "link",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The node the enactment applies the policy to. Empty for a policy that has no enactment yet, or when enactments could not be read.",
+     "linkTable": "nodes",
+     "linkColumn": "name"
+    },
+    {
+     "key": "status",
+     "label": "Status",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The condition of the enactment that is true: Available, Progressing, Pending, Failing or Aborted. For a row with no enactment, the policy's own: Available, Progressing, Degraded or Ignored. Empty when none is true."
+    },
+    {
+     "key": "policyStatus",
+     "label": "Policy status",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The policy's own condition that is true, summing up all its nodes. Empty when the policy is gone or none is true."
+    },
+    {
+     "key": "message",
+     "label": "Message",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "What NMState said about the condition that is true: why a node failed, for example."
+    },
+    {
+     "key": "lastChange",
+     "label": "Last change",
+     "type": "time",
+     "default": true,
+     "filter": "none",
+     "sort": true,
+     "help": "When the condition that is true last changed."
+    },
+    {
+     "key": "reason",
+     "label": "Reason",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The reason the condition that decided Status gives."
+    },
+    {
+     "key": "interfaces",
+     "label": "Interfaces",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The interfaces the policy sets, as name (type). Their addresses and routes are not read."
+    },
+    {
+     "key": "bridgeMappings",
+     "label": "Bridge mappings",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The OVN bridge mappings the policy sets, as physical network: bridge. A localnet network names a physical network, and its bridge is the one mapped to it here."
+    },
+    {
+     "key": "nodeSelector",
+     "label": "Node selector",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The labels a node needs for the policy to apply to it."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the policy or its enactment on the node in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "cpu",
+   "title": "CPU",
+   "group": "Inventory",
+   "columns": [
+    {
+     "key": "vm",
+     "label": "VM",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Opens the VM's page.",
+     "linkTable": "vms",
+     "linkColumn": "name"
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace the VM is in."
+    },
+    {
+     "key": "sockets",
+     "label": "Sockets",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Virtual sockets the guest runs with, or the VM's setting when it is not running. A part the cluster leaves out counts as 1. Empty when only a vCPU count is set, because that does not say how they are arranged."
+    },
+    {
+     "key": "cores",
+     "label": "Cores",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Cores in each virtual socket. Empty when only a vCPU count is set."
+    },
+    {
+     "key": "threads",
+     "label": "Threads",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Threads in each core. Empty when only a vCPU count is set."
+    },
+    {
+     "key": "vcpus",
+     "label": "vCPUs",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Running vCPUs when the VM runs; configured vCPUs otherwise. Sockets times cores times threads when those are known."
+    },
+    {
+     "key": "vcpusConfigured",
+     "label": "vCPUs configured",
+     "type": "int",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "vCPUs the VM is set to have. Differs from vCPUs while a change waits for the guest or cannot be applied."
+    },
+    {
+     "key": "maxSockets",
+     "label": "Max sockets",
+     "type": "int",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "The most sockets CPU hot-plug may add. Empty when nothing sets it."
+    },
+    {
+     "key": "model",
+     "label": "CPU model",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The CPU model of the VM or its running instance. For a VM that is not running and sets none, the cluster default (the KubeVirt object's cpuModel, else host-model), marked as such. Empty when that object cannot be read."
+    },
+    {
+     "key": "dedicatedCPUs",
+     "label": "Dedicated CPUs",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Whether each vCPU is pinned to a host CPU for this VM alone. Empty when the VM's instance type cannot be read."
+    },
+    {
+     "key": "isolateEmulatorThread",
+     "label": "Isolated emulator thread",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Whether QEMU's own thread gets a host CPU of its own. Empty when the VM's instance type cannot be read."
+    },
+    {
+     "key": "numa",
+     "label": "NUMA",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Whether the guest's NUMA layout follows the host's. Empty when the VM's instance type cannot be read."
+    },
+    {
+     "key": "requests",
+     "label": "CPU request",
+     "type": "cores",
+     "unit": "cores",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "The CPU the VM asks the scheduler for. Empty when the VM sets none."
+    },
+    {
+     "key": "limits",
+     "label": "CPU limit",
+     "type": "cores",
+     "unit": "cores",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "The most CPU the VM may use. Empty when the VM sets none."
+    },
+    {
+     "key": "usage",
+     "label": "CPU used",
+     "type": "cores",
+     "unit": "cores",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "CPU the VM used over the last five minutes, in cores, from Prometheus. Empty when the VM is not running or Prometheus has no figure for it."
+    },
+    {
+     "key": "ready",
+     "label": "CPU ready %",
+     "type": "ratio",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "How long the VM's vCPUs waited in the host's run queue for a CPU, as a percent of one vCPU's time, over the last five minutes. Linux guests show the same wait as steal time; VMware calls it ready time. Empty when the VM is not running or Prometheus has no figure for it."
+    },
+    {
+     "key": "node",
+     "label": "Node",
+     "type": "link",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The node the VM runs on. Empty when the VM is not running. Opens the node in the Nodes table.",
+     "linkTable": "nodes",
+     "linkColumn": "name"
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the VM in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "title": "Memory",
+   "group": "Inventory",
+   "columns": [
+    {
+     "key": "vm",
+     "label": "VM",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Opens the VM's page.",
+     "linkTable": "vms",
+     "linkColumn": "name"
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace the VM is in."
+    },
+    {
+     "key": "guest",
+     "label": "Memory",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Memory the guest has now when the VM runs; configured memory otherwise."
+    },
+    {
+     "key": "used",
+     "label": "Memory used",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Memory in use inside the guest, from its own counters (the guest's total memory minus its MemAvailable, which counts reclaimable cache as free). Not known when the guest reports no such counters: the size of the VM's process on the host is not the guest's memory, and is in the Memory table's Host process size column. Empty when the VM is not running or Prometheus has no figure for it."
+    },
+    {
+     "key": "usedReason",
+     "label": "Memory used: why not known",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "Why Memory used is empty although the VM runs and Prometheus answered: the guest reports no memory statistics (balloon). Empty when Memory used has a figure."
+    },
+    {
+     "key": "hostResident",
+     "label": "Host process size (includes hypervisor overhead)",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "The resident size of the VM's process on the host (the virt-launcher pod's QEMU). It includes the hypervisor's own overhead and the guest's caches, so it can be larger than the memory the guest has, and it is not the guest's memory in use. Empty when the VM is not running or Prometheus has no figure for it."
+    },
+    {
+     "key": "guestConfigured",
+     "label": "Memory configured",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Memory the VM is set to have. Differs from Memory while a change waits for the guest."
+    },
+    {
+     "key": "guestRequested",
+     "label": "Memory requested",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "The memory the running instance was asked to give the guest. Empty when the VM is not running."
+    },
+    {
+     "key": "maxGuest",
+     "label": "Max memory",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "The most memory hot-plug may give the guest. Empty when nothing sets it."
+    },
+    {
+     "key": "requests",
+     "label": "Memory request",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "The memory the VM asks the scheduler for. Empty when the VM sets none."
+    },
+    {
+     "key": "limits",
+     "label": "Memory limit",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "The most memory the VM's pod may use. Empty when the VM sets none."
+    },
+    {
+     "key": "hugepages",
+     "label": "Huge pages",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The huge page size the guest memory is backed with, or none. Empty when the VM's instance type cannot be read."
+    },
+    {
+     "key": "overcommitPercent",
+     "label": "Memory overcommit %",
+     "type": "int",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "The cluster-wide setting from the HyperConverged object: how much of a VM's memory the scheduler counts, in percent. The same for every VM. Empty when the object cannot be read or does not set it."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the VM in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "nodeNics",
+   "title": "Node interfaces",
+   "group": "Network",
+   "columns": [
+    {
+     "key": "node",
+     "label": "Node",
+     "type": "link",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The node the interface is on. Opens it in the Nodes table.",
+     "linkTable": "nodes",
+     "linkColumn": "name"
+    },
+    {
+     "key": "name",
+     "label": "Interface",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The interface's name on the node. Empty for a node whose state lists no interfaces."
+    },
+    {
+     "key": "type",
+     "label": "Type",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "As NMState names it: ethernet, bond, linux-bridge, ovs-bridge, ovs-interface, vlan, loopback and so on."
+    },
+    {
+     "key": "state",
+     "label": "State",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "up, down or ignore, as NMState reports it."
+    },
+    {
+     "key": "mac",
+     "label": "MAC address",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The address the interface has now. Empty for an interface with none, such as a VLAN or the loopback."
+    },
+    {
+     "key": "mtu",
+     "label": "MTU",
+     "type": "int",
+     "unit": "bytes",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The largest packet the interface sends, in bytes. Empty when NMState reports none."
+    },
+    {
+     "key": "speed",
+     "label": "Speed",
+     "type": "int",
+     "unit": "Mbit/s",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The link speed in megabits a second, for an interface with an ethernet block that reports one. Empty when NMState reports none, 0 or -1 (no link), and for interfaces with no ethernet block."
+    },
+    {
+     "key": "ipv4",
+     "label": "IPv4",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The addresses the interface has, as address/prefix length. Link-local addresses are left out."
+    },
+    {
+     "key": "ipv6",
+     "label": "IPv6",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The addresses the interface has, as address/prefix length. Link-local (fe80::) addresses are left out."
+    },
+    {
+     "key": "controller",
+     "label": "Member of",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The bond or bridge that has this interface as a port."
+    },
+    {
+     "key": "bondMode",
+     "label": "Bond mode",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "For a bond: 802.3ad (LACP), active-backup, balance-xor and so on."
+    },
+    {
+     "key": "ports",
+     "label": "Ports",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "For a bond or a bridge: the interfaces that are its ports, in the order NMState lists them."
+    },
+    {
+     "key": "vlanId",
+     "label": "VLAN ID",
+     "type": "int",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "For a VLAN interface: its VLAN number."
+    },
+    {
+     "key": "baseInterface",
+     "label": "VLAN on",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "For a VLAN interface: the interface it is made on."
+    },
+    {
+     "key": "updated",
+     "label": "State read",
+     "type": "time",
+     "default": false,
+     "filter": "none",
+     "sort": true,
+     "help": "When NMState last read this node's state. A time long ago means the interface list may be out of date."
+    }
+   ]
+  },
+  {
+   "id": "cdroms",
+   "title": "CD-ROMs",
+   "group": "Inventory",
+   "columns": [
+    {
+     "key": "vm",
+     "label": "VM",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The VM the drive belongs to. Opens the VM's page.",
+     "linkTable": "vms",
+     "linkColumn": "name"
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace the VM is in."
+    },
+    {
+     "key": "disk",
+     "label": "Drive",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The name of the drive in the VM's spec."
+    },
+    {
+     "key": "bus",
+     "label": "Bus",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "sata or scsi (virtio does not work for a CD-ROM). Empty when the VM leaves it to the default."
+    },
+    {
+     "key": "volumeType",
+     "label": "Volume type",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "What backs the drive: dataVolume, persistentVolumeClaim, containerDisk and so on. Empty for a drive with no disc in it."
+    },
+    {
+     "key": "volume",
+     "label": "Volume",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The data volume or persistent volume claim behind the drive. Empty for a container disk and for a drive with no disc."
+    },
+    {
+     "key": "image",
+     "label": "Image",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Where the disc's image came from: for a container disk its image; for a data volume its source as the VM's own data volume template gives it (an address, a registry image, a claim, an upload or a data source), with any user name, password and query left out. That is what the template says now, and can differ from the import if the template was edited after it. Without a template, only the kind of source (such as http) is known. Empty when the source is not known, including for a claim that was not made from a data volume."
+    },
+    {
+     "key": "tray",
+     "label": "Tray",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "open or closed, as the running instance says, else the VM. Closed unless one of them says open: that is KubeVirt's default."
+    },
+    {
+     "key": "hotplug",
+     "label": "Hot-plug",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Yes for a disc added to a VM that was already running: the instance reports it as hot-plugged, or the VM marks it hot-pluggable."
+    },
+    {
+     "key": "node",
+     "label": "Node",
+     "type": "link",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The node the VM runs on. Empty when the VM is not running.",
+     "linkTable": "nodes",
+     "linkColumn": "name"
+    }
+   ]
+  },
+  {
+   "id": "devices",
+   "title": "Passed-through devices",
+   "group": "Inventory",
+   "columns": [
+    {
+     "key": "vm",
+     "label": "VM",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The VM the device is given to. Opens the VM's page.",
+     "linkTable": "vms",
+     "linkColumn": "name"
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace the VM is in."
+    },
+    {
+     "key": "kind",
+     "label": "Kind",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "GPU, host device, USB client passthrough (a USB device of the person looking at the VM's console) or SR-IOV (a network interface that is a function of a physical card)."
+    },
+    {
+     "key": "name",
+     "label": "Name",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The device's name in the VM's spec, or the interface's for SR-IOV."
+    },
+    {
+     "key": "resource",
+     "label": "Resource",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The resource name the device is asked for by. For SR-IOV, the one the network attachment definition names. Empty for USB client passthrough, and for SR-IOV when the attachment definition cannot be read or names none."
+    },
+    {
+     "key": "network",
+     "label": "Network attachment",
+     "type": "link",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "For SR-IOV: the network attachment definition the interface uses, as namespace/name. Opens it in the Networks table.",
+     "linkTable": "networks",
+     "linkColumn": "ref"
+    },
+    {
+     "key": "node",
+     "label": "Node",
+     "type": "link",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The node the VM runs on, which is the node whose device it has. Empty when the VM is not running.",
+     "linkTable": "nodes",
+     "linkColumn": "name"
+    },
+    {
+     "key": "permitted",
+     "label": "Permitted",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "For a GPU or host device: whether its resource name is in the KubeVirt object's permittedHostDevices. No means KubeVirt will not start a VM that asks for it. Not required for USB client passthrough and SR-IOV, which are not listed there. Empty when the KubeVirt object cannot be read."
+    }
+   ]
+  },
+  {
+   "id": "partitions",
+   "title": "Guest file systems",
+   "group": "Storage",
+   "columns": [
+    {
+     "key": "vm",
+     "label": "VM",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The VM the file system is in. Opens the VM's page.",
+     "linkTable": "vms",
+     "linkColumn": "name"
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace the VM is in."
+    },
+    {
+     "key": "mountPoint",
+     "label": "Mount point",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Where the guest mounts the file system: a path on Linux, a drive letter on Windows."
+    },
+    {
+     "key": "fsType",
+     "label": "Type",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The file system type the guest reports, such as xfs, ext4 or NTFS."
+    },
+    {
+     "key": "diskName",
+     "label": "Disk",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The guest's name for the disk the file system is on (vda1, sda2, C:). It is the guest's own name, not the VM's disk name."
+    },
+    {
+     "key": "capacity",
+     "label": "Capacity",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The file system's size as the guest agent reports it. Not known when the agent gave none, which is not a size of 0."
+    },
+    {
+     "key": "used",
+     "label": "Used",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Bytes in use inside the guest. Not known when the agent or the metrics gave none."
+    },
+    {
+     "key": "free",
+     "label": "Free",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Capacity minus used. Not known when either is not known, or when used is greater than the capacity."
+    },
+    {
+     "key": "freePct",
+     "label": "Free %",
+     "type": "ratio",
+     "unit": "%",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Free space as a share of the capacity."
+    },
+    {
+     "key": "source",
+     "label": "Source",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Guest agent: the file system list the agent gave the cluster, read with your own rights. Metrics: the figures virt-handler publishes to Prometheus, used when your rights do not allow the list or it could not be read; they are as old as the last scrape."
+    },
+    {
+     "key": "note",
+     "label": "Note",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Why a figure is missing or comes from the metrics: the VM is not running, its guest agent is not connected, your rights do not allow the read, or the read failed."
+    }
+   ]
+  },
+  {
+   "id": "storageClasses",
+   "title": "Storage classes",
+   "group": "Storage",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Storage class",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The name of the StorageClass."
+    },
+    {
+     "key": "provisioner",
+     "label": "Provisioner",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The CSI driver that creates the volumes."
+    },
+    {
+     "key": "default",
+     "label": "Default",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Whether a claim that names no class gets this one."
+    },
+    {
+     "key": "virtDefault",
+     "label": "Virtualization default",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Whether this is the class a VM disk gets when no class is named (storageclass.kubevirt.io/is-default-virt-class)."
+    },
+    {
+     "key": "reclaimPolicy",
+     "label": "Reclaim policy",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Delete removes the volume when its claim is deleted; Retain keeps it."
+    },
+    {
+     "key": "volumeBindingMode",
+     "label": "Binding mode",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Immediate creates the volume at once; WaitForFirstConsumer waits until a VM or pod uses the claim."
+    },
+    {
+     "key": "allowExpansion",
+     "label": "Expansion allowed",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Whether a claim of this class can be made larger."
+    },
+    {
+     "key": "pvcCount",
+     "label": "PVCs",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Claims that name this class. Not known unless you may read the claims of every namespace."
+    },
+    {
+     "key": "requested",
+     "label": "Requested",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The sum of the sizes the claims of this class ask for. Not known unless you may read the claims of every namespace."
+    },
+    {
+     "key": "capacity",
+     "label": "Capacity",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Ceph classes only: the pool's figures from Prometheus, which need the right to read cluster-wide metrics. Capacity is what the pool stores plus what it can still take. A CephFS class that names no data pool shows its file system's first data pool, named \u003cfile system\u003e-data0 as Rook names it. Empty for any other storage and when Prometheus has no figure."
+    },
+    {
+     "key": "used",
+     "label": "Used",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Ceph classes only: the pool's figures from Prometheus, which need the right to read cluster-wide metrics. Capacity is what the pool stores plus what it can still take. A CephFS class that names no data pool shows its file system's first data pool, named \u003cfile system\u003e-data0 as Rook names it. Empty for any other storage and when Prometheus has no figure."
+    },
+    {
+     "key": "free",
+     "label": "Free",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Ceph classes only: the pool's figures from Prometheus, which need the right to read cluster-wide metrics. Capacity is what the pool stores plus what it can still take. A CephFS class that names no data pool shows its file system's first data pool, named \u003cfile system\u003e-data0 as Rook names it. Empty for any other storage and when Prometheus has no figure."
+    },
+    {
+     "key": "pool",
+     "label": "Ceph pool",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "For a Ceph class, the cluster and pool (or file system) its parameters name. Not known for any other kind of storage, or when the class does not name one."
+    },
+    {
+     "key": "sharedPoolWith",
+     "label": "Shares pool with",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Other classes on the same Ceph pool. They draw on one capacity, so the usage of the pool counts every class's data and the classes' percentages can add up to more than 100 %. none means no other class; not known means the class is not Ceph or names no pool."
+    },
+    {
+     "key": "poolNote",
+     "label": "Pool note",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "Why usage over 100 % is not an error, when the class shares a pool."
+    },
+    {
+     "key": "accessModes",
+     "label": "Access modes",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The access modes the class's storage profile allows, with the volume mode each goes with. Not known if the profile cannot be read."
+    },
+    {
+     "key": "volumeMode",
+     "label": "Volume mode",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "Block or Filesystem, from the class's storage profile."
+    },
+    {
+     "key": "cloneStrategy",
+     "label": "Clone strategy",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "How CDI copies a disk on this class: csi-clone, snapshot or copy. The profile's own setting, else the one CDI found."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the storage class in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "pvcs",
+   "title": "PVCs",
+   "group": "Storage",
+   "columns": [
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace of the claim."
+    },
+    {
+     "key": "name",
+     "label": "PVC",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The name of the claim."
+    },
+    {
+     "key": "status",
+     "label": "Status",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Bound, Pending (no volume yet) or Lost."
+    },
+    {
+     "key": "capacity",
+     "label": "Capacity",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The size of the volume. Empty while the claim is Pending."
+    },
+    {
+     "key": "requested",
+     "label": "Requested",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "The size the claim asks for. A claim still waiting for a volume shows this, never 0."
+    },
+    {
+     "key": "used",
+     "label": "Used",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Bytes in use on the volume, as the kubelet counts them on the node that mounts it. Not known for a block-mode claim: the kubelet asks the storage driver, and for a raw block device the driver reports the device's size, not what the guest wrote (the CSI specification lets a driver omit used and available for block volumes; the kubelet itself reads only the size). Not known either when no pod mounts the claim. The next column says which."
+    },
+    {
+     "key": "usedReason",
+     "label": "Used: why not known",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "Why Used is empty: block volume (the driver cannot see what the guest wrote), claim not mounted on a node (the kubelet measures only volumes a pod has mounted), no series for this claim (Prometheus has no kubelet figure for it), or metrics not read. Empty when Used has a figure."
+    },
+    {
+     "key": "storageClass",
+     "label": "Storage class",
+     "type": "link",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Opens the class in the Storage table.",
+     "linkTable": "storageClasses",
+     "linkColumn": "name"
+    },
+    {
+     "key": "volumeMode",
+     "label": "Volume mode",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Block or Filesystem: how the volume is given to the pod."
+    },
+    {
+     "key": "accessModes",
+     "label": "Access modes",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "How many nodes may use the volume at once, as the claim lists them (ReadWriteOnce, ReadWriteMany and so on)."
+    },
+    {
+     "key": "category",
+     "label": "Category",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "What the claim is for, by the first rule that fits: VM state (a vTPM or EFI claim KubeVirt keeps for a VM), Export (made for a VM export), Golden image (a data source or import cron uses it), Clone source (data volumes or VM templates copy from it and no VM uses it), Hotplug (a VM or instance attaches it as a hot-plugged volume), VM disk (a VM uses it, or CDI made it for a disk), App data (anything else)."
+    },
+    {
+     "key": "vm",
+     "label": "VM",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The VMs that use the claim or own it, or the VM whose state it holds."
+    },
+    {
+     "key": "dataVolume",
+     "label": "DataVolume",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The data volume of the same name, or the one that owns the claim."
+    },
+    {
+     "key": "orphan",
+     "label": "Orphan",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Yes: made for a VM or data volume and nothing references it now: no VM, pod, data volume (including one that copies from it), golden image, snapshot, restore or export. Review: it may belong to a migration that is not finished, to a VM restore, or to a VM that may come back; or it looks like application data that no pod mounts now but a workload scaled to zero may use later. No: something uses it. Not known: a list needed to tell (VMs, pods, data volumes, snapshots, restores or exports) was not readable."
+    },
+    {
+     "key": "orphanReason",
+     "label": "Orphan reason",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "Why the Orphan column says what it says."
+    },
+    {
+     "key": "freesSpaceOnDelete",
+     "label": "Frees space on delete",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Yes if the volume's reclaim policy is Delete, so deleting the claim frees its capacity; No if it is Retain, so the volume stays; empty claims that hold no volume free nothing."
+    },
+    {
+     "key": "pv",
+     "label": "Volume",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The PersistentVolume the claim is bound to."
+    },
+    {
+     "key": "created",
+     "label": "Created",
+     "type": "time",
+     "default": true,
+     "filter": "none",
+     "sort": true,
+     "help": "When the claim was created."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the PVC in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "dataVolumes",
+   "title": "DataVolumes",
+   "group": "Storage",
+   "columns": [
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace of the DataVolume."
+    },
+    {
+     "key": "name",
+     "label": "DataVolume",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The name of the DataVolume."
+    },
+    {
+     "key": "phase",
+     "label": "Phase",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Where the import or clone is: Pending, WaitForFirstConsumer, ImportInProgress, CloneInProgress, Succeeded, Failed and others."
+    },
+    {
+     "key": "progress",
+     "label": "Progress",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "How much of the copy is done, as CDI reports it."
+    },
+    {
+     "key": "source",
+     "label": "Source",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Where the data comes from: http, registry, pvc, snapshot, upload, blank, vddk (VMware), imageio (oVirt), or dataSource when the volume names a golden image."
+    },
+    {
+     "key": "storageClass",
+     "label": "Storage class",
+     "type": "link",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Opens the class in the Storage table. When the data volume names no class, this is the class of its bound claim: CDI picks the cluster's default virtualization class when none is given.",
+     "linkTable": "storageClasses",
+     "linkColumn": "name"
+    },
+    {
+     "key": "size",
+     "label": "Size",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The size the data volume asks for."
+    },
+    {
+     "key": "ownerVM",
+     "label": "VM",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The VM that owns the data volume, or lists it. Not known if you may not read the VMs."
+    },
+    {
+     "key": "conditions",
+     "label": "Conditions",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "Each condition CDI reports, with the reason and message of one that is not True."
+    },
+    {
+     "key": "restarts",
+     "label": "Restarts",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "How many times the import or clone pod restarted, as CDI reports it. Empty if CDI does not report it."
+    },
+    {
+     "key": "created",
+     "label": "Created",
+     "type": "time",
+     "default": false,
+     "filter": "none",
+     "sort": true,
+     "help": "When the DataVolume was created."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the DataVolume in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "images",
+   "title": "Golden images",
+   "group": "Storage",
+   "columns": [
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Golden images are usually in openshift-virtualization-os-images."
+    },
+    {
+     "key": "name",
+     "label": "Image",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The data source's name, which a VM's data volume template refers to."
+    },
+    {
+     "key": "ready",
+     "label": "Ready",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Whether CDI says the data source can be cloned from. Empty for an import cron whose data source does not exist."
+    },
+    {
+     "key": "sourceKind",
+     "label": "Source kind",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "pvc or snapshot: what a new VM's disk is copied from."
+    },
+    {
+     "key": "source",
+     "label": "Source",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The claim or snapshot a new disk is copied from."
+    },
+    {
+     "key": "size",
+     "label": "Size",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The capacity of the source claim. Empty for a snapshot, or when the claim cannot be read."
+    },
+    {
+     "key": "schedule",
+     "label": "Import schedule",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The cron schedule on which the image is imported again. Empty when no cron keeps this image up to date."
+    },
+    {
+     "key": "importsToKeep",
+     "label": "Imports kept",
+     "type": "int",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "How many past imports the cron keeps."
+    },
+    {
+     "key": "lastImport",
+     "label": "Last import",
+     "type": "time",
+     "default": true,
+     "filter": "none",
+     "sort": true,
+     "help": "When the cron last imported the image."
+    },
+    {
+     "key": "usedBy",
+     "label": "VMs using it",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "VMs whose data volume template names this data source. Not known unless you may read the VMs of every namespace."
+    },
+    {
+     "key": "importSource",
+     "label": "Imported from",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The registry address the cron imports from."
+    },
+    {
+     "key": "cron",
+     "label": "Import cron",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The name of the DataImportCron that keeps the image up to date."
+    },
+    {
+     "key": "created",
+     "label": "Created",
+     "type": "time",
+     "default": false,
+     "filter": "none",
+     "sort": true,
+     "help": "When the data source was created."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the DataSource in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "snapshots",
+   "title": "Snapshots",
+   "group": "Storage",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Name",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The name of the snapshot."
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace of the snapshot."
+    },
+    {
+     "key": "kind",
+     "label": "Kind",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "VMSnapshot is a KubeVirt snapshot of a whole VM. VolumeSnapshot is a CSI snapshot of one claim; a VM snapshot makes one for each of its volumes."
+    },
+    {
+     "key": "vm",
+     "label": "VM",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "For a VM snapshot, the VM it was taken of. For a volume snapshot a VM snapshot manages, that VM. For one made by hand, the one VM that uses the claim it was taken of; empty when two VMs do, or when you cannot read every VM.",
+     "linkTable": "vms",
+     "linkColumn": "name"
+    },
+    {
+     "key": "ready",
+     "label": "Ready",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Ready when the snapshot can be restored from. Empty when the cluster has not said yet."
+    },
+    {
+     "key": "phase",
+     "label": "Phase",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "A VM snapshot's phase: InProgress, Succeeded, Failed or Deleting. A volume snapshot has none."
+    },
+    {
+     "key": "created",
+     "label": "Created",
+     "type": "time",
+     "default": false,
+     "filter": "none",
+     "sort": true,
+     "help": "When the snapshot was created."
+    },
+    {
+     "key": "age",
+     "label": "Age",
+     "type": "duration",
+     "unit": "seconds",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Time from the snapshot's creation to the moment the inventory was read."
+    },
+    {
+     "key": "size",
+     "label": "Size",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The size of the volume the snapshot restores to (restore size). For a VM snapshot, the sum over its volume snapshots; empty when one of them has no size. Not the space the snapshot uses on the storage."
+    },
+    {
+     "key": "sourcePVC",
+     "label": "Source claim",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The claim the snapshot was taken of. A VM snapshot lists every claim it copied."
+    },
+    {
+     "key": "snapshotClass",
+     "label": "Snapshot class",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The VolumeSnapshotClass. A volume snapshot made without one names the class its content was given."
+    },
+    {
+     "key": "deletionPolicy",
+     "label": "Deletion policy",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Delete removes the snapshot on the storage when the object is deleted; Retain leaves it there. For a volume snapshot, its content's policy, else its class's. For a VM snapshot, whether the content is kept when the VM snapshot is deleted."
+    },
+    {
+     "key": "vmSnapshot",
+     "label": "Managed by VM snapshot",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "For a volume snapshot a VM snapshot made, that VM snapshot. Empty for the others. Delete the VM snapshot, not its volume snapshots.",
+     "linkTable": "snapshots",
+     "linkColumn": "name"
+    },
+    {
+     "key": "indications",
+     "label": "Indications",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "A VM snapshot's indications: Online (the VM ran), GuestAgent (the guest was quiesced) or NoGuestAgent (it ran with no agent, so the guest's disks may be inconsistent)."
+    },
+    {
+     "key": "content",
+     "label": "Content",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The VolumeSnapshotContent a volume snapshot is bound to."
+    },
+    {
+     "key": "error",
+     "label": "Error",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "What the snapshot controller said went wrong. Addresses in it are replaced."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the snapshot in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "snapshotContents",
+   "title": "Orphaned snapshot contents",
+   "group": "Storage",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Content",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The name of the VolumeSnapshotContent."
+    },
+    {
+     "key": "status",
+     "label": "Status",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Orphan: no VolumeSnapshot, VM snapshot or group snapshot uses this content. Waiting to be bound: a pre-provisioned content whose VolumeSnapshot has not been created yet. Being deleted: it has a deletion time. Not known: a kind that could say it is in use could not be read. Only orphans are counted in the totals."
+    },
+    {
+     "key": "freesSpace",
+     "label": "Frees space on delete",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Yes when the policy is Delete: deleting this object makes the driver delete the snapshot on the storage. No when it is Retain: the snapshot stays on the storage, and the space is freed only by deleting it there. How much is freed is at most the size: the size is that of the volume, and the space really freed can be smaller (Ceph snapshots share blocks with the volume). Empty for a content that is not an orphan, or whose policy is not known."
+    },
+    {
+     "key": "size",
+     "label": "Size",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The size of the volume the snapshot restores to (restore size). The space the snapshot uses on the storage can be smaller. Empty when the driver did not say."
+    },
+    {
+     "key": "deletionPolicy",
+     "label": "Deletion policy",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Delete removes the snapshot on the storage when the content is deleted; Retain leaves it there."
+    },
+    {
+     "key": "driver",
+     "label": "Driver",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The CSI driver that made the snapshot."
+    },
+    {
+     "key": "snapshotHandle",
+     "label": "Snapshot handle",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The storage driver's own id of the snapshot: what an administrator looks for on the storage to delete it there."
+    },
+    {
+     "key": "sourceNamespace",
+     "label": "Source namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace of the VolumeSnapshot the content was made for."
+    },
+    {
+     "key": "snapshot",
+     "label": "VolumeSnapshot",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "namespace/name of the VolumeSnapshot the content was made for."
+    },
+    {
+     "key": "class",
+     "label": "Snapshot class",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The VolumeSnapshotClass of the content."
+    },
+    {
+     "key": "reason",
+     "label": "Why it is an orphan",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Why the row is listed, and what it means."
+    },
+    {
+     "key": "created",
+     "label": "Created",
+     "type": "time",
+     "default": false,
+     "filter": "none",
+     "sort": true,
+     "help": "When the content was created."
+    },
+    {
+     "key": "age",
+     "label": "Age",
+     "type": "duration",
+     "unit": "seconds",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Time from the creation of the content to the moment the inventory was read."
+    },
+    {
+     "key": "ready",
+     "label": "Ready",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Ready when the snapshot on the storage can be restored from."
+    },
+    {
+     "key": "error",
+     "label": "Error",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "What the snapshot controller said went wrong. Addresses in it are replaced."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the snapshot content in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "templates",
+   "title": "Templates and instance types",
+   "group": "Inventory",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Name",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The object's name."
+    },
+    {
+     "key": "kind",
+     "label": "Kind",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Template (an OpenShift Template for a VM), Instance type or Cluster instance type (a size), Preference or Cluster preference (guest settings). The cluster ones are not in a namespace."
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Empty for a cluster instance type or cluster preference."
+    },
+    {
+     "key": "vcpus",
+     "label": "vCPUs",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "A template's sockets x cores x threads, or an instance type's guest CPUs. Empty for a preference, and for a template that has no VM in it."
+    },
+    {
+     "key": "memory",
+     "label": "Memory",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The guest memory. A template's can be a parameter, and then it is the parameter's default. Empty for a preference."
+    },
+    {
+     "key": "os",
+     "label": "OS",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "A template's operating system, from its os.template.kubevirt.io labels. A preference's os-type label."
+    },
+    {
+     "key": "workload",
+     "label": "Workload",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "A template's workload.template.kubevirt.io label (server, desktop, highperformance), or an instance type's class."
+    },
+    {
+     "key": "flavor",
+     "label": "Flavor",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "A template's flavor.template.kubevirt.io label (tiny, small, medium...), or an instance type's size label."
+    },
+    {
+     "key": "usedBy",
+     "label": "Used by",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "VMs that name this template, instance type or preference. Needs the right to read the VMs of every namespace; empty without it."
+    },
+    {
+     "key": "deprecated",
+     "label": "Deprecated",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Yes when the object carries the deprecated annotation. A deprecated template or instance type still works but is going away."
+    },
+    {
+     "key": "created",
+     "label": "Created",
+     "type": "time",
+     "default": false,
+     "filter": "none",
+     "sort": true,
+     "help": "When the object was created."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the template, instance type or preference in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "quotas",
+   "title": "Quotas",
+   "group": "Platform",
+   "columns": [
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace the quota is in."
+    },
+    {
+     "key": "name",
+     "label": "Quota",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The name of the ResourceQuota."
+    },
+    {
+     "key": "resource",
+     "label": "Resource",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "What the quota limits: cpu, memory, pods, requests.storage, or an object count such as count/virtualmachines.kubevirt.io."
+    },
+    {
+     "key": "used",
+     "label": "Used",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "What the namespace uses now, as the quota reports it. Empty before the quota controller has filled the quota in."
+    },
+    {
+     "key": "hard",
+     "label": "Hard limit",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The most the quota allows."
+    },
+    {
+     "key": "percent",
+     "label": "% used",
+     "type": "ratio",
+     "unit": "%",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Used as a percentage of the hard limit. Over 100 when more is used than is allowed (a limit lowered after the use). Empty when either is not known or the limit is 0."
+    },
+    {
+     "key": "scopes",
+     "label": "Scopes",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The scopes that decide which pods the quota counts, such as NotTerminating."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the quota in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "title": "Limit ranges",
+   "group": "Platform",
+   "columns": [
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace the limit range is in."
+    },
+    {
+     "key": "name",
+     "label": "Limit range",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The name of the LimitRange."
+    },
+    {
+     "key": "type",
+     "label": "Type",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "What the limit applies to: Container, Pod or PersistentVolumeClaim."
+    },
+    {
+     "key": "resource",
+     "label": "Resource",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The resource the limit is about, such as cpu, memory or storage."
+    },
+    {
+     "key": "default",
+     "label": "Default",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The limit a container gets when it sets none."
+    },
+    {
+     "key": "defaultRequest",
+     "label": "Default request",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The request a container gets when it sets none."
+    },
+    {
+     "key": "min",
+     "label": "Min",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The least a container, pod or claim may ask for."
+    },
+    {
+     "key": "max",
+     "label": "Max",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The most a container, pod or claim may ask for."
+    },
+    {
+     "key": "maxLimitRequestRatio",
+     "label": "Max limit/request ratio",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The most a limit may exceed the request, as a multiple."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the limit range in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "migrations",
+   "title": "Live migrations",
+   "group": "Inventory",
+   "columns": [
+    {
+     "key": "vm",
+     "label": "VM",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The VM the migration moves. Opens the VM's page.",
+     "linkTable": "vms",
+     "linkColumn": "name"
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace of the migration."
+    },
+    {
+     "key": "name",
+     "label": "Migration",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The name of the migration object."
+    },
+    {
+     "key": "phase",
+     "label": "Phase",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Pending, Scheduling, Scheduled, PreparingTarget, TargetReady, Running, Succeeded or Failed."
+    },
+    {
+     "key": "sourceNode",
+     "label": "Source node",
+     "type": "link",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The node the VM ran on. Empty when the migration never got as far as a node.",
+     "linkTable": "nodes",
+     "linkColumn": "name"
+    },
+    {
+     "key": "targetNode",
+     "label": "Target node",
+     "type": "link",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The node the VM was moved to. Empty when none was chosen.",
+     "linkTable": "nodes",
+     "linkColumn": "name"
+    },
+    {
+     "key": "start",
+     "label": "Start",
+     "type": "time",
+     "default": true,
+     "filter": "none",
+     "sort": true,
+     "help": "When the migration started on the source node; else when it first changed phase; else when the object was created."
+    },
+    {
+     "key": "end",
+     "label": "End",
+     "type": "time",
+     "default": true,
+     "filter": "none",
+     "sort": true,
+     "help": "When it ended. Empty while it runs."
+    },
+    {
+     "key": "duration",
+     "label": "Duration",
+     "type": "duration",
+     "unit": "seconds",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "End minus the start the source node reported. Empty while it runs, and for a migration that never began on a source node: its Start then includes queued time."
+    },
+    {
+     "key": "startBasis",
+     "label": "Start taken from",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Source node: the source reported when the migration began. First phase change or creation: it never reported one, so Start includes the time it waited and Duration is not known."
+    },
+    {
+     "key": "mode",
+     "label": "Mode",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "PreCopy or PostCopy, as the source reports it."
+    },
+    {
+     "key": "reason",
+     "label": "Reason",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Evacuation (a drain), Workload update (an operator upgrade) or Manual (virtctl or the console), from the annotations and generated names KubeVirt's own controllers and API use. Empty for any other migration: the cause is not known."
+    },
+    {
+     "key": "failureReason",
+     "label": "Failure reason",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "What the source said when the migration failed, with addresses replaced. Empty when it did not fail or the cluster recorded no reason."
+    },
+    {
+     "key": "failures",
+     "label": "VM failures",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "How many migrations of this VM failed, among those the cluster still holds. A VM that fails again and again shows the same number on every row."
+    },
+    {
+     "key": "attempts",
+     "label": "VM attempts",
+     "type": "int",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "How many migrations of this VM the cluster still holds."
+    },
+    {
+     "key": "crossCluster",
+     "label": "Cross-cluster",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Yes when the migration sends the VM to, or receives it from, another cluster."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the live migration in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "mtv",
+   "title": "MTV plans",
+   "group": "Inventory",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Name",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The object's name."
+    },
+    {
+     "key": "kind",
+     "label": "Kind",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Plan (what to move), Migration (one run of a plan) or Provider (a source or target platform)."
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace of the object."
+    },
+    {
+     "key": "plan",
+     "label": "Plan",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "For a migration, the plan it runs.",
+     "linkTable": "mtv",
+     "linkColumn": "name"
+    },
+    {
+     "key": "source",
+     "label": "Source provider",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The provider the VMs are moved from."
+    },
+    {
+     "key": "target",
+     "label": "Target provider",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The provider the VMs are moved to."
+    },
+    {
+     "key": "sourceType",
+     "label": "Provider type",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The source provider's type (vsphere, ovirt, openstack, ova, openshift...), or for a provider row its own. Empty when the provider could not be read."
+    },
+    {
+     "key": "vmCount",
+     "label": "VMs",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "VMs a plan names; VMs a migration has reached."
+    },
+    {
+     "key": "phase",
+     "label": "Phase",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "A plan or migration: Ready, Running, Succeeded, Failed, Canceled, or Not ready when a critical condition is true. A provider's own phase."
+    },
+    {
+     "key": "started",
+     "label": "Started",
+     "type": "time",
+     "default": true,
+     "filter": "none",
+     "sort": true,
+     "help": "When the plan or the migration started."
+    },
+    {
+     "key": "completed",
+     "label": "Completed",
+     "type": "time",
+     "default": true,
+     "filter": "none",
+     "sort": true,
+     "help": "When the plan or the migration finished."
+    },
+    {
+     "key": "warm",
+     "label": "Warm",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Yes when the plan copies the disks while the VM still runs and cuts over at the end."
+    },
+    {
+     "key": "succeeded",
+     "label": "VMs succeeded",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "VMs that finished. Empty for a plan that has not been run, which is not the same as none."
+    },
+    {
+     "key": "failed",
+     "label": "VMs failed",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "VMs that failed, or that have an error."
+    },
+    {
+     "key": "migrations",
+     "label": "Runs",
+     "type": "int",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Migration objects the plan has."
+    },
+    {
+     "key": "message",
+     "label": "Message",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "Says to see the plan in the console when a VM failed or a critical condition is true. The reasons themselves are not stored: they name VMware VMs, datastores and hosts."
+    },
+    {
+     "key": "conditions",
+     "label": "Conditions",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The conditions of the object, as type=status."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the plan, migration or provider in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "events",
+   "title": "Events",
+   "group": "Inventory",
+   "columns": [
+    {
+     "key": "time",
+     "label": "Time",
+     "type": "time",
+     "default": true,
+     "filter": "none",
+     "sort": true,
+     "help": "When the event last happened. The cluster keeps an event for about an hour; VirtLens shows the last 24 hours it could read."
+    },
+    {
+     "key": "type",
+     "label": "Type",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Normal or Warning."
+    },
+    {
+     "key": "reason",
+     "label": "Reason",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "A short machine word for why the event happened."
+    },
+    {
+     "key": "kind",
+     "label": "Object kind",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "VirtualMachine, VirtualMachineInstance, VirtualMachineInstanceMigration, DataVolume, PersistentVolumeClaim, or Pod (a virt-launcher pod)."
+    },
+    {
+     "key": "object",
+     "label": "Object",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The name of the object the event is about."
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace of the event."
+    },
+    {
+     "key": "vm",
+     "label": "VM",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The VM the event is about. For a launcher pod it is read from the pod's name; for a migration, from the migration. Empty for a DataVolume or PVC.",
+     "linkTable": "vms",
+     "linkColumn": "name"
+    },
+    {
+     "key": "message",
+     "label": "Message",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "What the cluster said. IP and MAC addresses in it are replaced with [address]."
+    },
+    {
+     "key": "count",
+     "label": "Count",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "How many times the event happened, when the cluster counted."
+    },
+    {
+     "key": "source",
+     "label": "Source",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The component that raised the event, and the node it ran on when the event names one."
+    }
+   ]
+  },
+  {
+   "id": "operators",
+   "title": "Platform operators",
+   "group": "Platform",
+   "columns": [
+    {
+     "key": "operator",
+     "label": "Operator",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The operator that owns the component: OpenShift Virtualization, the Migration Toolkit for Virtualization, OADP, NMState, the descheduler, or one of the node failure operators (Node Health Check, Self Node Remediation, Fence Agents Remediation, Node Maintenance). Empty for a ClusterServiceVersion of an operator VirtLens does not know."
+    },
+    {
+     "key": "kind",
+     "label": "Kind",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The kind of the object that says whether the component runs, or ClusterServiceVersion for an installed operator."
+    },
+    {
+     "key": "name",
+     "label": "Name",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The name of the object the row is about."
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace of the object the row is about."
+    },
+    {
+     "key": "installed",
+     "label": "Installed",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Installed; Not installed when the cluster does not serve the kind; No instance when the kind is there but nothing was created from it. Empty when you may not list it."
+    },
+    {
+     "key": "version",
+     "label": "Version",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "From the operator's ClusterServiceVersion; when that could not be read, the version the object itself reports."
+    },
+    {
+     "key": "phase",
+     "label": "Phase",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The phase the object reports (Deployed, Succeeded, Failed...). Not every operator sets one."
+    },
+    {
+     "key": "status",
+     "label": "Status",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Degraded when the Degraded condition is true; Unavailable when Available is false; Progressing when Progressing is true; Available when Available is true. Empty when the object has none of these conditions. A DataProtectionApplication has one condition, Reconciled: Degraded when it is false, Available when it is true. A NodeHealthCheck is Available while its phase is Enabled or Remediating and Degraded while it is Disabled or Paused, because it starts no remediation then. The templates and maintenance requests have no status; read the operator's ClusterServiceVersion row."
+    },
+    {
+     "key": "conditions",
+     "label": "Conditions",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The conditions the object reports, as type=status pairs."
+    },
+    {
+     "key": "message",
+     "label": "Message",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "What the operator said about the condition that decided Status, when it is not Available, with addresses replaced."
+    },
+    {
+     "key": "csv",
+     "label": "ClusterServiceVersion",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The installed operator's ClusterServiceVersion. When two exist (an upgrade in progress), the one that has succeeded."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the operator's object in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "certificates",
+   "title": "Certificates",
+   "group": "Platform",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Name",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The certificate: a cert-manager Certificate's name, or what the row is about (a kubelet's certificate and its node, the API server's client certificates, KubeVirt's own)."
+    },
+    {
+     "key": "kind",
+     "label": "Kind",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "What sort of certificate the row is."
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "A cert-manager Certificate's namespace. Empty for the platform's certificates."
+    },
+    {
+     "key": "issuer",
+     "label": "Issuer",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The issuer a cert-manager Certificate names, as kind/name. Empty where VirtLens does not read one."
+    },
+    {
+     "key": "notAfter",
+     "label": "Not after",
+     "type": "time",
+     "default": true,
+     "filter": "none",
+     "sort": true,
+     "help": "When the certificate expires, in UTC. For a kubelet's certificate it is worked out from the seconds Prometheus says are left, at the time the metrics were read. Empty when VirtLens could not tell."
+    },
+    {
+     "key": "daysLeft",
+     "label": "Days left",
+     "type": "int",
+     "unit": "days",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Whole days until it expires, rounded down; negative once it has. For the API server's client certificates it is an estimate (see the reason). Empty when VirtLens could not tell: never 0."
+    },
+    {
+     "key": "source",
+     "label": "Source",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "Where the figure was read: a cert-manager Certificate's status, or a Prometheus metric. Never a Secret: VirtLens does not read them."
+    },
+    {
+     "key": "autoRenews",
+     "label": "Renews itself",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Yes when cert-manager has a renewal scheduled (and the policy does not disable it), or the kubelet or KubeVirt renews its own certificate. No when cert-manager has none. Not known when VirtLens cannot tell."
+    },
+    {
+     "key": "status",
+     "label": "Status",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "A cert-manager certificate with no renewal due: Expires within 30 days when fewer than 30 days remain, Expires within 7 days when fewer than 7 remain, Expired at its expiry. One that cert-manager will renew by its renewal time is Renewal scheduled, not a problem; one past that time is judged by the rules for a certificate with no renewal due. A kubelet's or the API server's client certificate is renewed by the platform at 70 to 90 percent of its life and VirtLens does not read its lifetime, so it is only ever information: Expires within 3 days when fewer than 3 days remain, Expired at its end. The API server's figure is an estimate and its status says so. Not known when the date could not be read: that is never Valid."
+    },
+    {
+     "key": "reason",
+     "label": "Reason",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Why the status is what it is when that is not obvious: why the date is not known, an overdue or disabled renewal, or that the figure is an estimate."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the Certificate in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "nodeRemediation",
+   "title": "Node failure handling",
+   "group": "Platform",
+   "columns": [
+    {
+     "key": "kind",
+     "label": "Kind",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "NodeHealthCheck or MachineHealthCheck: a check that decides a node or machine is unhealthy. Node: a worker that no NodeHealthCheck that acts is known to select; the State says whether it is not covered or not known."
+    },
+    {
+     "key": "name",
+     "label": "Name",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The check's name, or for a Node row the worker's name.",
+     "linkKindColumn": "kind",
+     "linkKinds": {
+      "DataVolume": {
+       "table": "dataVolumes",
+       "namespaced": true
+      },
+      "Node": {
+       "table": "nodes",
+       "namespaced": false
+      },
+      "PersistentVolumeClaim": {
+       "table": "pvcs",
+       "namespaced": true
+      },
+      "StorageClass": {
+       "table": "storageClasses",
+       "namespaced": false
+      },
+      "VirtualMachine": {
+       "table": "vms",
+       "namespaced": true
+      },
+      "VirtualMachineSnapshot": {
+       "table": "snapshots",
+       "namespaced": true
+      },
+      "VolumeSnapshot": {
+       "table": "snapshots",
+       "namespaced": true
+      },
+      "VolumeSnapshotContent": {
+       "table": "snapshotContents",
+       "namespaced": false
+      }
+     }
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Only a MachineHealthCheck is in a namespace."
+    },
+    {
+     "key": "state",
+     "label": "State",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "For a NodeHealthCheck, the phase its operator reports: Enabled and Remediating act; Paused and Disabled start no remediation. Empty when it reports none. A MachineHealthCheck reports no phase. For a Node: Not covered (every kind that could cover it was read and none selects it) or Not known (a kind was refused or never captured, or a MachineHealthCheck exists: its selector is over Machines, which VirtLens does not read). Only a check's phase is read: its minHealthy limit, an active storm (StormActive) and a check that is enabled but throttled are not modelled."
+    },
+    {
+     "key": "selector",
+     "label": "Selector",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The label selector the check applies. A NodeHealthCheck selects nodes; with no selector it selects every node. A MachineHealthCheck selects Machines."
+    },
+    {
+     "key": "workers",
+     "label": "Workers selected",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Worker nodes whose labels match a NodeHealthCheck's selector. Empty for a MachineHealthCheck, whose Machines VirtLens does not read."
+    },
+    {
+     "key": "workerNames",
+     "label": "Workers",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The workers counted in Workers selected."
+    },
+    {
+     "key": "vms",
+     "label": "VMs running",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "VMs running now on the workers selected, or on the worker. Empty when the VMs or their instances could not be read."
+    },
+    {
+     "key": "unhealthy",
+     "label": "Unhealthy when",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The node conditions and how long each must last before the node is called unhealthy, as the check says them."
+    },
+    {
+     "key": "threshold",
+     "label": "Threshold",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "min healthy: remediation is allowed only while at least that many selected nodes are healthy. max unhealthy: only while no more than that many are not. Empty when the check sets neither."
+    },
+    {
+     "key": "remediator",
+     "label": "Remediator",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The kind of template the check creates its remediation from (SelfNodeRemediationTemplate, FenceAgentsRemediationTemplate, or another provider's). An escalating check lists them in the order it tries them."
+    },
+    {
+     "key": "observed",
+     "label": "Nodes observed",
+     "type": "int",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "From the check's status."
+    },
+    {
+     "key": "healthy",
+     "label": "Nodes healthy",
+     "type": "int",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "From the check's status."
+    },
+    {
+     "key": "remediating",
+     "label": "Remediating now",
+     "type": "int",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Nodes the check is remediating at this moment (its status lists a remediation for them)."
+    },
+    {
+     "key": "reason",
+     "label": "Reason",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "For a check that is not acting, what its operator says. For a Node, why it is not covered or not known."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the health check or node in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "checkups",
+   "title": "Checkups",
+   "group": "Platform",
+   "columns": [
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace the checkup ran in, which is where its input and result ConfigMap is."
+    },
+    {
+     "key": "name",
+     "label": "Name",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The name of the checkup's ConfigMap: its input, and where the checkup writes its result."
+    },
+    {
+     "key": "checkup",
+     "label": "Checkup",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Which checkup: Network latency, Storage, or, for another checkup that carries the same label, the label's own value. Only ConfigMaps and Jobs that carry the label kiagnose/checkup-type are read: the OpenShift console and VirtLens both set it, and a checkup made by hand without it is not listed."
+    },
+    {
+     "key": "state",
+     "label": "State",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Succeeded or Failed only when the checkup itself wrote a completion time and a succeeded value of true or false. Running: it reported that it started and its Job is still going. Starting: the Job is under three minutes old. Not started: the Job is older and the checkup never reported a start, which is an image that cannot be pulled, a pod that cannot run, a quota or a missing service account. Timed out: the Job passed its deadline. Failed to run: the Job failed without a result. Ended without a result: the Job finished and wrote none. Not known: VirtLens cannot tell, and the reason says why. Never Succeeded without the checkup's own word."
+    },
+    {
+     "key": "succeeded",
+     "label": "Succeeded as written",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "status.succeeded exactly as the checkup wrote it. Empty when it wrote none."
+    },
+    {
+     "key": "failureReason",
+     "label": "Failure reason",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "status.failureReason exactly as the checkup wrote it. Empty when it wrote none, which is also what a success writes."
+    },
+    {
+     "key": "started",
+     "label": "Started",
+     "type": "time",
+     "default": true,
+     "filter": "none",
+     "sort": true,
+     "help": "status.startTimestamp, in UTC. Empty when the checkup wrote none or it is not a time."
+    },
+    {
+     "key": "completed",
+     "label": "Completed",
+     "type": "time",
+     "default": true,
+     "filter": "none",
+     "sort": true,
+     "help": "status.completionTimestamp, in UTC. Empty when the checkup wrote none or it is not a time."
+    },
+    {
+     "key": "image",
+     "label": "Checkup image",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The image the checkup ran, with its version tag or digest: the one VirtLens recorded when it started the run, else the Job's. Empty when neither is there (a Job that was cleaned up)."
+    },
+    {
+     "key": "summary",
+     "label": "Result",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "What the checkup wrote under status.result: for the network latency checkup the least, average and greatest latency and the two nodes, otherwise each key and value. Empty when it wrote none."
+    },
+    {
+     "key": "reason",
+     "label": "Reason",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Why the state is what it is, when the checkup's own result does not say."
+    },
+    {
+     "key": "runId",
+     "label": "Run id",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "VirtLens's id for a run it started, the value of the label virtlens.io/checkup-run. Empty for a checkup it did not start."
+    },
+    {
+     "key": "madeBy",
+     "label": "Started by",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "VirtLens when the ConfigMap carries VirtLens's managed-by label and a run id; otherwise Not VirtLens (the console, a person, another tool). Only a VirtLens run can be deleted from VirtLens."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the ConfigMap that holds the result in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "findings",
+   "title": "Health findings",
+   "group": "Platform",
+   "columns": [
+    {
+     "key": "severity",
+     "label": "Severity",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "error, warning or info. An error means something does not work or will not start; a warning, something at risk; info, something to tune."
+    },
+    {
+     "key": "check",
+     "label": "Check",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The ID of the rule that found it, such as VM004."
+    },
+    {
+     "key": "kind",
+     "label": "Type",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "What the finding is about: vm, node, storage, network, snapshot or platform."
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace of the object. Empty for a finding about a set of objects, which lists them under Related."
+    },
+    {
+     "key": "object",
+     "label": "Object",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The object the finding is about. Opens it in its table, which depends on its kind: a VM opens its page, a node the Nodes table. Not a link when no table lists that kind (a firing alert). Empty for a finding about a set of objects.",
+     "linkKindColumn": "objectKind",
+     "linkKinds": {
+      "DataVolume": {
+       "table": "dataVolumes",
+       "namespaced": true
+      },
+      "Node": {
+       "table": "nodes",
+       "namespaced": false
+      },
+      "PersistentVolumeClaim": {
+       "table": "pvcs",
+       "namespaced": true
+      },
+      "StorageClass": {
+       "table": "storageClasses",
+       "namespaced": false
+      },
+      "VirtualMachine": {
+       "table": "vms",
+       "namespaced": true
+      },
+      "VirtualMachineSnapshot": {
+       "table": "snapshots",
+       "namespaced": true
+      },
+      "VolumeSnapshot": {
+       "table": "snapshots",
+       "namespaced": true
+      },
+      "VolumeSnapshotContent": {
+       "table": "snapshotContents",
+       "namespaced": false
+      }
+     }
+    },
+    {
+     "key": "objectKind",
+     "label": "Object kind",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The Kubernetes kind of the object, such as VirtualMachine, Node or PersistentVolumeClaim."
+    },
+    {
+     "key": "message",
+     "label": "What",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "What is the matter."
+    },
+    {
+     "key": "impact",
+     "label": "Impact",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "What it costs if it is left."
+    },
+    {
+     "key": "fix",
+     "label": "Fix",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "What to do about it."
+    },
+    {
+     "key": "related",
+     "label": "Related",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "Other objects the finding concerns: the VMs of a fleet line, or the others in a conflict."
+    },
+    {
+     "key": "docUrl",
+     "label": "Documentation",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "The KubeVirt alert runbook or user guide page for the fix."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the object the finding is about in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "activity",
+   "title": "Activity",
+   "group": "Inventory",
+   "columns": [
+    {
+     "key": "time",
+     "label": "Time",
+     "type": "time",
+     "default": true,
+     "filter": "none",
+     "sort": true,
+     "help": "When it happened, in your browser's time zone. Empty when the object records no time."
+    },
+    {
+     "key": "task",
+     "label": "Task",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Created, Started, Restarted, Stopped, Crashed, Migration, Snapshot, Restore, or Event for a cluster event with no more specific name."
+    },
+    {
+     "key": "outcome",
+     "label": "Outcome",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Succeeded, Failed, In progress, Not complete, Refused (the cluster said it would not) or Warning. Empty when the record does not say."
+    },
+    {
+     "key": "vm",
+     "label": "VM",
+     "type": "link",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The VM it happened to. Opens the VM's page.",
+     "linkTable": "vms",
+     "linkColumn": "name"
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace of the VM."
+    },
+    {
+     "key": "initiator",
+     "label": "Who",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The cluster, when KubeVirt's own code shows it did this on its own (a drain, an automated update, a restart after a crash). A person's name comes from the cluster's audit log, which VirtLens reads on the VM's page and not for this table; a request made on behalf of a user is credited to the user. Empty when it is not known. The Basis column says how each is known, or why not."
+    },
+    {
+     "key": "detail",
+     "label": "Detail",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "What happened. For a failed migration, how far it got; for an event, what the cluster said, with addresses replaced."
+    },
+    {
+     "key": "took",
+     "label": "Took",
+     "type": "duration",
+     "unit": "seconds",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "For the current run's start, the time from the instance being created to its running. For a migration, the time from when the source node began to when it ended. Empty for anything else, and for a start of an earlier run."
+    },
+    {
+     "key": "basis",
+     "label": "Basis",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "How the Who column is known, or why it is not."
+    },
+    {
+     "key": "client",
+     "label": "Client",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "What made the request, from the audit log: Browser, Command line (oc, kubectl or virtctl), Other program or Not recorded. Empty when no audit log entry was found."
+    },
+    {
+     "key": "auditId",
+     "label": "Audit ID",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The audit ID of the request, which finds the record in the log store even after the object is gone. Empty when no audit log entry was found."
+    },
+    {
+     "key": "source",
+     "label": "Read from",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "VM, Instance, Migration, Snapshot, Restore, Event or Audit log; a row two of them record reads \"X and Event\". Pod event is a Normal event about the VM's launcher pod (a volume mount, an image pull, a container start), which the VM page hides unless asked."
+    }
+   ]
+  },
+  {
+   "id": "rightsize",
+   "title": "Right-sizing",
+   "group": "Reports",
+   "columns": [
+    {
+     "key": "vm",
+     "label": "VM",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Opens the VM in the VMs table.",
+     "linkTable": "vms",
+     "linkColumn": "name"
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace the VM is in."
+    },
+    {
+     "key": "status",
+     "label": "Status",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The VM's printable status as OpenShift reports it."
+    },
+    {
+     "key": "vcpus",
+     "label": "vCPUs",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The vCPUs the VM has now when it runs, or its configured vCPUs."
+    },
+    {
+     "key": "cpuP95",
+     "label": "CPU 95th percentile",
+     "type": "cores",
+     "unit": "cores",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "The CPU the VM used, in cores, that it stayed under for 95 % of the window, read in five-minute steps. Empty when the figures needed are not known; the Basis column says why."
+    },
+    {
+     "key": "cpuP95Percent",
+     "label": "CPU 95th percentile %",
+     "type": "ratio",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The 95th percentile as a percent of the VM's vCPUs. Empty when the figures needed are not known; the Basis column says why."
+    },
+    {
+     "key": "memory",
+     "label": "Memory",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The guest's memory."
+    },
+    {
+     "key": "memUsed",
+     "label": "Memory used (average)",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "The memory in use inside the guest, averaged over the window: the guest's total minus its MemAvailable, from its own counters. Never the size of the VM's process on the host. Empty when the figures needed are not known; the Basis column says why."
+    },
+    {
+     "key": "memUsedPercent",
+     "label": "Memory used %",
+     "type": "ratio",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The average memory used as a percent of the guest's memory. Empty when the figures needed are not known; the Basis column says why."
+    },
+    {
+     "key": "vcpuSuggestion",
+     "label": "vCPU suggestion",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Fewer vCPUs when the 95th percentile is less than the CPU line, which is VirtLens's own threshold. Empty when the figures needed are not known; the Basis column says why."
+    },
+    {
+     "key": "memorySuggestion",
+     "label": "Memory suggestion",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Less memory when the average memory used is less than the memory line, which is VirtLens's own threshold. Empty when the figures needed are not known; the Basis column says why."
+    },
+    {
+     "key": "lifecycle",
+     "label": "Stopped state",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Whether a stopped VM has been stopped for longer than the threshold, worked out from when its Ready condition last changed, or never started: its Ready condition has not changed since it was made. Stopped, since not known when the cluster gives no such time."
+    },
+    {
+     "key": "stoppedFor",
+     "label": "Stopped for",
+     "type": "duration",
+     "unit": "seconds",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Time since a stopped VM's Ready condition last changed. Empty for a VM that is not stopped, one never started, and one with no such time."
+    },
+    {
+     "key": "suggestions",
+     "label": "Suggestions",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Every suggestion for the VM, or None. Empty when a figure needed to judge a running VM is not known."
+    },
+    {
+     "key": "basis",
+     "label": "Basis",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "How much data the suggestions rest on, or why they cannot be made."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the VM in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "licence",
+   "title": "Licence counts",
+   "group": "Reports",
+   "columns": [
+    {
+     "key": "node",
+     "label": "Node",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Opens the node in the Nodes table.",
+     "linkTable": "nodes",
+     "linkColumn": "name"
+    },
+    {
+     "key": "sockets",
+     "label": "Sockets",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Physical CPU sockets. No source VirtLens may use gives this number, so it is not known on any node."
+    },
+    {
+     "key": "cores",
+     "label": "Physical cores",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Physical cores on the whole node, as the Nodes table works them out: only for a bare metal profile whose name gives its logical processors, when the node says whether hyper-threading is on. Otherwise not known."
+    },
+    {
+     "key": "hyperthreading",
+     "label": "Hyper-threading",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The node's own hyper-threading label. Empty when the node carries none."
+    },
+    {
+     "key": "vms",
+     "label": "VMs",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "VMs with a running instance on the node. Counts the VMs placed on the node that you can read."
+    },
+    {
+     "key": "vcpus",
+     "label": "vCPUs",
+     "type": "int",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Their vCPUs. Counts the VMs placed on the node that you can read. Not known when any of them has no known vCPUs: a total that left one out would read as the whole."
+    },
+    {
+     "key": "windowsVMs",
+     "label": "Windows VMs",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "VMs whose guest OS is Windows, from the guest agent or else the VM's OS annotation. Counts the VMs placed on the node that you can read."
+    },
+    {
+     "key": "windowsVCPUs",
+     "label": "Windows vCPUs",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The vCPUs of those VMs. Counts the VMs placed on the node that you can read. Not known when any of them has no known vCPUs."
+    },
+    {
+     "key": "rhelVMs",
+     "label": "RHEL guests",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "VMs whose guest OS is Red Hat Enterprise Linux. Counts the VMs placed on the node that you can read."
+    },
+    {
+     "key": "vcpusUnknownVMs",
+     "label": "VMs with no vCPU figure",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "How many of the VMs on the node have no known vCPUs, which is why the vCPU columns may be empty. Counts the VMs placed on the node that you can read."
+    },
+    {
+     "key": "osUnknownVMs",
+     "label": "VMs with no guest OS",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "How many of the VMs on the node have no known guest OS. They are in neither the Windows nor the RHEL count, and may be either. Counts the VMs placed on the node that you can read."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the node in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "showback",
+   "title": "Showback",
+   "group": "Reports",
+   "columns": [
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Opens the namespace's VMs in the VMs table.",
+     "linkTable": "vms",
+     "linkColumn": "namespace"
+    },
+    {
+     "key": "vms",
+     "label": "VMs",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Every VM in the namespace, in any state."
+    },
+    {
+     "key": "vmsRunning",
+     "label": "Running VMs",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "VMs that are running, migrating or paused. Each holds its vCPUs and memory on a node."
+    },
+    {
+     "key": "vcpus",
+     "label": "vCPUs",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The vCPUs of the VMs that hold an instance. A stopped VM holds none. Empty when one of them has no known vCPUs: a total that left one out would read as the whole."
+    },
+    {
+     "key": "vcpusUnknownVMs",
+     "label": "VMs with no vCPU figure",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "How many VMs that hold an instance have no known vCPUs, which is why a namespace's vCPUs may be empty."
+    },
+    {
+     "key": "memory",
+     "label": "Memory",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The guest memory of the VMs that hold an instance. Empty when one of them has no known memory."
+    },
+    {
+     "key": "storage",
+     "label": "Provisioned storage",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The provisioned storage of every VM in the namespace, as the VMs table works it out. Empty when any VM's is not known: a total that left one out would read as the whole."
+    },
+    {
+     "key": "storageUnknownVMs",
+     "label": "VMs with no storage figure",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "How many VMs' provisioned storage is not known, which is why a namespace's storage may be empty."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the namespace in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "capacity",
+   "title": "Capacity headroom",
+   "group": "Reports",
+   "columns": [
+    {
+     "key": "node",
+     "label": "Node",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Opens the node in the Nodes table.",
+     "linkTable": "nodes",
+     "linkColumn": "name"
+    },
+    {
+     "key": "accepts",
+     "label": "Takes new VMs",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Yes, or why not: the node is not ready or not reporting, is cordoned, virt-handler says VMs may not start there, or it has a NoSchedule or NoExecute taint (a VM may tolerate a taint, which VirtLens does not check). A node that takes none counts for no room."
+    },
+    {
+     "key": "cpuLimit",
+     "label": "CPU counted",
+     "type": "cores",
+     "unit": "cores",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "The node's allocatable cores times the CPU ratio of the report (--capacity-cpu-ratio)."
+    },
+    {
+     "key": "cpuAllocated",
+     "label": "CPU allocated",
+     "type": "cores",
+     "unit": "cores",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "The vCPUs of the instances on the node, as the Nodes table counts them: a VM that is migrating counts on both nodes until it ends."
+    },
+    {
+     "key": "cpuFree",
+     "label": "CPU free",
+     "type": "cores",
+     "unit": "cores",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "CPU counted less CPU allocated, never less than 0. Not known when the node's allocatable or the load on it is not known; never 0 for want of data."
+    },
+    {
+     "key": "memLimit",
+     "label": "Memory counted",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "The node's allocatable memory times the cluster's memory overcommit (the HyperConverged setting, 100 % when it sets none)."
+    },
+    {
+     "key": "memAllocated",
+     "label": "Memory allocated",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "The guest memory of the instances on the node."
+    },
+    {
+     "key": "memFree",
+     "label": "Memory free",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Memory counted less memory allocated, never less than 0. Not known when the node's allocatable or the load on it is not known; never 0 for want of data."
+    },
+    {
+     "key": "fitSmall",
+     "label": "Small VMs that fit",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "How many more VMs of 2 vCPUs and 4 GiB fit on this node: the smaller of what its free cores and its free memory allow. 0 on a node that takes none."
+    },
+    {
+     "key": "fitMedium",
+     "label": "Medium VMs that fit",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The same for 4 vCPUs and 16 GiB."
+    },
+    {
+     "key": "fitLarge",
+     "label": "Large VMs that fit",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The same for 8 vCPUs and 32 GiB."
+    },
+    {
+     "key": "fitCustom",
+     "label": "Custom VMs that fit",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "The same for your own size, set with --capacity-vcpus and --capacity-memory-gib."
+    },
+    {
+     "key": "largest",
+     "label": "Removed in N+1",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Yes for the node the N+1 figures take away: the node with the most allocatable memory (then the most cores, then the first name) among those that take new VMs. Between near-identical nodes this choice is arbitrary. Not known when a node's allocatable is not."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the node in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "drain",
+   "title": "Node drain readiness",
+   "group": "Reports",
+   "columns": [
+    {
+     "key": "node",
+     "label": "Node",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Opens the node in the Nodes table.",
+     "linkTable": "nodes",
+     "linkColumn": "name"
+    },
+    {
+     "key": "status",
+     "label": "Status",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The node's Ready condition, and whether it is cordoned."
+    },
+    {
+     "key": "vms",
+     "label": "VMs",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Instances placed on the node, not finished. Counts the instances on the node that you can read. Not known when the instances were not all read."
+    },
+    {
+     "key": "migrate",
+     "label": "Would migrate",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Instances a drain live-migrates: eviction strategy LiveMigrate or LiveMigrateIfPossible, and the cluster says the instance can be live-migrated."
+    },
+    {
+     "key": "shutdown",
+     "label": "Would shut down",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Instances a drain shuts down: eviction strategy None, or LiveMigrateIfPossible on an instance that cannot be live-migrated."
+    },
+    {
+     "key": "block",
+     "label": "Would block",
+     "type": "int",
+     "default": true,
+     "filter": "range",
+     "sort": true,
+     "help": "Instances the drain waits for and cannot finish with: eviction strategy LiveMigrate on an instance that cannot be live-migrated, or External."
+    },
+    {
+     "key": "unknown",
+     "label": "Not known",
+     "type": "int",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Instances whose eviction strategy or LiveMigratable condition could not be read. A node with any is never called ready."
+    },
+    {
+     "key": "blockedBy",
+     "label": "Blocked by",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Each blocking VM, with the reason the cluster gives. Empty when none blocks."
+    },
+    {
+     "key": "room",
+     "label": "Room elsewhere",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Whether the other nodes that take new VMs have the cores and memory for the instances that would migrate, placed one by one, largest memory first, each on the first node with room. A different order can fit where this says No. Not needed when nothing migrates. Not checked: PodDisruptionBudgets of other workloads, node selectors and affinity, and draining one node at a time (a second drain later finds less room). Placement is first-fit and can be pessimistic."
+    },
+    {
+     "key": "verdict",
+     "label": "Verdict",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Blocked, else No room, else Not known, else Shuts VMs down, else Ready. Ready is said only when every instance is known and the ones that migrate have room. Not checked: PodDisruptionBudgets of other workloads, node selectors and affinity, and draining one node at a time (a second drain later finds less room)."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the node in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "drainVMs",
+   "title": "What a drain does to each VM",
+   "group": "Reports",
+   "columns": [
+    {
+     "key": "vm",
+     "label": "VM",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Opens the VM in the VMs table.",
+     "linkTable": "vms",
+     "linkColumn": "name"
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace the VM is in."
+    },
+    {
+     "key": "node",
+     "label": "Node",
+     "type": "link",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Opens the node in the Nodes table.",
+     "linkTable": "nodes",
+     "linkColumn": "name"
+    },
+    {
+     "key": "outcome",
+     "label": "On drain",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Migrates, Shuts down, Blocks the drain, or Not known."
+    },
+    {
+     "key": "reason",
+     "label": "Reason",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Why, in the cluster's own words where it gave a reason the instance cannot be live-migrated."
+    },
+    {
+     "key": "eviction",
+     "label": "Eviction strategy",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The instance's eviction strategy; when the VM set none, the cluster default already in the instance."
+    },
+    {
+     "key": "liveMigratable",
+     "label": "Live-migratable",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The instance's LiveMigratable condition."
+    },
+    {
+     "key": "vcpus",
+     "label": "vCPUs",
+     "type": "int",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "The vCPUs the instance has."
+    },
+    {
+     "key": "memory",
+     "label": "Memory",
+     "type": "bytes",
+     "unit": "bytes",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "The memory the instance has."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the VM in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "backups",
+   "title": "Backup coverage",
+   "group": "Reports",
+   "columns": [
+    {
+     "key": "vm",
+     "label": "VM",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Opens the VM in the VMs table.",
+     "linkTable": "vms",
+     "linkColumn": "name"
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace the VM is in."
+    },
+    {
+     "key": "status",
+     "label": "Status",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The VM's status. A stopped VM is listed: its disks can still be lost."
+    },
+    {
+     "key": "coverage",
+     "label": "Coverage",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Snapshot: a ready KubeVirt snapshot of the VM is at most 48 hours old. Backup: a completed OADP/Velero backup that selects the VM is at most 48 hours old. No recent backup VirtLens can see: neither. That does not mean the VM is unprotected. VirtLens reads KubeVirt snapshots and OADP/Velero backups and schedules. It does not read Veeam, Cohesity, Kasten, IBM Cloud Backup and Recovery or Regional DR, so a VM shown as having no recent backup VirtLens can see may still be protected by one of them. A backup that selects a VM may not hold its disks: Velero and its KubeVirt plug-in decide, volume by volume, which disks are copied, and VirtLens does not read that. Not known: the answer needs something VirtLens could not read, and the reason column says what."
+    },
+    {
+     "key": "snapshot",
+     "label": "Newest snapshot",
+     "type": "time",
+     "default": true,
+     "filter": "none",
+     "sort": true,
+     "help": "When the newest ready KubeVirt snapshot of the VM was taken. Empty when it has none."
+    },
+    {
+     "key": "snapshotAge",
+     "label": "Snapshot age",
+     "type": "duration",
+     "unit": "seconds",
+     "default": false,
+     "filter": "range",
+     "sort": true,
+     "help": "Time from that snapshot to the moment the inventory was read."
+    },
+    {
+     "key": "backup",
+     "label": "Newest backup",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The newest OADP/Velero backup that selects the VM, of any phase: its namespace is included and not excluded, its resources include VMs, and the VM's labels match its label selector. Empty when none does, or when OADP's backups could not be read."
+    },
+    {
+     "key": "backupPhase",
+     "label": "Backup phase",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The phase of that backup. Only a Completed backup covers a VM; a PartiallyFailed or Failed one does not."
+    },
+    {
+     "key": "lastCompleted",
+     "label": "Last completed backup",
+     "type": "time",
+     "default": true,
+     "filter": "none",
+     "sort": true,
+     "help": "When the newest completed backup that selects the VM started. Velero decides, volume by volume, which disks a backup copies; VirtLens does not read that, so a backup that selects a VM may not hold its disks."
+    },
+    {
+     "key": "location",
+     "label": "Storage location",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The Velero backup storage location of the newest backup."
+    },
+    {
+     "key": "schedule",
+     "label": "Schedule",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The Velero schedules whose template selects the VM. A paused schedule says so: it makes no backups."
+    },
+    {
+     "key": "reason",
+     "label": "Reason",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Why the coverage is not known, or a caution about a known one (a time after the inventory was taken counts as recent). Empty otherwise."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the VM in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "access",
+   "title": "Who can do what",
+   "group": "Reports",
+   "columns": [
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Where the binding applies: the namespace of a RoleBinding, or \"All namespaces\" for a ClusterRoleBinding. A cluster-wide binding also applies in every namespace; filter this column to a namespace and \"All namespaces\" to see everything that applies there."
+    },
+    {
+     "key": "subjectKind",
+     "label": "Subject kind",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "User, Group or ServiceAccount. A group's members are not known to the cluster, so they are not listed."
+    },
+    {
+     "key": "subject",
+     "label": "Subject",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The name the binding gives."
+    },
+    {
+     "key": "subjectNamespace",
+     "label": "Subject namespace",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace of a service account."
+    },
+    {
+     "key": "role",
+     "label": "Role",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "The Role or ClusterRole the binding names. kubevirt.io:admin, kubevirt.io:edit and kubevirt.io:view are KubeVirt's, aggregated into admin, edit and view."
+    },
+    {
+     "key": "roleKind",
+     "label": "Role kind",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Role or ClusterRole."
+    },
+    {
+     "key": "grantedBy",
+     "label": "Granted by",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "RoleBinding (one namespace) or ClusterRoleBinding (all)."
+    },
+    {
+     "key": "binding",
+     "label": "Binding",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The name of the binding."
+    },
+    {
+     "key": "view",
+     "label": "View",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Read VMs: get and list on virtualmachines. Both are needed. yes: a rule gives it for every VM. named VMs only: only rules with resourceNames give it. no: the role's rules do not. Empty: not known, and the reason column says why."
+    },
+    {
+     "key": "create",
+     "label": "Create",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Create VMs. A rule limited to named VMs never gives this, because the name of a new VM is not known when it is asked. yes: a rule gives it for every VM. named VMs only: only rules with resourceNames give it. no: the role's rules do not. Empty: not known, and the reason column says why."
+    },
+    {
+     "key": "change",
+     "label": "Change",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Edit VMs: update or patch on virtualmachines. Editing a VM's run strategy also starts or stops it. yes: a rule gives it for every VM. named VMs only: only rules with resourceNames give it. no: the role's rules do not. Empty: not known, and the reason column says why."
+    },
+    {
+     "key": "delete",
+     "label": "Delete",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Delete VMs: delete or deletecollection on virtualmachines. yes: a rule gives it for every VM. named VMs only: only rules with resourceNames give it. no: the role's rules do not. Empty: not known, and the reason column says why."
+    },
+    {
+     "key": "start",
+     "label": "Start",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The start subresource (update on virtualmachines/start in subresources.kubevirt.io). yes: a rule gives it for every VM. named VMs only: only rules with resourceNames give it. no: the role's rules do not. Empty: not known, and the reason column says why."
+    },
+    {
+     "key": "stop",
+     "label": "Stop",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The stop subresource (update on virtualmachines/stop). yes: a rule gives it for every VM. named VMs only: only rules with resourceNames give it. no: the role's rules do not. Empty: not known, and the reason column says why."
+    },
+    {
+     "key": "restart",
+     "label": "Restart",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The restart subresource (update on virtualmachines/restart). yes: a rule gives it for every VM. named VMs only: only rules with resourceNames give it. no: the role's rules do not. Empty: not known, and the reason column says why."
+    },
+    {
+     "key": "migrate",
+     "label": "Migrate",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Start a live migration: the migrate subresource (update on virtualmachines/migrate), or creating a VirtualMachineInstanceMigration. KubeVirt's admin and edit roles give neither; its kubevirt.io:migrate role does. yes: a rule gives it for every VM. named VMs only: only rules with resourceNames give it. no: the role's rules do not. Empty: not known, and the reason column says why."
+    },
+    {
+     "key": "pause",
+     "label": "Pause",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The pause subresource of a running VM (update on virtualmachineinstances/pause). yes: a rule gives it for every VM. named VMs only: only rules with resourceNames give it. no: the role's rules do not. Empty: not known, and the reason column says why."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The serial console of a running VM (get on virtualmachineinstances/console). yes: a rule gives it for every VM. named VMs only: only rules with resourceNames give it. no: the role's rules do not. Empty: not known, and the reason column says why."
+    },
+    {
+     "key": "vnc",
+     "label": "VNC",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The graphical console of a running VM (get on virtualmachineinstances/vnc). yes: a rule gives it for every VM. named VMs only: only rules with resourceNames give it. no: the role's rules do not. Empty: not known, and the reason column says why."
+    },
+    {
+     "key": "portforward",
+     "label": "Port forward",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Forward a port to a VM (get on virtualmachineinstances/portforward or virtualmachines/portforward). yes: a rule gives it for every VM. named VMs only: only rules with resourceNames give it. no: the role's rules do not. Empty: not known, and the reason column says why."
+    },
+    {
+     "key": "dataVolumes",
+     "label": "Change DataVolumes",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Create, change or delete DataVolumes (cdi.kubevirt.io). yes: a rule gives it for every VM. named VMs only: only rules with resourceNames give it. no: the role's rules do not. Empty: not known, and the reason column says why."
+    },
+    {
+     "key": "snapshots",
+     "label": "Take snapshots",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "Create VM snapshots (snapshot.kubevirt.io). yes: a rule gives it for every VM. named VMs only: only rules with resourceNames give it. no: the role's rules do not. Empty: not known, and the reason column says why."
+    },
+    {
+     "key": "flags",
+     "label": "Flags",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Rights over every resource, a wildcard rule covering kubevirt.io, a KubeVirt role by name, or a group that reaches everyone signed in."
+    },
+    {
+     "key": "reason",
+     "label": "Reason",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Why the rights are not known, that the role does not exist, or that an aggregated role is behind. Empty otherwise."
+    },
+    {
+     "key": "consoleLink",
+     "label": "OpenShift page",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the binding that grants the right in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  },
+  {
+   "id": "drStatus",
+   "title": "DR and backup status",
+   "group": "Reports",
+   "columns": [
+    {
+     "key": "vm",
+     "label": "VM",
+     "type": "link",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Opens the VM in the VMs table.",
+     "linkTable": "vms",
+     "linkColumn": "name"
+    },
+    {
+     "key": "namespace",
+     "label": "Namespace",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "The namespace the VM is in."
+    },
+    {
+     "key": "status",
+     "label": "Status",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The VM's status. A stopped VM is listed: its disks can still be lost."
+    },
+    {
+     "key": "seen",
+     "label": "What VirtLens sees",
+     "type": "string",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "What VirtLens read that covers the VM: Regional DR (a replication group lists its disks), a Kasten policy or restore point, a recent KubeVirt snapshot, a recent OADP backup. No DR or backup VirtLens can see: nothing it reads covers the VM. That does not mean the VM is unprotected. VirtLens reads Regional DR's volume replication groups and volume replications on this cluster, Kasten's policies and restore points, KubeVirt snapshots and OADP/Velero backups and schedules. It does not read the DRPlacementControl and DRPolicy objects (they are on the hub cluster), IBM Cloud Backup and Recovery's protection groups and recovery points (they are kept in IBM's service), or anything of Veeam, Cohesity, Trilio or RackWare, so a VM shown as having nothing may still be protected by one of them. Not known: the answer needs something VirtLens could not read, and the reason column says what."
+    },
+    {
+     "key": "regional",
+     "label": "Regional DR",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Whether a Regional DR volume replication group on this cluster lists the VM's disks. A replication group that lists a VM's disk is not proof that the VM can be recovered, and VirtLens never states a recovery point objective: it shows the schedule interval and the time of the last sync. Not installed: the cluster does not serve the kind. Not known: it could not be read."
+    },
+    {
+     "key": "role",
+     "label": "Role",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Primary: this cluster runs the VM and replicates it to its peer. Secondary: this cluster holds the copy. Empty when the group does not say."
+    },
+    {
+     "key": "group",
+     "label": "Replication group",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The volume replication group that lists the VM's disks, or the one in its namespace."
+    },
+    {
+     "key": "interval",
+     "label": "Schedule",
+     "type": "string",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "How often the group replicates, as the group writes it (5m, 1h, 1d). Empty when it does not say."
+    },
+    {
+     "key": "lastSync",
+     "label": "Last sync",
+     "type": "time",
+     "default": true,
+     "filter": "none",
+     "sort": true,
+     "help": "When the oldest of the VM's listed disks last finished a sync to the peer, as the group reports it. Empty when it does not say. A sync that finished does not show the peer can start the VM."
+    },
+    {
+     "key": "protected",
+     "label": "Group reports data protected",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The group's DataProtected condition for the VM's disks: True means the group says the data is in complete sync with its peer; False means it does not. Empty when the group does not say."
+    },
+    {
+     "key": "cloneDisks",
+     "label": "Disks made from a snapshot",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "A disk made from a snapshot of another has an RBD parent, and replication cannot be enabled on it until it is flattened. VirtLens cannot read the parent; it reads what makes one, and whether the replication class sets flattenMode to force."
+    },
+    {
+     "key": "kasten",
+     "label": "Kasten",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "A policy selects it: a Kasten policy with a backup action, which Kasten has validated, selects the VM. Kasten's own selectors are read by its documented rules; one VirtLens cannot decide leaves the VM not known."
+    },
+    {
+     "key": "kastenPolicies",
+     "label": "Kasten policies",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The policies that select the VM. A paused one says so: it takes no backups."
+    },
+    {
+     "key": "kastenRestorePoint",
+     "label": "Newest Kasten restore point",
+     "type": "time",
+     "default": false,
+     "filter": "none",
+     "sort": true,
+     "help": "The action time of the newest restore point that holds the VM or its whole namespace. A restore point may not hold every disk of the VM."
+    },
+    {
+     "key": "kastenExport",
+     "label": "Kasten export profile",
+     "type": "string",
+     "default": false,
+     "filter": "text",
+     "sort": true,
+     "help": "The profile a selecting policy exports to. Empty when none does."
+    },
+    {
+     "key": "brs",
+     "label": "IBM Cloud Backup and Recovery",
+     "type": "badge",
+     "default": true,
+     "filter": "enum",
+     "sort": true,
+     "help": "Not visible from the cluster: IBM's components run here, but the protection groups, schedules and recovery points are kept in IBM's service, so which VMs it covers cannot be read. No component found: no pod runs where IBM's install puts its connector and agent."
+    },
+    {
+     "key": "oadp",
+     "label": "KubeVirt snapshot and OADP",
+     "type": "badge",
+     "default": false,
+     "filter": "enum",
+     "sort": true,
+     "help": "The Backup coverage report's answer for the VM (the same code)."
+    },
+    {
+     "key": "oadpLast",
+     "label": "Last completed OADP backup",
+     "type": "time",
+     "default": false,
+     "filter": "none",
+     "sort": true,
+     "help": "From the Backup coverage report."
+    },
+    {
+     "key": "reason",
+     "label": "Reason",
+     "type": "string",
+     "default": true,
+     "filter": "text",
+     "sort": true,
+     "help": "Why something is not known, or a caution about a known answer. Empty otherwise."
+    },
+    {
+     "key": "console",
+     "label": "Console",
+     "type": "url",
+     "default": false,
+     "filter": "none",
+     "sort": false,
+     "help": "Link to the VM in the OpenShift web console. Empty when the console address could not be read."
+    }
+   ]
+  }
+ ]
+}

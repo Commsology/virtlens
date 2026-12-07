@@ -1,0 +1,67 @@
+{
+ "title": "Add your own health checks with site rules",
+ "frames": [
+  {
+   "id": "fl",
+   "type": "public",
+   "label": "Your file",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "yml",
+   "icon": "Code",
+   "label": "Site rules file",
+   "x": 0,
+   "y": 0,
+   "in": "fl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "rl",
+   "icon": "ibm2/analytics/analytics",
+   "label": "Rule evaluator",
+   "x": 298,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "fd",
+   "icon": "Auditing",
+   "label": "SITE- finding",
+   "x": 558,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  }
+ ],
+ "edges": [
+  {
+   "from": "yml",
+   "to": "rl",
+   "label": "loaded"
+  },
+  {
+   "from": "rl",
+   "to": "fd",
+   "label": "fails give"
+  }
+ ],
+ "legend": [
+  "Bold: how a rule becomes a finding",
+  "1  Your rules file lists the checks",
+  "2  VirtLens evaluates each rule on the table rows",
+  "3  A failed rule gives a SITE- finding"
+ ]
+}

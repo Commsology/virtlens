@@ -1,0 +1,190 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "hw/cd-empty",
+      "Cells": {
+        "console": null,
+        "cores": null,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": "host-model (cluster default)",
+        "namespace": "hw",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": null,
+        "threads": null,
+        "usage": null,
+        "vcpus": null,
+        "vcpusConfigured": null,
+        "vm": "cd-empty"
+      }
+    },
+    {
+      "ID": "hw/cd-iso",
+      "Cells": {
+        "console": null,
+        "cores": null,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": "host-model (cluster default)",
+        "namespace": "hw",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": null,
+        "threads": null,
+        "usage": null,
+        "vcpus": null,
+        "vcpusConfigured": null,
+        "vm": "cd-iso"
+      }
+    },
+    {
+      "ID": "hw/cd-pvc",
+      "Cells": {
+        "console": null,
+        "cores": null,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": "host-model (cluster default)",
+        "namespace": "hw",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": null,
+        "threads": null,
+        "usage": null,
+        "vcpus": null,
+        "vcpusConfigured": null,
+        "vm": "cd-pvc"
+      }
+    },
+    {
+      "ID": "hw/cd-tmpl",
+      "Cells": {
+        "console": null,
+        "cores": null,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": "host-model (cluster default)",
+        "namespace": "hw",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": null,
+        "threads": null,
+        "usage": null,
+        "vcpus": null,
+        "vcpusConfigured": null,
+        "vm": "cd-tmpl"
+      }
+    },
+    {
+      "ID": "hw/gpu-vm",
+      "Cells": {
+        "console": null,
+        "cores": null,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": "host-model (cluster default)",
+        "namespace": "hw",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": null,
+        "threads": null,
+        "usage": null,
+        "vcpus": null,
+        "vcpusConfigured": null,
+        "vm": "gpu-vm"
+      }
+    },
+    {
+      "ID": "hw/hsm-vm",
+      "Cells": {
+        "console": null,
+        "cores": null,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": "host-model (cluster default)",
+        "namespace": "hw",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": null,
+        "threads": null,
+        "usage": null,
+        "vcpus": null,
+        "vcpusConfigured": null,
+        "vm": "hsm-vm"
+      }
+    },
+    {
+      "ID": "hw/sriov-vm",
+      "Cells": {
+        "console": null,
+        "cores": null,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": "host-model (cluster default)",
+        "namespace": "hw",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": null,
+        "threads": null,
+        "usage": null,
+        "vcpus": null,
+        "vcpusConfigured": null,
+        "vm": "sriov-vm"
+      }
+    },
+    {
+      "ID": "hw/usb-vm",
+      "Cells": {
+        "console": null,
+        "cores": null,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": "host-model (cluster default)",
+        "namespace": "hw",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": null,
+        "threads": null,
+        "usage": null,
+        "vcpus": null,
+        "vcpusConfigured": null,
+        "vm": "usb-vm"
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+# Reference
+
+# Tables
+reference-tables
+table-vms
+table-nodes
+table-disks
+table-nics
+table-networks
+table-net-policies
+table-node-network
+table-cpu
+table-memory
+table-node-nics
+table-cdroms
+table-devices
+table-partitions
+table-storage-classes
+table-pvcs
+table-data-volumes
+table-images
+table-snapshots
+table-snapshot-contents
+table-templates
+table-quotas
+table-limits
+table-migrations
+table-mtv
+table-events
+table-operators
+table-certificates
+table-node-remediation
+table-checkups
+table-findings
+table-activity
+table-rightsize
+table-licence
+table-showback
+table-capacity
+table-drain
+table-drain-vms
+table-backups
+table-access
+table-dr-status
+
+# Reports
+reference-reports
+report-rightsize
+report-licence
+report-showback
+report-capacity
+report-drain
+report-backups
+report-net-policies
+report-dr-status
+report-access
+
+# Health checks
+reference-health-checks
+
+# Command line
+reference-command-line
+command-serve
+command-mcp
+command-capture
+command-export
+command-diff
+command-rbac
+command-check-cel
+command-healthcheck
+command-notices
+command-version
+
+# API
+reference-api

@@ -1,0 +1,91 @@
+{
+  "State": "ok",
+  "Message": "CT001 (certificate expiry) did not read the API server serving certificate, the ingress default certificate and KubeVirt's own certificates: their expiry is held in Secrets, which VirtLens does not read, so it cannot tell whether any is close to expiry. CT001 (certificate expiry) could not tell for 1 certificate: no metrics were read for this snapshot (Client certificates shown to the API server). NW001 (VM interface with no network policy VirtLens can see) could not tell for 6 VM interfaces: NetworkPolicy objects were not captured in this bundle, so they are not known. The network attachment definition net/ll-nad was not read, so what kind of network this is is not known. The network attachment definition nic/data-nad was not read, so what kind of network this is is not known. The network attachment definition nic/mgmt-nad was not read, so what kind of network this is is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can. ND006 (CPU contention on nodes) was not checked: no metrics were read for this snapshot. PL002 (HyperConverged health) could not tell: no metrics were read for this snapshot. PL003 (firing alerts) could not tell: no metrics were read for this snapshot. PL005 (Prometheus persistent storage) was not checked: The monitoring configuration (the ConfigMap cluster-monitoring-config in openshift-monitoring) is not recorded in this bundle. VM006 could not tell for 4 running VMs: the number of vCPUs or the node's cores is not known. VM008 (CPU ready) was not checked: no metrics were read for this snapshot. VM005 could not tell for 4 VMs that set no eviction strategy of their own: the cluster's default (the KubeVirt object) could not be read, so none is reported. VM011 could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), so it cannot say whether they run Windows. VM012 (IOThreads on busy disks) was not checked: no metrics were read for this snapshot. VM012 (CPU model) could not tell for 4 VMs that set no CPU model: the cluster's default (the KubeVirt object) or the VM's preference could not be read. VM012 (virtio-rng) could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), because only Linux guests are checked.",
+  "Rows": [
+    {
+      "ID": "VM015/nic/def-01",
+      "Cells": {
+        "check": "VM015",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/network/interfaces_and_networks/",
+        "fix": "Create the network attachment definition (or the user-defined network that makes it), or correct the network name in the VM.",
+        "impact": "The VM will not start (or, if it runs, the interface was made before the network was removed).",
+        "kind": "vm",
+        "message": "VM nic/def-01 names the network nic/mgmt-nad, nic/data-nad, which does not exist.",
+        "namespace": "nic",
+        "object": "def-01",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM015/nic/ll-01",
+      "Cells": {
+        "check": "VM015",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/network/interfaces_and_networks/",
+        "fix": "Create the network attachment definition (or the user-defined network that makes it), or correct the network name in the VM.",
+        "impact": "The VM will not start (or, if it runs, the interface was made before the network was removed).",
+        "kind": "vm",
+        "message": "VM nic/ll-01 names the network net/ll-nad, which does not exist.",
+        "namespace": "nic",
+        "object": "ll-01",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "BK001",
+      "Cells": {
+        "check": "BK001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Schedule snapshots or backups of these VMs, or confirm that your backup tool covers them. VirtLens sees KubeVirt snapshots and OADP/Velero backups; backups made by other tools (Veeam, Cohesity, Kasten, IBM Cloud Backup and Recovery) are not seen. A backup that selects a VM may not hold its disks: Velero and its KubeVirt plug-in decide, volume by volume, which disks are copied, and VirtLens does not read that.",
+        "impact": "If nothing else backs them up, a failure now loses the changes of more than 48 hours.",
+        "kind": "snapshot",
+        "message": "4 running VMs have no ready KubeVirt snapshot and no completed Velero backup in the last 48 hours: nic/def-01, nic/down-01, nic/ds-01 and nic/ll-01. A backup tool VirtLens does not read may protect them.",
+        "namespace": null,
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "nic/def-01, nic/down-01, nic/ds-01, nic/ll-01",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "VM012/nic-model",
+      "Cells": {
+        "check": "VM012",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/compute/virtual_hardware/",
+        "fix": "Set the interface model to virtio (the guest needs the virtio network driver).",
+        "impact": "An emulated card such as e1000 or rtl8139 is slower and costs more host CPU than virtio.",
+        "kind": "vm",
+        "message": "1 VM use a network card model that is not virtio: nic/down-01.",
+        "namespace": null,
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "nic/down-01",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "VM017/nic",
+      "Cells": {
+        "check": "VM017",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/compute/resources_requests_and_limits/",
+        "fix": "Set a limit on each VM, or give the namespace a LimitRange with default limits.",
+        "impact": "A VM without a limit can take more than it asked for and slow its neighbours.",
+        "kind": "vm",
+        "message": "4 VMs in namespace nic set no CPU or memory limit, and the namespace has no LimitRange that sets a default: nic/def-01, nic/down-01, nic/ds-01 and nic/ll-01.",
+        "namespace": "nic",
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "nic/def-01, nic/down-01, nic/ds-01, nic/ll-01",
+        "severity": "info"
+      }
+    }
+  ]
+}

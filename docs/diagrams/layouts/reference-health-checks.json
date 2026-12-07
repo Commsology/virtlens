@@ -1,0 +1,102 @@
+{
+ "title": "Look up a VirtLens health check and what to do about it",
+ "frames": [
+  {
+   "id": "br",
+   "type": "public",
+   "label": "Your browser",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "lft",
+   "icon": "Browser",
+   "label": "Health view",
+   "x": 0,
+   "y": 0,
+   "in": "br"
+  },
+  {
+   "id": "m0",
+   "icon": "Code",
+   "label": "Check",
+   "x": 259,
+   "y": 0,
+   "in": "vl",
+   "label_side": "top",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "m1",
+   "icon": "Auditing",
+   "label": "Finding with\na severity",
+   "x": 439,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "m2",
+   "icon": "Backup",
+   "label": "What to do",
+   "x": 658,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  },
+  {
+   "id": "rgt",
+   "icon": "KubernetesAPIServer",
+   "label": "API server",
+   "x": 518,
+   "y": 188,
+   "in": "oc",
+   "label_side": "right"
+  }
+ ],
+ "edges": [
+  {
+   "from": "lft",
+   "to": "m0"
+  },
+  {
+   "from": "m0",
+   "to": "m1",
+   "label": "gives"
+  },
+  {
+   "from": "m1",
+   "to": "m2"
+  },
+  {
+   "from": "rgt",
+   "to": "m0",
+   "label": "reads",
+   "exit": "left",
+   "entry": "bottom"
+  }
+ ],
+ "legend": [
+  "Bold: what a check page describes",
+  "1  A check looks at objects your token may list",
+  "2  A finding has the severity error, warning or info",
+  "3  Each check says what to do"
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "title": "What data VirtLens keeps and sends",
+ "frames": [
+  {
+   "id": "br",
+   "type": "public",
+   "label": "Your browser",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "u",
+   "icon": "User",
+   "label": "You",
+   "x": 0,
+   "y": 0,
+   "in": "br"
+  },
+  {
+   "id": "tk",
+   "icon": "Key",
+   "label": "Your token",
+   "x": 298,
+   "y": 0,
+   "in": "vl",
+   "label_side": "top",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "mem",
+   "icon": "ibm2/data/caches",
+   "label": "Memory only",
+   "x": 298,
+   "y": 130,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "api",
+   "icon": "KubernetesAPIServer",
+   "label": "API server",
+   "x": 597,
+   "y": 0,
+   "in": "oc",
+   "new": true,
+   "callout": 3
+  }
+ ],
+ "edges": [
+  {
+   "from": "u",
+   "to": "tk",
+   "label": "signs in"
+  },
+  {
+   "from": "tk",
+   "to": "mem",
+   "label": "held"
+  },
+  {
+   "from": "tk",
+   "to": "api",
+   "label": "your token only"
+  }
+ ],
+ "legend": [
+  "Bold: where your data goes",
+  "1  Your token is held in memory",
+  "2  VirtLens writes no file by itself",
+  "3  Only the cluster you chose receives the token"
+ ]
+}

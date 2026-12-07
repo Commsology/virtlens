@@ -1,0 +1,100 @@
+{
+ "title": "Sign in to VirtLens for the first time",
+ "frames": [
+  {
+   "id": "br",
+   "type": "public",
+   "label": "Your browser",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "u",
+   "icon": "User",
+   "label": "You",
+   "x": 0,
+   "y": 188,
+   "in": "br"
+  },
+  {
+   "id": "si",
+   "icon": "Browser",
+   "label": "Sign-in page",
+   "x": 259,
+   "y": 188,
+   "in": "vl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "tok",
+   "icon": "Key",
+   "label": "Token form",
+   "x": 478,
+   "y": 188,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "dash",
+   "icon": "ibm2/applications/visualization",
+   "label": "Dashboard",
+   "x": 698,
+   "y": 188,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  },
+  {
+   "id": "api",
+   "icon": "KubernetesAPIServer",
+   "label": "API server",
+   "x": 478,
+   "y": 0,
+   "in": "oc",
+   "label_side": "right"
+  }
+ ],
+ "edges": [
+  {
+   "from": "u",
+   "to": "si",
+   "label": "open"
+  },
+  {
+   "from": "si",
+   "to": "tok"
+  },
+  {
+   "from": "tok",
+   "to": "dash",
+   "label": "signs in"
+  },
+  {
+   "from": "api",
+   "to": "tok",
+   "label": "checks your\ntoken"
+  }
+ ],
+ "legend": [
+  "Bold: what you open",
+  "1  Sign-in page",
+  "2  Token form takes your token",
+  "3  Dashboard shows the cluster"
+ ]
+}

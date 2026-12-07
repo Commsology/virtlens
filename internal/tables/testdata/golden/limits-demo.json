@@ -1,0 +1,111 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "data/container-ratios/Container/cpu",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/limitranges/container-ratios",
+        "default": null,
+        "defaultRequest": null,
+        "max": null,
+        "maxLimitRequestRatio": "10",
+        "min": null,
+        "name": "container-ratios",
+        "namespace": "data",
+        "resource": "cpu",
+        "type": "Container"
+      }
+    },
+    {
+      "ID": "data/container-ratios/Container/memory",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/limitranges/container-ratios",
+        "default": null,
+        "defaultRequest": null,
+        "max": null,
+        "maxLimitRequestRatio": "4",
+        "min": null,
+        "name": "container-ratios",
+        "namespace": "data",
+        "resource": "memory",
+        "type": "Container"
+      }
+    },
+    {
+      "ID": "dev/storage-limits/PersistentVolumeClaim/storage",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/limitranges/storage-limits",
+        "default": null,
+        "defaultRequest": null,
+        "max": "500Gi",
+        "maxLimitRequestRatio": null,
+        "min": "1Gi",
+        "name": "storage-limits",
+        "namespace": "dev",
+        "resource": "storage",
+        "type": "PersistentVolumeClaim"
+      }
+    },
+    {
+      "ID": "edge/pod-limits/Pod/cpu",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/limitranges/pod-limits",
+        "default": null,
+        "defaultRequest": null,
+        "max": "16",
+        "maxLimitRequestRatio": null,
+        "min": null,
+        "name": "pod-limits",
+        "namespace": "edge",
+        "resource": "cpu",
+        "type": "Pod"
+      }
+    },
+    {
+      "ID": "edge/pod-limits/Pod/memory",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/limitranges/pod-limits",
+        "default": null,
+        "defaultRequest": null,
+        "max": "128Gi",
+        "maxLimitRequestRatio": null,
+        "min": null,
+        "name": "pod-limits",
+        "namespace": "edge",
+        "resource": "memory",
+        "type": "Pod"
+      }
+    },
+    {
+      "ID": "prod/container-defaults/Container/cpu",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/limitranges/container-defaults",
+        "default": "500m",
+        "defaultRequest": "100m",
+        "max": "8",
+        "maxLimitRequestRatio": null,
+        "min": "10m",
+        "name": "container-defaults",
+        "namespace": "prod",
+        "resource": "cpu",
+        "type": "Container"
+      }
+    },
+    {
+      "ID": "prod/container-defaults/Container/memory",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/limitranges/container-defaults",
+        "default": "512Mi",
+        "defaultRequest": "128Mi",
+        "max": "64Gi",
+        "maxLimitRequestRatio": null,
+        "min": "8Mi",
+        "name": "container-defaults",
+        "namespace": "prod",
+        "resource": "memory",
+        "type": "Container"
+      }
+    }
+  ]
+}

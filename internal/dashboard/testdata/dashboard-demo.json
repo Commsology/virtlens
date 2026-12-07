@@ -1,0 +1,365 @@
+{
+  "cards": [
+    {
+      "id": "totalVMs",
+      "label": "Total VMs",
+      "value": 50,
+      "href": "/vms"
+    },
+    {
+      "id": "runningVMs",
+      "label": "Running",
+      "value": 35,
+      "href": "/vms?filter=status:eq:Running"
+    },
+    {
+      "id": "stoppedVMs",
+      "label": "Stopped",
+      "value": 10,
+      "href": "/vms?filter=status:eq:Stopped"
+    },
+    {
+      "id": "vcpusAllocated",
+      "label": "vCPUs allocated",
+      "value": 254,
+      "note": "Of VMs that have a running instance.",
+      "href": "/vms?filter=status:in:Running,Migrating,Paused\u0026sort=vcpus:desc"
+    },
+    {
+      "id": "nodesReady",
+      "label": "Nodes ready",
+      "value": 5,
+      "total": 6,
+      "note": "1 node is cordoned (ready, but not accepting new VMs), so not counted here.",
+      "href": "/nodes?filter=status:eq:Ready"
+    },
+    {
+      "id": "oldSnapshots",
+      "label": "Old snapshots",
+      "value": 9,
+      "note": "Older than 30 days. VirtLens's own threshold, not a standard.",
+      "href": "/snapshots?filter=age:gte:2592001"
+    },
+    {
+      "id": "findings",
+      "label": "Findings",
+      "value": 79,
+      "href": "/health"
+    }
+  ],
+  "charts": [
+    {
+      "id": "vmsByStatus",
+      "title": "VMs by status",
+      "unit": "vms",
+      "state": "ok",
+      "points": [
+        {
+          "label": "Running",
+          "value": 35,
+          "href": "/vms?filter=status:eq:Running"
+        },
+        {
+          "label": "Stopped",
+          "value": 10,
+          "href": "/vms?filter=status:eq:Stopped"
+        },
+        {
+          "label": "DataVolumeError",
+          "value": 1,
+          "href": "/vms?filter=status:eq:DataVolumeError"
+        },
+        {
+          "label": "ErrorUnschedulable",
+          "value": 1,
+          "href": "/vms?filter=status:eq:ErrorUnschedulable"
+        },
+        {
+          "label": "Migrating",
+          "value": 1,
+          "href": "/vms?filter=status:eq:Migrating"
+        },
+        {
+          "label": "Paused",
+          "value": 1,
+          "href": "/vms?filter=status:eq:Paused"
+        },
+        {
+          "label": "WaitingForVolumeBinding",
+          "value": 1,
+          "href": "/vms?filter=status:eq:WaitingForVolumeBinding"
+        }
+      ]
+    },
+    {
+      "id": "vmsPerNode",
+      "title": "VMs per node",
+      "unit": "VMs",
+      "state": "ok",
+      "points": [
+        {
+          "label": "node-1",
+          "value": 9,
+          "href": "/vms?filter=node:eq:node-1",
+          "opens": "The VMs running on node-1."
+        },
+        {
+          "label": "node-2",
+          "value": 8,
+          "href": "/vms?filter=node:eq:node-2",
+          "opens": "The VMs running on node-2."
+        },
+        {
+          "label": "node-4",
+          "value": 6,
+          "href": "/vms?filter=node:eq:node-4",
+          "opens": "The VMs running on node-4."
+        },
+        {
+          "label": "node-6",
+          "value": 6,
+          "href": "/vms?filter=node:eq:node-6",
+          "opens": "The VMs running on node-6."
+        },
+        {
+          "label": "node-5",
+          "value": 5,
+          "href": "/vms?filter=node:eq:node-5",
+          "opens": "The VMs running on node-5."
+        },
+        {
+          "label": "node-3",
+          "value": 4,
+          "href": "/vms?filter=node:eq:node-3",
+          "opens": "The VMs running on node-3."
+        }
+      ]
+    },
+    {
+      "id": "vcpuPerNode",
+      "title": "vCPUs allocated per node",
+      "unit": "vCPUs",
+      "state": "ok",
+      "points": [
+        {
+          "label": "node-5",
+          "value": 113,
+          "href": "/vms?filter=node:eq:node-5",
+          "opens": "The VMs running on node-5; their vCPUs add up to this bar."
+        },
+        {
+          "label": "node-1",
+          "value": 39,
+          "href": "/vms?filter=node:eq:node-1",
+          "opens": "The VMs running on node-1; their vCPUs add up to this bar."
+        },
+        {
+          "label": "node-2",
+          "value": 33,
+          "href": "/vms?filter=node:eq:node-2",
+          "opens": "The VMs running on node-2; their vCPUs add up to this bar."
+        },
+        {
+          "label": "node-6",
+          "value": 32,
+          "href": "/vms?filter=node:eq:node-6",
+          "opens": "The VMs running on node-6; their vCPUs add up to this bar."
+        },
+        {
+          "label": "node-4",
+          "value": 25,
+          "href": "/vms?filter=node:eq:node-4",
+          "opens": "The VMs running on node-4; their vCPUs add up to this bar."
+        },
+        {
+          "label": "node-3",
+          "value": 13,
+          "href": "/vms?filter=node:eq:node-3",
+          "opens": "The VMs running on node-3; their vCPUs add up to this bar."
+        }
+      ]
+    },
+    {
+      "id": "memoryPerNode",
+      "title": "Memory allocated per node",
+      "unit": "bytes",
+      "state": "ok",
+      "points": [
+        {
+          "label": "node-4",
+          "value": 178241142784,
+          "href": "/vms?filter=node:eq:node-4",
+          "opens": "The VMs running on node-4; their memory adds up to this bar."
+        },
+        {
+          "label": "node-5",
+          "value": 161061273600,
+          "href": "/vms?filter=node:eq:node-5",
+          "opens": "The VMs running on node-5; their memory adds up to this bar."
+        },
+        {
+          "label": "node-1",
+          "value": 148176371712,
+          "href": "/vms?filter=node:eq:node-1",
+          "opens": "The VMs running on node-1; their memory adds up to this bar."
+        },
+        {
+          "label": "node-2",
+          "value": 136365211648,
+          "href": "/vms?filter=node:eq:node-2",
+          "opens": "The VMs running on node-2; their memory adds up to this bar."
+        },
+        {
+          "label": "node-6",
+          "value": 94489280512,
+          "href": "/vms?filter=node:eq:node-6",
+          "opens": "The VMs running on node-6; their memory adds up to this bar."
+        },
+        {
+          "label": "node-3",
+          "value": 65498251264,
+          "href": "/vms?filter=node:eq:node-3",
+          "opens": "The VMs running on node-3; their memory adds up to this bar."
+        }
+      ]
+    },
+    {
+      "id": "snapshotsByAge",
+      "title": "Snapshots by age",
+      "unit": "snapshots",
+      "state": "ok",
+      "note": "Bands of 1, 7 and 30 days. VirtLens's own threshold, not a standard.",
+      "points": [
+        {
+          "label": "\u003c 1 day",
+          "value": 3,
+          "href": "/snapshots?filter=age:lte:86399"
+        },
+        {
+          "label": "1–7 days",
+          "value": 4,
+          "href": "/snapshots?filter=age:gte:86400\u0026filter=age:lte:604800"
+        },
+        {
+          "label": "7–30 days",
+          "value": 4,
+          "href": "/snapshots?filter=age:gte:604801\u0026filter=age:lte:2592000"
+        },
+        {
+          "label": "\u003e 30 days",
+          "value": 9,
+          "href": "/snapshots?filter=age:gte:2592001"
+        }
+      ]
+    },
+    {
+      "id": "findingsBySeverity",
+      "title": "Findings by severity",
+      "unit": "findings",
+      "state": "ok",
+      "points": [
+        {
+          "label": "Error",
+          "value": 10,
+          "href": "/health?severity=error"
+        },
+        {
+          "label": "Warning",
+          "value": 50,
+          "href": "/health?severity=warning"
+        },
+        {
+          "label": "Info",
+          "value": 19,
+          "href": "/health?severity=info"
+        }
+      ]
+    },
+    {
+      "id": "nodesByLoad",
+      "title": "Nodes by real CPU load",
+      "unit": "nodes",
+      "state": "ok",
+      "note": "Bands: under 25 %, 25 to 50 %, 50 to 75 %, 75 % and over of real CPU use. VirtLens's own threshold, not a standard.",
+      "points": [
+        {
+          "label": "\u003c 25 %",
+          "value": 0,
+          "href": "/nodes?filter=cpuUsage:lte:24.99"
+        },
+        {
+          "label": "25–50 %",
+          "value": 5,
+          "href": "/nodes?filter=cpuUsage:gte:25\u0026filter=cpuUsage:lte:49.99"
+        },
+        {
+          "label": "50–75 %",
+          "value": 1,
+          "href": "/nodes?filter=cpuUsage:gte:50\u0026filter=cpuUsage:lte:74.99"
+        },
+        {
+          "label": "≥ 75 %",
+          "value": 0,
+          "href": "/nodes?filter=cpuUsage:gte:75"
+        }
+      ]
+    },
+    {
+      "id": "nodesNeedingAttention",
+      "title": "Nodes needing attention",
+      "unit": "%",
+      "state": "ok",
+      "note": "A node is listed at 80 % real CPU use or 90 % of its allocatable memory committed. VirtLens's own threshold, not a standard.",
+      "points": []
+    },
+    {
+      "id": "pvcsPerClass",
+      "title": "PVCs per storage class",
+      "unit": "pvcs",
+      "state": "ok",
+      "points": [
+        {
+          "label": "ocs-storagecluster-ceph-rbd-virtualization",
+          "value": 39,
+          "href": "/pvcs?filter=storageClass:eq:ocs-storagecluster-ceph-rbd-virtualization"
+        },
+        {
+          "label": "ocs-storagecluster-cephfs",
+          "value": 14,
+          "href": "/pvcs?filter=storageClass:eq:ocs-storagecluster-cephfs"
+        },
+        {
+          "label": "ibmc-vpc-block-10iops-tier",
+          "value": 11,
+          "href": "/pvcs?filter=storageClass:eq:ibmc-vpc-block-10iops-tier"
+        },
+        {
+          "label": "hostpath-csi",
+          "value": 1,
+          "href": "/pvcs?filter=storageClass:eq:hostpath-csi"
+        }
+      ]
+    },
+    {
+      "id": "pvcStatus",
+      "title": "PVC status",
+      "unit": "pvcs",
+      "state": "ok",
+      "points": [
+        {
+          "label": "Bound",
+          "value": 64,
+          "href": "/pvcs?filter=status:eq:Bound"
+        },
+        {
+          "label": "Pending",
+          "value": 1,
+          "href": "/pvcs?filter=status:eq:Pending"
+        }
+      ]
+    }
+  ],
+  "notices": [
+    "How much history Prometheus keeps is not known, so whether availability and right-sizing have enough data is not known. A reading that has not got it, such as a user limited to their own namespaces or a recorded bundle, cannot say."
+  ]
+}

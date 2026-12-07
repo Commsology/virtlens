@@ -1,0 +1,67 @@
+{
+ "title": "Fix a VirtLens problem by its symptom",
+ "frames": [
+  {
+   "id": "br",
+   "type": "public",
+   "label": "You",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sy",
+   "icon": "User",
+   "label": "A symptom",
+   "x": 0,
+   "y": 0,
+   "in": "br",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "ch",
+   "icon": "Auditing",
+   "label": "Checks by symptom",
+   "x": 298,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "fx",
+   "icon": "Code",
+   "label": "Fix",
+   "x": 558,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  }
+ ],
+ "edges": [
+  {
+   "from": "sy",
+   "to": "ch",
+   "label": "match"
+  },
+  {
+   "from": "ch",
+   "to": "fx",
+   "label": "apply"
+  }
+ ],
+ "legend": [
+  "Bold: how this page works",
+  "1  Start from what you see",
+  "2  Run the checks for that symptom",
+  "3  Apply the fix"
+ ]
+}

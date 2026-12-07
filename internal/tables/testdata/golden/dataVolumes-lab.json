@@ -1,0 +1,856 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "ns-02/obj-2114",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed)",
+        "console": "https://host-060.example.test/k8s/ns/ns-02/cdi.kubevirt.io~v1beta1~DataVolume/obj-2114",
+        "created": "2026-09-24T21:30:48Z",
+        "name": "obj-2114",
+        "namespace": "ns-02",
+        "ownerVM": null,
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 21474836480,
+        "source": "blank",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-23/obj-1941",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-23/cdi.kubevirt.io~v1beta1~DataVolume/obj-1941",
+        "created": "2026-11-16T22:45:59Z",
+        "name": "obj-1941",
+        "namespace": "ns-23",
+        "ownerVM": "vm-034",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 32212254720,
+        "source": "snapshot",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-23/obj-1944",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-23/cdi.kubevirt.io~v1beta1~DataVolume/obj-1944",
+        "created": "2026-11-19T22:31:16Z",
+        "name": "obj-1944",
+        "namespace": "ns-23",
+        "ownerVM": "vm-035",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 32212254720,
+        "source": "snapshot",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-23/obj-1946",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed)",
+        "console": "https://host-060.example.test/k8s/ns/ns-23/cdi.kubevirt.io~v1beta1~DataVolume/obj-1946",
+        "created": "2026-11-16T22:46:00Z",
+        "name": "obj-1946",
+        "namespace": "ns-23",
+        "ownerVM": "vm-036",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 21474836480,
+        "source": "blank",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-23/obj-1947",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed)",
+        "console": "https://host-060.example.test/k8s/ns/ns-23/cdi.kubevirt.io~v1beta1~DataVolume/obj-1947",
+        "created": "2026-11-16T22:46:00Z",
+        "name": "obj-1947",
+        "namespace": "ns-23",
+        "ownerVM": "vm-036",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 21474836480,
+        "source": "blank",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-23/obj-1949",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-23/cdi.kubevirt.io~v1beta1~DataVolume/obj-1949",
+        "created": "2026-11-16T22:46:00Z",
+        "name": "obj-1949",
+        "namespace": "ns-23",
+        "ownerVM": "vm-036",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 32212254720,
+        "source": "snapshot",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-23/obj-1971",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-23/cdi.kubevirt.io~v1beta1~DataVolume/obj-1971",
+        "created": "2026-11-16T22:46:00Z",
+        "name": "obj-1971",
+        "namespace": "ns-23",
+        "ownerVM": "vm-044",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 21474836480,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-145",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-145",
+        "created": "2026-11-17T12:32:51Z",
+        "name": "obj-145",
+        "namespace": "ns-24",
+        "ownerVM": "vm-001",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 53687091200,
+        "source": "blank",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-146",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-146",
+        "created": "2026-11-17T12:32:51Z",
+        "name": "obj-146",
+        "namespace": "ns-24",
+        "ownerVM": "vm-001",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-737",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-737",
+        "created": "2026-11-17T07:36:26Z",
+        "name": "obj-737",
+        "namespace": "ns-24",
+        "ownerVM": "vm-002",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-739",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-739",
+        "created": "2026-11-17T07:36:26Z",
+        "name": "obj-739",
+        "namespace": "ns-24",
+        "ownerVM": "vm-003",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-741",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-741",
+        "created": "2026-11-17T07:36:26Z",
+        "name": "obj-741",
+        "namespace": "ns-24",
+        "ownerVM": "vm-004",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-743",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-743",
+        "created": "2026-11-17T07:36:27Z",
+        "name": "obj-743",
+        "namespace": "ns-24",
+        "ownerVM": "vm-005",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-745",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-745",
+        "created": "2026-11-17T07:36:27Z",
+        "name": "obj-745",
+        "namespace": "ns-24",
+        "ownerVM": "vm-006",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-747",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-747",
+        "created": "2026-11-17T07:36:28Z",
+        "name": "obj-747",
+        "namespace": "ns-24",
+        "ownerVM": "vm-007",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-749",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-749",
+        "created": "2026-11-17T07:36:28Z",
+        "name": "obj-749",
+        "namespace": "ns-24",
+        "ownerVM": "vm-008",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-751",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-751",
+        "created": "2026-11-17T07:36:29Z",
+        "name": "obj-751",
+        "namespace": "ns-24",
+        "ownerVM": "vm-009",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-753",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-753",
+        "created": "2026-11-17T07:36:29Z",
+        "name": "obj-753",
+        "namespace": "ns-24",
+        "ownerVM": "vm-010",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-755",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-755",
+        "created": "2026-11-17T07:36:30Z",
+        "name": "obj-755",
+        "namespace": "ns-24",
+        "ownerVM": "vm-011",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-757",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-757",
+        "created": "2026-11-17T07:36:31Z",
+        "name": "obj-757",
+        "namespace": "ns-24",
+        "ownerVM": "vm-012",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-759",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-759",
+        "created": "2026-11-17T07:36:32Z",
+        "name": "obj-759",
+        "namespace": "ns-24",
+        "ownerVM": "vm-013",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-761",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-761",
+        "created": "2026-11-17T07:36:32Z",
+        "name": "obj-761",
+        "namespace": "ns-24",
+        "ownerVM": "vm-014",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-763",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-763",
+        "created": "2026-11-17T07:36:34Z",
+        "name": "obj-763",
+        "namespace": "ns-24",
+        "ownerVM": "vm-015",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-765",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-765",
+        "created": "2026-11-17T07:36:34Z",
+        "name": "obj-765",
+        "namespace": "ns-24",
+        "ownerVM": "vm-016",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-767",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-767",
+        "created": "2026-11-17T07:36:34Z",
+        "name": "obj-767",
+        "namespace": "ns-24",
+        "ownerVM": "vm-017",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-769",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-769",
+        "created": "2026-11-17T13:53:55Z",
+        "name": "obj-769",
+        "namespace": "ns-24",
+        "ownerVM": "vm-018",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-771",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-771",
+        "created": "2026-11-17T13:53:55Z",
+        "name": "obj-771",
+        "namespace": "ns-24",
+        "ownerVM": "vm-019",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-773",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-773",
+        "created": "2026-11-17T13:53:55Z",
+        "name": "obj-773",
+        "namespace": "ns-24",
+        "ownerVM": "vm-020",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-775",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-775",
+        "created": "2026-11-17T13:53:56Z",
+        "name": "obj-775",
+        "namespace": "ns-24",
+        "ownerVM": "vm-021",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-777",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-777",
+        "created": "2026-11-17T13:53:56Z",
+        "name": "obj-777",
+        "namespace": "ns-24",
+        "ownerVM": "vm-022",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-779",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-779",
+        "created": "2026-11-17T13:53:56Z",
+        "name": "obj-779",
+        "namespace": "ns-24",
+        "ownerVM": "vm-023",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-781",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-781",
+        "created": "2026-11-17T13:53:57Z",
+        "name": "obj-781",
+        "namespace": "ns-24",
+        "ownerVM": "vm-024",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-783",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-783",
+        "created": "2026-11-17T13:53:58Z",
+        "name": "obj-783",
+        "namespace": "ns-24",
+        "ownerVM": "vm-025",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-785",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-785",
+        "created": "2026-11-17T13:53:58Z",
+        "name": "obj-785",
+        "namespace": "ns-24",
+        "ownerVM": "vm-026",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-787",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-787",
+        "created": "2026-11-17T13:54:00Z",
+        "name": "obj-787",
+        "namespace": "ns-24",
+        "ownerVM": "vm-027",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-789",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-789",
+        "created": "2026-11-17T13:54:00Z",
+        "name": "obj-789",
+        "namespace": "ns-24",
+        "ownerVM": "vm-028",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-791",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-791",
+        "created": "2026-11-17T13:54:01Z",
+        "name": "obj-791",
+        "namespace": "ns-24",
+        "ownerVM": "vm-029",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-793",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-793",
+        "created": "2026-11-17T13:54:02Z",
+        "name": "obj-793",
+        "namespace": "ns-24",
+        "ownerVM": "vm-030",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-795",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-795",
+        "created": "2026-11-17T13:54:02Z",
+        "name": "obj-795",
+        "namespace": "ns-24",
+        "ownerVM": "vm-031",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-797",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-797",
+        "created": "2026-11-17T13:54:03Z",
+        "name": "obj-797",
+        "namespace": "ns-24",
+        "ownerVM": "vm-032",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-799",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-799",
+        "created": "2026-11-17T13:54:04Z",
+        "name": "obj-799",
+        "namespace": "ns-24",
+        "ownerVM": "vm-033",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "pvc",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-24/obj-800",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Import Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/cdi.kubevirt.io~v1beta1~DataVolume/obj-800",
+        "created": "2026-11-17T07:14:59Z",
+        "name": "obj-800",
+        "namespace": "ns-24",
+        "ownerVM": null,
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 1073741824,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-25/obj-1952",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-25/cdi.kubevirt.io~v1beta1~DataVolume/obj-1952",
+        "created": "2026-11-18T11:52:12Z",
+        "name": "obj-1952",
+        "namespace": "ns-25",
+        "ownerVM": "vm-037",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 32212254720,
+        "source": "snapshot",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-26/obj-1963",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-26/cdi.kubevirt.io~v1beta1~DataVolume/obj-1963",
+        "created": "2026-11-19T11:26:48Z",
+        "name": "obj-1963",
+        "namespace": "ns-26",
+        "ownerVM": "vm-042",
+        "phase": "Succeeded",
+        "progress": "N/A",
+        "restarts": null,
+        "size": 32212254720,
+        "source": "snapshot",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-26/obj-1964",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-26/cdi.kubevirt.io~v1beta1~DataVolume/obj-1964",
+        "created": "2026-11-19T11:34:05Z",
+        "name": "obj-1964",
+        "namespace": "ns-26",
+        "ownerVM": "vm-038",
+        "phase": "Succeeded",
+        "progress": "N/A",
+        "restarts": null,
+        "size": 32212254720,
+        "source": "snapshot",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-26/obj-1965",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-26/cdi.kubevirt.io~v1beta1~DataVolume/obj-1965",
+        "created": "2026-11-19T18:04:24Z",
+        "name": "obj-1965",
+        "namespace": "ns-26",
+        "ownerVM": "vm-041",
+        "phase": "Succeeded",
+        "progress": "N/A",
+        "restarts": null,
+        "size": 32212254720,
+        "source": "snapshot",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-26/obj-1966",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-26/cdi.kubevirt.io~v1beta1~DataVolume/obj-1966",
+        "created": "2026-11-19T16:02:36Z",
+        "name": "obj-1966",
+        "namespace": "ns-26",
+        "ownerVM": "vm-039",
+        "phase": "Succeeded",
+        "progress": "N/A",
+        "restarts": null,
+        "size": 32212254720,
+        "source": "snapshot",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-26/obj-1967",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-26/cdi.kubevirt.io~v1beta1~DataVolume/obj-1967",
+        "created": "2026-11-19T17:25:19Z",
+        "name": "obj-1967",
+        "namespace": "ns-26",
+        "ownerVM": "vm-040",
+        "phase": "Succeeded",
+        "progress": "N/A",
+        "restarts": null,
+        "size": 32212254720,
+        "source": "snapshot",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-27/obj-1965",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed: Clone Complete)",
+        "console": "https://host-060.example.test/k8s/ns/ns-27/cdi.kubevirt.io~v1beta1~DataVolume/obj-1965",
+        "created": "2026-11-19T23:21:56Z",
+        "name": "obj-1965",
+        "namespace": "ns-27",
+        "ownerVM": "vm-043",
+        "phase": "Succeeded",
+        "progress": "N/A",
+        "restarts": null,
+        "size": 32212254720,
+        "source": "snapshot",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "ns-30/obj-2113",
+      "Cells": {
+        "conditions": "Bound=True, Ready=True, Running=False (Completed)",
+        "console": "https://host-060.example.test/k8s/ns/ns-30/cdi.kubevirt.io~v1beta1~DataVolume/obj-2113",
+        "created": "2026-11-03T12:50:24Z",
+        "name": "obj-2113",
+        "namespace": "ns-30",
+        "ownerVM": null,
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 21474836480,
+        "source": "blank",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    }
+  ]
+}

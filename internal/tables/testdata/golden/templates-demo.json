@@ -1,0 +1,288 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "Template/openshift/centos7-server-small",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/centos7-server-small",
+        "created": "2026-03-26T19:00:15Z",
+        "deprecated": "Yes",
+        "flavor": "small",
+        "kind": "Template",
+        "memory": 2147483648,
+        "name": "centos7-server-small",
+        "namespace": "openshift",
+        "os": "CentOS Linux 7 or higher",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/fedora-server-small",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/fedora-server-small",
+        "created": "2026-03-28T11:36:25Z",
+        "deprecated": "No",
+        "flavor": "small",
+        "kind": "Template",
+        "memory": 2147483648,
+        "name": "fedora-server-small",
+        "namespace": "openshift",
+        "os": "Fedora Linux",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel8-server-medium",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel8-server-medium",
+        "created": "2026-04-14T03:10:19Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "rhel8-server-medium",
+        "namespace": "openshift",
+        "os": "Red Hat Enterprise Linux 8.0 or higher",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel9-server-large",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel9-server-large",
+        "created": "2026-04-08T15:51:54Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "rhel9-server-large",
+        "namespace": "openshift",
+        "os": "Red Hat Enterprise Linux 9.0 or higher",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel9-server-medium",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel9-server-medium",
+        "created": "2026-04-06T03:12:12Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "rhel9-server-medium",
+        "namespace": "openshift",
+        "os": "Red Hat Enterprise Linux 9.0 or higher",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel9-server-small",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel9-server-small",
+        "created": "2026-01-27T20:59:12Z",
+        "deprecated": "No",
+        "flavor": "small",
+        "kind": "Template",
+        "memory": 2147483648,
+        "name": "rhel9-server-small",
+        "namespace": "openshift",
+        "os": "Red Hat Enterprise Linux 9.0 or higher",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows2k22-server-medium",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows2k22-server-medium",
+        "created": "2026-02-03T05:44:05Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "windows2k22-server-medium",
+        "namespace": "openshift",
+        "os": "Microsoft Windows Server 2022",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/prod/payroll-base",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/template.openshift.io~v1~Template/payroll-base",
+        "created": "2026-02-22T04:59:32Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "payroll-base",
+        "namespace": "prod",
+        "os": "Red Hat Enterprise Linux 9.0 or higher",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/u1.large",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/u1.large",
+        "created": "2025-10-30T11:07:40Z",
+        "deprecated": "No",
+        "flavor": null,
+        "kind": "Cluster instance type",
+        "memory": 8589934592,
+        "name": "u1.large",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": null
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/u1.medium",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/u1.medium",
+        "created": "2025-10-18T01:42:09Z",
+        "deprecated": "No",
+        "flavor": null,
+        "kind": "Cluster instance type",
+        "memory": 4294967296,
+        "name": "u1.medium",
+        "namespace": null,
+        "os": null,
+        "usedBy": 1,
+        "vcpus": 1,
+        "workload": null
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/u1.xlarge",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/u1.xlarge",
+        "created": "2025-11-07T05:13:13Z",
+        "deprecated": "No",
+        "flavor": null,
+        "kind": "Cluster instance type",
+        "memory": 17179869184,
+        "name": "u1.xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 4,
+        "workload": null
+      }
+    },
+    {
+      "ID": "InstanceType/dev/small-custom",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/instancetype.kubevirt.io~v1beta1~VirtualMachineInstancetype/small-custom",
+        "created": "2026-05-12T02:38:37Z",
+        "deprecated": "No",
+        "flavor": null,
+        "kind": "Instance type",
+        "memory": 2147483648,
+        "name": "small-custom",
+        "namespace": "dev",
+        "os": null,
+        "usedBy": 1,
+        "vcpus": 2,
+        "workload": null
+      }
+    },
+    {
+      "ID": "ClusterPreference/fedora",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/fedora",
+        "created": "2025-12-26T12:07:14Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "fedora",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/rhel.8",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/rhel.8",
+        "created": "2025-12-25T16:36:37Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "rhel.8",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/rhel.9",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/rhel.9",
+        "created": "2025-11-01T09:52:21Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "rhel.9",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 3
+      }
+    },
+    {
+      "ID": "ClusterPreference/ubuntu",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/ubuntu",
+        "created": "2025-11-03T07:28:06Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "ubuntu",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/windows.2k22.virtio",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/windows.2k22.virtio",
+        "created": "2026-01-22T23:21:13Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "windows.2k22.virtio",
+        "namespace": null,
+        "os": "windows",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "Preference/dev/dev-defaults",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/instancetype.kubevirt.io~v1beta1~VirtualMachinePreference/dev-defaults",
+        "created": "2026-05-05T04:30:05Z",
+        "deprecated": "No",
+        "kind": "Preference",
+        "name": "dev-defaults",
+        "namespace": "dev",
+        "os": null,
+        "usedBy": 0
+      }
+    }
+  ]
+}

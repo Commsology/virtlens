@@ -1,0 +1,669 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "data/archive-01-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/cdi.kubevirt.io~v1beta1~DataVolume/archive-01-rootdisk",
+        "created": "2026-09-21T19:54:51Z",
+        "name": "archive-01-rootdisk",
+        "namespace": "data",
+        "ownerVM": "archive-01",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 107374182400,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "data/etl-01-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/cdi.kubevirt.io~v1beta1~DataVolume/etl-01-rootdisk",
+        "created": "2026-02-20T06:56:38Z",
+        "name": "etl-01-rootdisk",
+        "namespace": "data",
+        "ownerVM": "etl-01",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 53687091200,
+        "source": "registry",
+        "storageClass": "ibmc-vpc-block-10iops-tier"
+      }
+    },
+    {
+      "ID": "data/etl-03-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/cdi.kubevirt.io~v1beta1~DataVolume/etl-03-rootdisk",
+        "created": "2026-08-07T23:18:21Z",
+        "name": "etl-03-rootdisk",
+        "namespace": "data",
+        "ownerVM": "etl-03",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 32212254720,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-cephfs"
+      }
+    },
+    {
+      "ID": "data/import-01-rootdisk",
+      "Cells": {
+        "conditions": "Running=False (Error: Unable to connect to the image source: connection refused)",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/cdi.kubevirt.io~v1beta1~DataVolume/import-01-rootdisk",
+        "created": "2026-02-07T16:19:25Z",
+        "name": "import-01-rootdisk",
+        "namespace": "data",
+        "ownerVM": "import-01",
+        "phase": "Failed",
+        "progress": "N/A",
+        "restarts": null,
+        "size": 53687091200,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "data/svc-08-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/cdi.kubevirt.io~v1beta1~DataVolume/svc-08-rootdisk",
+        "created": "2026-02-08T08:44:22Z",
+        "name": "svc-08-rootdisk",
+        "namespace": "data",
+        "ownerVM": "svc-08",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 32212254720,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "dev/api-03-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/cdi.kubevirt.io~v1beta1~DataVolume/api-03-rootdisk",
+        "created": "2025-11-09T06:18:16Z",
+        "name": "api-03-rootdisk",
+        "namespace": "dev",
+        "ownerVM": "api-03",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 214748364800,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "dev/build-01-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/cdi.kubevirt.io~v1beta1~DataVolume/build-01-rootdisk",
+        "created": "2026-04-09T14:43:39Z",
+        "name": "build-01-rootdisk",
+        "namespace": "dev",
+        "ownerVM": "build-01",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 53687091200,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "dev/build-02-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/cdi.kubevirt.io~v1beta1~DataVolume/build-02-rootdisk",
+        "created": "2026-08-25T05:38:10Z",
+        "name": "build-02-rootdisk",
+        "namespace": "dev",
+        "ownerVM": "build-02",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 107374182400,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-cephfs"
+      }
+    },
+    {
+      "ID": "dev/dev-01-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/cdi.kubevirt.io~v1beta1~DataVolume/dev-01-rootdisk",
+        "created": "2025-12-31T02:29:01Z",
+        "name": "dev-01-rootdisk",
+        "namespace": "dev",
+        "ownerVM": "dev-01",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 32212254720,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-cephfs"
+      }
+    },
+    {
+      "ID": "dev/dev-02-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/cdi.kubevirt.io~v1beta1~DataVolume/dev-02-rootdisk",
+        "created": "2026-02-27T20:28:29Z",
+        "name": "dev-02-rootdisk",
+        "namespace": "dev",
+        "ownerVM": "dev-02",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 32212254720,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "dev/dev-03-iso",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/cdi.kubevirt.io~v1beta1~DataVolume/dev-03-iso",
+        "created": null,
+        "name": "dev-03-iso",
+        "namespace": "dev",
+        "ownerVM": "dev-03",
+        "phase": "Succeeded",
+        "progress": null,
+        "restarts": null,
+        "size": 4294967296,
+        "source": "http",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "dev/dev-03-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/cdi.kubevirt.io~v1beta1~DataVolume/dev-03-rootdisk",
+        "created": "2026-08-16T00:50:43Z",
+        "name": "dev-03-rootdisk",
+        "namespace": "dev",
+        "ownerVM": "dev-03",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 214748364800,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "dev/dev-04-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/cdi.kubevirt.io~v1beta1~DataVolume/dev-04-rootdisk",
+        "created": "2026-04-12T13:16:01Z",
+        "name": "dev-04-rootdisk",
+        "namespace": "dev",
+        "ownerVM": "dev-04",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 107374182400,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "dev/ingest-06-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/cdi.kubevirt.io~v1beta1~DataVolume/ingest-06-rootdisk",
+        "created": "2026-03-26T12:19:23Z",
+        "name": "ingest-06-rootdisk",
+        "namespace": "dev",
+        "ownerVM": "ingest-06",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 214748364800,
+        "source": "registry",
+        "storageClass": "ibmc-vpc-block-10iops-tier"
+      }
+    },
+    {
+      "ID": "dev/ingest-08-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/cdi.kubevirt.io~v1beta1~DataVolume/ingest-08-rootdisk",
+        "created": "2026-01-01T10:29:06Z",
+        "name": "ingest-08-rootdisk",
+        "namespace": "dev",
+        "ownerVM": "ingest-08",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 32212254720,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "dev/legacy-it-01-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/cdi.kubevirt.io~v1beta1~DataVolume/legacy-it-01-rootdisk",
+        "created": "2025-11-12T19:09:29Z",
+        "name": "legacy-it-01-rootdisk",
+        "namespace": "dev",
+        "ownerVM": "legacy-it-01",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 53687091200,
+        "source": "registry",
+        "storageClass": "ibmc-vpc-block-10iops-tier"
+      }
+    },
+    {
+      "ID": "dev/mq-01-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/cdi.kubevirt.io~v1beta1~DataVolume/mq-01-rootdisk",
+        "created": "2026-04-11T20:29:16Z",
+        "name": "mq-01-rootdisk",
+        "namespace": "dev",
+        "ownerVM": "mq-01",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 214748364800,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-cephfs"
+      }
+    },
+    {
+      "ID": "dev/pending-01-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/cdi.kubevirt.io~v1beta1~DataVolume/pending-01-rootdisk",
+        "created": "2025-12-07T15:24:21Z",
+        "name": "pending-01-rootdisk",
+        "namespace": "dev",
+        "ownerVM": "pending-01",
+        "phase": "WaitForFirstConsumer",
+        "progress": null,
+        "restarts": null,
+        "size": 32212254720,
+        "source": "registry",
+        "storageClass": "ibmc-vpc-block-10iops-tier"
+      }
+    },
+    {
+      "ID": "dev/sandbox-01-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/cdi.kubevirt.io~v1beta1~DataVolume/sandbox-01-rootdisk",
+        "created": "2026-07-16T21:57:54Z",
+        "name": "sandbox-01-rootdisk",
+        "namespace": "dev",
+        "ownerVM": "sandbox-01",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 53687091200,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "dev/test-win-02-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/cdi.kubevirt.io~v1beta1~DataVolume/test-win-02-rootdisk",
+        "created": "2025-11-15T21:25:11Z",
+        "name": "test-win-02-rootdisk",
+        "namespace": "dev",
+        "ownerVM": "test-win-02",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 53687091200,
+        "source": "registry",
+        "storageClass": "ibmc-vpc-block-10iops-tier"
+      }
+    },
+    {
+      "ID": "edge/app-08-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/cdi.kubevirt.io~v1beta1~DataVolume/app-08-rootdisk",
+        "created": "2025-10-23T13:25:11Z",
+        "name": "app-08-rootdisk",
+        "namespace": "edge",
+        "ownerVM": "app-08",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 214748364800,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-cephfs"
+      }
+    },
+    {
+      "ID": "edge/gateway-01-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/cdi.kubevirt.io~v1beta1~DataVolume/gateway-01-rootdisk",
+        "created": "2026-02-25T19:27:39Z",
+        "name": "gateway-01-rootdisk",
+        "namespace": "edge",
+        "ownerVM": "gateway-01",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 107374182400,
+        "source": "registry",
+        "storageClass": "ibmc-vpc-block-10iops-tier"
+      }
+    },
+    {
+      "ID": "edge/gateway-02-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/cdi.kubevirt.io~v1beta1~DataVolume/gateway-02-rootdisk",
+        "created": "2026-05-05T07:52:08Z",
+        "name": "gateway-02-rootdisk",
+        "namespace": "edge",
+        "ownerVM": "gateway-02",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 32212254720,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-cephfs"
+      }
+    },
+    {
+      "ID": "edge/ingest-09-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/cdi.kubevirt.io~v1beta1~DataVolume/ingest-09-rootdisk",
+        "created": "2026-05-17T09:59:02Z",
+        "name": "ingest-09-rootdisk",
+        "namespace": "edge",
+        "ownerVM": "ingest-09",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 32212254720,
+        "source": "registry",
+        "storageClass": "ibmc-vpc-block-10iops-tier"
+      }
+    },
+    {
+      "ID": "edge/monitor-01-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/cdi.kubevirt.io~v1beta1~DataVolume/monitor-01-rootdisk",
+        "created": "2026-06-09T03:07:14Z",
+        "name": "monitor-01-rootdisk",
+        "namespace": "edge",
+        "ownerVM": "monitor-01",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 32212254720,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "edge/mq-01-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/cdi.kubevirt.io~v1beta1~DataVolume/mq-01-rootdisk",
+        "created": "2026-10-13T04:40:17Z",
+        "name": "mq-01-rootdisk",
+        "namespace": "edge",
+        "ownerVM": "mq-01",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 32212254720,
+        "source": "registry",
+        "storageClass": "ibmc-vpc-block-10iops-tier"
+      }
+    },
+    {
+      "ID": "edge/proxy-01-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/cdi.kubevirt.io~v1beta1~DataVolume/proxy-01-rootdisk",
+        "created": "2026-02-15T03:33:21Z",
+        "name": "proxy-01-rootdisk",
+        "namespace": "edge",
+        "ownerVM": "proxy-01",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 107374182400,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-cephfs"
+      }
+    },
+    {
+      "ID": "edge/report-04-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/cdi.kubevirt.io~v1beta1~DataVolume/report-04-rootdisk",
+        "created": "2026-06-20T07:38:47Z",
+        "name": "report-04-rootdisk",
+        "namespace": "edge",
+        "ownerVM": "report-04",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 107374182400,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "edge/report-08-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/cdi.kubevirt.io~v1beta1~DataVolume/report-08-rootdisk",
+        "created": "2026-07-04T06:28:37Z",
+        "name": "report-08-rootdisk",
+        "namespace": "edge",
+        "ownerVM": "report-08",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 214748364800,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-cephfs"
+      }
+    },
+    {
+      "ID": "prod/db-01-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/cdi.kubevirt.io~v1beta1~DataVolume/db-01-rootdisk",
+        "created": "2026-08-10T20:29:39Z",
+        "name": "db-01-rootdisk",
+        "namespace": "prod",
+        "ownerVM": "db-01",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 214748364800,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "prod/jump-06-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/cdi.kubevirt.io~v1beta1~DataVolume/jump-06-rootdisk",
+        "created": "2026-07-29T22:26:27Z",
+        "name": "jump-06-rootdisk",
+        "namespace": "prod",
+        "ownerVM": "jump-06",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 214748364800,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "prod/legacy-app-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/cdi.kubevirt.io~v1beta1~DataVolume/legacy-app-rootdisk",
+        "created": "2025-11-06T12:43:02Z",
+        "name": "legacy-app-rootdisk",
+        "namespace": "prod",
+        "ownerVM": "legacy-app",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 214748364800,
+        "source": "registry",
+        "storageClass": "ibmc-vpc-block-10iops-tier"
+      }
+    },
+    {
+      "ID": "prod/mig-01-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/cdi.kubevirt.io~v1beta1~DataVolume/mig-01-rootdisk",
+        "created": "2026-01-06T15:08:40Z",
+        "name": "mig-01-rootdisk",
+        "namespace": "prod",
+        "ownerVM": "mig-01",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 107374182400,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "prod/queue-01-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/cdi.kubevirt.io~v1beta1~DataVolume/queue-01-rootdisk",
+        "created": "2026-05-05T12:02:28Z",
+        "name": "queue-01-rootdisk",
+        "namespace": "prod",
+        "ownerVM": "queue-01",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 214748364800,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "prod/report-01-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/cdi.kubevirt.io~v1beta1~DataVolume/report-01-rootdisk",
+        "created": "2026-08-27T08:35:47Z",
+        "name": "report-01-rootdisk",
+        "namespace": "prod",
+        "ownerVM": "report-01",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 53687091200,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "prod/svc-06-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/cdi.kubevirt.io~v1beta1~DataVolume/svc-06-rootdisk",
+        "created": "2026-09-19T06:35:32Z",
+        "name": "svc-06-rootdisk",
+        "namespace": "prod",
+        "ownerVM": "svc-06",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 53687091200,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-cephfs"
+      }
+    },
+    {
+      "ID": "prod/web-01-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/cdi.kubevirt.io~v1beta1~DataVolume/web-01-rootdisk",
+        "created": "2026-07-13T05:03:17Z",
+        "name": "web-01-rootdisk",
+        "namespace": "prod",
+        "ownerVM": "web-01",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 214748364800,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "prod/web-02-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/cdi.kubevirt.io~v1beta1~DataVolume/web-02-rootdisk",
+        "created": "2025-12-28T07:39:54Z",
+        "name": "web-02-rootdisk",
+        "namespace": "prod",
+        "ownerVM": "web-02",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 53687091200,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization"
+      }
+    },
+    {
+      "ID": "prod/web-03-rootdisk",
+      "Cells": {
+        "conditions": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/cdi.kubevirt.io~v1beta1~DataVolume/web-03-rootdisk",
+        "created": "2025-12-23T11:07:22Z",
+        "name": "web-03-rootdisk",
+        "namespace": "prod",
+        "ownerVM": "web-03",
+        "phase": "Succeeded",
+        "progress": "100.0%",
+        "restarts": null,
+        "size": 32212254720,
+        "source": "registry",
+        "storageClass": "ocs-storagecluster-cephfs"
+      }
+    }
+  ]
+}

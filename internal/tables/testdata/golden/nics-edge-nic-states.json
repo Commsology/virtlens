@@ -1,0 +1,144 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "nic/def-01/data",
+      "Cells": {
+        "binding": "bridge",
+        "infoSource": null,
+        "interfaceName": null,
+        "ipv4": "198.51.100.20",
+        "ipv6": null,
+        "linkState": "up",
+        "mac": null,
+        "model": null,
+        "nad": "nic/data-nad",
+        "name": "data",
+        "namespace": "nic",
+        "network": "Secondary network",
+        "node": "node-3",
+        "primary": "Yes",
+        "queueCount": null,
+        "rx": null,
+        "tx": null,
+        "vm": "def-01"
+      }
+    },
+    {
+      "ID": "nic/def-01/mgmt",
+      "Cells": {
+        "binding": "bridge",
+        "infoSource": null,
+        "interfaceName": null,
+        "ipv4": "192.0.2.10",
+        "ipv6": null,
+        "linkState": "up",
+        "mac": null,
+        "model": null,
+        "nad": "nic/mgmt-nad",
+        "name": "mgmt",
+        "namespace": "nic",
+        "network": "Secondary network",
+        "node": "node-3",
+        "primary": "No",
+        "queueCount": null,
+        "rx": null,
+        "tx": null,
+        "vm": "def-01"
+      }
+    },
+    {
+      "ID": "nic/down-01/default",
+      "Cells": {
+        "binding": "masquerade",
+        "infoSource": "domain",
+        "interfaceName": null,
+        "ipv4": "10.0.2.9",
+        "ipv6": null,
+        "linkState": "down",
+        "mac": "02:00:00:00:04:04",
+        "model": "e1000e",
+        "nad": null,
+        "name": "default",
+        "namespace": "nic",
+        "network": "Pod network",
+        "node": "node-4",
+        "primary": "Yes",
+        "queueCount": null,
+        "rx": null,
+        "tx": null,
+        "vm": "down-01"
+      }
+    },
+    {
+      "ID": "nic/ds-01/default",
+      "Cells": {
+        "binding": "masquerade",
+        "infoSource": "domain, guest-agent, multus-status",
+        "interfaceName": "enp1s0",
+        "ipv4": "10.0.2.5",
+        "ipv6": "fd10:0:2::5",
+        "linkState": "up",
+        "mac": "02:00:00:00:01:01",
+        "model": "virtio",
+        "nad": null,
+        "name": "default",
+        "namespace": "nic",
+        "network": "Pod network",
+        "node": "node-1",
+        "primary": "Yes",
+        "queueCount": 4,
+        "rx": null,
+        "tx": null,
+        "vm": "ds-01"
+      }
+    },
+    {
+      "ID": "nic/ll-01/default",
+      "Cells": {
+        "binding": "passt",
+        "infoSource": null,
+        "interfaceName": null,
+        "ipv4": null,
+        "ipv6": null,
+        "linkState": "up",
+        "mac": null,
+        "model": null,
+        "nad": null,
+        "name": "default",
+        "namespace": "nic",
+        "network": "Pod network",
+        "node": "node-2",
+        "primary": "Yes",
+        "queueCount": null,
+        "rx": null,
+        "tx": null,
+        "vm": "ll-01"
+      }
+    },
+    {
+      "ID": "nic/ll-01/second",
+      "Cells": {
+        "binding": "passt",
+        "infoSource": null,
+        "interfaceName": null,
+        "ipv4": null,
+        "ipv6": null,
+        "linkState": null,
+        "mac": null,
+        "model": null,
+        "nad": "net/ll-nad",
+        "name": "second",
+        "namespace": "nic",
+        "network": "Secondary network",
+        "node": "node-2",
+        "primary": "No",
+        "queueCount": null,
+        "rx": null,
+        "tx": null,
+        "vm": "ll-01"
+      }
+    }
+  ]
+}

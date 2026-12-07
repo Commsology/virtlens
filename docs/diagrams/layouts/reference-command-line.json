@@ -1,0 +1,102 @@
+{
+ "title": "Use a virtlens command and its flags",
+ "frames": [
+  {
+   "id": "br",
+   "type": "public",
+   "label": "Your terminal",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "lft",
+   "icon": "User",
+   "label": "You",
+   "x": 0,
+   "y": 0,
+   "in": "br"
+  },
+  {
+   "id": "m0",
+   "icon": "Code",
+   "label": "virtlens\ncommand",
+   "x": 259,
+   "y": 0,
+   "in": "vl",
+   "label_side": "top",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "m1",
+   "icon": "Key",
+   "label": "Flags and\ndefaults",
+   "x": 439,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "m2",
+   "icon": "ibm2/analytics/analytics",
+   "label": "Output or\nserved page",
+   "x": 658,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  },
+  {
+   "id": "rgt",
+   "icon": "KubernetesAPIServer",
+   "label": "API server",
+   "x": 518,
+   "y": 188,
+   "in": "oc",
+   "label_side": "right"
+  }
+ ],
+ "edges": [
+  {
+   "from": "lft",
+   "to": "m0",
+   "label": "runs"
+  },
+  {
+   "from": "m0",
+   "to": "m1"
+  },
+  {
+   "from": "m1",
+   "to": "m2"
+  },
+  {
+   "from": "m0",
+   "to": "rgt",
+   "label": "reads",
+   "exit": "bottom",
+   "entry": "left"
+  }
+ ],
+ "legend": [
+  "Bold: what a command page describes",
+  "1  You run a virtlens command",
+  "2  Flags change what it does",
+  "3  A flag you do not give has its default"
+ ]
+}

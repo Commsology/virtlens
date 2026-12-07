@@ -1,0 +1,312 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "Operator/HyperConverged/openshift-cnv/kubevirt-hyperconverged",
+      "Cells": {
+        "conditions": "Available=True, Progressing=False, Degraded=False, Upgradeable=True",
+        "console": null,
+        "csv": "kubevirt-hyperconverged-operator.v4.21.17",
+        "installed": "Installed",
+        "kind": "HyperConverged",
+        "message": null,
+        "name": "kubevirt-hyperconverged",
+        "namespace": "openshift-cnv",
+        "operator": "OpenShift Virtualization",
+        "phase": null,
+        "status": "Available",
+        "version": "4.21.17"
+      }
+    },
+    {
+      "ID": "Operator/KubeVirt/openshift-cnv/kubevirt-kubevirt-hyperconverged",
+      "Cells": {
+        "conditions": "Available=True, Progressing=True, Degraded=False",
+        "console": null,
+        "csv": "kubevirt-hyperconverged-operator.v4.21.17",
+        "installed": "Installed",
+        "kind": "KubeVirt",
+        "message": "updating [address]",
+        "name": "kubevirt-kubevirt-hyperconverged",
+        "namespace": "openshift-cnv",
+        "operator": "OpenShift Virtualization",
+        "phase": "Deployed",
+        "status": "Progressing",
+        "version": "4.21.17"
+      }
+    },
+    {
+      "ID": "Operator/CDI/cdi-kubevirt-hyperconverged",
+      "Cells": {
+        "conditions": "Available=False, Degraded=True",
+        "console": null,
+        "csv": "kubevirt-hyperconverged-operator.v4.21.17",
+        "installed": "Installed",
+        "kind": "CDI",
+        "message": "cdi-deployment is degraded",
+        "name": "cdi-kubevirt-hyperconverged",
+        "namespace": null,
+        "operator": "OpenShift Virtualization",
+        "phase": "Deployed",
+        "status": "Degraded",
+        "version": "4.21.17"
+      }
+    },
+    {
+      "ID": "Operator/SSP/openshift-cnv/ssp-kubevirt-hyperconverged",
+      "Cells": {
+        "conditions": "Available=False, Progressing=False",
+        "console": null,
+        "csv": "kubevirt-hyperconverged-operator.v4.21.17",
+        "installed": "Installed",
+        "kind": "SSP",
+        "message": null,
+        "name": "ssp-kubevirt-hyperconverged",
+        "namespace": "openshift-cnv",
+        "operator": "OpenShift Virtualization",
+        "phase": null,
+        "status": "Unavailable",
+        "version": "4.21.17"
+      }
+    },
+    {
+      "ID": "Operator/NetworkAddonsConfig",
+      "Cells": {
+        "conditions": null,
+        "console": null,
+        "csv": null,
+        "installed": "No instance",
+        "kind": "NetworkAddonsConfig",
+        "message": null,
+        "name": null,
+        "namespace": null,
+        "operator": "OpenShift Virtualization",
+        "phase": null,
+        "status": null,
+        "version": null
+      }
+    },
+    {
+      "ID": "Operator/HostPathProvisioner",
+      "Cells": {
+        "conditions": null,
+        "console": null,
+        "csv": null,
+        "installed": "No instance",
+        "kind": "HostPathProvisioner",
+        "message": null,
+        "name": null,
+        "namespace": null,
+        "operator": "OpenShift Virtualization",
+        "phase": null,
+        "status": null,
+        "version": null
+      }
+    },
+    {
+      "ID": "Operator/ForkliftController/openshift-mtv/forklift-controller",
+      "Cells": {
+        "conditions": "Running=True, Successful=True",
+        "console": null,
+        "csv": "mtv-operator.v2.10.1",
+        "installed": "Installed",
+        "kind": "ForkliftController",
+        "message": null,
+        "name": "forklift-controller",
+        "namespace": "openshift-mtv",
+        "operator": "Migration Toolkit for Virtualization",
+        "phase": null,
+        "status": null,
+        "version": "2.10.1"
+      }
+    },
+    {
+      "ID": "Operator/DataProtectionApplication",
+      "Cells": {
+        "conditions": null,
+        "console": null,
+        "csv": null,
+        "installed": "Not installed",
+        "kind": "DataProtectionApplication",
+        "message": null,
+        "name": null,
+        "namespace": null,
+        "operator": "OADP",
+        "phase": null,
+        "status": null,
+        "version": null
+      }
+    },
+    {
+      "ID": "Operator/NMState",
+      "Cells": {
+        "conditions": null,
+        "console": null,
+        "csv": null,
+        "installed": "No instance",
+        "kind": "NMState",
+        "message": null,
+        "name": null,
+        "namespace": null,
+        "operator": "NMState",
+        "phase": null,
+        "status": null,
+        "version": null
+      }
+    },
+    {
+      "ID": "Operator/Descheduler",
+      "Cells": {
+        "conditions": null,
+        "console": null,
+        "csv": null,
+        "installed": "Not installed",
+        "kind": "Descheduler",
+        "message": null,
+        "name": null,
+        "namespace": null,
+        "operator": "Kube Descheduler",
+        "phase": null,
+        "status": null,
+        "version": null
+      }
+    },
+    {
+      "ID": "Operator/NodeHealthCheck",
+      "Cells": {
+        "conditions": null,
+        "console": null,
+        "csv": null,
+        "installed": "No instance",
+        "kind": "NodeHealthCheck",
+        "message": null,
+        "name": null,
+        "namespace": null,
+        "operator": "Node Health Check",
+        "phase": null,
+        "status": null,
+        "version": null
+      }
+    },
+    {
+      "ID": "Operator/SelfNodeRemediationTemplate",
+      "Cells": {
+        "conditions": null,
+        "console": null,
+        "csv": null,
+        "installed": "No instance",
+        "kind": "SelfNodeRemediationTemplate",
+        "message": null,
+        "name": null,
+        "namespace": null,
+        "operator": "Self Node Remediation",
+        "phase": null,
+        "status": null,
+        "version": null
+      }
+    },
+    {
+      "ID": "Operator/FenceAgentsRemediationTemplate",
+      "Cells": {
+        "conditions": null,
+        "console": null,
+        "csv": null,
+        "installed": "No instance",
+        "kind": "FenceAgentsRemediationTemplate",
+        "message": null,
+        "name": null,
+        "namespace": null,
+        "operator": "Fence Agents Remediation",
+        "phase": null,
+        "status": null,
+        "version": null
+      }
+    },
+    {
+      "ID": "Operator/NodeMaintenance",
+      "Cells": {
+        "conditions": null,
+        "console": null,
+        "csv": null,
+        "installed": "No instance",
+        "kind": "NodeMaintenance",
+        "message": null,
+        "name": null,
+        "namespace": null,
+        "operator": "Node Maintenance",
+        "phase": null,
+        "status": null,
+        "version": null
+      }
+    },
+    {
+      "ID": "CSV/openshift-cnv/kubevirt-hyperconverged-operator.v4.21.16",
+      "Cells": {
+        "conditions": "Replacing (InstallSucceeded)",
+        "console": null,
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "the message",
+        "name": "kubevirt-hyperconverged-operator.v4.21.16",
+        "namespace": "openshift-cnv",
+        "operator": "OpenShift Virtualization",
+        "phase": "Replacing",
+        "status": "Progressing",
+        "version": "4.21.16"
+      }
+    },
+    {
+      "ID": "CSV/openshift-cnv/kubevirt-hyperconverged-operator.v4.21.17",
+      "Cells": {
+        "conditions": "Succeeded (InstallSucceeded)",
+        "console": null,
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "the message",
+        "name": "kubevirt-hyperconverged-operator.v4.21.17",
+        "namespace": "openshift-cnv",
+        "operator": "OpenShift Virtualization",
+        "phase": "Succeeded",
+        "status": "Available",
+        "version": "4.21.17"
+      }
+    },
+    {
+      "ID": "CSV/openshift-mtv/mtv-operator.v2.10.1",
+      "Cells": {
+        "conditions": "Succeeded (InstallSucceeded)",
+        "console": null,
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "the message",
+        "name": "mtv-operator.v2.10.1",
+        "namespace": "openshift-mtv",
+        "operator": "Migration Toolkit for Virtualization",
+        "phase": "Succeeded",
+        "status": "Available",
+        "version": "2.10.1"
+      }
+    },
+    {
+      "ID": "CSV/openshift-storage/odf-operator.v4.21.0",
+      "Cells": {
+        "conditions": "Failed (InstallSucceeded)",
+        "console": null,
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "the message",
+        "name": "odf-operator.v4.21.0",
+        "namespace": "openshift-storage",
+        "operator": null,
+        "phase": "Failed",
+        "status": "Degraded",
+        "version": "4.21.0"
+      }
+    }
+  ]
+}

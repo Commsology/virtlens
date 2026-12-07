@@ -1,0 +1,82 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "team/it-cluster",
+      "Cells": {
+        "console": null,
+        "guest": 4294967296,
+        "guestConfigured": 4294967296,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "team",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "it-cluster"
+      }
+    },
+    {
+      "ID": "team/it-missing",
+      "Cells": {
+        "console": null,
+        "guest": null,
+        "guestConfigured": null,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": null,
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "team",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "it-missing"
+      }
+    },
+    {
+      "ID": "team/it-namespaced",
+      "Cells": {
+        "console": null,
+        "guest": 2147483648,
+        "guestConfigured": 2147483648,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "team",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "it-namespaced"
+      }
+    },
+    {
+      "ID": "team/it-running",
+      "Cells": {
+        "console": null,
+        "guest": 8589934592,
+        "guestConfigured": 8589934592,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "team",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "it-running"
+      }
+    }
+  ]
+}

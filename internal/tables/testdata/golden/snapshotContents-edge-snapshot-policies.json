@@ -1,0 +1,180 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "away",
+      "Cells": {
+        "age": 806400,
+        "class": "rbd",
+        "console": null,
+        "created": "2026-11-10T01:00:00Z",
+        "deletionPolicy": "Delete",
+        "driver": "rbd.csi",
+        "error": null,
+        "freesSpace": "Yes",
+        "name": "away",
+        "ready": "Ready",
+        "reason": "The VolumeSnapshot team/moved is bound to moved-to, not to this content. The controller would normally have deleted it already: check the driver.",
+        "size": 10737418240,
+        "snapshot": "team/moved",
+        "snapshotHandle": "handle-away",
+        "sourceNamespace": "team",
+        "status": "Orphan"
+      }
+    },
+    {
+      "ID": "delete",
+      "Cells": {
+        "age": 806400,
+        "class": "rbd",
+        "console": null,
+        "created": "2026-11-10T01:00:00Z",
+        "deletionPolicy": "Delete",
+        "driver": "rbd.csi",
+        "error": null,
+        "freesSpace": "Yes",
+        "name": "delete",
+        "ready": "Ready",
+        "reason": "The VolumeSnapshot team/gone-2 does not exist. The controller would normally have deleted it already: check the driver.",
+        "size": 107374182400,
+        "snapshot": "team/gone-2",
+        "snapshotHandle": "handle-delete",
+        "sourceNamespace": "team",
+        "status": "Orphan"
+      }
+    },
+    {
+      "ID": "no-size",
+      "Cells": {
+        "age": 806400,
+        "class": null,
+        "console": null,
+        "created": "2026-11-10T01:00:00Z",
+        "deletionPolicy": "Retain",
+        "driver": "vpc.csi",
+        "error": null,
+        "freesSpace": "No",
+        "name": "no-size",
+        "ready": "Ready",
+        "reason": "The VolumeSnapshot dev/gone-4 does not exist.",
+        "size": null,
+        "snapshot": "dev/gone-4",
+        "snapshotHandle": "handle-no-size",
+        "sourceNamespace": "dev",
+        "status": "Orphan"
+      }
+    },
+    {
+      "ID": "retain",
+      "Cells": {
+        "age": 806400,
+        "class": "rbd-retain",
+        "console": null,
+        "created": "2026-11-10T01:00:00Z",
+        "deletionPolicy": "Retain",
+        "driver": "rbd.csi",
+        "error": null,
+        "freesSpace": "No",
+        "name": "retain",
+        "ready": "Ready",
+        "reason": "The VolumeSnapshot team/gone-1 does not exist.",
+        "size": 107374182400,
+        "snapshot": "team/gone-1",
+        "snapshotHandle": "handle-retain",
+        "sourceNamespace": "team",
+        "status": "Orphan"
+      }
+    },
+    {
+      "ID": "unknown-policy",
+      "Cells": {
+        "age": 806400,
+        "class": "rbd",
+        "console": null,
+        "created": "2026-11-10T01:00:00Z",
+        "deletionPolicy": null,
+        "driver": "rbd.csi",
+        "error": null,
+        "freesSpace": null,
+        "name": "unknown-policy",
+        "ready": "Ready",
+        "reason": "The VolumeSnapshot dev/gone-3 does not exist.",
+        "size": 53687091200,
+        "snapshot": "dev/gone-3",
+        "snapshotHandle": "handle-unknown-policy",
+        "sourceNamespace": "dev",
+        "status": "Orphan"
+      }
+    }
+  ],
+  "Totals": [
+    {
+      "Key": "class",
+      "Label": "Snapshot class",
+      "Groups": [
+        {
+          "Value": "rbd",
+          "Rows": 3,
+          "Bytes": 171798691840,
+          "UnknownSize": 0,
+          "FreesBytes": 118111600640
+        },
+        {
+          "Value": "rbd-retain",
+          "Rows": 1,
+          "Bytes": 107374182400,
+          "UnknownSize": 0,
+          "FreesBytes": 0
+        },
+        {
+          "Value": null,
+          "Rows": 1,
+          "Bytes": null,
+          "UnknownSize": 1,
+          "FreesBytes": 0
+        }
+      ]
+    },
+    {
+      "Key": "driver",
+      "Label": "Driver",
+      "Groups": [
+        {
+          "Value": "rbd.csi",
+          "Rows": 4,
+          "Bytes": 279172874240,
+          "UnknownSize": 0,
+          "FreesBytes": 118111600640
+        },
+        {
+          "Value": "vpc.csi",
+          "Rows": 1,
+          "Bytes": null,
+          "UnknownSize": 1,
+          "FreesBytes": 0
+        }
+      ]
+    },
+    {
+      "Key": "sourceNamespace",
+      "Label": "Source namespace",
+      "Groups": [
+        {
+          "Value": "dev",
+          "Rows": 2,
+          "Bytes": 53687091200,
+          "UnknownSize": 1,
+          "FreesBytes": null
+        },
+        {
+          "Value": "team",
+          "Rows": 3,
+          "Bytes": 225485783040,
+          "UnknownSize": 0,
+          "FreesBytes": 118111600640
+        }
+      ]
+    }
+  ]
+}

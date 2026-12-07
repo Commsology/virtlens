@@ -1,0 +1,93 @@
+{
+ "title": "Browse every VM by namespace or node in Fleet",
+ "frames": [
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "fl",
+   "icon": "Browser",
+   "label": "Fleet",
+   "x": 0,
+   "y": 65,
+   "in": "vl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "ns",
+   "icon": "KubernetesNamespace",
+   "label": "Namespace\ngroups",
+   "x": 180,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "nd",
+   "icon": "KubernetesNode",
+   "label": "Node\ngroups",
+   "x": 180,
+   "y": 130,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  },
+  {
+   "id": "vms",
+   "icon": "KubeVirtVM",
+   "label": "VMs",
+   "x": 518,
+   "y": 65,
+   "in": "oc",
+   "new": true,
+   "callout": 4
+  }
+ ],
+ "edges": [
+  {
+   "from": "fl",
+   "to": "ns",
+   "label": "or",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "fl",
+   "to": "nd",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "ns",
+   "to": "vms",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "nd",
+   "to": "vms",
+   "exit": "right",
+   "entry": "left"
+  }
+ ],
+ "legend": [
+  "Bold: the two trees",
+  "1  Fleet is the page, with a switch for how to group the tree",
+  "2  Group by namespace: each VM sits under its namespace",
+  "3  Group by node: each VM sits under the node that runs it, or under Not running",
+  "4  Each group opens to its VMs"
+ ]
+}

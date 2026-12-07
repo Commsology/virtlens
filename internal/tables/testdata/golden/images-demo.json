@@ -1,0 +1,77 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "openshift-virtualization-os-images/centos-stream9",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift-virtualization-os-images/cdi.kubevirt.io~v1beta1~DataSource/centos-stream9",
+        "created": "2026-07-13T19:58:39Z",
+        "cron": "centos-stream9-image-cron",
+        "importSource": "docker://quay.io/containerdisks/centos-stream:9",
+        "importsToKeep": 3,
+        "lastImport": "2026-11-18T01:56:05Z",
+        "name": "centos-stream9",
+        "namespace": "openshift-virtualization-os-images",
+        "ready": "Ready",
+        "schedule": "7 */12 * * *",
+        "size": 32212254720,
+        "source": "centos-stream9-aa937093",
+        "sourceKind": "pvc",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "openshift-virtualization-os-images/fedora",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift-virtualization-os-images/cdi.kubevirt.io~v1beta1~DataSource/fedora",
+        "created": "2026-05-26T16:42:02Z",
+        "cron": "fedora-image-cron",
+        "importSource": "docker://quay.io/containerdisks/fedora:latest",
+        "importsToKeep": 3,
+        "lastImport": "2026-11-18T22:12:01Z",
+        "name": "fedora",
+        "namespace": "openshift-virtualization-os-images",
+        "ready": "Ready",
+        "schedule": "18 */12 * * *",
+        "size": 32212254720,
+        "source": "fedora-ea9149b9",
+        "sourceKind": "pvc",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "openshift-virtualization-os-images/rhel9",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift-virtualization-os-images/cdi.kubevirt.io~v1beta1~DataSource/rhel9",
+        "created": "2026-06-07T17:57:47Z",
+        "cron": "rhel9-image-cron",
+        "importSource": "docker://registry.redhat.io/rhel9/rhel-guest-image:latest",
+        "importsToKeep": 3,
+        "lastImport": "2026-11-17T22:39:59Z",
+        "name": "rhel9",
+        "namespace": "openshift-virtualization-os-images",
+        "ready": "Ready",
+        "schedule": "2 */12 * * *",
+        "size": 32212254720,
+        "source": "rhel9-e701c53b",
+        "sourceKind": "pvc",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "openshift-virtualization-os-images/ubuntu-2404",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift-virtualization-os-images/cdi.kubevirt.io~v1beta1~DataSource/ubuntu-2404",
+        "created": "2026-08-13T00:06:26Z",
+        "cron": null,
+        "name": "ubuntu-2404",
+        "namespace": "openshift-virtualization-os-images",
+        "ready": "Not ready",
+        "source": "ubuntu-2404-golden",
+        "sourceKind": "snapshot",
+        "usedBy": 0
+      }
+    }
+  ]
+}

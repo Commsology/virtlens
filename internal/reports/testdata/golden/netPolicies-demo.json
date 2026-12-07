@@ -1,0 +1,57 @@
+{
+  "report": {
+    "id": "netPolicies",
+    "title": "Network policy coverage",
+    "notes": [
+      "VirtLens reads NetworkPolicy and MultiNetworkPolicy objects and whether MultiNetworkPolicy is switched on. It does not read AdminNetworkPolicy, BaselineAdminNetworkPolicy, EgressFirewall, firewalls or security groups outside the cluster, so an interface shown as having no policy VirtLens can see may still be restricted by one of them."
+    ],
+    "thresholds": [],
+    "summary": {
+      "cards": [
+        {
+          "id": "vms",
+          "label": "VMs",
+          "value": 50
+        },
+        {
+          "id": "interfaces",
+          "label": "VM interfaces",
+          "value": 59
+        },
+        {
+          "id": "selected",
+          "label": "Interfaces a policy selects",
+          "value": 25,
+          "note": "3 VM interfaces could not be checked and are not counted. The network attachment definition edge/vlan-300 was not read, so what kind of network this is is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can. The network attachment definition prod/vlan-300 was not read, so what kind of network this is is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can. This network uses the \"cnv-bridge\" plugin. OVN-Kubernetes enforces MultiNetworkPolicy on its own networks; on others a separate component does, and VirtLens has not seen it enforced for a VM, so whether a policy applies is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can."
+        },
+        {
+          "id": "none",
+          "label": "Interfaces with no policy VirtLens can see",
+          "value": 31,
+          "note": "3 VM interfaces could not be checked and are not counted. The network attachment definition edge/vlan-300 was not read, so what kind of network this is is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can. The network attachment definition prod/vlan-300 was not read, so what kind of network this is is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can. This network uses the \"cnv-bridge\" plugin. OVN-Kubernetes enforces MultiNetworkPolicy on its own networks; on others a separate component does, and VirtLens has not seen it enforced for a VM, so whether a policy applies is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can."
+        },
+        {
+          "id": "notenforceable",
+          "label": "Interfaces where a policy cannot be enforced here",
+          "value": 0,
+          "note": "3 VM interfaces could not be checked and are not counted. The network attachment definition edge/vlan-300 was not read, so what kind of network this is is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can. The network attachment definition prod/vlan-300 was not read, so what kind of network this is is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can. This network uses the \"cnv-bridge\" plugin. OVN-Kubernetes enforces MultiNetworkPolicy on its own networks; on others a separate component does, and VirtLens has not seen it enforced for a VM, so whether a policy applies is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can."
+        },
+        {
+          "id": "notknown",
+          "label": "Interfaces whose coverage is not known",
+          "value": 3
+        }
+      ],
+      "lists": []
+    },
+    "sentences": [
+      "Of the 56 VM interfaces that could be checked, 31 have no policy VirtLens can see, and 3 more VM interfaces are not known. That does not mean they are unrestricted. VirtLens reads NetworkPolicy and MultiNetworkPolicy objects and whether MultiNetworkPolicy is switched on. It does not read AdminNetworkPolicy, BaselineAdminNetworkPolicy, EgressFirewall, firewalls or security groups outside the cluster, so an interface shown as having no policy VirtLens can see may still be restricted by one of them.",
+      "9 interfaces on a secondary network can be policed only by a MultiNetworkPolicy, and only where it is switched on. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+      "The reason column says what could not be read."
+    ]
+  },
+  "state": {
+    "Kind": "ok",
+    "Message": "VirtLens reads NetworkPolicy and MultiNetworkPolicy objects and whether MultiNetworkPolicy is switched on. It does not read AdminNetworkPolicy, BaselineAdminNetworkPolicy, EgressFirewall, firewalls or security groups outside the cluster, so an interface shown as having no policy VirtLens can see may still be restricted by one of them."
+  }
+}

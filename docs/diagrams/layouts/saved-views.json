@@ -1,0 +1,83 @@
+{
+ "title": "Save, import and share a view of a VirtLens table",
+ "frames": [
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "fl",
+   "type": "public",
+   "label": "Your computer",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "tb",
+   "icon": "ibm2/analytics/analytics",
+   "label": "Table with\nfilters",
+   "x": 0,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "sv",
+   "icon": "Backup",
+   "label": "Saved view",
+   "x": 219,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "fi",
+   "icon": "ibm2/data/file_repository",
+   "label": "View file",
+   "x": 518,
+   "y": 0,
+   "in": "fl",
+   "new": true,
+   "callout": 3
+  },
+  {
+   "id": "co",
+   "icon": "User",
+   "label": "A colleague",
+   "x": 737,
+   "y": 0,
+   "in": "fl",
+   "new": true,
+   "callout": 4
+  }
+ ],
+ "edges": [
+  {
+   "from": "tb",
+   "to": "sv",
+   "label": "save"
+  },
+  {
+   "from": "sv",
+   "to": "fi",
+   "label": "export"
+  },
+  {
+   "from": "fi",
+   "to": "co",
+   "label": "import"
+  }
+ ],
+ "legend": [
+  "Bold: what a view does",
+  "1  The table holds your filters and columns",
+  "2  Save keeps them as a view",
+  "3  Export writes a view file",
+  "4  A colleague imports the file"
+ ]
+}

@@ -1,0 +1,71 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "hw/gpu-vm/gpu/gpu1",
+      "Cells": {
+        "kind": "GPU",
+        "name": "gpu1",
+        "namespace": "hw",
+        "network": null,
+        "node": null,
+        "permitted": "Yes",
+        "resource": "nvidia.com/GRID_T4-2Q",
+        "vm": "gpu-vm"
+      }
+    },
+    {
+      "ID": "hw/gpu-vm/gpu/gpu2",
+      "Cells": {
+        "kind": "GPU",
+        "name": "gpu2",
+        "namespace": "hw",
+        "network": null,
+        "node": null,
+        "permitted": "No",
+        "resource": "example.com/unlisted",
+        "vm": "gpu-vm"
+      }
+    },
+    {
+      "ID": "hw/hsm-vm/hostDevice/key0",
+      "Cells": {
+        "kind": "Host device",
+        "name": "key0",
+        "namespace": "hw",
+        "network": null,
+        "node": null,
+        "permitted": "Yes",
+        "resource": "kubevirt.io/peripherals",
+        "vm": "hsm-vm"
+      }
+    },
+    {
+      "ID": "hw/sriov-vm/sriov/fast",
+      "Cells": {
+        "kind": "SR-IOV",
+        "name": "fast",
+        "namespace": "hw",
+        "network": "hw/sriov-fast",
+        "node": null,
+        "permitted": "Not required",
+        "resource": "openshift.io/sriov_fast",
+        "vm": "sriov-vm"
+      }
+    },
+    {
+      "ID": "hw/usb-vm/usb",
+      "Cells": {
+        "kind": "USB client passthrough",
+        "name": "clientPassthrough",
+        "namespace": "hw",
+        "network": null,
+        "node": null,
+        "permitted": "Not required",
+        "resource": null,
+        "vm": "usb-vm"
+      }
+    }
+  ]
+}

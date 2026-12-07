@@ -1,0 +1,584 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "Operator/HyperConverged/openshift-cnv/kubevirt-hyperconverged",
+      "Cells": {
+        "conditions": "ReconcileComplete=True, Available=True, Progressing=False, Degraded=False, Upgradeable=True, TaintedConfiguration=True",
+        "console": "https://host-060.example.test/k8s/ns/openshift-cnv/hco.kubevirt.io~v1beta1~HyperConverged/kubevirt-hyperconverged",
+        "csv": "kubevirt-hyperconverged-operator.v4.21.17",
+        "installed": "Installed",
+        "kind": "HyperConverged",
+        "message": null,
+        "name": "kubevirt-hyperconverged",
+        "namespace": "openshift-cnv",
+        "operator": "OpenShift Virtualization",
+        "phase": null,
+        "status": "Available",
+        "version": "4.21.17"
+      }
+    },
+    {
+      "ID": "Operator/KubeVirt/openshift-cnv/kubevirt-kubevirt-hyperconverged",
+      "Cells": {
+        "conditions": "Available=True, Progressing=False, Degraded=False, Created=True",
+        "console": "https://host-060.example.test/k8s/ns/openshift-cnv/kubevirt.io~v1~KubeVirt/kubevirt-kubevirt-hyperconverged",
+        "csv": "kubevirt-hyperconverged-operator.v4.21.17",
+        "installed": "Installed",
+        "kind": "KubeVirt",
+        "message": null,
+        "name": "kubevirt-kubevirt-hyperconverged",
+        "namespace": "openshift-cnv",
+        "operator": "OpenShift Virtualization",
+        "phase": "Deployed",
+        "status": "Available",
+        "version": "4.21.17"
+      }
+    },
+    {
+      "ID": "Operator/CDI/obj-151-kubevirt-hyperconverged",
+      "Cells": {
+        "conditions": "Available=True, Progressing=False, Degraded=False",
+        "console": "https://host-060.example.test/k8s/cluster/cdi.kubevirt.io~v1beta1~CDI/obj-151-kubevirt-hyperconverged",
+        "csv": "kubevirt-hyperconverged-operator.v4.21.17",
+        "installed": "Installed",
+        "kind": "CDI",
+        "message": null,
+        "name": "obj-151-kubevirt-hyperconverged",
+        "namespace": null,
+        "operator": "OpenShift Virtualization",
+        "phase": "Deployed",
+        "status": "Available",
+        "version": "4.21.17"
+      }
+    },
+    {
+      "ID": "Operator/SSP/openshift-cnv/ssp-kubevirt-hyperconverged",
+      "Cells": {
+        "conditions": "Available=True, Progressing=False, Degraded=False",
+        "console": "https://host-060.example.test/k8s/ns/openshift-cnv/ssp.kubevirt.io~v1beta2~SSP/ssp-kubevirt-hyperconverged",
+        "csv": "kubevirt-hyperconverged-operator.v4.21.17",
+        "installed": "Installed",
+        "kind": "SSP",
+        "message": null,
+        "name": "ssp-kubevirt-hyperconverged",
+        "namespace": "openshift-cnv",
+        "operator": "OpenShift Virtualization",
+        "phase": "Deployed",
+        "status": "Available",
+        "version": "4.21.17"
+      }
+    },
+    {
+      "ID": "Operator/NetworkAddonsConfig/obj-331",
+      "Cells": {
+        "conditions": "Progressing=False, Degraded=False, Available=True",
+        "console": "https://host-060.example.test/k8s/cluster/networkaddonsoperator.network.kubevirt.io~v1~NetworkAddonsConfig/obj-331",
+        "csv": "kubevirt-hyperconverged-operator.v4.21.17",
+        "installed": "Installed",
+        "kind": "NetworkAddonsConfig",
+        "message": null,
+        "name": "obj-331",
+        "namespace": null,
+        "operator": "OpenShift Virtualization",
+        "phase": null,
+        "status": "Available",
+        "version": "4.21.17"
+      }
+    },
+    {
+      "ID": "Operator/HostPathProvisioner",
+      "Cells": {
+        "conditions": null,
+        "console": null,
+        "csv": null,
+        "installed": "No instance",
+        "kind": "HostPathProvisioner",
+        "message": null,
+        "name": null,
+        "namespace": null,
+        "operator": "OpenShift Virtualization",
+        "phase": null,
+        "status": null,
+        "version": null
+      }
+    },
+    {
+      "ID": "Operator/ForkliftController/openshift-mtv/obj-636",
+      "Cells": {
+        "conditions": "Running=True, Successful=True, Failure=False",
+        "console": "https://host-060.example.test/k8s/ns/openshift-mtv/forklift.konveyor.io~v1beta1~ForkliftController/obj-636",
+        "csv": "mtv-operator.v2.12.10",
+        "installed": "Installed",
+        "kind": "ForkliftController",
+        "message": null,
+        "name": "obj-636",
+        "namespace": "openshift-mtv",
+        "operator": "Migration Toolkit for Virtualization",
+        "phase": null,
+        "status": null,
+        "version": "2.12.10"
+      }
+    },
+    {
+      "ID": "Operator/DataProtectionApplication/openshift-adp/obj-1627",
+      "Cells": {
+        "conditions": "Reconciled=False",
+        "console": "https://host-060.example.test/k8s/ns/openshift-adp/oadp.openshift.io~v1alpha1~DataProtectionApplication/obj-1627",
+        "csv": null,
+        "installed": "Installed",
+        "kind": "DataProtectionApplication",
+        "message": "the server could not find the requested resource (post host-061.example.test)",
+        "name": "obj-1627",
+        "namespace": "openshift-adp",
+        "operator": "OADP",
+        "phase": null,
+        "status": "Degraded",
+        "version": null
+      }
+    },
+    {
+      "ID": "Operator/NMState/nmstate",
+      "Cells": {
+        "conditions": "Progressing=False, Available=True, Degraded=False",
+        "console": "https://host-060.example.test/k8s/cluster/nmstate.io~v1~NMState/nmstate",
+        "csv": "kubernetes-nmstate-operator.4.21.0-202610150841",
+        "installed": "Installed",
+        "kind": "NMState",
+        "message": null,
+        "name": "nmstate",
+        "namespace": null,
+        "operator": "NMState",
+        "phase": null,
+        "status": "Available",
+        "version": "4.21.0-202610150841"
+      }
+    },
+    {
+      "ID": "Operator/Descheduler",
+      "Cells": {
+        "conditions": null,
+        "console": null,
+        "csv": null,
+        "installed": "Not installed",
+        "kind": "Descheduler",
+        "message": null,
+        "name": null,
+        "namespace": null,
+        "operator": "Kube Descheduler",
+        "phase": null,
+        "status": null,
+        "version": null
+      }
+    },
+    {
+      "ID": "Operator/NodeHealthCheck",
+      "Cells": {
+        "conditions": null,
+        "console": null,
+        "csv": null,
+        "installed": "Not installed",
+        "kind": "NodeHealthCheck",
+        "message": null,
+        "name": null,
+        "namespace": null,
+        "operator": "Node Health Check",
+        "phase": null,
+        "status": null,
+        "version": null
+      }
+    },
+    {
+      "ID": "Operator/SelfNodeRemediationTemplate",
+      "Cells": {
+        "conditions": null,
+        "console": null,
+        "csv": null,
+        "installed": "Not installed",
+        "kind": "SelfNodeRemediationTemplate",
+        "message": null,
+        "name": null,
+        "namespace": null,
+        "operator": "Self Node Remediation",
+        "phase": null,
+        "status": null,
+        "version": null
+      }
+    },
+    {
+      "ID": "Operator/FenceAgentsRemediationTemplate",
+      "Cells": {
+        "conditions": null,
+        "console": null,
+        "csv": null,
+        "installed": "Not installed",
+        "kind": "FenceAgentsRemediationTemplate",
+        "message": null,
+        "name": null,
+        "namespace": null,
+        "operator": "Fence Agents Remediation",
+        "phase": null,
+        "status": null,
+        "version": null
+      }
+    },
+    {
+      "ID": "Operator/NodeMaintenance",
+      "Cells": {
+        "conditions": null,
+        "console": null,
+        "csv": null,
+        "installed": "No instance",
+        "kind": "NodeMaintenance",
+        "message": null,
+        "name": null,
+        "namespace": null,
+        "operator": "Node Maintenance",
+        "phase": null,
+        "status": null,
+        "version": null
+      }
+    },
+    {
+      "ID": "CSV/kasten-io/obj-818",
+      "Cells": {
+        "conditions": "Succeeded (InstallSucceeded)",
+        "console": "https://host-060.example.test/k8s/ns/kasten-io/operators.coreos.com~v1alpha1~ClusterServiceVersion/obj-818",
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "install strategy completed with no errors",
+        "name": "obj-818",
+        "namespace": "kasten-io",
+        "operator": null,
+        "phase": "Succeeded",
+        "status": "Available",
+        "version": "9.0.11"
+      }
+    },
+    {
+      "ID": "CSV/ns-06/obj-1279",
+      "Cells": {
+        "conditions": "Succeeded (InstallSucceeded)",
+        "console": "https://host-060.example.test/k8s/ns/ns-06/operators.coreos.com~v1alpha1~ClusterServiceVersion/obj-1279",
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "install strategy completed with no errors",
+        "name": "obj-1279",
+        "namespace": "ns-06",
+        "operator": null,
+        "phase": "Succeeded",
+        "status": "Available",
+        "version": "1.2.1"
+      }
+    },
+    {
+      "ID": "CSV/openshift-adp/oadp-operator.v1.5.8",
+      "Cells": {
+        "conditions": "Pending (RequirementsNotMet)",
+        "console": "https://host-060.example.test/k8s/ns/openshift-adp/operators.coreos.com~v1alpha1~ClusterServiceVersion/oadp-operator.v1.5.8",
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "one or more requirements couldn't be found",
+        "name": "oadp-operator.v1.5.8",
+        "namespace": "openshift-adp",
+        "operator": null,
+        "phase": "Pending",
+        "status": "Progressing",
+        "version": "1.5.8"
+      }
+    },
+    {
+      "ID": "CSV/openshift-cnv/kubevirt-hyperconverged-operator.v4.21.17",
+      "Cells": {
+        "conditions": "Succeeded (InstallSucceeded)",
+        "console": "https://host-060.example.test/k8s/ns/openshift-cnv/operators.coreos.com~v1alpha1~ClusterServiceVersion/kubevirt-hyperconverged-operator.v4.21.17",
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "install strategy completed with no errors",
+        "name": "kubevirt-hyperconverged-operator.v4.21.17",
+        "namespace": "openshift-cnv",
+        "operator": "OpenShift Virtualization",
+        "phase": "Succeeded",
+        "status": "Available",
+        "version": "4.21.17"
+      }
+    },
+    {
+      "ID": "CSV/openshift-local-storage/local-storage-operator.v4.21.0-202610241344",
+      "Cells": {
+        "conditions": "Succeeded (InstallSucceeded)",
+        "console": "https://host-060.example.test/k8s/ns/openshift-local-storage/operators.coreos.com~v1alpha1~ClusterServiceVersion/local-storage-operator.v4.21.0-202610241344",
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "install strategy completed with no errors",
+        "name": "local-storage-operator.v4.21.0-202610241344",
+        "namespace": "openshift-local-storage",
+        "operator": null,
+        "phase": "Succeeded",
+        "status": "Available",
+        "version": "4.21.0-202610241344"
+      }
+    },
+    {
+      "ID": "CSV/openshift-mtv/mtv-operator.v2.12.10",
+      "Cells": {
+        "conditions": "Succeeded (InstallSucceeded)",
+        "console": "https://host-060.example.test/k8s/ns/openshift-mtv/operators.coreos.com~v1alpha1~ClusterServiceVersion/mtv-operator.v2.12.10",
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "install strategy completed with no errors",
+        "name": "mtv-operator.v2.12.10",
+        "namespace": "openshift-mtv",
+        "operator": "Migration Toolkit for Virtualization",
+        "phase": "Succeeded",
+        "status": "Available",
+        "version": "2.12.10"
+      }
+    },
+    {
+      "ID": "CSV/openshift-nmstate/kubernetes-nmstate-operator.4.21.0-202610150841",
+      "Cells": {
+        "conditions": "Succeeded (InstallSucceeded)",
+        "console": "https://host-060.example.test/k8s/ns/openshift-nmstate/operators.coreos.com~v1alpha1~ClusterServiceVersion/kubernetes-nmstate-operator.4.21.0-202610150841",
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "install strategy completed with no errors",
+        "name": "kubernetes-nmstate-operator.4.21.0-202610150841",
+        "namespace": "openshift-nmstate",
+        "operator": "NMState",
+        "phase": "Succeeded",
+        "status": "Available",
+        "version": "4.21.0-202610150841"
+      }
+    },
+    {
+      "ID": "CSV/openshift-operators/node-maintenance-operator.v5.6.1",
+      "Cells": {
+        "conditions": "Succeeded (InstallSucceeded)",
+        "console": "https://host-060.example.test/k8s/ns/openshift-operators/operators.coreos.com~v1alpha1~ClusterServiceVersion/node-maintenance-operator.v5.6.1",
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "install strategy completed with no errors",
+        "name": "node-maintenance-operator.v5.6.1",
+        "namespace": "openshift-operators",
+        "operator": "Node Maintenance",
+        "phase": "Succeeded",
+        "status": "Available",
+        "version": "5.6.1"
+      }
+    },
+    {
+      "ID": "CSV/openshift-operators/openshift-pipelines-operator-rh.v1.24.3",
+      "Cells": {
+        "conditions": "Succeeded (InstallSucceeded)",
+        "console": "https://host-060.example.test/k8s/ns/openshift-operators/operators.coreos.com~v1alpha1~ClusterServiceVersion/openshift-pipelines-operator-rh.v1.24.3",
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "install strategy completed with no errors",
+        "name": "openshift-pipelines-operator-rh.v1.24.3",
+        "namespace": "openshift-operators",
+        "operator": null,
+        "phase": "Succeeded",
+        "status": "Available",
+        "version": "1.24.3"
+      }
+    },
+    {
+      "ID": "CSV/openshift-storage/cephcsi-operator.v4.21.15-rhodf",
+      "Cells": {
+        "conditions": "Succeeded (InstallSucceeded)",
+        "console": "https://host-060.example.test/k8s/ns/openshift-storage/operators.coreos.com~v1alpha1~ClusterServiceVersion/cephcsi-operator.v4.21.15-rhodf",
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "install strategy completed with no errors",
+        "name": "cephcsi-operator.v4.21.15-rhodf",
+        "namespace": "openshift-storage",
+        "operator": null,
+        "phase": "Succeeded",
+        "status": "Available",
+        "version": "4.21.15-rhodf"
+      }
+    },
+    {
+      "ID": "CSV/openshift-storage/mcg-operator.v4.21.15-rhodf",
+      "Cells": {
+        "conditions": "Succeeded (InstallSucceeded)",
+        "console": "https://host-060.example.test/k8s/ns/openshift-storage/operators.coreos.com~v1alpha1~ClusterServiceVersion/mcg-operator.v4.21.15-rhodf",
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "install strategy completed with no errors",
+        "name": "mcg-operator.v4.21.15-rhodf",
+        "namespace": "openshift-storage",
+        "operator": null,
+        "phase": "Succeeded",
+        "status": "Available",
+        "version": "4.21.15-rhodf"
+      }
+    },
+    {
+      "ID": "CSV/openshift-storage/ocs-client-operator.v4.21.15-rhodf",
+      "Cells": {
+        "conditions": "Succeeded (InstallSucceeded)",
+        "console": "https://host-060.example.test/k8s/ns/openshift-storage/operators.coreos.com~v1alpha1~ClusterServiceVersion/ocs-client-operator.v4.21.15-rhodf",
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "install strategy completed with no errors",
+        "name": "ocs-client-operator.v4.21.15-rhodf",
+        "namespace": "openshift-storage",
+        "operator": null,
+        "phase": "Succeeded",
+        "status": "Available",
+        "version": "4.21.15-rhodf"
+      }
+    },
+    {
+      "ID": "CSV/openshift-storage/ocs-operator.v4.21.15-rhodf",
+      "Cells": {
+        "conditions": "Succeeded (InstallSucceeded)",
+        "console": "https://host-060.example.test/k8s/ns/openshift-storage/operators.coreos.com~v1alpha1~ClusterServiceVersion/ocs-operator.v4.21.15-rhodf",
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "install strategy completed with no errors",
+        "name": "ocs-operator.v4.21.15-rhodf",
+        "namespace": "openshift-storage",
+        "operator": null,
+        "phase": "Succeeded",
+        "status": "Available",
+        "version": "4.21.15-rhodf"
+      }
+    },
+    {
+      "ID": "CSV/openshift-storage/odf-csi-addons-operator.v4.21.15-rhodf",
+      "Cells": {
+        "conditions": "Succeeded (InstallSucceeded)",
+        "console": "https://host-060.example.test/k8s/ns/openshift-storage/operators.coreos.com~v1alpha1~ClusterServiceVersion/odf-csi-addons-operator.v4.21.15-rhodf",
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "install strategy completed with no errors",
+        "name": "odf-csi-addons-operator.v4.21.15-rhodf",
+        "namespace": "openshift-storage",
+        "operator": null,
+        "phase": "Succeeded",
+        "status": "Available",
+        "version": "4.21.15-rhodf"
+      }
+    },
+    {
+      "ID": "CSV/openshift-storage/odf-dependencies.v4.21.15-rhodf",
+      "Cells": {
+        "conditions": "Succeeded (InstallSucceeded)",
+        "console": "https://host-060.example.test/k8s/ns/openshift-storage/operators.coreos.com~v1alpha1~ClusterServiceVersion/odf-dependencies.v4.21.15-rhodf",
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "install strategy completed with no errors",
+        "name": "odf-dependencies.v4.21.15-rhodf",
+        "namespace": "openshift-storage",
+        "operator": null,
+        "phase": "Succeeded",
+        "status": "Available",
+        "version": "4.21.15-rhodf"
+      }
+    },
+    {
+      "ID": "CSV/openshift-storage/odf-external-snapshotter-operator.v4.21.15-rhodf",
+      "Cells": {
+        "conditions": "Succeeded (InstallSucceeded)",
+        "console": "https://host-060.example.test/k8s/ns/openshift-storage/operators.coreos.com~v1alpha1~ClusterServiceVersion/odf-external-snapshotter-operator.v4.21.15-rhodf",
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "install strategy completed with no errors",
+        "name": "odf-external-snapshotter-operator.v4.21.15-rhodf",
+        "namespace": "openshift-storage",
+        "operator": null,
+        "phase": "Succeeded",
+        "status": "Available",
+        "version": "4.21.15-rhodf"
+      }
+    },
+    {
+      "ID": "CSV/openshift-storage/odf-operator.v4.21.15-rhodf",
+      "Cells": {
+        "conditions": "Succeeded (InstallSucceeded)",
+        "console": "https://host-060.example.test/k8s/ns/openshift-storage/operators.coreos.com~v1alpha1~ClusterServiceVersion/odf-operator.v4.21.15-rhodf",
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "install strategy completed with no errors",
+        "name": "odf-operator.v4.21.15-rhodf",
+        "namespace": "openshift-storage",
+        "operator": null,
+        "phase": "Succeeded",
+        "status": "Available",
+        "version": "4.21.15-rhodf"
+      }
+    },
+    {
+      "ID": "CSV/openshift-storage/odf-prometheus-operator.v4.21.15-rhodf",
+      "Cells": {
+        "conditions": "Succeeded (InstallSucceeded)",
+        "console": "https://host-060.example.test/k8s/ns/openshift-storage/operators.coreos.com~v1alpha1~ClusterServiceVersion/odf-prometheus-operator.v4.21.15-rhodf",
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "install strategy completed with no errors",
+        "name": "odf-prometheus-operator.v4.21.15-rhodf",
+        "namespace": "openshift-storage",
+        "operator": null,
+        "phase": "Succeeded",
+        "status": "Available",
+        "version": "4.21.15-rhodf"
+      }
+    },
+    {
+      "ID": "CSV/openshift-storage/recipe.v4.21.15-rhodf",
+      "Cells": {
+        "conditions": "Succeeded (InstallSucceeded)",
+        "console": "https://host-060.example.test/k8s/ns/openshift-storage/operators.coreos.com~v1alpha1~ClusterServiceVersion/recipe.v4.21.15-rhodf",
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "install strategy completed with no errors",
+        "name": "recipe.v4.21.15-rhodf",
+        "namespace": "openshift-storage",
+        "operator": null,
+        "phase": "Succeeded",
+        "status": "Available",
+        "version": "4.21.15-rhodf"
+      }
+    },
+    {
+      "ID": "CSV/openshift-storage/rook-ceph-operator.v4.21.15-rhodf",
+      "Cells": {
+        "conditions": "Succeeded (InstallSucceeded)",
+        "console": "https://host-060.example.test/k8s/ns/openshift-storage/operators.coreos.com~v1alpha1~ClusterServiceVersion/rook-ceph-operator.v4.21.15-rhodf",
+        "csv": null,
+        "installed": "Installed",
+        "kind": "ClusterServiceVersion",
+        "message": "install strategy completed with no errors",
+        "name": "rook-ceph-operator.v4.21.15-rhodf",
+        "namespace": "openshift-storage",
+        "operator": null,
+        "phase": "Succeeded",
+        "status": "Available",
+        "version": "4.21.15-rhodf"
+      }
+    }
+  ]
+}

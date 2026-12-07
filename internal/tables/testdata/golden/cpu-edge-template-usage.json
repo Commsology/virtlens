@@ -1,0 +1,121 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "dev/c",
+      "Cells": {
+        "console": null,
+        "cores": null,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "dev",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": null,
+        "threads": null,
+        "usage": null,
+        "vcpus": 2,
+        "vcpusConfigured": 2,
+        "vm": "c"
+      }
+    },
+    {
+      "ID": "dev/d",
+      "Cells": {
+        "console": null,
+        "cores": null,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "dev",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": null,
+        "threads": null,
+        "usage": null,
+        "vcpus": null,
+        "vcpusConfigured": null,
+        "vm": "d"
+      }
+    },
+    {
+      "ID": "dev/e",
+      "Cells": {
+        "console": null,
+        "cores": null,
+        "dedicatedCPUs": null,
+        "isolateEmulatorThread": null,
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "dev",
+        "node": null,
+        "numa": null,
+        "ready": null,
+        "requests": null,
+        "sockets": null,
+        "threads": null,
+        "usage": null,
+        "vcpus": null,
+        "vcpusConfigured": null,
+        "vm": "e"
+      }
+    },
+    {
+      "ID": "prod/a",
+      "Cells": {
+        "console": null,
+        "cores": null,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "prod",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": null,
+        "threads": null,
+        "usage": null,
+        "vcpus": 1,
+        "vcpusConfigured": 1,
+        "vm": "a"
+      }
+    },
+    {
+      "ID": "prod/b",
+      "Cells": {
+        "console": null,
+        "cores": null,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "prod",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": null,
+        "threads": null,
+        "usage": null,
+        "vcpus": 1,
+        "vcpusConfigured": 1,
+        "vm": "b"
+      }
+    }
+  ]
+}

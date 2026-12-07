@@ -1,0 +1,98 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "legacy/no-sizing",
+      "Cells": {
+        "console": null,
+        "cores": null,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "legacy",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": null,
+        "threads": null,
+        "usage": null,
+        "vcpus": null,
+        "vcpusConfigured": null,
+        "vm": "no-sizing"
+      }
+    },
+    {
+      "ID": "legacy/old-running",
+      "Cells": {
+        "console": null,
+        "cores": 1,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "legacy",
+        "node": "node-2",
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": 1,
+        "threads": 1,
+        "usage": null,
+        "vcpus": 1,
+        "vcpusConfigured": 1,
+        "vm": "old-running"
+      }
+    },
+    {
+      "ID": "legacy/old-stopped",
+      "Cells": {
+        "console": null,
+        "cores": 1,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "legacy",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": 2,
+        "threads": 1,
+        "usage": null,
+        "vcpus": 2,
+        "vcpusConfigured": 2,
+        "vm": "old-stopped"
+      }
+    },
+    {
+      "ID": "legacy/tiny-request",
+      "Cells": {
+        "console": null,
+        "cores": null,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "legacy",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": 100,
+        "sockets": null,
+        "threads": null,
+        "usage": null,
+        "vcpus": 1,
+        "vcpusConfigured": 1,
+        "vm": "tiny-request"
+      }
+    }
+  ]
+}

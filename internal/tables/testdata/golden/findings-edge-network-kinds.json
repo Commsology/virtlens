@@ -1,0 +1,40 @@
+{
+  "State": "ok",
+  "Message": "CT001 (certificate expiry) did not read the API server serving certificate, the ingress default certificate and KubeVirt's own certificates: their expiry is held in Secrets, which VirtLens does not read, so it cannot tell whether any is close to expiry. CT001 (certificate expiry) could not tell for 1 certificate: no metrics were read for this snapshot (Client certificates shown to the API server). NW001 (VM interface with no network policy VirtLens can see) could not tell for 8 VM interfaces: NetworkPolicy objects were not captured in this bundle, so they are not known. Whether MultiNetworkPolicy is on is not known: the cluster network configuration was not captured in this bundle, and MultiNetworkPolicy is not known to be served. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can. ND006 (CPU contention on nodes) was not checked: no metrics were read for this snapshot. PL002 (HyperConverged health) could not tell: no metrics were read for this snapshot. PL003 (firing alerts) could not tell: no metrics were read for this snapshot. PL005 (Prometheus persistent storage) was not checked: The monitoring configuration (the ConfigMap cluster-monitoring-config in openshift-monitoring) is not recorded in this bundle. VM008 (CPU ready) was not checked: no metrics were read for this snapshot. VM005 could not tell for 6 VMs that set no eviction strategy of their own: the cluster's default (the KubeVirt object) could not be read, so none is reported. VM011 could not tell for 6 VMs whose guest OS is not known (no guest agent and no OS set on the VM), so it cannot say whether they run Windows. VM012 (IOThreads on busy disks) was not checked: no metrics were read for this snapshot. VM012 (CPU model) could not tell for 6 VMs that set no CPU model: the cluster's default (the KubeVirt object) or the VM's preference could not be read. VM012 (virtio-rng) could not tell for 6 VMs whose guest OS is not known (no guest agent and no OS set on the VM), because only Linux guests are checked.",
+  "Rows": [
+    {
+      "ID": "VM017/infra",
+      "Cells": {
+        "check": "VM017",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/compute/resources_requests_and_limits/",
+        "fix": "Set a limit on each VM, or give the namespace a LimitRange with default limits.",
+        "impact": "A VM without a limit can take more than it asked for and slow its neighbours.",
+        "kind": "vm",
+        "message": "2 VMs in namespace infra set no CPU or memory limit, and the namespace has no LimitRange that sets a default: infra/b and infra/c.",
+        "namespace": "infra",
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "infra/b, infra/c",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "VM017/team",
+      "Cells": {
+        "check": "VM017",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/compute/resources_requests_and_limits/",
+        "fix": "Set a limit on each VM, or give the namespace a LimitRange with default limits.",
+        "impact": "A VM without a limit can take more than it asked for and slow its neighbours.",
+        "kind": "vm",
+        "message": "4 VMs in namespace team set no CPU or memory limit, and the namespace has no LimitRange that sets a default: team/a, team/v1, team/v2 and team/v3.",
+        "namespace": "team",
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "team/a, team/v1, team/v2, team/v3",
+        "severity": "info"
+      }
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+ "title": "Read the health findings of your cluster",
+ "frames": [
+  {
+   "id": "br",
+   "type": "public",
+   "label": "Your browser",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "u",
+   "icon": "User",
+   "label": "You",
+   "x": 0,
+   "y": 0,
+   "in": "br"
+  },
+  {
+   "id": "hv",
+   "icon": "Auditing",
+   "label": "Health view",
+   "x": 259,
+   "y": 0,
+   "in": "vl",
+   "label_side": "top",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "fd",
+   "icon": "ibm2/management/alert_notification",
+   "label": "Finding",
+   "x": 478,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "fx",
+   "icon": "Code",
+   "label": "Impact and fix",
+   "x": 698,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  },
+  {
+   "id": "api",
+   "icon": "KubernetesAPIServer",
+   "label": "API server",
+   "x": 518,
+   "y": 188,
+   "in": "oc",
+   "label_side": "right"
+  }
+ ],
+ "edges": [
+  {
+   "from": "u",
+   "to": "hv",
+   "label": "open"
+  },
+  {
+   "from": "hv",
+   "to": "fd",
+   "label": "choose"
+  },
+  {
+   "from": "fd",
+   "to": "fx"
+  },
+  {
+   "from": "api",
+   "to": "hv",
+   "label": "reads only",
+   "exit": "left",
+   "entry": "bottom"
+  }
+ ],
+ "legend": [
+  "Bold: what you open",
+  "1  Health view counts findings by severity",
+  "2  A finding names the object",
+  "3  Impact and fix say what to do"
+ ]
+}

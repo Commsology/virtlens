@@ -1,0 +1,119 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "hostpath-csi",
+      "Cells": {
+        "accessModes": "ReadWriteOnce (Block)",
+        "allowExpansion": null,
+        "capacity": null,
+        "cloneStrategy": "copy",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/storage.k8s.io~v1~StorageClass/hostpath-csi",
+        "default": "No",
+        "free": null,
+        "name": "hostpath-csi",
+        "provisioner": "kubevirt.io.hostpath-provisioner",
+        "pvcCount": 1,
+        "reclaimPolicy": "Delete",
+        "requested": 214748364800,
+        "used": null,
+        "virtDefault": "No",
+        "volumeBindingMode": "WaitForFirstConsumer",
+        "volumeMode": "Block"
+      }
+    },
+    {
+      "ID": "ibmc-vpc-block-10iops-tier",
+      "Cells": {
+        "accessModes": "ReadWriteOnce (Block)",
+        "allowExpansion": "Yes",
+        "capacity": null,
+        "cloneStrategy": "copy",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/storage.k8s.io~v1~StorageClass/ibmc-vpc-block-10iops-tier",
+        "default": "No",
+        "free": null,
+        "name": "ibmc-vpc-block-10iops-tier",
+        "provisioner": "vpc.block.csi.ibm.io",
+        "pvcCount": 11,
+        "reclaimPolicy": "Delete",
+        "requested": 1030792151040,
+        "used": null,
+        "virtDefault": "No",
+        "volumeBindingMode": "WaitForFirstConsumer",
+        "volumeMode": "Block"
+      }
+    },
+    {
+      "ID": "ocs-storagecluster-ceph-rbd",
+      "Cells": {
+        "accessModes": "ReadWriteMany (Block), ReadWriteOnce (Filesystem)",
+        "allowExpansion": "Yes",
+        "capacity": 10995116277760,
+        "cloneStrategy": "csi-clone",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/storage.k8s.io~v1~StorageClass/ocs-storagecluster-ceph-rbd",
+        "default": "No",
+        "free": 1649267441664,
+        "name": "ocs-storagecluster-ceph-rbd",
+        "pool": "openshift-storage/ocs-storagecluster-cephblockpool",
+        "poolNote": "Shares Ceph pool openshift-storage/ocs-storagecluster-cephblockpool with ocs-storagecluster-ceph-rbd-virtualization. Usage is the pool's, so it counts every class's data, and the classes' percentages add up to more than 100 %.",
+        "provisioner": "openshift-storage.rbd.csi.ceph.com",
+        "pvcCount": 0,
+        "reclaimPolicy": "Delete",
+        "requested": 0,
+        "sharedPoolWith": "ocs-storagecluster-ceph-rbd-virtualization",
+        "used": 9345848836096,
+        "virtDefault": "No",
+        "volumeBindingMode": "Immediate",
+        "volumeMode": "Block, Filesystem"
+      }
+    },
+    {
+      "ID": "ocs-storagecluster-ceph-rbd-virtualization",
+      "Cells": {
+        "accessModes": "ReadWriteMany (Block), ReadWriteOnce (Filesystem)",
+        "allowExpansion": "Yes",
+        "capacity": 10995116277760,
+        "cloneStrategy": "csi-clone",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/storage.k8s.io~v1~StorageClass/ocs-storagecluster-ceph-rbd-virtualization",
+        "default": "Yes",
+        "free": 1649267441664,
+        "name": "ocs-storagecluster-ceph-rbd-virtualization",
+        "pool": "openshift-storage/ocs-storagecluster-cephblockpool",
+        "poolNote": "Shares Ceph pool openshift-storage/ocs-storagecluster-cephblockpool with ocs-storagecluster-ceph-rbd. Usage is the pool's, so it counts every class's data, and the classes' percentages add up to more than 100 %.",
+        "provisioner": "openshift-storage.rbd.csi.ceph.com",
+        "pvcCount": 39,
+        "reclaimPolicy": "Delete",
+        "requested": 4078081933312,
+        "sharedPoolWith": "ocs-storagecluster-ceph-rbd",
+        "used": 9345848836096,
+        "virtDefault": "Yes",
+        "volumeBindingMode": "Immediate",
+        "volumeMode": "Block, Filesystem"
+      }
+    },
+    {
+      "ID": "ocs-storagecluster-cephfs",
+      "Cells": {
+        "accessModes": "ReadWriteMany (Filesystem)",
+        "allowExpansion": "Yes",
+        "capacity": null,
+        "cloneStrategy": "copy",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/storage.k8s.io~v1~StorageClass/ocs-storagecluster-cephfs",
+        "default": "No",
+        "free": null,
+        "name": "ocs-storagecluster-cephfs",
+        "pool": "openshift-storage/ocs-storagecluster-cephfilesystem",
+        "provisioner": "openshift-storage.cephfs.csi.ceph.com",
+        "pvcCount": 14,
+        "reclaimPolicy": "Delete",
+        "requested": 2007897210880,
+        "sharedPoolWith": "none",
+        "used": null,
+        "virtDefault": "No",
+        "volumeBindingMode": "Immediate",
+        "volumeMode": "Filesystem"
+      }
+    }
+  ]
+}

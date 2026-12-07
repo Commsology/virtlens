@@ -1,0 +1,35 @@
+# Example site rules. See docs/site-rules.md.
+#
+# A rule is a finding about every row of one table for which `when` is true.
+# `row` holds the row's known cells by column key (the keys are the table's
+# column keys). A cell that is not known is absent: reading it without testing
+# it first with has() makes the row "not known" for the rule, which is counted in
+# a notice and is never taken as healthy.
+rules:
+  # Every VM carries an owner label, so a person can be asked about it.
+  - id: owner-label
+    table: vms
+    when: "!(has(row.labels) && row.labels.matches('(^|, )owner=[^,]'))"
+    severity: warning
+    message: "VM {name} in {namespace} has no owner label."
+    impact: Nobody can be asked whether the VM is still needed or who to tell before maintenance.
+    fix: Add the label owner=<team> to the VM.
+
+  # A running VM must report a connected guest agent. A running VM whose agent
+  # state is not known is not judged, and a notice says so.
+  - id: guest-agent-required
+    table: vms
+    when: "row.status == 'Running' && row.agent != 'Connected'"
+    severity: warning
+    message: "VM {name} in {namespace} is running and its guest agent is not connected."
+    impact: The guest's addresses, file systems and clean shutdown are not available.
+    fix: Install and start the QEMU guest agent in the guest.
+
+  # VM names are lower case words joined by hyphens, such as billing-db-01.
+  - id: vm-naming
+    table: vms
+    when: "!row.name.matches('^[a-z]+(-[a-z0-9]+)+$')"
+    severity: info
+    message: "VM {name} in {namespace} does not follow the naming pattern."
+    impact: Reports and searches that group VMs by name miss it.
+    fix: Rename the VM to lower case words joined by hyphens, such as billing-db-01.

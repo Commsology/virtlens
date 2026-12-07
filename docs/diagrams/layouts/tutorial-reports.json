@@ -1,0 +1,104 @@
+{
+ "title": "Run the VirtLens reports and read their cards",
+ "frames": [
+  {
+   "id": "br",
+   "type": "public",
+   "label": "Your browser",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "u",
+   "icon": "User",
+   "label": "You",
+   "x": 0,
+   "y": 117,
+   "in": "br"
+  },
+  {
+   "id": "cap",
+   "icon": "ibm2/analytics/analytics",
+   "label": "Capacity\nheadroom",
+   "x": 360,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "rs",
+   "icon": "ibm2/analytics/analytics",
+   "label": "Right-sizing",
+   "x": 360,
+   "y": 117,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "sb",
+   "icon": "ibm2/applications/visualization",
+   "label": "Showback",
+   "x": 360,
+   "y": 234,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  },
+  {
+   "id": "prom",
+   "icon": "Monitoring",
+   "label": "Prometheus",
+   "x": 799,
+   "y": 117,
+   "in": "oc"
+  }
+ ],
+ "edges": [
+  {
+   "from": "u",
+   "to": "cap",
+   "label": "run",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "u",
+   "to": "rs",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "u",
+   "to": "sb",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "prom",
+   "to": "rs",
+   "label": "usage"
+  }
+ ],
+ "legend": [
+  "Bold: the reports you run",
+  "1  Capacity headroom",
+  "2  Right-sizing needs 7 days of usage",
+  "3  Showback counts what each namespace uses"
+ ]
+}

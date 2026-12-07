@@ -1,0 +1,194 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "obj-036",
+      "Cells": {
+        "age": 5614945,
+        "class": "ocs-storagecluster-rbdplugin-snapclass",
+        "console": "https://host-060.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/obj-036",
+        "created": "2026-09-17T13:20:03Z",
+        "deletionPolicy": "Retain",
+        "driver": "openshift-storage.rbd.csi.ceph.com",
+        "error": null,
+        "freesSpace": null,
+        "name": "obj-036",
+        "ready": "Ready",
+        "reason": "Pre-provisioned: the VolumeSnapshot ns-03/obj-036 has not been created yet.",
+        "size": null,
+        "snapshot": "ns-03/obj-036",
+        "snapshotHandle": "snapshot-handle-004",
+        "sourceNamespace": "ns-03",
+        "status": "Waiting to be bound"
+      }
+    },
+    {
+      "ID": "snapcontent-00000000-0000-4000-8000-00000000022f",
+      "Cells": {
+        "age": 4995730,
+        "class": "ocs-storagecluster-rbdplugin-snapclass",
+        "console": "https://host-060.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-00000000-0000-4000-8000-00000000022f",
+        "created": "2026-09-24T17:20:18Z",
+        "deletionPolicy": "Delete",
+        "driver": "openshift-storage.rbd.csi.ceph.com",
+        "error": "Failed to check and update snapshot content: failed to take snapshot of the volume 0001-0011-openshift-storage-0000000000000003-00000000-0000-4000-8000-000000000230: \"rpc error: code = NotFound desc = source Volume ID 0001-0011-openshift-storage-0000000000000003-00000000-0000-4000-8000-000000000230 not found\"",
+        "freesSpace": "Yes",
+        "name": "snapcontent-00000000-0000-4000-8000-00000000022f",
+        "ready": "Not ready",
+        "reason": "The VolumeSnapshot openshift-virtualization-os-images/obj-174 does not exist. The controller would normally have deleted it already: check the driver.",
+        "size": null,
+        "snapshot": "openshift-virtualization-os-images/obj-174",
+        "snapshotHandle": null,
+        "sourceNamespace": "openshift-virtualization-os-images",
+        "status": "Orphan"
+      }
+    },
+    {
+      "ID": "snapcontent-00000000-0000-4000-8000-000000000232",
+      "Cells": {
+        "age": 4995730,
+        "class": "ocs-storagecluster-rbdplugin-snapclass",
+        "console": "https://host-060.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-00000000-0000-4000-8000-000000000232",
+        "created": "2026-09-24T17:20:18Z",
+        "deletionPolicy": "Delete",
+        "driver": "openshift-storage.rbd.csi.ceph.com",
+        "error": "Failed to check and update snapshot content: failed to take snapshot of the volume 0001-0011-openshift-storage-0000000000000003-00000000-0000-4000-8000-000000000233: \"rpc error: code = NotFound desc = source Volume ID 0001-0011-openshift-storage-0000000000000003-00000000-0000-4000-8000-000000000233 not found\"",
+        "freesSpace": "Yes",
+        "name": "snapcontent-00000000-0000-4000-8000-000000000232",
+        "ready": "Not ready",
+        "reason": "The VolumeSnapshot openshift-virtualization-os-images/obj-171 does not exist. The controller would normally have deleted it already: check the driver.",
+        "size": null,
+        "snapshot": "openshift-virtualization-os-images/obj-171",
+        "snapshotHandle": null,
+        "sourceNamespace": "openshift-virtualization-os-images",
+        "status": "Orphan"
+      }
+    },
+    {
+      "ID": "snapcontent-00000000-0000-4000-8000-000000000236",
+      "Cells": {
+        "age": 4995730,
+        "class": "ocs-storagecluster-rbdplugin-snapclass",
+        "console": "https://host-060.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-00000000-0000-4000-8000-000000000236",
+        "created": "2026-09-24T17:20:18Z",
+        "deletionPolicy": "Delete",
+        "driver": "openshift-storage.rbd.csi.ceph.com",
+        "error": "Failed to check and update snapshot content: failed to take snapshot of the volume 0001-0011-openshift-storage-0000000000000003-00000000-0000-4000-8000-000000000237: \"rpc error: code = NotFound desc = source Volume ID 0001-0011-openshift-storage-0000000000000003-00000000-0000-4000-8000-000000000237 not found\"",
+        "freesSpace": "Yes",
+        "name": "snapcontent-00000000-0000-4000-8000-000000000236",
+        "ready": "Not ready",
+        "reason": "The VolumeSnapshot openshift-virtualization-os-images/obj-1590 is bound to snapcontent-00000000-0000-4000-8000-00000000022c, not to this content. The controller would normally have deleted it already: check the driver.",
+        "size": null,
+        "snapshot": "openshift-virtualization-os-images/obj-1590",
+        "snapshotHandle": null,
+        "sourceNamespace": "openshift-virtualization-os-images",
+        "status": "Orphan"
+      }
+    },
+    {
+      "ID": "snapcontent-00000000-0000-4000-8000-00000000023a",
+      "Cells": {
+        "age": 4995730,
+        "class": "ocs-storagecluster-rbdplugin-snapclass",
+        "console": "https://host-060.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-00000000-0000-4000-8000-00000000023a",
+        "created": "2026-09-24T17:20:18Z",
+        "deletionPolicy": "Delete",
+        "driver": "openshift-storage.rbd.csi.ceph.com",
+        "error": "Failed to check and update snapshot content: failed to take snapshot of the volume 0001-0011-openshift-storage-0000000000000003-00000000-0000-4000-8000-00000000023b: \"rpc error: code = NotFound desc = source Volume ID 0001-0011-openshift-storage-0000000000000003-00000000-0000-4000-8000-00000000023b not found\"",
+        "freesSpace": "Yes",
+        "name": "snapcontent-00000000-0000-4000-8000-00000000023a",
+        "ready": "Not ready",
+        "reason": "The VolumeSnapshot openshift-virtualization-os-images/obj-1585 is bound to snapcontent-00000000-0000-4000-8000-00000000022e, not to this content. The controller would normally have deleted it already: check the driver.",
+        "size": null,
+        "snapshot": "openshift-virtualization-os-images/obj-1585",
+        "snapshotHandle": null,
+        "sourceNamespace": "openshift-virtualization-os-images",
+        "status": "Orphan"
+      }
+    },
+    {
+      "ID": "snapcontent-00000000-0000-4000-8000-00000000023c",
+      "Cells": {
+        "age": 4995730,
+        "class": "ocs-storagecluster-rbdplugin-snapclass",
+        "console": "https://host-060.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-00000000-0000-4000-8000-00000000023c",
+        "created": "2026-09-24T17:20:18Z",
+        "deletionPolicy": "Delete",
+        "driver": "openshift-storage.rbd.csi.ceph.com",
+        "error": "Failed to check and update snapshot content: failed to take snapshot of the volume 0001-0011-openshift-storage-0000000000000003-00000000-0000-4000-8000-00000000023d: \"rpc error: code = NotFound desc = source Volume ID 0001-0011-openshift-storage-0000000000000003-00000000-0000-4000-8000-00000000023d not found\"",
+        "freesSpace": "Yes",
+        "name": "snapcontent-00000000-0000-4000-8000-00000000023c",
+        "ready": "Not ready",
+        "reason": "The VolumeSnapshot openshift-virtualization-os-images/fedora-1217dcc8c58d is bound to snapcontent-00000000-0000-4000-8000-00000000023e, not to this content. The controller would normally have deleted it already: check the driver.",
+        "size": null,
+        "snapshot": "openshift-virtualization-os-images/fedora-1217dcc8c58d",
+        "snapshotHandle": null,
+        "sourceNamespace": "openshift-virtualization-os-images",
+        "status": "Orphan"
+      }
+    },
+    {
+      "ID": "snapcontent-00000000-0000-4000-8000-00000000023f",
+      "Cells": {
+        "age": 4995730,
+        "class": "ocs-storagecluster-rbdplugin-snapclass",
+        "console": "https://host-060.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-00000000-0000-4000-8000-00000000023f",
+        "created": "2026-09-24T17:20:18Z",
+        "deletionPolicy": "Delete",
+        "driver": "openshift-storage.rbd.csi.ceph.com",
+        "error": "Failed to check and update snapshot content: failed to take snapshot of the volume 0001-0011-openshift-storage-0000000000000003-00000000-0000-4000-8000-000000000240: \"rpc error: code = NotFound desc = source Volume ID 0001-0011-openshift-storage-0000000000000003-00000000-0000-4000-8000-000000000240 not found\"",
+        "freesSpace": "Yes",
+        "name": "snapcontent-00000000-0000-4000-8000-00000000023f",
+        "ready": "Not ready",
+        "reason": "The VolumeSnapshot openshift-virtualization-os-images/obj-1587 is bound to snapcontent-00000000-0000-4000-8000-000000000234, not to this content. The controller would normally have deleted it already: check the driver.",
+        "size": null,
+        "snapshot": "openshift-virtualization-os-images/obj-1587",
+        "snapshotHandle": null,
+        "sourceNamespace": "openshift-virtualization-os-images",
+        "status": "Orphan"
+      }
+    }
+  ],
+  "Totals": [
+    {
+      "Key": "class",
+      "Label": "Snapshot class",
+      "Groups": [
+        {
+          "Value": "ocs-storagecluster-rbdplugin-snapclass",
+          "Rows": 6,
+          "Bytes": null,
+          "UnknownSize": 6,
+          "FreesBytes": null
+        }
+      ]
+    },
+    {
+      "Key": "driver",
+      "Label": "Driver",
+      "Groups": [
+        {
+          "Value": "openshift-storage.rbd.csi.ceph.com",
+          "Rows": 6,
+          "Bytes": null,
+          "UnknownSize": 6,
+          "FreesBytes": null
+        }
+      ]
+    },
+    {
+      "Key": "sourceNamespace",
+      "Label": "Source namespace",
+      "Groups": [
+        {
+          "Value": "openshift-virtualization-os-images",
+          "Rows": 6,
+          "Bytes": null,
+          "UnknownSize": 6,
+          "FreesBytes": null
+        }
+      ]
+    }
+  ]
+}

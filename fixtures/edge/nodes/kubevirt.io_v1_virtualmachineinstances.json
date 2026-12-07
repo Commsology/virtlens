@@ -1,0 +1,159 @@
+{
+  "apiVersion": "kubevirt.io/v1",
+  "kind": "VirtualMachineInstanceList",
+  "metadata": {},
+  "items": [
+    {
+      "apiVersion": "kubevirt.io/v1",
+      "kind": "VirtualMachineInstance",
+      "metadata": {
+        "name": "a-1",
+        "namespace": "ns"
+      },
+      "status": {
+        "nodeName": "edge-a",
+        "phase": "Running",
+        "currentCPUTopology": {
+          "sockets": 1,
+          "cores": 4,
+          "threads": 1
+        },
+        "memory": {
+          "guestCurrent": "2Gi"
+        }
+      }
+    },
+    {
+      "apiVersion": "kubevirt.io/v1",
+      "kind": "VirtualMachineInstance",
+      "metadata": {
+        "name": "a-2",
+        "namespace": "ns"
+      },
+      "status": {
+        "nodeName": "edge-a",
+        "phase": "Running",
+        "currentCPUTopology": {
+          "sockets": 2,
+          "cores": 4,
+          "threads": 1
+        },
+        "memory": {
+          "guestCurrent": "4Gi"
+        }
+      }
+    },
+    {
+      "apiVersion": "kubevirt.io/v1",
+      "kind": "VirtualMachineInstance",
+      "metadata": {
+        "name": "a-3",
+        "namespace": "ns"
+      },
+      "status": {
+        "nodeName": "edge-a",
+        "phase": "Running",
+        "currentCPUTopology": {
+          "sockets": 1,
+          "cores": 12,
+          "threads": 1
+        },
+        "memory": {
+          "guestCurrent": "8Gi"
+        }
+      }
+    },
+    {
+      "apiVersion": "kubevirt.io/v1",
+      "kind": "VirtualMachineInstance",
+      "metadata": {
+        "name": "a-done",
+        "namespace": "ns"
+      },
+      "status": {
+        "nodeName": "edge-a",
+        "phase": "Succeeded",
+        "currentCPUTopology": {
+          "sockets": 1,
+          "cores": 2,
+          "threads": 1
+        },
+        "memory": {
+          "guestCurrent": "1Gi"
+        }
+      }
+    },
+    {
+      "apiVersion": "kubevirt.io/v1",
+      "kind": "VirtualMachineInstance",
+      "metadata": {
+        "name": "a-failed",
+        "namespace": "ns"
+      },
+      "status": {
+        "nodeName": "edge-a",
+        "phase": "Failed",
+        "currentCPUTopology": {
+          "sockets": 1,
+          "cores": 2,
+          "threads": 1
+        },
+        "memory": {
+          "guestCurrent": "1Gi"
+        }
+      }
+    },
+    {
+      "apiVersion": "kubevirt.io/v1",
+      "kind": "VirtualMachineInstance",
+      "metadata": {
+        "name": "b-1",
+        "namespace": "ns"
+      },
+      "status": {
+        "nodeName": "edge-b",
+        "phase": "Running",
+        "currentCPUTopology": {
+          "sockets": 1,
+          "cores": 10,
+          "threads": 1
+        },
+        "memory": {
+          "guestCurrent": "4Gi"
+        }
+      }
+    },
+    {
+      "apiVersion": "kubevirt.io/v1",
+      "kind": "VirtualMachineInstance",
+      "metadata": {
+        "name": "d-1",
+        "namespace": "ns"
+      },
+      "status": {
+        "nodeName": "edge-d",
+        "phase": "Running",
+        "currentCPUTopology": {
+          "sockets": 2,
+          "cores": 2,
+          "threads": 1
+        },
+        "memory": {
+          "guestCurrent": "6Gi"
+        }
+      },
+      "spec": {
+        "domain": {
+          "cpu": {
+            "sockets": 2,
+            "cores": 4,
+            "threads": 1
+          },
+          "memory": {
+            "guest": "8Gi"
+          }
+        }
+      }
+    }
+  ]
+}

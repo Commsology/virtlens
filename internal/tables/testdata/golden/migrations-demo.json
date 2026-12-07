@@ -1,0 +1,270 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "dev/kubevirt-migrate-vm-4c5f4",
+      "Cells": {
+        "attempts": 1,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachineInstanceMigration/kubevirt-migrate-vm-4c5f4",
+        "crossCluster": "No",
+        "duration": 40,
+        "end": "2026-11-19T08:00:40Z",
+        "failureReason": null,
+        "failures": 0,
+        "mode": "PreCopy",
+        "name": "kubevirt-migrate-vm-4c5f4",
+        "namespace": "dev",
+        "phase": "Succeeded",
+        "reason": "Manual",
+        "sourceNode": "node-2",
+        "start": "2026-11-19T08:00:00Z",
+        "startBasis": "source node",
+        "targetNode": "node-2",
+        "vm": "api-03"
+      }
+    },
+    {
+      "ID": "edge/kubevirt-migrate-vm-428b5",
+      "Cells": {
+        "attempts": 4,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachineInstanceMigration/kubevirt-migrate-vm-428b5",
+        "crossCluster": "No",
+        "duration": 300,
+        "end": "2026-11-19T03:05:00Z",
+        "failureReason": "migration timed out after 150 seconds per GiB of data",
+        "failures": 4,
+        "mode": "PreCopy",
+        "name": "kubevirt-migrate-vm-428b5",
+        "namespace": "edge",
+        "phase": "Failed",
+        "reason": "Manual",
+        "sourceNode": "node-6",
+        "start": "2026-11-19T03:00:00Z",
+        "startBasis": "source node",
+        "targetNode": "node-3",
+        "vm": "gateway-01"
+      }
+    },
+    {
+      "ID": "dev/kubevirt-migrate-vm-d7da4",
+      "Cells": {
+        "attempts": 1,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachineInstanceMigration/kubevirt-migrate-vm-d7da4",
+        "crossCluster": "No",
+        "duration": 40,
+        "end": "2026-11-19T01:00:40Z",
+        "failureReason": null,
+        "failures": 0,
+        "mode": "PreCopy",
+        "name": "kubevirt-migrate-vm-d7da4",
+        "namespace": "dev",
+        "phase": "Succeeded",
+        "reason": "Manual",
+        "sourceNode": "node-1",
+        "start": "2026-11-19T01:00:00Z",
+        "startBasis": "source node",
+        "targetNode": "node-6",
+        "vm": "ingest-08"
+      }
+    },
+    {
+      "ID": "edge/kubevirt-migrate-vm-2f483",
+      "Cells": {
+        "attempts": 1,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachineInstanceMigration/kubevirt-migrate-vm-2f483",
+        "crossCluster": "No",
+        "duration": 40,
+        "end": "2026-11-18T18:00:40Z",
+        "failureReason": null,
+        "failures": 0,
+        "mode": "PreCopy",
+        "name": "kubevirt-migrate-vm-2f483",
+        "namespace": "edge",
+        "phase": "Succeeded",
+        "reason": "Manual",
+        "sourceNode": "node-5",
+        "start": "2026-11-18T18:00:00Z",
+        "startBasis": "source node",
+        "targetNode": "node-2",
+        "vm": "app-06"
+      }
+    },
+    {
+      "ID": "edge/kubevirt-migrate-vm-0efdb",
+      "Cells": {
+        "attempts": 4,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachineInstanceMigration/kubevirt-migrate-vm-0efdb",
+        "crossCluster": "No",
+        "duration": 300,
+        "end": "2026-11-18T11:05:00Z",
+        "failureReason": "migration timed out after 150 seconds per GiB of data",
+        "failures": 4,
+        "mode": "PreCopy",
+        "name": "kubevirt-migrate-vm-0efdb",
+        "namespace": "edge",
+        "phase": "Failed",
+        "reason": "Manual",
+        "sourceNode": "node-6",
+        "start": "2026-11-18T11:00:00Z",
+        "startBasis": "source node",
+        "targetNode": "node-3",
+        "vm": "gateway-01"
+      }
+    },
+    {
+      "ID": "prod/kubevirt-migrate-vm-60dc9",
+      "Cells": {
+        "attempts": 1,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachineInstanceMigration/kubevirt-migrate-vm-60dc9",
+        "crossCluster": "No",
+        "duration": null,
+        "end": null,
+        "failureReason": null,
+        "failures": 0,
+        "mode": "PreCopy",
+        "name": "kubevirt-migrate-vm-60dc9",
+        "namespace": "prod",
+        "phase": "Running",
+        "reason": "Manual",
+        "sourceNode": "node-2",
+        "start": "2026-11-18T04:00:00Z",
+        "startBasis": "source node",
+        "targetNode": "node-4",
+        "vm": "mig-01"
+      }
+    },
+    {
+      "ID": "edge/kubevirt-migrate-vm-c77c9",
+      "Cells": {
+        "attempts": 4,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachineInstanceMigration/kubevirt-migrate-vm-c77c9",
+        "crossCluster": "No",
+        "duration": 300,
+        "end": "2026-11-18T03:05:00Z",
+        "failureReason": "migration timed out after 150 seconds per GiB of data",
+        "failures": 4,
+        "mode": "PreCopy",
+        "name": "kubevirt-migrate-vm-c77c9",
+        "namespace": "edge",
+        "phase": "Failed",
+        "reason": "Manual",
+        "sourceNode": "node-6",
+        "start": "2026-11-18T03:00:00Z",
+        "startBasis": "source node",
+        "targetNode": "node-2",
+        "vm": "gateway-01"
+      }
+    },
+    {
+      "ID": "edge/kubevirt-migrate-vm-f6af6",
+      "Cells": {
+        "attempts": 4,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachineInstanceMigration/kubevirt-migrate-vm-f6af6",
+        "crossCluster": "No",
+        "duration": 300,
+        "end": "2026-11-17T07:05:00Z",
+        "failureReason": "migration timed out after 150 seconds per GiB of data",
+        "failures": 4,
+        "mode": "PreCopy",
+        "name": "kubevirt-migrate-vm-f6af6",
+        "namespace": "edge",
+        "phase": "Failed",
+        "reason": "Manual",
+        "sourceNode": "node-6",
+        "start": "2026-11-17T07:00:00Z",
+        "startBasis": "source node",
+        "targetNode": "node-1",
+        "vm": "gateway-01"
+      }
+    },
+    {
+      "ID": "prod/kubevirt-evacuation-740ea",
+      "Cells": {
+        "attempts": 1,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachineInstanceMigration/kubevirt-evacuation-740ea",
+        "crossCluster": "No",
+        "duration": 38,
+        "end": "2026-11-16T07:00:38Z",
+        "failureReason": null,
+        "failures": 0,
+        "mode": "PreCopy",
+        "name": "kubevirt-evacuation-740ea",
+        "namespace": "prod",
+        "phase": "Succeeded",
+        "reason": "Evacuation",
+        "sourceNode": "node-2",
+        "start": "2026-11-16T07:00:00Z",
+        "startBasis": "source node",
+        "targetNode": "node-3",
+        "vm": "web-02"
+      }
+    },
+    {
+      "ID": "prod/kubevirt-evacuation-99cff",
+      "Cells": {
+        "attempts": 1,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachineInstanceMigration/kubevirt-evacuation-99cff",
+        "crossCluster": "No",
+        "duration": 91,
+        "end": "2026-11-16T07:01:31Z",
+        "failureReason": null,
+        "failures": 0,
+        "mode": "PreCopy",
+        "name": "kubevirt-evacuation-99cff",
+        "namespace": "prod",
+        "phase": "Succeeded",
+        "reason": "Evacuation",
+        "sourceNode": "node-2",
+        "start": "2026-11-16T07:00:00Z",
+        "startBasis": "source node",
+        "targetNode": "node-6",
+        "vm": "batch-01"
+      }
+    },
+    {
+      "ID": "dev/kubevirt-workload-update-2640e",
+      "Cells": {
+        "attempts": 1,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachineInstanceMigration/kubevirt-workload-update-2640e",
+        "crossCluster": "No",
+        "duration": 45,
+        "end": "2026-11-14T09:00:45Z",
+        "failureReason": null,
+        "failures": 0,
+        "mode": "PreCopy",
+        "name": "kubevirt-workload-update-2640e",
+        "namespace": "dev",
+        "phase": "Succeeded",
+        "reason": "Workload update",
+        "sourceNode": "node-4",
+        "start": "2026-11-14T09:00:00Z",
+        "startBasis": "source node",
+        "targetNode": "node-1",
+        "vm": "dev-01"
+      }
+    },
+    {
+      "ID": "prod/kubevirt-workload-update-2dc88",
+      "Cells": {
+        "attempts": 1,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachineInstanceMigration/kubevirt-workload-update-2dc88",
+        "crossCluster": "No",
+        "duration": 360,
+        "end": "2026-11-14T09:06:00Z",
+        "failureReason": "migration timed out after 150 seconds per GiB of data",
+        "failures": 1,
+        "mode": "PreCopy",
+        "name": "kubevirt-workload-update-2dc88",
+        "namespace": "prod",
+        "phase": "Failed",
+        "reason": "Workload update",
+        "sourceNode": "node-4",
+        "start": "2026-11-14T09:00:00Z",
+        "startBasis": "source node",
+        "targetNode": "node-3",
+        "vm": "db-02"
+      }
+    }
+  ]
+}

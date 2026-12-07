@@ -1,0 +1,36 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "dev/dev-03/iso",
+      "Cells": {
+        "bus": "sata",
+        "disk": "iso",
+        "hotplug": "No",
+        "image": "https://releases.ubuntu.com/24.04/ubuntu-24.04.2-live-server-amd64.iso",
+        "namespace": "dev",
+        "node": null,
+        "tray": "open",
+        "vm": "dev-03",
+        "volume": "dev-03-iso",
+        "volumeType": "dataVolume"
+      }
+    },
+    {
+      "ID": "dev/dev-04/installer",
+      "Cells": {
+        "bus": "sata",
+        "disk": "installer",
+        "hotplug": "No",
+        "image": "quay.io/containerdisks/fedora:42",
+        "namespace": "dev",
+        "node": null,
+        "tray": "closed",
+        "vm": "dev-04",
+        "volume": null,
+        "volumeType": "containerDisk"
+      }
+    }
+  ]
+}

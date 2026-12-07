@@ -1,0 +1,84 @@
+{
+ "title": "Schedule a VirtLens export to Object Storage",
+ "frames": [
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster"
+  },
+  {
+   "id": "cos",
+   "type": "cloud",
+   "label": "IBM Cloud",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "cj",
+   "icon": "KubernetesCronJob",
+   "label": "CronJob",
+   "x": 0,
+   "y": 0,
+   "in": "oc",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "jb",
+   "icon": "KubernetesJob",
+   "label": "Export Job",
+   "x": 259,
+   "y": 0,
+   "in": "oc",
+   "label_side": "top",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "sec",
+   "icon": "KubernetesSecret",
+   "label": "Secret cos-hmac",
+   "x": 259,
+   "y": 143,
+   "in": "oc",
+   "new": true,
+   "callout": 4
+  },
+  {
+   "id": "bkt",
+   "icon": "CloudObjectStorage",
+   "label": "Object Storage\nbucket",
+   "x": 518,
+   "y": 0,
+   "in": "cos",
+   "new": true,
+   "callout": 3
+  }
+ ],
+ "edges": [
+  {
+   "from": "cj",
+   "to": "jb",
+   "label": "starts"
+  },
+  {
+   "from": "jb",
+   "to": "bkt",
+   "label": "writes"
+  },
+  {
+   "from": "sec",
+   "to": "jb",
+   "label": "keys"
+  }
+ ],
+ "legend": [
+  "Bold: what you create",
+  "1  CronJob starts a run on the schedule",
+  "2  Job runs virtlens export",
+  "3  Object Storage bucket holds the workbook",
+  "4  Secret holds the access keys"
+ ]
+}

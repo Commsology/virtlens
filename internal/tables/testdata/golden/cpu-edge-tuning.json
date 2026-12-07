@@ -1,0 +1,98 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "tune/pinned",
+      "Cells": {
+        "console": null,
+        "cores": 4,
+        "dedicatedCPUs": "Yes",
+        "isolateEmulatorThread": "Yes",
+        "limits": 4000,
+        "maxSockets": 4,
+        "model": "Cascadelake-Server",
+        "namespace": "tune",
+        "node": "node-1",
+        "numa": "Guest mapping passthrough",
+        "ready": null,
+        "requests": 4000,
+        "sockets": 1,
+        "threads": 1,
+        "usage": null,
+        "vcpus": 4,
+        "vcpusConfigured": 4,
+        "vm": "pinned"
+      }
+    },
+    {
+      "ID": "tune/small-request",
+      "Cells": {
+        "console": null,
+        "cores": null,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": "Nehalem (cluster default)",
+        "namespace": "tune",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": 500,
+        "sockets": null,
+        "threads": null,
+        "usage": null,
+        "vcpus": 1,
+        "vcpusConfigured": 1,
+        "vm": "small-request"
+      }
+    },
+    {
+      "ID": "tune/typed-pinned",
+      "Cells": {
+        "console": null,
+        "cores": null,
+        "dedicatedCPUs": "Yes",
+        "isolateEmulatorThread": "Yes",
+        "limits": null,
+        "maxSockets": null,
+        "model": "Nehalem (cluster default)",
+        "namespace": "tune",
+        "node": null,
+        "numa": "Guest mapping passthrough",
+        "ready": null,
+        "requests": null,
+        "sockets": null,
+        "threads": null,
+        "usage": null,
+        "vcpus": 4,
+        "vcpusConfigured": 4,
+        "vm": "typed-pinned"
+      }
+    },
+    {
+      "ID": "tune/unreadable-type",
+      "Cells": {
+        "console": null,
+        "cores": null,
+        "dedicatedCPUs": null,
+        "isolateEmulatorThread": null,
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "tune",
+        "node": null,
+        "numa": null,
+        "ready": null,
+        "requests": null,
+        "sockets": null,
+        "threads": null,
+        "usage": null,
+        "vcpus": null,
+        "vcpusConfigured": null,
+        "vm": "unreadable-type"
+      }
+    }
+  ]
+}

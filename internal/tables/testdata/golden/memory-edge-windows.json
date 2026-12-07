@@ -1,0 +1,25 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "win/win-01",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.edge.example.test/k8s/ns/win/kubevirt.io~v1~VirtualMachine/win-01",
+        "guest": 17179869184,
+        "guestConfigured": 17179869184,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "win",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "win-01"
+      }
+    }
+  ]
+}

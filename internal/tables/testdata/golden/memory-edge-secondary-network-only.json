@@ -1,0 +1,63 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "net/sec-no-nic",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.edge.example.test/k8s/ns/net/kubevirt.io~v1~VirtualMachine/sec-no-nic",
+        "guest": 1073741824,
+        "guestConfigured": 1073741824,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "net",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "sec-no-nic"
+      }
+    },
+    {
+      "ID": "net/sec-running",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.edge.example.test/k8s/ns/net/kubevirt.io~v1~VirtualMachine/sec-running",
+        "guest": 2147483648,
+        "guestConfigured": 2147483648,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "net",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "sec-running"
+      }
+    },
+    {
+      "ID": "net/sec-stopped",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.edge.example.test/k8s/ns/net/kubevirt.io~v1~VirtualMachine/sec-stopped",
+        "guest": 2147483648,
+        "guestConfigured": 2147483648,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "net",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "sec-stopped"
+      }
+    }
+  ]
+}

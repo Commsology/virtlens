@@ -1,0 +1,207 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "CUDN/acme-localnet",
+      "Cells": {
+        "conditions": "NetworkCreated=True",
+        "console": null,
+        "created": "2026-10-02T10:00:00Z",
+        "kind": "CUDN",
+        "managedBy": null,
+        "name": "acme-localnet",
+        "namespaces": "infra, team",
+        "physicalNetwork": "vpc-vlans",
+        "plugin": "ovn-k8s-cni-overlay",
+        "ref": "acme-localnet",
+        "role": "secondary",
+        "status": "Ready",
+        "subnets": "10.77.0.0/16",
+        "topology": "localnet",
+        "vlan": 205,
+        "vmCount": 3
+      }
+    },
+    {
+      "ID": "NAD/infra/acme-localnet",
+      "Cells": {
+        "bridge": null,
+        "console": null,
+        "created": "2026-10-01T10:00:00Z",
+        "kind": "NAD",
+        "managedBy": "CUDN acme-localnet",
+        "mtu": null,
+        "name": "acme-localnet",
+        "namespaces": "infra",
+        "physicalNetwork": "vpc-vlans",
+        "plugin": "ovn-k8s-cni-overlay",
+        "ref": "infra/acme-localnet",
+        "role": "secondary",
+        "subnets": "none",
+        "topology": "localnet",
+        "vlan": 205,
+        "vmCount": 2
+      }
+    },
+    {
+      "ID": "NAD/team/acme-localnet",
+      "Cells": {
+        "bridge": null,
+        "console": null,
+        "created": "2026-10-01T10:00:00Z",
+        "kind": "NAD",
+        "managedBy": "CUDN acme-localnet",
+        "mtu": null,
+        "name": "acme-localnet",
+        "namespaces": "team",
+        "physicalNetwork": "vpc-vlans",
+        "plugin": "ovn-k8s-cni-overlay",
+        "ref": "team/acme-localnet",
+        "role": "secondary",
+        "subnets": "none",
+        "topology": "localnet",
+        "vlan": 205,
+        "vmCount": 1
+      }
+    },
+    {
+      "ID": "NAD/team/bare",
+      "Cells": {
+        "bridge": "br1",
+        "console": null,
+        "created": "2026-10-01T10:00:00Z",
+        "kind": "NAD",
+        "managedBy": "none",
+        "mtu": null,
+        "name": "bare",
+        "namespaces": "team",
+        "physicalNetwork": null,
+        "plugin": "bridge",
+        "ref": "team/bare",
+        "role": "secondary",
+        "subnets": "none",
+        "topology": "bridge",
+        "vlan": null,
+        "vmCount": 0
+      }
+    },
+    {
+      "ID": "NAD/team/broken",
+      "Cells": {
+        "console": null,
+        "created": "2026-10-01T10:00:00Z",
+        "kind": "NAD",
+        "managedBy": "none",
+        "name": "broken",
+        "namespaces": "team",
+        "ref": "team/broken",
+        "vmCount": 0
+      }
+    },
+    {
+      "ID": "NAD/team/mac",
+      "Cells": {
+        "bridge": "ens3",
+        "console": null,
+        "created": "2026-10-01T10:00:00Z",
+        "kind": "NAD",
+        "managedBy": "none",
+        "mtu": null,
+        "name": "mac",
+        "namespaces": "team",
+        "physicalNetwork": null,
+        "plugin": "macvlan",
+        "ref": "team/mac",
+        "role": "secondary",
+        "subnets": "dhcp",
+        "topology": "macvlan",
+        "vlan": null,
+        "vmCount": 0
+      }
+    },
+    {
+      "ID": "NAD/team/payroll",
+      "Cells": {
+        "bridge": null,
+        "console": null,
+        "created": "2026-10-01T10:00:00Z",
+        "kind": "NAD",
+        "managedBy": "UDN payroll",
+        "mtu": 8900,
+        "name": "payroll",
+        "namespaces": "team",
+        "physicalNetwork": null,
+        "plugin": "ovn-k8s-cni-overlay",
+        "ref": "team/payroll",
+        "role": "primary",
+        "subnets": "172.31.8.0/22",
+        "topology": "layer2",
+        "vlan": null,
+        "vmCount": 2
+      }
+    },
+    {
+      "ID": "NAD/team/vlan-205",
+      "Cells": {
+        "bridge": "br-vm",
+        "console": null,
+        "created": "2026-10-01T10:00:00Z",
+        "kind": "NAD",
+        "managedBy": "none",
+        "mtu": 1500,
+        "name": "vlan-205",
+        "namespaces": "team",
+        "physicalNetwork": null,
+        "plugin": "cnv-bridge",
+        "ref": "team/vlan-205",
+        "role": "secondary",
+        "subnets": "10.205.4.0/24",
+        "topology": "bridge",
+        "vlan": 205,
+        "vmCount": 2
+      }
+    },
+    {
+      "ID": "UDN/dev/tenant",
+      "Cells": {
+        "conditions": "NetworkCreated=False",
+        "console": null,
+        "created": null,
+        "kind": "UDN",
+        "managedBy": null,
+        "name": "tenant",
+        "namespaces": "dev",
+        "physicalNetwork": null,
+        "plugin": "ovn-k8s-cni-overlay",
+        "ref": "dev/tenant",
+        "role": "secondary",
+        "status": "Not ready",
+        "subnets": "192.168.40.0/24 (/26 per node)",
+        "topology": "layer3",
+        "vmCount": 0
+      }
+    },
+    {
+      "ID": "UDN/team/payroll",
+      "Cells": {
+        "conditions": "NetworkCreated=True",
+        "console": null,
+        "created": "2026-10-01T10:00:00Z",
+        "kind": "UDN",
+        "managedBy": null,
+        "mtu": 8900,
+        "name": "payroll",
+        "namespaces": "team",
+        "physicalNetwork": null,
+        "plugin": "ovn-k8s-cni-overlay",
+        "ref": "team/payroll",
+        "role": "primary",
+        "status": "Ready",
+        "subnets": "172.31.8.0/22",
+        "topology": "layer2",
+        "vmCount": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,381 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "prod/mig-01.a3261120b019",
+      "Cells": {
+        "count": 2,
+        "kind": "VirtualMachineInstance",
+        "message": "VirtualMachineInstance is migrating.",
+        "namespace": "prod",
+        "object": "mig-01",
+        "reason": "Migrating",
+        "source": "virt-controller",
+        "time": "2026-11-19T08:58:00Z",
+        "type": "Normal",
+        "vm": "mig-01"
+      }
+    },
+    {
+      "ID": "dev/pending-01.9d197522908d",
+      "Cells": {
+        "count": 2,
+        "kind": "VirtualMachine",
+        "message": "waiting for first consumer to be created before binding",
+        "namespace": "dev",
+        "object": "pending-01",
+        "reason": "FailedBinding",
+        "source": "virt-controller",
+        "time": "2026-11-19T08:30:00Z",
+        "type": "Warning",
+        "vm": "pending-01"
+      }
+    },
+    {
+      "ID": "prod/virt-launcher-web-02-4da6d.0d71204bbf43",
+      "Cells": {
+        "count": 2,
+        "kind": "Pod",
+        "message": "Readiness probe failed: dial tcp [address]: connect: connection refused",
+        "namespace": "prod",
+        "object": "virt-launcher-web-02-4da6d",
+        "reason": "Unhealthy",
+        "source": "kubelet (node-2)",
+        "time": "2026-11-19T07:30:00Z",
+        "type": "Warning",
+        "vm": "web-02"
+      }
+    },
+    {
+      "ID": "data/import-01.83781021fec0",
+      "Cells": {
+        "count": 2,
+        "kind": "VirtualMachine",
+        "message": "Unable to connect to the image source: connection refused",
+        "namespace": "data",
+        "object": "import-01",
+        "reason": "Error",
+        "source": "virt-controller",
+        "time": "2026-11-19T07:00:00Z",
+        "type": "Warning",
+        "vm": "import-01"
+      }
+    },
+    {
+      "ID": "prod/virt-launcher-web-01-4b1a1.fa656dc18940",
+      "Cells": {
+        "count": 1,
+        "kind": "Pod",
+        "message": "Started container compute",
+        "namespace": "prod",
+        "object": "virt-launcher-web-01-4b1a1",
+        "reason": "Started",
+        "source": "kubelet (node-1)",
+        "time": "2026-11-19T06:00:01Z",
+        "type": "Normal",
+        "vm": "web-01"
+      }
+    },
+    {
+      "ID": "data/etl-03.fd6325ab3f13",
+      "Cells": {
+        "count": 1,
+        "kind": "VirtualMachineInstance",
+        "message": "0/6 nodes are available: 6 Insufficient memory.",
+        "namespace": "data",
+        "object": "etl-03",
+        "reason": "FailedScheduling",
+        "source": "virt-controller",
+        "time": "2026-11-19T06:00:00Z",
+        "type": "Warning",
+        "vm": "etl-03"
+      }
+    },
+    {
+      "ID": "prod/virt-launcher-web-01-4b1a1.5877555f9e87",
+      "Cells": {
+        "count": 1,
+        "kind": "Pod",
+        "message": "Created container compute",
+        "namespace": "prod",
+        "object": "virt-launcher-web-01-4b1a1",
+        "reason": "Created",
+        "source": "kubelet (node-1)",
+        "time": "2026-11-19T06:00:00Z",
+        "type": "Normal",
+        "vm": "web-01"
+      }
+    },
+    {
+      "ID": "data/import-01-rootdisk.343cc8420ddc",
+      "Cells": {
+        "count": 1,
+        "kind": "DataVolume",
+        "message": "Unable to connect to the image source: connection refused",
+        "namespace": "data",
+        "object": "import-01-rootdisk",
+        "reason": "Error",
+        "source": "datavolume-controller",
+        "time": "2026-11-19T05:00:00Z",
+        "type": "Warning",
+        "vm": null
+      }
+    },
+    {
+      "ID": "dev/build-02.d05d17ebf92a",
+      "Cells": {
+        "count": 2,
+        "kind": "VirtualMachineInstance",
+        "message": "VMI was paused by the user.",
+        "namespace": "dev",
+        "object": "build-02",
+        "reason": "Paused",
+        "source": "virt-controller",
+        "time": "2026-11-19T04:00:00Z",
+        "type": "Normal",
+        "vm": "build-02"
+      }
+    },
+    {
+      "ID": "edge/kubevirt-migrate-vm-0efdb.b60e6289ba3f",
+      "Cells": {
+        "count": 3,
+        "kind": "VirtualMachineInstanceMigration",
+        "message": "migration timed out after 150 seconds per GiB of data",
+        "namespace": "edge",
+        "object": "kubevirt-migrate-vm-0efdb",
+        "reason": "FailedMigration",
+        "source": "virt-controller",
+        "time": "2026-11-19T02:59:00Z",
+        "type": "Warning",
+        "vm": "gateway-01"
+      }
+    },
+    {
+      "ID": "prod/virt-launcher-db-01-1199c.67a816050c03",
+      "Cells": {
+        "count": 2,
+        "kind": "Pod",
+        "message": "Started container compute",
+        "namespace": "prod",
+        "object": "virt-launcher-db-01-1199c",
+        "reason": "Started",
+        "source": "kubelet (node-1)",
+        "time": "2026-11-19T02:00:01Z",
+        "type": "Normal",
+        "vm": "db-01"
+      }
+    },
+    {
+      "ID": "prod/virt-launcher-db-01-1199c.526515a62f9d",
+      "Cells": {
+        "count": 2,
+        "kind": "Pod",
+        "message": "Created container compute",
+        "namespace": "prod",
+        "object": "virt-launcher-db-01-1199c",
+        "reason": "Created",
+        "source": "kubelet (node-1)",
+        "time": "2026-11-19T02:00:00Z",
+        "type": "Normal",
+        "vm": "db-01"
+      }
+    },
+    {
+      "ID": "prod/web-02.410ed3292415",
+      "Cells": {
+        "count": 3,
+        "kind": "VirtualMachineInstance",
+        "message": "VirtualMachineInstance started.",
+        "namespace": "prod",
+        "object": "web-02",
+        "reason": "Started",
+        "source": "virt-controller",
+        "time": "2026-11-19T02:00:00Z",
+        "type": "Normal",
+        "vm": "web-02"
+      }
+    },
+    {
+      "ID": "prod/web-03.e7c1126088d7",
+      "Cells": {
+        "count": 3,
+        "kind": "VirtualMachine",
+        "message": "Started the VirtualMachineInstance",
+        "namespace": "prod",
+        "object": "web-03",
+        "reason": "SuccessfulCreate",
+        "source": "virtualmachine-controller",
+        "time": "2026-11-19T01:00:00Z",
+        "type": "Normal",
+        "vm": "web-03"
+      }
+    },
+    {
+      "ID": "dev/virt-launcher-dev-01-91531.2b68a5f56484",
+      "Cells": {
+        "count": 2,
+        "kind": "Pod",
+        "message": "Started container compute",
+        "namespace": "dev",
+        "object": "virt-launcher-dev-01-91531",
+        "reason": "Started",
+        "source": "kubelet (node-4)",
+        "time": "2026-11-18T22:00:01Z",
+        "type": "Normal",
+        "vm": "dev-01"
+      }
+    },
+    {
+      "ID": "dev/virt-launcher-dev-01-91531.029443f1d1af",
+      "Cells": {
+        "count": 1,
+        "kind": "Pod",
+        "message": "Created container compute",
+        "namespace": "dev",
+        "object": "virt-launcher-dev-01-91531",
+        "reason": "Created",
+        "source": "kubelet (node-4)",
+        "time": "2026-11-18T22:00:00Z",
+        "type": "Normal",
+        "vm": "dev-01"
+      }
+    },
+    {
+      "ID": "dev/test-win-01.f005742ee5fd",
+      "Cells": {
+        "count": 2,
+        "kind": "VirtualMachineInstance",
+        "message": "VirtualMachineInstance started.",
+        "namespace": "dev",
+        "object": "test-win-01",
+        "reason": "Started",
+        "source": "virt-controller",
+        "time": "2026-11-18T19:00:00Z",
+        "type": "Normal",
+        "vm": "test-win-01"
+      }
+    },
+    {
+      "ID": "data/virt-launcher-etl-01-b61ef.21a3b85612e4",
+      "Cells": {
+        "count": 1,
+        "kind": "Pod",
+        "message": "Started container compute",
+        "namespace": "data",
+        "object": "virt-launcher-etl-01-b61ef",
+        "reason": "Started",
+        "source": "kubelet (node-3)",
+        "time": "2026-11-18T18:00:01Z",
+        "type": "Normal",
+        "vm": "etl-01"
+      }
+    },
+    {
+      "ID": "data/virt-launcher-etl-01-b61ef.8f206608a4a7",
+      "Cells": {
+        "count": 3,
+        "kind": "Pod",
+        "message": "Created container compute",
+        "namespace": "data",
+        "object": "virt-launcher-etl-01-b61ef",
+        "reason": "Created",
+        "source": "kubelet (node-3)",
+        "time": "2026-11-18T18:00:00Z",
+        "type": "Normal",
+        "vm": "etl-01"
+      }
+    },
+    {
+      "ID": "edge/virt-launcher-proxy-01-28a6b.05521b0a96e0",
+      "Cells": {
+        "count": 3,
+        "kind": "Pod",
+        "message": "Started container compute",
+        "namespace": "edge",
+        "object": "virt-launcher-proxy-01-28a6b",
+        "reason": "Started",
+        "source": "kubelet (node-2)",
+        "time": "2026-11-18T14:00:01Z",
+        "type": "Normal",
+        "vm": "proxy-01"
+      }
+    },
+    {
+      "ID": "edge/virt-launcher-proxy-01-28a6b.adef3d3a8b72",
+      "Cells": {
+        "count": 2,
+        "kind": "Pod",
+        "message": "Created container compute",
+        "namespace": "edge",
+        "object": "virt-launcher-proxy-01-28a6b",
+        "reason": "Created",
+        "source": "kubelet (node-2)",
+        "time": "2026-11-18T14:00:00Z",
+        "type": "Normal",
+        "vm": "proxy-01"
+      }
+    },
+    {
+      "ID": "prod/legacy-app.7f3dd64d174c",
+      "Cells": {
+        "count": 2,
+        "kind": "VirtualMachineInstance",
+        "message": "VirtualMachineInstance started.",
+        "namespace": "prod",
+        "object": "legacy-app",
+        "reason": "Started",
+        "source": "virt-controller",
+        "time": "2026-11-18T14:00:00Z",
+        "type": "Normal",
+        "vm": "legacy-app"
+      }
+    },
+    {
+      "ID": "prod/db-01-rootdisk.dc28b302ebe9",
+      "Cells": {
+        "count": 2,
+        "kind": "DataVolume",
+        "message": "PVC db-01-rootdisk Bound",
+        "namespace": "prod",
+        "object": "db-01-rootdisk",
+        "reason": "Bound",
+        "source": "datavolume-controller",
+        "time": "2026-11-18T13:00:00Z",
+        "type": "Normal",
+        "vm": null
+      }
+    },
+    {
+      "ID": "prod/db-01-rootdisk.e1eba2700b6f",
+      "Cells": {
+        "count": 2,
+        "kind": "PersistentVolumeClaim",
+        "message": "Successfully provisioned volume pvc-f19730cb",
+        "namespace": "prod",
+        "object": "db-01-rootdisk",
+        "reason": "ProvisioningSucceeded",
+        "source": "openshift-storage.rbd.csi.ceph.com_csi-rbdplugin-provisioner-6dbf2",
+        "time": "2026-11-18T12:59:00Z",
+        "type": "Normal",
+        "vm": null
+      }
+    },
+    {
+      "ID": "prod/db-01.34809a725f75",
+      "Cells": {
+        "count": 1,
+        "kind": "VirtualMachineInstance",
+        "message": "VirtualMachineInstance started.",
+        "namespace": "prod",
+        "object": "db-01",
+        "reason": "Started",
+        "source": "virt-controller",
+        "time": "2026-11-18T12:00:00Z",
+        "type": "Normal",
+        "vm": "db-01"
+      }
+    }
+  ]
+}

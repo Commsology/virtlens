@@ -1,0 +1,40 @@
+{
+  "pages": {
+    "dashboard": {"reason": "No page explains the dashboard yet; its cards are counts that the tables and the health view hold."},
+    "summary": {"reason": "No page explains the summary yet; it counts what the inventory tables list."},
+    "fleet": {"page": "browse-fleet"},
+    "footprint": {"page": "limits-and-sizing"},
+    "topology": {"page": "topology-views"},
+    "migration-check": {"page": "migration-check"},
+    "compare-workbooks": {"reason": "No page explains the workbook comparison yet; a tutorial is planned in issue 125."},
+    "vm-page": {"reason": "No page explains the page of one VM yet; its facts are the columns of the VM tables, described on the pages of those tables."},
+    "object-page": {"reason": "No page explains the page of one node or storage class yet; its facts are the columns of the Nodes and Storage tables, described on the pages of those tables."},
+    "sign-in": {"page": "getting-started"},
+    "cluster-overview": {"reason": "No page explains the all-clusters overview yet; it lists the clusters of the clusters file with their state."}
+  },
+  "pluginPages": {
+    "virtlens": {"page": "reference-tables"},
+    "virtlens-health": {"page": "reference-health-checks"},
+    "virtlens-reports": {"page": "reference-reports"},
+    "virtualmachine-tab": {"reason": "No page explains the VirtLens tab of a VM yet; its findings, activity and guest facts are described on the pages of the VM tables and the health checks."},
+    "node-tab": {"reason": "No page explains the VirtLens tab of a node yet; its drain readiness and VMs are described on the node drain report and the VM table pages."}
+  },
+  "viewFiles": {
+    "Checkups": "checkups",
+    "ClusterOverview": "cluster-overview",
+    "CompareWorkbooks": "compare-workbooks",
+    "Dashboard": "dashboard",
+    "Fleet": "fleet",
+    "Footprint": "footprint",
+    "HealthAcross": "health",
+    "HealthView": "health",
+    "LoginPage": "sign-in",
+    "MigrationCheck": "migration-check",
+    "ObjectPage": "object-page",
+    "ReportAcross": "reports",
+    "ReportPage": "reports",
+    "Summary": "summary",
+    "Topology": "topology",
+    "VMPage": "vm-page"
+  }
+}

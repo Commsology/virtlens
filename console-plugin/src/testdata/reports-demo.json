@@ -1,0 +1,756 @@
+{
+ "list": {
+  "reports": [
+   {
+    "id": "rightsize",
+    "title": "Right-sizing"
+   },
+   {
+    "id": "licence",
+    "title": "Licence counts"
+   },
+   {
+    "id": "showback",
+    "title": "Showback"
+   },
+   {
+    "id": "capacity",
+    "title": "Capacity headroom"
+   },
+   {
+    "id": "drain",
+    "title": "Node drain readiness"
+   },
+   {
+    "id": "backups",
+    "title": "Backup coverage"
+   },
+   {
+    "id": "netPolicies",
+    "title": "Network policy coverage"
+   },
+   {
+    "id": "drStatus",
+    "title": "DR and backup status"
+   },
+   {
+    "id": "access",
+    "title": "Who can do what"
+   }
+  ]
+ },
+ "reports": {
+  "access": {
+   "id": "access",
+   "title": "Who can do what",
+   "notes": [
+    "This is what the role bindings VirtLens could read allow. It does not look at admission (a webhook or policy can refuse what a role allows), impersonation, authorizer webhooks or any other authorizer, SecurityContextConstraints (they are not RBAC), or the members of a group: the cluster does not know them, so a group is one row and a user's groups are not added to the user. Some subjects are authorised without a binding: the group system:masters and any other superuser the cluster treats as authorised outside RBAC, so a subject with no row is not known to have no access. \"named VMs only\" is slightly generous for view: a list of a resource limited by names is allowed only with a name field selector. The rights shown are not all there are: other subresources (unpause, softreboot, reset, freeze, addvolume, memorydump, usbredir and more) exist and are not shown. A binding with a cluster-wide role applies in every namespace and has the Namespace \"All namespaces\". 1 binding was read that gives no right over VMs; it is not listed."
+   ],
+   "thresholds": [],
+   "summary": {
+    "cards": [
+     {
+      "id": "subjects",
+      "label": "Subjects with rights over VMs",
+      "value": 15
+     },
+     {
+      "id": "delete",
+      "label": "Subjects who can delete VMs",
+      "value": 10
+     },
+     {
+      "id": "console",
+      "label": "Subjects who can open a console",
+      "value": 10
+     },
+     {
+      "id": "clusterwide",
+      "label": "Subjects with rights in every namespace",
+      "value": 7
+     },
+     {
+      "id": "notknown",
+      "label": "Bindings whose rights are not known",
+      "value": 0
+     }
+    ],
+    "lists": [
+     {
+      "id": "rights",
+      "title": "Subjects who hold each right",
+      "rows": [
+       {
+        "label": "View",
+        "value": 13
+       },
+       {
+        "label": "Create",
+        "value": 10
+       },
+       {
+        "label": "Change",
+        "value": 10
+       },
+       {
+        "label": "Delete",
+        "value": 10
+       },
+       {
+        "label": "Start",
+        "value": 10
+       },
+       {
+        "label": "Stop",
+        "value": 10
+       },
+       {
+        "label": "Restart",
+        "value": 10
+       },
+       {
+        "label": "Migrate",
+        "value": 6
+       },
+       {
+        "label": "Pause",
+        "value": 10
+       },
+       {
+        "label": "Console",
+        "value": 10
+       },
+       {
+        "label": "VNC",
+        "value": 10
+       },
+       {
+        "label": "Port forward",
+        "value": 10
+       },
+       {
+        "label": "Change DataVolumes",
+        "value": 9
+       },
+       {
+        "label": "Take snapshots",
+        "value": 10
+       }
+      ]
+     }
+    ]
+   },
+   "sentences": [
+    "15 subjects hold rights over VMs through the 13 bindings VirtLens could read.",
+    "Subjects with rights to delete VMs, open a console or do anything, in every namespace, include ops-lead and platform-sre (the platform's own are left out)."
+   ]
+  },
+  "backups": {
+   "id": "backups",
+   "title": "Backup coverage",
+   "notes": [
+    "VirtLens reads KubeVirt snapshots and OADP/Velero backups and schedules. It does not read Veeam, Cohesity, Kasten, IBM Cloud Backup and Recovery or Regional DR, so a VM shown as having no recent backup VirtLens can see may still be protected by one of them. A backup that selects a VM may not hold its disks: Velero and its KubeVirt plug-in decide, volume by volume, which disks are copied, and VirtLens does not read that. A snapshot or a completed backup covers a VM when it is at most 48 hours old."
+   ],
+   "thresholds": [],
+   "summary": {
+    "cards": [
+     {
+      "id": "vms",
+      "label": "VMs",
+      "value": 50
+     },
+     {
+      "id": "both",
+      "label": "VMs with a snapshot and a backup",
+      "value": 1,
+      "note": "A backup that selects a VM may not hold its disks: Velero and its KubeVirt plug-in decide, volume by volume, which disks are copied, and VirtLens does not read that."
+     },
+     {
+      "id": "snapshot",
+      "label": "VMs with a snapshot only",
+      "value": 1
+     },
+     {
+      "id": "backup",
+      "label": "VMs with a backup only",
+      "value": 15,
+      "note": "A backup that selects a VM may not hold its disks: Velero and its KubeVirt plug-in decide, volume by volume, which disks are copied, and VirtLens does not read that."
+     },
+     {
+      "id": "none",
+      "label": "VMs with no recent backup VirtLens can see",
+      "value": 33
+     },
+     {
+      "id": "notknown",
+      "label": "VMs whose coverage is not known",
+      "value": 0
+     }
+    ],
+    "lists": []
+   },
+   "sentences": [
+    "33 of 50 VMs have no recent backup VirtLens can see (none in the last 48 hours). That does not mean no tool protects them. VirtLens does not read Veeam, Cohesity, Kasten, IBM Cloud Backup and Recovery or Regional DR.",
+    "They include data/archive-01, data/etl-01, data/etl-02 and 30 more.",
+    "A backup that selects a VM may not hold its disks: Velero and its KubeVirt plug-in decide, volume by volume, which disks are copied, and VirtLens does not read that."
+   ]
+  },
+  "capacity": {
+   "id": "capacity",
+   "title": "Capacity headroom",
+   "notes": [],
+   "thresholds": [
+    {
+     "key": "cpuRatio",
+     "label": "vCPUs counted per allocatable core",
+     "value": "1",
+     "unit": "vCPUs",
+     "flag": "--capacity-cpu-ratio"
+    },
+    {
+     "key": "memory",
+     "label": "Memory counted, of allocatable (the cluster's setting)",
+     "value": "150",
+     "unit": "%",
+     "flag": "HyperConverged higherWorkloadDensity.memoryOvercommitPercentage"
+    },
+    {
+     "key": "customVCPUs",
+     "label": "Custom size, vCPUs",
+     "value": "2",
+     "unit": "vCPUs",
+     "flag": "--capacity-vcpus"
+    },
+    {
+     "key": "customMemory",
+     "label": "Custom size, memory",
+     "value": "8",
+     "unit": "GiB",
+     "flag": "--capacity-memory-gib"
+    }
+   ],
+   "thresholdsNote": "The room is arithmetic on cores and memory only: it does not check node selectors, affinity, passed-through devices, storage or the CPU model, so a VM may not land where the count says. Only the guest memory and vCPUs of VMs are counted: the overhead the launcher pod and QEMU add, and pods that are not VMs (ODF OSDs and monitors, for one), are not subtracted, so the room is overstated. VirtLens sets the CPU ratio and the custom size; the memory figure is the cluster's own.",
+   "summary": {
+    "cards": [
+     {
+      "id": "fit-small",
+      "label": "Small VMs (2 vCPUs, 4 GiB) that fit",
+      "value": 133
+     },
+     {
+      "id": "fit-small-n1",
+      "label": "Small VMs (2 vCPUs, 4 GiB) that fit, largest node failed",
+      "value": 85
+     },
+     {
+      "id": "fit-medium",
+      "label": "Medium VMs (4 vCPUs, 16 GiB) that fit",
+      "value": 65
+     },
+     {
+      "id": "fit-medium-n1",
+      "label": "Medium VMs (4 vCPUs, 16 GiB) that fit, largest node failed",
+      "value": 41
+     },
+     {
+      "id": "fit-large",
+      "label": "Large VMs (8 vCPUs, 32 GiB) that fit",
+      "value": 32
+     },
+     {
+      "id": "fit-large-n1",
+      "label": "Large VMs (8 vCPUs, 32 GiB) that fit, largest node failed",
+      "value": 20
+     },
+     {
+      "id": "fit-custom",
+      "label": "Custom VMs (2 vCPUs, 8 GiB) that fit",
+      "value": 133
+     },
+     {
+      "id": "fit-custom-n1",
+      "label": "Custom VMs (2 vCPUs, 8 GiB) that fit, largest node failed",
+      "value": 85
+     }
+    ],
+    "lists": []
+   },
+   "sentences": [
+    "Room is counted against each node's allocatable cores (CPU ratio 1) and allocatable memory (150 % of it), less the VMs already on the node.",
+    "Small VMs (2 vCPUs, 4 GiB): room for 133 more, 85 if node-1 failed.",
+    "Medium VMs (4 vCPUs, 16 GiB): room for 65 more, 41 if node-1 failed.",
+    "Large VMs (8 vCPUs, 32 GiB): room for 32 more, 20 if node-1 failed.",
+    "Custom VMs (2 vCPUs, 8 GiB): room for 133 more, 85 if node-1 failed.",
+    "The N+1 figures take away node-1, the largest node that takes new VMs, and first place its 9 instances on the other nodes.",
+    "The largest node is the one with the most allocatable memory (then the most cores); between near-identical nodes the choice is arbitrary."
+   ]
+  },
+  "drStatus": {
+   "id": "drStatus",
+   "title": "DR and backup status",
+   "notes": [
+    "VirtLens reads Regional DR's volume replication groups and volume replications on this cluster, Kasten's policies and restore points, KubeVirt snapshots and OADP/Velero backups and schedules. It does not read the DRPlacementControl and DRPolicy objects (they are on the hub cluster), IBM Cloud Backup and Recovery's protection groups and recovery points (they are kept in IBM's service), or anything of Veeam, Cohesity, Trilio or RackWare, so a VM shown as having nothing may still be protected by one of them. A replication group that lists a VM's disk is not proof that the VM can be recovered, and VirtLens never states a recovery point objective: it shows the schedule interval and the time of the last sync. VirtLens reads a VM's disks from its definition (its volumes and data volume templates), not the volumes hot-plugged into it while it runs (status.volumeStatus), so a hot-plugged disk is not judged."
+   ],
+   "thresholds": [],
+   "summary": {
+    "cards": [
+     {
+      "id": "vms",
+      "label": "VMs",
+      "value": 50
+     },
+     {
+      "id": "regional",
+      "label": "VMs whose disks a replication group lists",
+      "value": 4,
+      "note": "A replication group that lists a VM's disk is not proof that the VM can be recovered, and VirtLens never states a recovery point objective: it shows the schedule interval and the time of the last sync."
+     },
+     {
+      "id": "kasten",
+      "label": "VMs a Kasten policy selects",
+      "value": 17
+     },
+     {
+      "id": "none",
+      "label": "VMs with no DR or backup VirtLens can see",
+      "value": 31
+     },
+     {
+      "id": "notknown",
+      "label": "VMs whose answer is not known",
+      "value": 0
+     }
+    ],
+    "lists": []
+   },
+   "sentences": [
+    "Regional DR: 4 of 50 VMs have disks a replication group on this cluster lists.",
+    "Kasten: 17 of 50 VMs are selected by a policy that Kasten uses.",
+    "IBM Cloud Backup and Recovery has components on this cluster (pods in ibm-brs-data-source-connector). IBM Cloud Backup and Recovery keeps its protection groups, schedules and recovery points in IBM's service, so which VMs it covers is not visible from the cluster.",
+    "31 of 50 VMs have no DR or backup VirtLens can see. That does not mean no tool protects them. VirtLens does not read the hub's DRPlacementControl objects, IBM's protection groups, Veeam, Cohesity, Trilio or RackWare."
+   ]
+  },
+  "drain": {
+   "id": "drain",
+   "title": "Node drain readiness",
+   "notes": [
+    "Not checked: PodDisruptionBudgets of other workloads, node selectors and affinity, and draining one node at a time (a second drain later finds less room). Room is a first-fit placement and can be pessimistic."
+   ],
+   "thresholds": [],
+   "summary": {
+    "cards": [
+     {
+      "id": "ready",
+      "label": "Nodes ready to drain",
+      "value": 3,
+      "note": "Not checked: PodDisruptionBudgets of other workloads, node selectors and affinity, and draining one node at a time (a second drain later finds less room)."
+     },
+     {
+      "id": "shuts",
+      "label": "Nodes that would shut VMs down",
+      "value": 1
+     },
+     {
+      "id": "blocked",
+      "label": "Nodes a VM would block",
+      "value": 1
+     },
+     {
+      "id": "noroom",
+      "label": "Nodes with no room elsewhere",
+      "value": 1
+     },
+     {
+      "id": "notknown",
+      "label": "Nodes not known",
+      "value": 0
+     }
+    ],
+    "lists": []
+   },
+   "sentences": [
+    "3 of 6 nodes are ready to drain: every VM on them is known, none blocks, none shuts down, and the ones that move have room elsewhere.",
+    "node-6 is blocked by edge/gateway-01: Eviction strategy LiveMigrate, but it cannot be live-migrated: cannot migrate VMI: PVC gateway-01-rootdisk is not shared, live migration requires that all PVCs must be shared (using ReadWriteMany access mode).",
+    "1 node would shut VMs down: they have eviction strategy None, or cannot be live-migrated."
+   ],
+   "related": [
+    {
+     "id": "drainVMs",
+     "title": "What a drain does to each VM"
+    }
+   ]
+  },
+  "licence": {
+   "id": "licence",
+   "title": "Licence counts",
+   "notes": [
+    "This is a count. It makes no statement about how many licences are needed: that depends on the terms of your agreement."
+   ],
+   "thresholds": [],
+   "summary": {
+    "cards": [
+     {
+      "id": "nodes",
+      "label": "Nodes",
+      "value": 6
+     },
+     {
+      "id": "cores",
+      "label": "Physical cores",
+      "value": 288
+     },
+     {
+      "id": "sockets",
+      "label": "Physical sockets",
+      "value": null,
+      "reason": "There is no source VirtLens may use for a socket count, on any node."
+     },
+     {
+      "id": "windows-vms",
+      "label": "Windows VMs",
+      "value": 2,
+      "note": "4 VMs could not be checked and are not counted. 4 VMs have no known guest OS and 4 are in neither count. Every state, including stopped ones that are on no node."
+     },
+     {
+      "id": "windows-vcpus",
+      "label": "vCPUs of Windows VMs placed on nodes",
+      "value": 8,
+      "note": "Only VMs with a running instance."
+     },
+     {
+      "id": "rhel-vms",
+      "label": "RHEL guests",
+      "value": 23,
+      "note": "4 VMs could not be checked and are not counted. 4 VMs have no known guest OS and 4 are in neither count."
+     }
+    ],
+    "lists": [
+     {
+      "id": "guest-os",
+      "title": "Guest operating systems",
+      "rows": [
+       {
+        "label": "Red Hat Enterprise Linux 9.6",
+        "value": 12
+       },
+       {
+        "label": "Fedora Linux 42 (Cloud Edition)",
+        "value": 6
+       },
+       {
+        "label": "Red Hat Enterprise Linux 8.10",
+        "value": 6
+       },
+       {
+        "label": "Ubuntu 24.04.2 LTS",
+        "value": 5
+       },
+       {
+        "label": "Debian GNU/Linux 12 (bookworm)",
+        "value": 4
+       },
+       {
+        "label": "Not known",
+        "value": 4
+       },
+       {
+        "label": "rhel.9",
+        "value": 3
+       },
+       {
+        "label": "Alpine Linux v3.22",
+        "value": 2
+       },
+       {
+        "label": "fedora",
+        "value": 2
+       },
+       {
+        "label": "ubuntu",
+        "value": 2
+       },
+       {
+        "label": "Windows Server 2019 Standard",
+        "value": 1
+       },
+       {
+        "label": "Windows Server 2022 Standard",
+        "value": 1
+       },
+       {
+        "label": "rhel7",
+        "value": 1
+       },
+       {
+        "label": "rhel9",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "netPolicies": {
+   "id": "netPolicies",
+   "title": "Network policy coverage",
+   "notes": [
+    "VirtLens reads NetworkPolicy and MultiNetworkPolicy objects and whether MultiNetworkPolicy is switched on. It does not read AdminNetworkPolicy, BaselineAdminNetworkPolicy, EgressFirewall, firewalls or security groups outside the cluster, so an interface shown as having no policy VirtLens can see may still be restricted by one of them."
+   ],
+   "thresholds": [],
+   "summary": {
+    "cards": [
+     {
+      "id": "vms",
+      "label": "VMs",
+      "value": 50
+     },
+     {
+      "id": "interfaces",
+      "label": "VM interfaces",
+      "value": 59
+     },
+     {
+      "id": "selected",
+      "label": "Interfaces a policy selects",
+      "value": 25,
+      "note": "3 VM interfaces could not be checked and are not counted. The network attachment definition edge/vlan-300 was not read, so what kind of network this is is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can. The network attachment definition prod/vlan-300 was not read, so what kind of network this is is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can. This network uses the \"cnv-bridge\" plugin. OVN-Kubernetes enforces MultiNetworkPolicy on its own networks; on others a separate component does, and VirtLens has not seen it enforced for a VM, so whether a policy applies is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can."
+     },
+     {
+      "id": "none",
+      "label": "Interfaces with no policy VirtLens can see",
+      "value": 31,
+      "note": "3 VM interfaces could not be checked and are not counted. The network attachment definition edge/vlan-300 was not read, so what kind of network this is is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can. The network attachment definition prod/vlan-300 was not read, so what kind of network this is is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can. This network uses the \"cnv-bridge\" plugin. OVN-Kubernetes enforces MultiNetworkPolicy on its own networks; on others a separate component does, and VirtLens has not seen it enforced for a VM, so whether a policy applies is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can."
+     },
+     {
+      "id": "notenforceable",
+      "label": "Interfaces where a policy cannot be enforced here",
+      "value": 0,
+      "note": "3 VM interfaces could not be checked and are not counted. The network attachment definition edge/vlan-300 was not read, so what kind of network this is is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can. The network attachment definition prod/vlan-300 was not read, so what kind of network this is is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can. This network uses the \"cnv-bridge\" plugin. OVN-Kubernetes enforces MultiNetworkPolicy on its own networks; on others a separate component does, and VirtLens has not seen it enforced for a VM, so whether a policy applies is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can."
+     },
+     {
+      "id": "notknown",
+      "label": "Interfaces whose coverage is not known",
+      "value": 3
+     }
+    ],
+    "lists": []
+   },
+   "sentences": [
+    "Of the 56 VM interfaces that could be checked, 31 have no policy VirtLens can see, and 3 more VM interfaces are not known. That does not mean they are unrestricted. VirtLens reads NetworkPolicy and MultiNetworkPolicy objects and whether MultiNetworkPolicy is switched on. It does not read AdminNetworkPolicy, BaselineAdminNetworkPolicy, EgressFirewall, firewalls or security groups outside the cluster, so an interface shown as having no policy VirtLens can see may still be restricted by one of them.",
+    "9 interfaces on a secondary network can be policed only by a MultiNetworkPolicy, and only where it is switched on. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+    "The reason column says what could not be read."
+   ]
+  },
+  "rightsize": {
+   "id": "rightsize",
+   "title": "Right-sizing",
+   "notes": [
+    "Sample usage made up by the demo; none of it was read from a cluster."
+   ],
+   "thresholds": [
+    {
+     "key": "cpu-percent",
+     "label": "Suggest fewer vCPUs when the 95th-percentile CPU use is less than",
+     "value": "20",
+     "unit": "% of the VM's vCPUs",
+     "flag": "--rightsize-cpu-percent"
+    },
+    {
+     "key": "memory-percent",
+     "label": "Suggest less memory when the average guest memory in use is less than",
+     "value": "40",
+     "unit": "% of the guest's memory",
+     "flag": "--rightsize-memory-percent"
+    },
+    {
+     "key": "stopped-days",
+     "label": "Flag a VM stopped for more than",
+     "value": "30",
+     "unit": "days",
+     "flag": "--rightsize-stopped-days"
+    },
+    {
+     "key": "window-days",
+     "label": "Read usage over the last",
+     "value": "7",
+     "unit": "days",
+     "flag": "--rightsize-window-days"
+    },
+    {
+     "key": "min-days",
+     "label": "Make a usage suggestion only for a VM with at least",
+     "value": "7",
+     "unit": "days of data",
+     "flag": "--rightsize-min-days"
+    }
+   ],
+   "thresholdsNote": "These are VirtLens's own thresholds, not a standard. Each is set by the flag beside it.",
+   "summary": {
+    "cards": [
+     {
+      "id": "fewer-vcpus",
+      "label": "VMs that could have fewer vCPUs",
+      "value": 3
+     },
+     {
+      "id": "less-memory",
+      "label": "VMs that could have less memory",
+      "value": 7
+     },
+     {
+      "id": "stopped-long",
+      "label": "VMs stopped past the threshold",
+      "value": 0,
+      "note": "9 VMs could not be checked and are not counted. Each has no time for when it stopped, so how long it has been stopped is not known."
+     },
+     {
+      "id": "never-started",
+      "label": "VMs never started",
+      "value": 0
+     },
+     {
+      "id": "not-assessed",
+      "label": "Running VMs with no CPU figure",
+      "value": 0
+     }
+    ],
+    "lists": []
+   }
+  },
+  "showback": {
+   "id": "showback",
+   "title": "Showback",
+   "notes": [],
+   "thresholds": [],
+   "summary": {
+    "cards": [
+     {
+      "id": "namespaces",
+      "label": "Namespaces with VMs",
+      "value": 4
+     },
+     {
+      "id": "vms",
+      "label": "VMs",
+      "value": 50
+     },
+     {
+      "id": "vcpus",
+      "label": "vCPUs of running VMs",
+      "value": 254
+     },
+     {
+      "id": "memory",
+      "label": "Memory of running VMs",
+      "value": 782757789696,
+      "unit": "bytes"
+     },
+     {
+      "id": "storage",
+      "label": "Provisioned storage",
+      "value": null,
+      "reason": "1 VM has no known storage, so no total is given."
+     }
+    ],
+    "lists": []
+   },
+   "rates": {
+    "currency": "",
+    "vcpuMonth": null,
+    "memoryGiBMonth": null,
+    "storageGiBMonth": null,
+    "currencyRule": {
+     "pattern": "^[\\p{L}\\p{Sc}]*$",
+     "maxLength": 8,
+     "message": "The currency label is at most 8 letters or currency symbols."
+    }
+   }
+  }
+ },
+ "withRates": {
+  "showback": {
+   "id": "showback",
+   "title": "Showback",
+   "notes": [],
+   "thresholds": [],
+   "summary": {
+    "cards": [
+     {
+      "id": "namespaces",
+      "label": "Namespaces with VMs",
+      "value": 4
+     },
+     {
+      "id": "vms",
+      "label": "VMs",
+      "value": 50
+     },
+     {
+      "id": "vcpus",
+      "label": "vCPUs of running VMs",
+      "value": 254
+     },
+     {
+      "id": "memory",
+      "label": "Memory of running VMs",
+      "value": 782757789696,
+      "unit": "bytes"
+     },
+     {
+      "id": "storage",
+      "label": "Provisioned storage",
+      "value": null,
+      "reason": "1 VM has no known storage, so no total is given."
+     }
+    ],
+    "lists": []
+   },
+   "rates": {
+    "currency": "USD",
+    "vcpuMonth": 10,
+    "memoryGiBMonth": 2,
+    "storageGiBMonth": 0.1,
+    "currencyRule": {
+     "pattern": "^[\\p{L}\\p{Sc}]*$",
+     "maxLength": 8,
+     "message": "The currency label is at most 8 letters or currency symbols."
+    }
+   },
+   "amounts": {
+    "currency": "USD",
+    "rows": [
+     {
+      "namespace": "data",
+      "vcpu": 1200,
+      "memory": 448,
+      "storage": 52,
+      "total": 1700
+     },
+     {
+      "namespace": "dev",
+      "vcpu": 390,
+      "memory": 384,
+      "storage": null,
+      "total": null
+     },
+     {
+      "namespace": "edge",
+      "vcpu": 350,
+      "memory": 114,
+      "storage": 107,
+      "total": 571
+     },
+     {
+      "namespace": "prod",
+      "vcpu": 600,
+      "memory": 512,
+      "storage": 234,
+      "total": 1346
+     }
+    ],
+    "total": null,
+    "note": "An estimate for one month at the allocation shown now, from the unit rates entered. It is not a bill: nothing here knows what was used or when. Storage amounts leave out 1 VM's disk of a kind with no readable size."
+   }
+  }
+ }
+}

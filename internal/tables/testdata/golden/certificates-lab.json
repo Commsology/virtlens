@@ -1,0 +1,166 @@
+{
+  "State": "ok",
+  "Message": "VirtLens does not read Secrets, because they hold private keys, so a certificate whose expiry is held only in one is shown as Not known.",
+  "Rows": [
+    {
+      "ID": "apiserver-serving",
+      "Cells": {
+        "autoRenews": "Not known",
+        "console": null,
+        "daysLeft": null,
+        "issuer": null,
+        "kind": "API server serving certificate",
+        "name": "API server serving certificate",
+        "namespace": null,
+        "notAfter": null,
+        "reason": "Not read: expiry is held in Secrets, which VirtLens does not read, so VirtLens cannot tell whether it is close to expiry.",
+        "source": "Secrets (not read)",
+        "status": "Not known"
+      }
+    },
+    {
+      "ID": "ingress-default",
+      "Cells": {
+        "autoRenews": "Not known",
+        "console": null,
+        "daysLeft": null,
+        "issuer": null,
+        "kind": "Ingress default certificate",
+        "name": "Ingress default certificate",
+        "namespace": null,
+        "notAfter": null,
+        "reason": "Not read: expiry is held in Secrets, which VirtLens does not read, so VirtLens cannot tell whether it is close to expiry.",
+        "source": "Secret (not read)",
+        "status": "Not known"
+      }
+    },
+    {
+      "ID": "kubevirt",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": null,
+        "daysLeft": null,
+        "issuer": null,
+        "kind": "KubeVirt certificates",
+        "name": "KubeVirt's own certificates",
+        "namespace": null,
+        "notAfter": null,
+        "reason": "Not read: expiry is held in Secrets, which VirtLens does not read, so VirtLens cannot tell whether it is close to expiry. KubeVirt renews them itself. The HyperConverged object sets: ca certificates last 48h0m0s and are renewed 24h0m0s before they expire; server certificates last 24h0m0s and are renewed 12h0m0s before they expire.",
+        "source": "Secrets in openshift-cnv (not read)",
+        "status": "Not known"
+      }
+    },
+    {
+      "ID": "apiserver-client",
+      "Cells": {
+        "autoRenews": "Not known",
+        "console": null,
+        "daysLeft": 360,
+        "issuer": null,
+        "kind": "API server client certificates",
+        "name": "Client certificates shown to the API server",
+        "namespace": null,
+        "notAfter": null,
+        "reason": "An estimate: the first percentile of the remaining life of the client certificates shown to the API server in the last five minutes, interpolated by Prometheus from a histogram. It does not say whose certificate it is.",
+        "source": "Prometheus apiserver_client_certificate_expiration_seconds",
+        "status": "Valid (estimate)"
+      }
+    },
+    {
+      "ID": "kubelet-client/ibm-worker-001",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": null,
+        "daysLeft": 674,
+        "issuer": null,
+        "kind": "Kubelet client certificate",
+        "name": "Kubelet client certificate, ibm-worker-001",
+        "namespace": null,
+        "notAfter": "2028-09-26T11:31:48Z",
+        "reason": null,
+        "source": "Prometheus kubelet_certificate_manager_client_ttl_seconds",
+        "status": "Valid"
+      }
+    },
+    {
+      "ID": "kubelet-serving/ibm-worker-001",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": null,
+        "daysLeft": 674,
+        "issuer": null,
+        "kind": "Kubelet serving certificate",
+        "name": "Kubelet serving certificate, ibm-worker-001",
+        "namespace": null,
+        "notAfter": "2028-09-26T11:32:19Z",
+        "reason": null,
+        "source": "Prometheus kubelet_certificate_manager_server_ttl_seconds",
+        "status": "Valid"
+      }
+    },
+    {
+      "ID": "kubelet-client/ibm-worker-002",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": null,
+        "daysLeft": 707,
+        "issuer": null,
+        "kind": "Kubelet client certificate",
+        "name": "Kubelet client certificate, ibm-worker-002",
+        "namespace": null,
+        "notAfter": "2028-10-29T07:17:48Z",
+        "reason": null,
+        "source": "Prometheus kubelet_certificate_manager_client_ttl_seconds",
+        "status": "Valid"
+      }
+    },
+    {
+      "ID": "kubelet-serving/ibm-worker-002",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": null,
+        "daysLeft": 707,
+        "issuer": null,
+        "kind": "Kubelet serving certificate",
+        "name": "Kubelet serving certificate, ibm-worker-002",
+        "namespace": null,
+        "notAfter": "2028-10-29T07:18:19Z",
+        "reason": null,
+        "source": "Prometheus kubelet_certificate_manager_server_ttl_seconds",
+        "status": "Valid"
+      }
+    },
+    {
+      "ID": "kubelet-client/ibm-worker-003",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": null,
+        "daysLeft": 714,
+        "issuer": null,
+        "kind": "Kubelet client certificate",
+        "name": "Kubelet client certificate, ibm-worker-003",
+        "namespace": null,
+        "notAfter": "2028-11-05T08:06:48Z",
+        "reason": null,
+        "source": "Prometheus kubelet_certificate_manager_client_ttl_seconds",
+        "status": "Valid"
+      }
+    },
+    {
+      "ID": "kubelet-serving/ibm-worker-003",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": null,
+        "daysLeft": 714,
+        "issuer": null,
+        "kind": "Kubelet serving certificate",
+        "name": "Kubelet serving certificate, ibm-worker-003",
+        "namespace": null,
+        "notAfter": "2028-11-05T08:07:18Z",
+        "reason": null,
+        "source": "Prometheus kubelet_certificate_manager_server_ttl_seconds",
+        "status": "Valid"
+      }
+    }
+  ]
+}

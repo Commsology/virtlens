@@ -1,0 +1,5 @@
+tasks/tls/_index.md
+tasks/tls/certificate-issue-client-csr.md
+tasks/tls/certificate-rotation.md
+tasks/tls/managing-tls-in-a-cluster.md
+tasks/tls/manual-rotation-of-ca-certificates.md

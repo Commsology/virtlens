@@ -1,0 +1,40 @@
+{
+  "State": "ok",
+  "Message": "CT001 (certificate expiry) did not read the API server serving certificate, the ingress default certificate and KubeVirt's own certificates: their expiry is held in Secrets, which VirtLens does not read, so it cannot tell whether any is close to expiry. CT001 (certificate expiry) could not tell for 1 certificate: no metrics were read for this snapshot (Client certificates shown to the API server). ND006 (CPU contention on nodes) was not checked: no metrics were read for this snapshot. PL002 (HyperConverged health) could not tell: no metrics were read for this snapshot. PL003 (firing alerts) could not tell: no metrics were read for this snapshot. PL005 (Prometheus persistent storage) was not checked: The monitoring configuration (the ConfigMap cluster-monitoring-config in openshift-monitoring) is not recorded in this bundle. VM008 (CPU ready) was not checked: no metrics were read for this snapshot. VM012 (IOThreads on busy disks) was not checked: no metrics were read for this snapshot.",
+  "Rows": [
+    {
+      "ID": "PL001//cdi-kubevirt-hyperconverged",
+      "Cells": {
+        "check": "PL001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/monitoring/runbooks/HCOOperatorConditionsUnhealthy.html",
+        "fix": "Read the object's conditions and the operator's pods in openshift-cnv; the Operators table shows the same status.",
+        "impact": "The virtualization platform is impaired: part of it (VM scheduling, disk import, templates or networking) may not work.",
+        "kind": "platform",
+        "message": "CDI cdi-kubevirt-hyperconverged is degraded. It says: cdi-deployment is degraded",
+        "namespace": null,
+        "object": "cdi-kubevirt-hyperconverged",
+        "objectKind": "CDI",
+        "related": null,
+        "severity": "error"
+      }
+    },
+    {
+      "ID": "PL001/openshift-cnv/ssp-kubevirt-hyperconverged",
+      "Cells": {
+        "check": "PL001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/monitoring/runbooks/HCOOperatorConditionsUnhealthy.html",
+        "fix": "Read the object's conditions and the operator's pods in openshift-cnv; the Operators table shows the same status.",
+        "impact": "The virtualization platform is impaired: part of it (VM scheduling, disk import, templates or networking) may not work.",
+        "kind": "platform",
+        "message": "SSP ssp-kubevirt-hyperconverged is not available.",
+        "namespace": "openshift-cnv",
+        "object": "ssp-kubevirt-hyperconverged",
+        "objectKind": "SSP",
+        "related": null,
+        "severity": "error"
+      }
+    }
+  ]
+}

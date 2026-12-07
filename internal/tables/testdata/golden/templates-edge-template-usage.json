@@ -1,0 +1,164 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "Template/openshift/centos7-server-tiny",
+      "Cells": {
+        "console": null,
+        "created": null,
+        "deprecated": "Yes",
+        "flavor": null,
+        "kind": "Template",
+        "memory": 2147483648,
+        "name": "centos7-server-tiny",
+        "namespace": "openshift",
+        "os": "centos7.0",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": null
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel9-server-small",
+      "Cells": {
+        "console": null,
+        "created": "2026-10-01T10:00:00Z",
+        "deprecated": "No",
+        "flavor": "small",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "rhel9-server-small",
+        "namespace": "openshift",
+        "os": "Red Hat Enterprise Linux 9.0 or higher",
+        "usedBy": 2,
+        "vcpus": 2,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/prod/payroll-base",
+      "Cells": {
+        "console": null,
+        "created": null,
+        "deprecated": "No",
+        "flavor": null,
+        "kind": "Template",
+        "memory": null,
+        "name": "payroll-base",
+        "namespace": "prod",
+        "os": null,
+        "usedBy": 1,
+        "vcpus": null,
+        "workload": null
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/old.small",
+      "Cells": {
+        "console": null,
+        "created": null,
+        "deprecated": "Yes",
+        "flavor": null,
+        "kind": "Cluster instance type",
+        "memory": 2147483648,
+        "name": "old.small",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": null
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/u1.medium",
+      "Cells": {
+        "console": null,
+        "created": null,
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Cluster instance type",
+        "memory": 4294967296,
+        "name": "u1.medium",
+        "namespace": null,
+        "os": null,
+        "usedBy": 2,
+        "vcpus": 1,
+        "workload": "general.purpose"
+      }
+    },
+    {
+      "ID": "InstanceType/data/small-custom",
+      "Cells": {
+        "console": null,
+        "created": null,
+        "deprecated": "No",
+        "flavor": null,
+        "kind": "Instance type",
+        "memory": 2147483648,
+        "name": "small-custom",
+        "namespace": "data",
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": null
+      }
+    },
+    {
+      "ID": "InstanceType/dev/small-custom",
+      "Cells": {
+        "console": null,
+        "created": null,
+        "deprecated": "No",
+        "flavor": null,
+        "kind": "Instance type",
+        "memory": 2147483648,
+        "name": "small-custom",
+        "namespace": "dev",
+        "os": null,
+        "usedBy": 1,
+        "vcpus": 2,
+        "workload": null
+      }
+    },
+    {
+      "ID": "ClusterPreference/rhel.9",
+      "Cells": {
+        "console": null,
+        "created": null,
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "rhel.9",
+        "namespace": null,
+        "os": null,
+        "usedBy": 1
+      }
+    },
+    {
+      "ID": "ClusterPreference/windows.2k22",
+      "Cells": {
+        "console": null,
+        "created": null,
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "windows.2k22",
+        "namespace": null,
+        "os": "windows",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "Preference/dev/rhel.9",
+      "Cells": {
+        "console": null,
+        "created": null,
+        "deprecated": "No",
+        "kind": "Preference",
+        "name": "rhel.9",
+        "namespace": "dev",
+        "os": null,
+        "usedBy": 1
+      }
+    }
+  ]
+}

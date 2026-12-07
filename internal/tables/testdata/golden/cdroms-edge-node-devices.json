@@ -1,0 +1,66 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "hw/cd-empty/drive",
+      "Cells": {
+        "bus": "sata",
+        "disk": "drive",
+        "hotplug": "No",
+        "image": null,
+        "namespace": "hw",
+        "node": null,
+        "tray": "closed",
+        "vm": "cd-empty",
+        "volume": null,
+        "volumeType": null
+      }
+    },
+    {
+      "ID": "hw/cd-iso/iso",
+      "Cells": {
+        "bus": "sata",
+        "disk": "iso",
+        "hotplug": "No",
+        "image": "https://images.example.test/fedora.iso",
+        "namespace": "hw",
+        "node": null,
+        "tray": "open",
+        "vm": "cd-iso",
+        "volume": "cd-iso-dv",
+        "volumeType": "dataVolume"
+      }
+    },
+    {
+      "ID": "hw/cd-pvc/media",
+      "Cells": {
+        "bus": "sata",
+        "disk": "media",
+        "hotplug": "Yes",
+        "image": null,
+        "namespace": "hw",
+        "node": null,
+        "tray": "closed",
+        "vm": "cd-pvc",
+        "volume": "iso-library",
+        "volumeType": "persistentVolumeClaim"
+      }
+    },
+    {
+      "ID": "hw/cd-tmpl/boot",
+      "Cells": {
+        "bus": "sata",
+        "disk": "boot",
+        "hotplug": "No",
+        "image": "docker://registry.example.test/os/boot:1",
+        "namespace": "hw",
+        "node": null,
+        "tray": "closed",
+        "vm": "cd-tmpl",
+        "volume": "cd-tmpl-boot",
+        "volumeType": "dataVolume"
+      }
+    }
+  ]
+}

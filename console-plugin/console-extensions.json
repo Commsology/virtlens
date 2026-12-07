@@ -1,0 +1,162 @@
+[
+  {
+    "type": "console.navigation/section",
+    "properties": {
+      "id": "virtlens-virt-perspective",
+      "name": "%plugin__virtlens~VirtLens%",
+      "perspective": "virtualization-perspective",
+      "insertAfter": "cluster-virt-perspective"
+    }
+  },
+  {
+    "type": "console.navigation/href",
+    "properties": {
+      "id": "virtlens-tables-virt-perspective",
+      "name": "%plugin__virtlens~Inventory tables%",
+      "href": "/virtlens",
+      "perspective": "virtualization-perspective",
+      "section": "virtlens-virt-perspective"
+    }
+  },
+  {
+    "type": "console.navigation/href",
+    "properties": {
+      "id": "virtlens-health-virt-perspective",
+      "name": "%plugin__virtlens~Health%",
+      "href": "/virtlens-health",
+      "perspective": "virtualization-perspective",
+      "section": "virtlens-virt-perspective"
+    }
+  },
+  {
+    "type": "console.navigation/href",
+    "properties": {
+      "id": "virtlens-reports-virt-perspective",
+      "name": "%plugin__virtlens~Reports%",
+      "href": "/virtlens-reports",
+      "perspective": "virtualization-perspective",
+      "section": "virtlens-virt-perspective"
+    }
+  },
+  {
+    "type": "console.navigation/section",
+    "properties": {
+      "id": "virtlens",
+      "name": "%plugin__virtlens~VirtLens%",
+      "perspective": "admin",
+      "insertAfter": "workloads"
+    }
+  },
+  {
+    "type": "console.navigation/href",
+    "properties": {
+      "id": "virtlens-tables",
+      "name": "%plugin__virtlens~Inventory tables%",
+      "href": "/virtlens",
+      "perspective": "admin",
+      "section": "virtlens"
+    }
+  },
+  {
+    "type": "console.navigation/href",
+    "properties": {
+      "id": "virtlens-health",
+      "name": "%plugin__virtlens~Health%",
+      "href": "/virtlens-health",
+      "perspective": "admin",
+      "section": "virtlens"
+    }
+  },
+  {
+    "type": "console.navigation/href",
+    "properties": {
+      "id": "virtlens-reports",
+      "name": "%plugin__virtlens~Reports%",
+      "href": "/virtlens-reports",
+      "perspective": "admin",
+      "section": "virtlens"
+    }
+  },
+  {
+    "type": "console.page/route",
+    "properties": {
+      "exact": false,
+      "path": "/virtlens",
+      "component": { "$codeRef": "VirtLensPage" }
+    }
+  },
+  {
+    "type": "console.tab/horizontalNav",
+    "properties": {
+      "model": { "group": "kubevirt.io", "version": "v1", "kind": "VirtualMachine" },
+      "page": { "name": "%plugin__virtlens~VirtLens%", "href": "virtlens" },
+      "component": { "$codeRef": "VMTab" }
+    }
+  },
+  {
+    "type": "console.tab/horizontalNav",
+    "properties": {
+      "model": { "group": "core", "version": "v1", "kind": "Node" },
+      "page": { "name": "%plugin__virtlens~VirtLens%", "href": "virtlens" },
+      "component": { "$codeRef": "NodeTab" }
+    }
+  },
+  {
+    "type": "console.page/route",
+    "properties": {
+      "exact": false,
+      "path": "/virtlens-health",
+      "component": { "$codeRef": "HealthPage" }
+    }
+  },
+  {
+    "type": "console.page/route",
+    "properties": {
+      "exact": false,
+      "path": "/virtlens-reports",
+      "component": { "$codeRef": "ReportsPage" }
+    }
+  },
+  {
+    "type": "console.flag/hookProvider",
+    "properties": {
+      "handler": { "$codeRef": "findingsFlag.useFindingsFlag" }
+    }
+  },
+  {
+    "type": "console.dashboards/tab",
+    "flags": { "required": ["VIRTLENS_FINDINGS"] },
+    "properties": {
+      "id": "virtlens",
+      "navSection": "home",
+      "title": "%plugin__virtlens~VirtLens%"
+    }
+  },
+  {
+    "type": "console.dashboards/card",
+    "flags": { "required": ["VIRTLENS_FINDINGS"] },
+    "properties": {
+      "tab": "virtlens",
+      "position": "LEFT",
+      "component": { "$codeRef": "EstateCard" }
+    }
+  },
+  {
+    "type": "console.dashboards/card",
+    "flags": { "required": ["VIRTLENS_FINDINGS"] },
+    "properties": {
+      "tab": "virtlens",
+      "position": "MAIN",
+      "component": { "$codeRef": "FindingsCard" }
+    }
+  },
+  {
+    "type": "console.dashboards/card",
+    "flags": { "required": ["VIRTLENS_FINDINGS"] },
+    "properties": {
+      "tab": "virtlens",
+      "position": "RIGHT",
+      "component": { "$codeRef": "ReportsCard" }
+    }
+  }
+]

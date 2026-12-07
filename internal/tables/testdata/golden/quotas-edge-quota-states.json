@@ -1,0 +1,136 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "dev/empty",
+      "Cells": {
+        "console": null,
+        "hard": null,
+        "name": "empty",
+        "namespace": "dev",
+        "percent": null,
+        "resource": null,
+        "scopes": null,
+        "used": null
+      }
+    },
+    {
+      "ID": "dev/half/cpu",
+      "Cells": {
+        "console": null,
+        "hard": "4",
+        "name": "half",
+        "namespace": "dev",
+        "percent": 2500,
+        "resource": "cpu",
+        "scopes": null,
+        "used": "1"
+      }
+    },
+    {
+      "ID": "dev/half/memory",
+      "Cells": {
+        "console": null,
+        "hard": "8Gi",
+        "name": "half",
+        "namespace": "dev",
+        "percent": null,
+        "resource": "memory",
+        "scopes": null,
+        "used": null
+      }
+    },
+    {
+      "ID": "dev/new/cpu",
+      "Cells": {
+        "console": null,
+        "hard": "4",
+        "name": "new",
+        "namespace": "dev",
+        "percent": null,
+        "resource": "cpu",
+        "scopes": null,
+        "used": null
+      }
+    },
+    {
+      "ID": "dev/new/memory",
+      "Cells": {
+        "console": null,
+        "hard": "8Gi",
+        "name": "new",
+        "namespace": "dev",
+        "percent": null,
+        "resource": "memory",
+        "scopes": null,
+        "used": null
+      }
+    },
+    {
+      "ID": "prod/compute/count/virtualmachines.kubevirt.io",
+      "Cells": {
+        "console": null,
+        "hard": "10",
+        "name": "compute",
+        "namespace": "prod",
+        "percent": 3000,
+        "resource": "count/virtualmachines.kubevirt.io",
+        "scopes": "NotTerminating",
+        "used": "3"
+      }
+    },
+    {
+      "ID": "prod/compute/cpu",
+      "Cells": {
+        "console": null,
+        "hard": "10",
+        "name": "compute",
+        "namespace": "prod",
+        "percent": 2500,
+        "resource": "cpu",
+        "scopes": "NotTerminating",
+        "used": "2500m"
+      }
+    },
+    {
+      "ID": "prod/compute/memory",
+      "Cells": {
+        "console": null,
+        "hard": "64Gi",
+        "name": "compute",
+        "namespace": "prod",
+        "percent": 2500,
+        "resource": "memory",
+        "scopes": "NotTerminating",
+        "used": "16Gi"
+      }
+    },
+    {
+      "ID": "prod/compute/pods",
+      "Cells": {
+        "console": null,
+        "hard": "20",
+        "name": "compute",
+        "namespace": "prod",
+        "percent": 12500,
+        "resource": "pods",
+        "scopes": "NotTerminating",
+        "used": "25"
+      }
+    },
+    {
+      "ID": "prod/compute/requests.storage",
+      "Cells": {
+        "console": null,
+        "hard": "0",
+        "name": "compute",
+        "namespace": "prod",
+        "percent": null,
+        "resource": "requests.storage",
+        "scopes": "NotTerminating",
+        "used": "0"
+      }
+    }
+  ]
+}

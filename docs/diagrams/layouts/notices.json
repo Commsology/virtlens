@@ -1,0 +1,79 @@
+{
+ "title": "Find the licence of a module VirtLens uses",
+ "frames": [
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens notices page"
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "Package sites",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "m0",
+   "icon": "Code",
+   "label": "Go modules\nlinked in",
+   "x": 0,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "m1",
+   "icon": "Auditing",
+   "label": "Licence of\neach module",
+   "x": 259,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "m2",
+   "icon": "ibm2/data/file_repository",
+   "label": "Licence texts",
+   "x": 518,
+   "y": 0,
+   "in": "vl",
+   "label_side": "top",
+   "new": true,
+   "callout": 3
+  },
+  {
+   "id": "rgt",
+   "icon": "ibm2/miscellaneous/ibm_public_cloud",
+   "label": "Public module\nsources",
+   "x": 518,
+   "y": 182,
+   "in": "oc"
+  }
+ ],
+ "edges": [
+  {
+   "from": "m0",
+   "to": "m1"
+  },
+  {
+   "from": "m1",
+   "to": "m2"
+  },
+  {
+   "from": "rgt",
+   "to": "m2",
+   "label": "source"
+  }
+ ],
+ "legend": [
+  "Bold: what the notices page lists",
+  "1  VirtLens links Go modules",
+  "2  Each module has a licence",
+  "3  The page prints each licence text"
+ ]
+}

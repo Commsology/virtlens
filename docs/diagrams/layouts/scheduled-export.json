@@ -1,0 +1,67 @@
+{
+ "title": "Export the VirtLens inventory on a schedule",
+ "frames": [
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "st",
+   "type": "public",
+   "label": "Storage",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "cj",
+   "icon": "KubernetesCronJob",
+   "label": "CronJob",
+   "x": 0,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "jb",
+   "icon": "KubernetesJob",
+   "label": "Export Job",
+   "x": 219,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "bk",
+   "icon": "CloudObjectStorage",
+   "label": "Bucket or folder",
+   "x": 518,
+   "y": 0,
+   "in": "st",
+   "new": true,
+   "callout": 3
+  }
+ ],
+ "edges": [
+  {
+   "from": "cj",
+   "to": "jb",
+   "label": "starts"
+  },
+  {
+   "from": "jb",
+   "to": "bk",
+   "label": "writes"
+  }
+ ],
+ "legend": [
+  "Bold: the scheduled export",
+  "1  CronJob starts a run",
+  "2  Job writes a workbook",
+  "3  The workbook lands in a bucket or folder"
+ ]
+}

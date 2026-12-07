@@ -1,0 +1,342 @@
+{
+  "State": "ok",
+  "Message": "VirtLens does not read Secrets, because they hold private keys, so a certificate whose expiry is held only in one is shown as Not known.",
+  "Rows": [
+    {
+      "ID": "apiserver-serving",
+      "Cells": {
+        "autoRenews": "Not known",
+        "console": null,
+        "daysLeft": null,
+        "issuer": null,
+        "kind": "API server serving certificate",
+        "name": "API server serving certificate",
+        "namespace": null,
+        "notAfter": null,
+        "reason": "Not read: expiry is held in Secrets, which VirtLens does not read, so VirtLens cannot tell whether it is close to expiry.",
+        "source": "Secrets (not read)",
+        "status": "Not known"
+      }
+    },
+    {
+      "ID": "ingress-default",
+      "Cells": {
+        "autoRenews": "Not known",
+        "console": null,
+        "daysLeft": null,
+        "issuer": null,
+        "kind": "Ingress default certificate",
+        "name": "Ingress default certificate",
+        "namespace": null,
+        "notAfter": null,
+        "reason": "Not read: expiry is held in Secrets, which VirtLens does not read, so VirtLens cannot tell whether it is close to expiry.",
+        "source": "Secret (not read)",
+        "status": "Not known"
+      }
+    },
+    {
+      "ID": "kubevirt",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": null,
+        "daysLeft": null,
+        "issuer": null,
+        "kind": "KubeVirt certificates",
+        "name": "KubeVirt's own certificates",
+        "namespace": null,
+        "notAfter": null,
+        "reason": "Not read: expiry is held in Secrets, which VirtLens does not read, so VirtLens cannot tell whether it is close to expiry. KubeVirt renews them itself. The HyperConverged object sets: ca certificates last 48h0m0s and are renewed 24h0m0s before they expire; server certificates last 24h0m0s and are renewed 12h0m0s before they expire.",
+        "source": "Secrets in openshift-cnv (not read)",
+        "status": "Not known"
+      }
+    },
+    {
+      "ID": "apiserver-client",
+      "Cells": {
+        "autoRenews": "Not known",
+        "console": null,
+        "daysLeft": 18,
+        "issuer": null,
+        "kind": "API server client certificates",
+        "name": "Client certificates shown to the API server",
+        "namespace": null,
+        "notAfter": null,
+        "reason": "An estimate: the first percentile of the remaining life of the client certificates shown to the API server in the last five minutes, interpolated by Prometheus from a histogram. It does not say whose certificate it is.",
+        "source": "Prometheus apiserver_client_certificate_expiration_seconds",
+        "status": "Valid (estimate)"
+      }
+    },
+    {
+      "ID": "kubelet-client/node-1",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": null,
+        "daysLeft": 21,
+        "issuer": null,
+        "kind": "Kubelet client certificate",
+        "name": "Kubelet client certificate, node-1",
+        "namespace": null,
+        "notAfter": "2026-12-10T09:00:00Z",
+        "reason": null,
+        "source": "Prometheus kubelet_certificate_manager_client_ttl_seconds",
+        "status": "Valid"
+      }
+    },
+    {
+      "ID": "kubelet-serving/node-1",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": null,
+        "daysLeft": 21,
+        "issuer": null,
+        "kind": "Kubelet serving certificate",
+        "name": "Kubelet serving certificate, node-1",
+        "namespace": null,
+        "notAfter": "2026-12-10T09:00:00Z",
+        "reason": null,
+        "source": "Prometheus kubelet_certificate_manager_server_ttl_seconds",
+        "status": "Valid"
+      }
+    },
+    {
+      "ID": "kubelet-client/node-2",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": null,
+        "daysLeft": 22,
+        "issuer": null,
+        "kind": "Kubelet client certificate",
+        "name": "Kubelet client certificate, node-2",
+        "namespace": null,
+        "notAfter": "2026-12-11T09:00:00Z",
+        "reason": null,
+        "source": "Prometheus kubelet_certificate_manager_client_ttl_seconds",
+        "status": "Valid"
+      }
+    },
+    {
+      "ID": "kubelet-serving/node-2",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": null,
+        "daysLeft": 22,
+        "issuer": null,
+        "kind": "Kubelet serving certificate",
+        "name": "Kubelet serving certificate, node-2",
+        "namespace": null,
+        "notAfter": "2026-12-11T09:00:00Z",
+        "reason": null,
+        "source": "Prometheus kubelet_certificate_manager_server_ttl_seconds",
+        "status": "Valid"
+      }
+    },
+    {
+      "ID": "kubelet-client/node-3",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": null,
+        "daysLeft": 2,
+        "issuer": null,
+        "kind": "Kubelet client certificate",
+        "name": "Kubelet client certificate, node-3",
+        "namespace": null,
+        "notAfter": "2026-11-21T09:00:00Z",
+        "reason": "The platform renews it at 70 to 90 percent of its life and its lifetime is not read, so being close to its end is information, not a warning.",
+        "source": "Prometheus kubelet_certificate_manager_client_ttl_seconds",
+        "status": "Expires within 3 days"
+      }
+    },
+    {
+      "ID": "kubelet-serving/node-3",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": null,
+        "daysLeft": 23,
+        "issuer": null,
+        "kind": "Kubelet serving certificate",
+        "name": "Kubelet serving certificate, node-3",
+        "namespace": null,
+        "notAfter": "2026-12-12T09:00:00Z",
+        "reason": null,
+        "source": "Prometheus kubelet_certificate_manager_server_ttl_seconds",
+        "status": "Valid"
+      }
+    },
+    {
+      "ID": "kubelet-client/node-4",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": null,
+        "daysLeft": 24,
+        "issuer": null,
+        "kind": "Kubelet client certificate",
+        "name": "Kubelet client certificate, node-4",
+        "namespace": null,
+        "notAfter": "2026-12-13T09:00:00Z",
+        "reason": null,
+        "source": "Prometheus kubelet_certificate_manager_client_ttl_seconds",
+        "status": "Valid"
+      }
+    },
+    {
+      "ID": "kubelet-serving/node-4",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": null,
+        "daysLeft": 24,
+        "issuer": null,
+        "kind": "Kubelet serving certificate",
+        "name": "Kubelet serving certificate, node-4",
+        "namespace": null,
+        "notAfter": "2026-12-13T09:00:00Z",
+        "reason": null,
+        "source": "Prometheus kubelet_certificate_manager_server_ttl_seconds",
+        "status": "Valid"
+      }
+    },
+    {
+      "ID": "kubelet-client/node-5",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": null,
+        "daysLeft": 25,
+        "issuer": null,
+        "kind": "Kubelet client certificate",
+        "name": "Kubelet client certificate, node-5",
+        "namespace": null,
+        "notAfter": "2026-12-14T09:00:00Z",
+        "reason": null,
+        "source": "Prometheus kubelet_certificate_manager_client_ttl_seconds",
+        "status": "Valid"
+      }
+    },
+    {
+      "ID": "kubelet-serving/node-5",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": null,
+        "daysLeft": 25,
+        "issuer": null,
+        "kind": "Kubelet serving certificate",
+        "name": "Kubelet serving certificate, node-5",
+        "namespace": null,
+        "notAfter": "2026-12-14T09:00:00Z",
+        "reason": null,
+        "source": "Prometheus kubelet_certificate_manager_server_ttl_seconds",
+        "status": "Valid"
+      }
+    },
+    {
+      "ID": "kubelet-client/node-6",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": null,
+        "daysLeft": 26,
+        "issuer": null,
+        "kind": "Kubelet client certificate",
+        "name": "Kubelet client certificate, node-6",
+        "namespace": null,
+        "notAfter": "2026-12-15T09:00:00Z",
+        "reason": null,
+        "source": "Prometheus kubelet_certificate_manager_client_ttl_seconds",
+        "status": "Valid"
+      }
+    },
+    {
+      "ID": "kubelet-serving/node-6",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": null,
+        "daysLeft": 26,
+        "issuer": null,
+        "kind": "Kubelet serving certificate",
+        "name": "Kubelet serving certificate, node-6",
+        "namespace": null,
+        "notAfter": "2026-12-15T09:00:00Z",
+        "reason": null,
+        "source": "Prometheus kubelet_certificate_manager_server_ttl_seconds",
+        "status": "Valid"
+      }
+    },
+    {
+      "ID": "cert-manager/data/reports-tls",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/cert-manager.io~v1~Certificate/reports-tls",
+        "daysLeft": 12,
+        "issuer": "Issuer/internal-ca",
+        "kind": "cert-manager Certificate",
+        "name": "reports-tls",
+        "namespace": "data",
+        "notAfter": "2026-12-01T09:00:00Z",
+        "reason": "Its renewal is overdue: cert-manager was to renew it at 2026-11-18T03:00:00Z.",
+        "source": "cert-manager Certificate status",
+        "status": "Expires within 30 days"
+      }
+    },
+    {
+      "ID": "cert-manager/dev/legacy-tls",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/cert-manager.io~v1~Certificate/legacy-tls",
+        "daysLeft": 5,
+        "issuer": "Issuer/internal-ca",
+        "kind": "cert-manager Certificate",
+        "name": "legacy-tls",
+        "namespace": "dev",
+        "notAfter": "2026-11-24T09:00:00Z",
+        "reason": "Its renewal is overdue: cert-manager was to renew it at 2026-11-16T09:00:00Z.",
+        "source": "cert-manager Certificate status",
+        "status": "Expires within 7 days"
+      }
+    },
+    {
+      "ID": "cert-manager/edge/new-tls",
+      "Cells": {
+        "autoRenews": "Not known",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/cert-manager.io~v1~Certificate/new-tls",
+        "daysLeft": null,
+        "issuer": "Issuer/internal-ca",
+        "kind": "cert-manager Certificate",
+        "name": "new-tls",
+        "namespace": "edge",
+        "notAfter": null,
+        "reason": "cert-manager has not issued it yet (status.notAfter is not set); its Ready condition says DoesNotExist",
+        "source": "cert-manager Certificate status",
+        "status": "Not known"
+      }
+    },
+    {
+      "ID": "cert-manager/prod/api-tls",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/cert-manager.io~v1~Certificate/api-tls",
+        "daysLeft": 18,
+        "issuer": "ClusterIssuer/letsencrypt-prod",
+        "kind": "cert-manager Certificate",
+        "name": "api-tls",
+        "namespace": "prod",
+        "notAfter": "2026-12-07T09:00:00Z",
+        "reason": "cert-manager will renew it at 2026-11-25T09:00:00Z.",
+        "source": "cert-manager Certificate status",
+        "status": "Renewal scheduled"
+      }
+    },
+    {
+      "ID": "cert-manager/prod/web-tls",
+      "Cells": {
+        "autoRenews": "Yes",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/cert-manager.io~v1~Certificate/web-tls",
+        "daysLeft": 62,
+        "issuer": "ClusterIssuer/letsencrypt-prod",
+        "kind": "cert-manager Certificate",
+        "name": "web-tls",
+        "namespace": "prod",
+        "notAfter": "2027-01-20T09:00:00Z",
+        "reason": "cert-manager will renew it at 2026-12-21T09:00:00Z.",
+        "source": "cert-manager Certificate status",
+        "status": "Valid"
+      }
+    }
+  ]
+}

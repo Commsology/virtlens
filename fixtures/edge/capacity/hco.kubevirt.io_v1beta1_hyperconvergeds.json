@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "metadata": {
+        "name": "kubevirt-hyperconverged",
+        "namespace": "openshift-cnv"
+      },
+      "spec": {
+        "higherWorkloadDensity": {
+          "memoryOvercommitPercentage": 150
+        }
+      }
+    }
+  ]
+}

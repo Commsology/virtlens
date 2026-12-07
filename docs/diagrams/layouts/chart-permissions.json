@@ -1,0 +1,79 @@
+{
+ "title": "What the VirtLens chart can read and change",
+ "frames": [
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "pod",
+   "icon": "KubernetesPod",
+   "label": "VirtLens pod",
+   "x": 0,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "sa",
+   "icon": "KubernetesServiceAccount",
+   "label": "Service\naccount",
+   "x": 180,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "ad",
+   "icon": "IdentityAccessManagement",
+   "label": "system:\nauth-delegator",
+   "x": 360,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  },
+  {
+   "id": "api",
+   "icon": "KubernetesAPIServer",
+   "label": "API server",
+   "x": 619,
+   "y": 0,
+   "in": "oc"
+  }
+ ],
+ "edges": [
+  {
+   "from": "pod",
+   "to": "sa",
+   "label": "runs as"
+  },
+  {
+   "from": "sa",
+   "to": "ad",
+   "label": "bound to"
+  },
+  {
+   "from": "ad",
+   "to": "api"
+  }
+ ],
+ "legend": [
+  "Bold: the one binding",
+  "1  The pod runs as the service account",
+  "2  The service account has one binding",
+  "3  The API server checks tokens, not impersonation"
+ ]
+}

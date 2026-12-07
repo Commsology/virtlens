@@ -1,0 +1,75 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "hot/hp-impossible",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.edge.example.test/k8s/ns/hot/kubevirt.io~v1~VirtualMachine/hp-impossible",
+        "cores": 1,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": 8,
+        "model": null,
+        "namespace": "hot",
+        "node": "node-1",
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": 2,
+        "threads": 1,
+        "usage": null,
+        "vcpus": 2,
+        "vcpusConfigured": 16,
+        "vm": "hp-impossible"
+      }
+    },
+    {
+      "ID": "hot/hp-memory",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.edge.example.test/k8s/ns/hot/kubevirt.io~v1~VirtualMachine/hp-memory",
+        "cores": 1,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": 8,
+        "model": null,
+        "namespace": "hot",
+        "node": "node-1",
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": 2,
+        "threads": 1,
+        "usage": null,
+        "vcpus": 2,
+        "vcpusConfigured": 2,
+        "vm": "hp-memory"
+      }
+    },
+    {
+      "ID": "hot/hp-pending",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.edge.example.test/k8s/ns/hot/kubevirt.io~v1~VirtualMachine/hp-pending",
+        "cores": 1,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": 8,
+        "model": null,
+        "namespace": "hot",
+        "node": "node-1",
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": 2,
+        "threads": 1,
+        "usage": null,
+        "vcpus": 2,
+        "vcpusConfigured": 4,
+        "vm": "hp-pending"
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "team/it-cluster",
+      "Cells": {
+        "console": null,
+        "cores": null,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "team",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": null,
+        "threads": null,
+        "usage": null,
+        "vcpus": 1,
+        "vcpusConfigured": 1,
+        "vm": "it-cluster"
+      }
+    },
+    {
+      "ID": "team/it-missing",
+      "Cells": {
+        "console": null,
+        "cores": null,
+        "dedicatedCPUs": null,
+        "isolateEmulatorThread": null,
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "team",
+        "node": null,
+        "numa": null,
+        "ready": null,
+        "requests": null,
+        "sockets": null,
+        "threads": null,
+        "usage": null,
+        "vcpus": null,
+        "vcpusConfigured": null,
+        "vm": "it-missing"
+      }
+    },
+    {
+      "ID": "team/it-namespaced",
+      "Cells": {
+        "console": null,
+        "cores": null,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "team",
+        "node": null,
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": null,
+        "threads": null,
+        "usage": null,
+        "vcpus": 2,
+        "vcpusConfigured": 2,
+        "vm": "it-namespaced"
+      }
+    },
+    {
+      "ID": "team/it-running",
+      "Cells": {
+        "console": null,
+        "cores": 1,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "team",
+        "node": "node-1",
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": 2,
+        "threads": 1,
+        "usage": null,
+        "vcpus": 2,
+        "vcpusConfigured": 2,
+        "vm": "it-running"
+      }
+    }
+  ]
+}

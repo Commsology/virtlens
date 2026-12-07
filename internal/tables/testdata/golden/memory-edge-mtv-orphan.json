@@ -1,0 +1,25 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "migrated/vm-ok",
+      "Cells": {
+        "console": null,
+        "guest": null,
+        "guestConfigured": null,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "migrated",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "vm-ok"
+      }
+    }
+  ]
+}

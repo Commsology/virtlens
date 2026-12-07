@@ -1,0 +1,377 @@
+# VirtLens runs as one replica: each pod holds its own inventory snapshots and
+# derives its CSRF tokens from a secret only that pod knows.
+
+image:
+  repository: ghcr.io/neil1taylor/virtlens
+  # Empty means the chart's appVersion, which is the image's version tag.
+  tag: ""
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+# How often a snapshot in use is read again, and how long one read of the
+# cluster may take.
+refreshInterval: 60s
+apiTimeout: 60s
+# Presses of the Refresh button one user may make a minute.
+refreshRate: 6
+# How many times a minute one rejected token may be tried before VirtLens stops asking the cluster about it. It counts
+# per token, not per address; the limits on how many different tokens are checked are tokenLookupsPerMinute and
+# tokenLookupsPerAddress. With `clusters` it is the sign-in attempts a minute from one client address.
+rejectedTokenRate: 10
+# Most tokens with a live identity at once. When it is full, a new token gets in only by letting go of an entry that has been
+# idle at least 60 seconds (the oldest idle one of the user who holds the most). If every entry was used in the last 60
+# seconds the new token is refused with 429 and the log says maxUsers is too small: raise it.
+maxUsers: 100
+# With `clusters`: sign-in attempts a minute from all addresses together. The per-address limit is rejectedTokenRate.
+loginRateTotal: 60
+# The most objects one snapshot may hold of one kind, and of all kinds together. A kind with more is not kept: it is shown
+# as not complete (not known), never cut short. 10 000 VMs hold about 40 000 objects in about 305 MiB, so the defaults
+# leave room for a large estate; 150 000 objects is about 1.1 GiB, the most the pod's memory limit can hold. Raise them
+# only with the pod's memory limit.
+maxObjectsPerKind: 50000
+maxObjects: 150000
+# Events have a higher limit of their own, counted after the events the Events table would drop (other kinds, older than a
+# day) are dropped, because a busy cluster holds many. Over it the Events table, the Activity table and checks that read
+# events are not known.
+maxEventObjects: 200000
+# The most memory, in MiB, that one read of a cluster may hold, as estimated from the objects read. The kind that takes a
+# read past it is not kept and is shown as not complete. 10 000 VMs hold about 305 MiB, so the default has 1.7 times room.
+# This limit is per snapshot. The pod as a whole is held to maxSnapshotMemoryMiB for each cluster served (see
+# limits-and-sizing in the manual); size resources.limits.memory from that.
+maxSnapshotSizeMiB: 512
+# Most tokens of one user NAME held at once; past this the least recently used of that name is let go. It does not cap a
+# person who can create service accounts, because each service account is a different user name: such a person is held only
+# by maxUsers and the rule above.
+maxTokensPerUser: 10
+# Times a minute a token VirtLens has not seen before is checked with the cluster: from all callers together, and from one
+# caller address. Behind the sign-in proxy every caller is the proxy on loopback, and behind the console plugin every
+# caller is the plugin's pod, so the per-address count is then every new token on that path. Over a limit a request
+# answers 429 until the minute has passed; tokens already known are not affected.
+tokenLookupsPerMinute: 300
+tokenLookupsPerAddress: 120
+# Calls to the cluster in flight at once, calls per second, and burst.
+concurrency: 8
+qps: 50
+burst: 100
+
+# Where VirtLens reads metrics. Empty addresses use what VirtLens finds itself: in a pod, the Thanos querier service of
+# openshift-monitoring on port 9091 (the whole cluster) and 9092 (one namespace, for users who may not read cluster-wide
+# metrics). Set them when the monitoring stack is not at that address. Both are for one cluster: with `clusters`, each entry
+# has its own prometheusUrl, and setting these fails the render. Set only an address you trust: VirtLens sends the signed-in
+# user's own token to it. By default the chart passes the cluster's service CA. An address whose certificate is signed by a
+# private CA needs caConfigMap. VirtLens never skips checking a certificate.
+prometheus:
+  # The querier's address for queries about the whole cluster, for example https://thanos-querier.openshift-monitoring.svc:9091
+  url: ""
+  # The address for queries about one namespace. Empty means the host of url (or the default) on port 9092.
+  tenancyUrl: ""
+  # Give up on one read of the metrics (every query of one user's sample) after this long.
+  metricsTimeout: 30s
+  # The most namespaces one user's metrics read asks about. A user with more sees dashes for the rest.
+  metricsNamespaces: 50
+  # How long one user's usage over days (for the right-sizing report) is shown before it is read again, and how long one such
+  # read may take.
+  usageTtl: 30m
+  usageTimeout: 2m
+  # A private CA for the monitoring addresses: the name of a ConfigMap in this namespace that holds the CA certificates (PEM) at
+  # caKey. It is public, so a ConfigMap, not a Secret. The chart mounts it read-only and passes it as --prometheus-ca-file in
+  # place of the service CA; VirtLens adds it to the system's authorities. Include the service CA in the bundle if you also use
+  # the in-cluster querier. Empty means the service CA. For one cluster: with `clusters` use prometheusCaFile on each entry.
+  caConfigMap: ""
+  caKey: ca.crt
+
+# Where VirtLens reads firing alerts, so that an alert silenced in Alertmanager is not shown as firing. Empty means the
+# alertmanager-main service of openshift-monitoring on port 9094 in a pod, and the alertmanager-main route otherwise. For one
+# cluster: with `clusters`, setting this fails the render, and the route of each cluster is used. Set only an address you trust:
+# VirtLens sends the signed-in user's own token to it. Its certificate is checked against the same CA as prometheus.url.
+alertmanager:
+  url: ""
+
+# Where VirtLens reads the audit log, to say who did what. Empty means the LokiStack gateway service
+# https://logging-loki-gateway-http.openshift-logging.svc:8080, which assumes a LokiStack named logging-loki in
+# openshift-logging. Set the address when your stack is named otherwise. For one cluster: with `clusters` the audit log is not
+# read and setting this fails the render. Set only an address you trust: VirtLens sends the signed-in user's own token to it.
+# By default the chart passes the cluster's service CA. An address with a private CA needs caConfigMap.
+loki:
+  url: ""
+  # A private CA for the audit log address, the same as prometheus.caConfigMap: a ConfigMap in this namespace holding the CA
+  # certificates (PEM) at caKey, mounted read-only and passed as --loki-ca-file in place of the service CA. Empty means the
+  # service CA. For one cluster: with `clusters` the audit log is not read and setting this fails the render.
+  caConfigMap: ""
+  caKey: ca.crt
+
+# Once a day, ask the project's public releases page on GitHub whether a newer VirtLens exists, and say so in the status and
+# on the page. Off by default. The pod then needs to reach api.github.com on port 443. The request carries nothing about the
+# user or the cluster. See PRIVACY.md.
+updateCheck:
+  enabled: false
+
+# The most memory, in MiB, that uploaded RVTools files and their reports may hold across all users (the migration check).
+migrationCheckMemoryMiB: 256
+
+# The thresholds of the right-sizing report. They are shown on the report page beside the flag that sets each.
+rightSizing:
+  # Suggest fewer vCPUs when a VM's 95th-percentile CPU use is less than this percent of its vCPUs (1 to 100).
+  cpuPercent: 20
+  # Suggest less memory when a VM's average guest memory in use is less than this percent of its memory (1 to 100).
+  memoryPercent: 40
+  # Flag a VM stopped for more than this many days.
+  stoppedDays: 30
+  # Read usage over this many days (1 to 90).
+  windowDays: 7
+  # Make a usage suggestion only for a VM with at least this many days of data (at most windowDays).
+  minDataDays: 7
+
+# The capacity report: vCPUs counted per allocatable core of a node (0.1 to 20), and the custom VM size it counts.
+capacity:
+  cpuRatio: 1
+  vcpus: 2
+  memoryGiB: 8
+
+# The default rates of the showback report. Empty means no rate: the report shows the amounts as not known, and a person can
+# type a rate on the page. A rate of 0 is a rate. The currency is a label for the amounts (letters or a symbol, at most 8
+# characters). Rates are per month: per vCPU, per GiB of memory and per GiB of provisioned storage.
+showback:
+  currency: ""
+  vcpuRate: ""
+  memoryRate: ""
+  storageRate: ""
+
+# Health checks written by the site (CEL expressions over table rows; `virtlens check-cel` tests a file). Name an existing
+# ConfigMap in this namespace and the key that holds the file. Empty means no site-written checks. The chart does not make
+# the ConfigMap.
+siteRules:
+  configMap: ""
+  key: rules.yaml
+
+# Let signed-in users run the KubeVirt network latency and storage checkups from VirtLens. Off by default.
+# This is the one thing VirtLens does that writes to the cluster: with the user's own token it makes a ConfigMap and a Job in a
+# namespace the user names, and deletes only the runs it started. It never makes a ServiceAccount, Role or RoleBinding, and the
+# chart makes none for it: the user (or an administrator) applies the YAML VirtLens shows, and the user needs the right to create
+# ConfigMaps and Jobs there. The user's token reaches VirtLens through the proxy (route.enabled) or the console plugin.
+checkups:
+  enabled: false
+  # The images the checkups run. Empty uses VirtLens's defaults, which name OpenShift Virtualization 4.21 and 4.19 images.
+  # Set both to the images your OpenShift Virtualization ships (its ClusterServiceVersion lists them as related images).
+  images:
+    networkLatency: ""
+    storage: ""
+  # When not empty, the only namespaces a checkup may run in, on top of the rule that refuses platform namespaces and the
+  # rule that a user names only a namespace they can read.
+  namespaces: []
+  # The most checkups running at once across all users, and the most one user may start in a minute.
+  maxActive: 4
+  startsPerMinute: 3
+
+# Several clusters in one VirtLens. Each entry names a cluster and says where its API is:
+#
+#   clusters:
+#     - name: prod-east                  # 1 to 32 lower-case letters, digits and hyphens
+#       apiUrl: https://api.east.example.com:6443
+#       ca: |                            # the PEM that signs the API's certificate; empty uses public roots
+#         -----BEGIN CERTIFICATE-----
+#       prometheusUrl: https://thanos-querier-openshift-monitoring.apps.east.example.com   # optional
+#
+# There is no credential here. Each user signs in to each cluster, on VirtLens's own
+# page, with a token for that cluster, and the token goes to that cluster only. At most
+# 16 clusters. Not combined with route.enabled (the route's sign-in proxy gives VirtLens
+# one token, for the local cluster) or scheduledExport. Leave empty for the local cluster.
+clusters: []
+# With clusters: most live sessions of one cluster (maxUsers is the most in all), and how
+# long the all-clusters view waits for one cluster before showing it as not answering.
+maxUsersPerCluster: 50
+# The most memory, in MiB, that the snapshots of one cluster may hold (an estimate, within
+# 25% of the heap). In every mode the snapshots of the whole pod may hold this much for each
+# cluster served; a person whose first snapshot would pass that is told VirtLens is busy
+# (503), and people already served are not affected. With clusters a new sign-in to a
+# cluster past its own limit is also refused. The pod holds the sum over all clusters, so
+# clusters x this value should fit the pod's memory limit with room for the rest.
+maxSnapshotMemoryMiB: 256
+clusterTimeout: 20s
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: "1"
+    memory: 2048Mi
+# Go's soft memory limit. Keep it below resources.limits.memory so the garbage
+# collector works harder before the kernel kills the pod. An uploaded workbook is read
+# in a child process of the same program (one at a time, shared by the migration check
+# and the workbook comparison) whose writable memory is limited to 800 MiB and whose
+# time to 60 seconds, so a file that needs more costs a plain refusal and never the pod.
+# A counting check (at most 256 MiB expanded, 750 000 shared strings, an estimate of
+# 445 MiB, nesting, parts) refuses the obvious cases first. The largest file it accepts
+# took a child 407 MiB resident (Linux, 21 and 22 November 2026, not measured in a pod).
+# The pod holds the server (150), the places that receive upload bodies (440), the held
+# uploads (migrationCheckMemoryMiB), the snapshots (maxSnapshotMemoryMiB x clusters) and
+# one child (420 measured, 800 at its limit): the sum with the measure must stay under
+# 85% of the memory limit and the sum with the limit under 100% (a test checks both for
+# one cluster: 1522 MiB against 1740, 1902 against 2048). The soft limit below is the
+# container limit less the child's 800 MiB and 100 MiB of slack (2048 - 800 - 100 = 1148,
+# rounded down to 1100), so that the server's collector works hard before the server and
+# a child together pass the limit; a test checks it. More clusters need a larger limit:
+# 4 clusters need 3072Mi (goMemLimit 2100MiB), 16 need 6656Mi (goMemLimit 5700MiB), or
+# lower maxSnapshotMemoryMiB. The figures were measured on Linux
+# outside a pod, from generated files, not from a real 10 000-VM RVTools export.
+goMemLimit: 1100MiB
+
+service:
+  port: 8080
+
+# The standalone interface: a Route in front of an ose-oauth-proxy sidecar that
+# signs people in with the cluster's own OAuth server. Needs OpenShift.
+route:
+  enabled: false
+  # The route's host. The OAuthClient's redirect address is pinned to it, so it
+  # must be known when the chart is rendered: leave it empty to use
+  # virtlens-<namespace>.<the cluster's apps domain>, read at install; set it
+  # when the cluster's ingress domain cannot be read (helm template).
+  host: ""
+
+# An entry in the console's application menu. Needs route.enabled.
+consoleLink:
+  enabled: false
+  text: VirtLens
+  section: Virtualization
+
+# The VirtLens section in the OpenShift console: a console plugin served by its own
+# small nginx pod. Needs OpenShift. The plugin reads the same API as the standalone
+# interface, through the console's proxy, which adds the signed-in person's own
+# token, so each person sees what their own rights allow.
+#
+# The ConsolePlugin is named virtlens and a cluster has one console, so install the
+# plugin from one release only.
+consolePlugin:
+  enabled: false
+  image:
+    repository: ghcr.io/neil1taylor/virtlens-console-plugin
+    # Empty means the chart's appVersion, which is the image's version tag.
+    tag: ""
+  port: 9443
+  replicas: 1
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+  # The console shows a plugin only when its name is in the console operator's
+  # plugins list (the operator.openshift.io Console named cluster), which is
+  # cluster-wide. The chart does not edit that list unless you ask: with false
+  # (the default) it changes nothing outside its own objects and the install notes
+  # print the oc patch command to run by hand. With true, a Job after install and
+  # upgrade adds the name virtlens to the list, and a Job before uninstall removes
+  # it, each with a JSON patch of that one entry that leaves every other entry as
+  # it is. The Jobs run with a service account that may only get and patch the one
+  # Console object, a network policy that lets them reach only DNS and the API
+  # server, and expire ten minutes after they finish. The service account, its role and its binding are
+  # Helm hooks: Helm creates them before a Job and deletes them when the Job succeeds; a failed Job leaves them (chart README). Turning the plugin off by
+  # upgrade leaves the entry in the list: remove it first (chart README).
+  registerWithConsole: false
+  # With the plugin on, the back end listens on the pod network (--bind=0.0.0.0): any pod in the cluster
+  # can call it with a token of its own (the token is the authority), and each distinct bad token
+  # costs one call to the API server. So the chart creates a network policy with the plugin: it admits port
+  # 8080 of the VirtLens pod only from the plugin pod and, with route.enabled, port 8443 (the sign-in
+  # proxy) only from the router. It limits ingress only; egress is not limited. The sign-in proxy's calls to
+  # VirtLens stay inside the pod and a network policy does not affect them or the probes. Set false if the
+  # policy does not fit your cluster's network plugin. Another pod that must call 8080 needs a
+  # rule of its own. Without consolePlugin.enabled there is no policy: the back end listens on
+  # loopback only.
+  networkPolicy:
+    enabled: true
+  registerJob:
+    image:
+      repository: registry.redhat.io/openshift4/ose-cli-rhel9
+      tag: v4.21
+      # The manifest list of v4.21.0-202611041433, from Red Hat's catalogue
+      # (catalog.redhat.com). Empty means the tag alone.
+      digest: sha256:bb8c70fb4b6812a6d46313655ad271b13eb72fb8794340e20292d31f793ab317
+
+proxy:
+  image:
+    repository: registry.redhat.io/openshift4/ose-oauth-proxy-rhel9
+    tag: v4.21
+    # The manifest list of v4.21.0-202611041433, from Red Hat's catalogue
+    # (catalog.redhat.com). Empty means the tag alone.
+    digest: sha256:59dede9398667da11cf57e735a5dbe6bff0531df028507abdc92c9c807998afe
+  # What the user's token may do. VirtLens reads with that token, so it needs
+  # the user's full rights. A service account cannot be given this scope, so the
+  # chart creates a cluster-scoped OAuthClient for the proxy.
+  scope: user:full
+  # The key of the sign-in cookie. Leave it empty: the chart makes one at the first install and keeps it on every
+  # upgrade, so people stay signed in. Set it only to choose your own (16, 24 or 32 characters, from a secret store, not
+  # from a file in a repository); changing it signs everyone out once.
+  cookieSecret: ""
+  # How long the sign-in cookie lasts, from sign-in: a duration such as 8h. The proxy's own default is 168h. The token
+  # inside is valid only for the access-token lifetime of the cluster's OAuth server (24h on a stock cluster), so a
+  # value above that gives a cookie the cluster refuses. After it ends the person signs in again.
+  cookieExpire: 8h
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 500m
+      memory: 128Mi
+
+nodeSelector: {}
+tolerations: []
+
+# A CronJob that writes the inventory workbook on a schedule, with no one signed
+# in. It reads the cluster with its own service account, virtlens-export, and
+# writes to a volume claim you already have or to an S3-compatible bucket (IBM
+# Cloud Object Storage works). Set exactly one target.
+#
+# The chart does not give the service account any right to read the cluster:
+# you choose the role. `virtlens rbac` prints a least-privilege one, and
+# createReadRole below installs it and binds it to the service account.
+scheduledExport:
+  enabled: false
+  # Let the read role (createReadRole) also read ConfigMaps and Jobs, so the export can include the Checkups table. Off by
+  # default: the role would then read every ConfigMap of the cluster. It is added anyway when checkups.enabled is true. Without
+  # it the export shows the Checkups table as not readable.
+  includeCheckups: false
+  # When to run, in the cluster's time zone (UTC on most clusters). Weekly here.
+  schedule: "0 2 * * 0"
+  # native, or rvtools for the RVTools-compatible layout.
+  layout: native
+  # Newest files kept per cluster and layout. Older files that carry VirtLens's
+  # own file name pattern are deleted after each successful run.
+  keep: 12
+  # Create a ClusterRole that lists exactly the kinds VirtLens reads (get, list
+  # and watch only) and bind it to the service account. Leave false to bind a
+  # role of your own.
+  createReadRole: false
+  # Target 1: an existing PersistentVolumeClaim in this namespace. The pod's
+  # user must be able to write to it.
+  pvc:
+    claimName: ""
+  # Target 2: an S3-compatible bucket. The keys are read from an existing Secret
+  # in this namespace, never from these values. The Secret holds the keys
+  # access_key_id and secret_access_key (IBM Cloud Object Storage HMAC keys).
+  s3:
+    url: ""          # s3://<bucket>/<prefix>
+    endpoint: ""     # https://s3.<region>.cloud-object-storage.appdomain.cloud
+    region: ""       # for example eu-de; empty asks the service
+    existingSecret: ""
+    # A private CA for the endpoint: a ConfigMap in this namespace holding the CA certificates (PEM) at caKey, mounted read-only
+    # and passed as --s3-ca-file; the export adds it to the system's authorities. Empty means the system's authorities only.
+    # Certificate checking is never turned off.
+    caConfigMap: ""
+    caKey: ca.crt
+  # Group ID that owns the claim's files for the job's pod. Leave empty on
+  # OpenShift, where the project's security constraint assigns one. On plain
+  # Kubernetes set it to a group that may write to the claim.
+  fsGroup: ""
+  # Go's soft memory limit for the job; keep it below resources.limits.memory.
+  goMemLimit: 400MiB
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 512Mi

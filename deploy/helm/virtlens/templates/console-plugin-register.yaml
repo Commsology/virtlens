@@ -1,0 +1,186 @@
+{{- if and .Values.consolePlugin.enabled .Values.consolePlugin.registerWithConsole }}
+{{- $name := include "virtlens.pluginRegisterName" . }}
+# The console shows a plugin only when its name is in the console operator's plugin
+# list, which is cluster-wide. Only with consolePlugin.registerWithConsole=true, a Job
+# adds the name after install and upgrade and removes it before uninstall. Each Job edits that list with a JSON patch that adds
+# or removes the one entry virtlens and leaves every other entry as it is; a
+# remove is guarded by a test of the entry it removes.
+#
+# The account the Jobs run as may patch the Console object, so it is a Helm hook resource
+# like the Jobs: Helm makes the ServiceAccount, ClusterRole and ClusterRoleBinding before
+# a Job (weight -5, the Jobs have 0) and deletes them when the Job succeeds, so they exist
+# from just before a Job until it succeeds. Helm does not track hook resources in the release: a Job that
+# fails leaves them until the next install, upgrade or uninstall replaces them
+# (before-hook-creation), or until someone deletes them (chart README).
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "virtlens.pluginLabels" . | nindent 4 }}
+  annotations:
+    helm.sh/hook: post-install,post-upgrade,pre-delete
+    helm.sh/hook-weight: "-5"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "virtlens.pluginLabels" . | nindent 4 }}
+  annotations:
+    helm.sh/hook: post-install,post-upgrade,pre-delete
+    helm.sh/hook-weight: "-5"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+rules:
+  - apiGroups: [operator.openshift.io]
+    resources: [consoles]
+    resourceNames: [cluster]
+    verbs: [get, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "virtlens.pluginLabels" . | nindent 4 }}
+  annotations:
+    helm.sh/hook: post-install,post-upgrade,pre-delete
+    helm.sh/hook-weight: "-5"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ $name }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ $name }}
+    namespace: {{ .Release.Namespace }}
+---
+{{ include "virtlens.pluginRegisterJob" (dict "ctx" . "action" "register" "hook" "post-install,post-upgrade") }}
+---
+{{ include "virtlens.pluginRegisterJob" (dict "ctx" . "action" "unregister" "hook" "pre-delete") }}
+---
+# The Jobs may reach DNS and the API server and nothing else, and accept no connection.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "virtlens.pluginLabels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "virtlens.pluginSelector" . | nindent 6 }}
+      app.kubernetes.io/component: console-plugin-register
+  policyTypes: [Ingress, Egress]
+  ingress: []
+  egress:
+    # The API server: the kubernetes Service's port, and the control plane's own.
+    - ports:
+        - {protocol: TCP, port: 443}
+        - {protocol: TCP, port: 6443}
+    # Name lookups.
+    - ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+        - {protocol: UDP, port: 5353}
+        - {protocol: TCP, port: 5353}
+{{- end }}
+
+{{- define "virtlens.pluginRegisterJob" -}}
+{{- $ := .ctx }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: virtlens-console-plugin-{{ .action }}
+  namespace: {{ $.Release.Namespace }}
+  labels:
+    {{- include "virtlens.pluginLabels" $ | nindent 4 }}
+  annotations:
+    helm.sh/hook: {{ .hook }}
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: 3
+  activeDeadlineSeconds: 300
+  ttlSecondsAfterFinished: 600
+  template:
+    metadata:
+      labels:
+        {{- include "virtlens.pluginLabels" $ | nindent 8 }}
+        app.kubernetes.io/component: console-plugin-register
+    spec:
+      restartPolicy: Never
+      serviceAccountName: {{ include "virtlens.pluginRegisterName" $ }}
+      {{- with $.Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: {{ .action }}
+          image: {{ include "virtlens.pluginRegisterImage" $ | quote }}
+          imagePullPolicy: {{ $.Values.image.pullPolicy }}
+          env:
+            - {name: HOME, value: /tmp}
+          command: [/bin/bash, -c]
+          args:
+            - |
+              set -eu
+              name=virtlens
+              {{- if eq .action "register" }}
+              # One read gives the object's version and its list, so they belong together.
+              out=$(oc get consoles.operator.openshift.io cluster -o jsonpath='{.metadata.resourceVersion}{"\n"}{.spec.plugins}')
+              rv=${out%%$'\n'*}
+              # $(...) drops the trailing newline, so an empty list leaves no newline at all.
+              case "$out" in *$'\n'*) current=${out#*$'\n'} ;; *) current= ;; esac
+              case "$current" in
+                *\"$name\"*) echo "$name is already in the console's plugin list"; exit 0 ;;
+              esac
+              if [ -z "$current" ]; then
+                # There is no list yet. The test makes the patch fail, and the Job try again from a
+                # fresh read, if anyone changed the object since it was read.
+                patch='[{"op":"test","path":"/metadata/resourceVersion","value":"'$rv'"},{"op":"add","path":"/spec/plugins","value":["'$name'"]}]'
+              else
+                patch='[{"op":"add","path":"/spec/plugins/-","value":"'$name'"}]'
+              fi
+              oc patch consoles.operator.openshift.io cluster --type=json -p "$patch"
+              {{- else }}
+              # Read into a variable first: a failed read must fail the Job, which a command
+              # substitution in the loop's own list would hide.
+              names=$(oc get consoles.operator.openshift.io cluster -o jsonpath='{range .spec.plugins[*]}{@}{"\n"}{end}')
+              i=0
+              found=
+              for p in $names; do
+                if [ "$p" = "$name" ]; then found=$i; break; fi
+                i=$((i + 1))
+              done
+              if [ -z "$found" ]; then echo "$name is not in the console's plugin list"; exit 0; fi
+              patch='[{"op":"test","path":"/spec/plugins/'$found'","value":"'$name'"},{"op":"remove","path":"/spec/plugins/'$found'"}]'
+              oc patch consoles.operator.openshift.io cluster --type=json -p "$patch"
+              {{- end }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: tmp
+          emptyDir: {}
+{{- end }}

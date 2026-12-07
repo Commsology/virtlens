@@ -1,0 +1,44 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "team/pay-1",
+      "Cells": {
+        "console": null,
+        "guest": 1073741824,
+        "guestConfigured": 1073741824,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "team",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "pay-1"
+      }
+    },
+    {
+      "ID": "team/pay-2",
+      "Cells": {
+        "console": null,
+        "guest": 1073741824,
+        "guestConfigured": 1073741824,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "team",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "pay-2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+ "title": "Use the object graph and the audit log",
+ "frames": [
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "gr",
+   "icon": "ibm2/data/data_sources",
+   "label": "Object graph",
+   "x": 0,
+   "y": 0,
+   "in": "oc",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "lk",
+   "icon": "Logging",
+   "label": "Log store",
+   "x": 0,
+   "y": 123,
+   "in": "oc",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "og",
+   "icon": "ibm2/applications/visualization",
+   "label": "Dependency view",
+   "x": 360,
+   "y": 0,
+   "in": "vl"
+  },
+  {
+   "id": "al",
+   "icon": "Auditing",
+   "label": "Audit log",
+   "x": 360,
+   "y": 123,
+   "in": "vl"
+  }
+ ],
+ "edges": [
+  {
+   "from": "gr",
+   "to": "og",
+   "label": "feeds"
+  },
+  {
+   "from": "lk",
+   "to": "al",
+   "label": "feeds"
+  }
+ ],
+ "legend": [
+  "Bold: the two optional sources",
+  "1  The object graph feeds the dependency view",
+  "2  The log store feeds the audit log"
+ ]
+}

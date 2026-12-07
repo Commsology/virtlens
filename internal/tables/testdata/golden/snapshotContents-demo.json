@@ -1,0 +1,278 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "snapcontent-4de3c226-3639-45c0-8ebe-b47959ef2dfa",
+      "Cells": {
+        "age": 8629200,
+        "class": "ibmc-vpc-block-snapclass",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-4de3c226-3639-45c0-8ebe-b47959ef2dfa",
+        "created": "2026-08-11T12:00:00Z",
+        "deletionPolicy": "Retain",
+        "driver": "vpc.block.csi.ibm.io",
+        "error": null,
+        "freesSpace": "No",
+        "name": "snapcontent-4de3c226-3639-45c0-8ebe-b47959ef2dfa",
+        "ready": "Ready",
+        "reason": "The VolumeSnapshot data/warehouse-pre-load does not exist.",
+        "size": 214748364800,
+        "snapshot": "data/warehouse-pre-load",
+        "snapshotHandle": "r010-5566ba9b-bb47-4172-8125-c7d0b24431f7",
+        "sourceNamespace": "data",
+        "status": "Orphan"
+      }
+    },
+    {
+      "ID": "snapcontent-75d03bcc-2cb7-42e4-8cf7-035f921c00c0",
+      "Cells": {
+        "age": 2667600,
+        "class": "ocs-storagecluster-rbdplugin-snapclass-retain",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-75d03bcc-2cb7-42e4-8cf7-035f921c00c0",
+        "created": "2026-10-19T12:00:00Z",
+        "deletionPolicy": "Retain",
+        "driver": "openshift-storage.rbd.csi.ceph.com",
+        "error": null,
+        "freesSpace": "No",
+        "name": "snapcontent-75d03bcc-2cb7-42e4-8cf7-035f921c00c0",
+        "ready": "Ready",
+        "reason": "The VolumeSnapshot prod/db-01-nightly-7 does not exist.",
+        "size": 107374182400,
+        "snapshot": "prod/db-01-nightly-7",
+        "snapshotHandle": "0001-0011-openshift-storage-0000000000000001-a24fa2a9-c0d5-41d0-8455-7dad72808602",
+        "sourceNamespace": "prod",
+        "status": "Orphan"
+      }
+    },
+    {
+      "ID": "snapcontent-7a82bbb0-ee98-467a-8336-7fa7e9538a0a",
+      "Cells": {
+        "age": 1173600,
+        "class": "ocs-storagecluster-rbdplugin-snapclass",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-7a82bbb0-ee98-467a-8336-7fa7e9538a0a",
+        "created": "2026-11-05T19:00:00Z",
+        "deletionPolicy": "Delete",
+        "driver": "openshift-storage.rbd.csi.ceph.com",
+        "error": null,
+        "freesSpace": "Yes",
+        "name": "snapcontent-7a82bbb0-ee98-467a-8336-7fa7e9538a0a",
+        "ready": "Ready",
+        "reason": "The VolumeSnapshot dev/build-01-snap does not exist. The controller would normally have deleted it already: check the driver.",
+        "size": 53687091200,
+        "snapshot": "dev/build-01-snap",
+        "snapshotHandle": "0001-0011-openshift-storage-0000000000000001-b56fc3b5-d93a-4316-8529-32aaac62d2be",
+        "sourceNamespace": "dev",
+        "status": "Orphan"
+      }
+    },
+    {
+      "ID": "snapcontent-a7211481-56fa-412f-8942-4623c0d6409e",
+      "Cells": {
+        "age": 4154400,
+        "class": "ocs-storagecluster-cephfsplugin-snapclass",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-a7211481-56fa-412f-8942-4623c0d6409e",
+        "created": "2026-10-02T07:00:00Z",
+        "deletionPolicy": "Delete",
+        "driver": "openshift-storage.cephfs.csi.ceph.com",
+        "error": null,
+        "freesSpace": "Yes",
+        "name": "snapcontent-a7211481-56fa-412f-8942-4623c0d6409e",
+        "ready": "Ready",
+        "reason": "The VolumeSnapshot edge/kiosk-12-golden does not exist. The controller would normally have deleted it already: check the driver.",
+        "size": 21474836480,
+        "snapshot": "edge/kiosk-12-golden",
+        "snapshotHandle": "0001-0011-openshift-storage-0000000000000001-b4a29614-b250-419c-87f5-7c488e5d830a",
+        "sourceNamespace": "edge",
+        "status": "Orphan"
+      }
+    },
+    {
+      "ID": "snapcontent-c6fe781c-a4a5-4253-8aab-d92c0bac05f8",
+      "Cells": {
+        "age": 270000,
+        "class": "ocs-storagecluster-rbdplugin-snapclass",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-c6fe781c-a4a5-4253-8aab-d92c0bac05f8",
+        "created": "2026-11-16T06:00:00Z",
+        "deletionPolicy": "Delete",
+        "driver": "openshift-storage.rbd.csi.ceph.com",
+        "error": null,
+        "freesSpace": null,
+        "name": "snapcontent-c6fe781c-a4a5-4253-8aab-d92c0bac05f8",
+        "ready": "Ready",
+        "reason": "Pre-provisioned: the VolumeSnapshot data/restore-source has not been created yet.",
+        "size": 42949672960,
+        "snapshot": "data/restore-source",
+        "snapshotHandle": "0001-0011-openshift-storage-0000000000000001-4c9d72d7-580b-403f-8729-dab8a1f64573",
+        "sourceNamespace": "data",
+        "status": "Waiting to be bound"
+      }
+    },
+    {
+      "ID": "snapcontent-d3e4ef4e-30f4-450c-8c3a-aedf02c7bca7",
+      "Cells": {
+        "age": 14896800,
+        "class": "ocs-storagecluster-rbdplugin-snapclass-retain",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-d3e4ef4e-30f4-450c-8c3a-aedf02c7bca7",
+        "created": "2026-05-30T23:00:00Z",
+        "deletionPolicy": "Retain",
+        "driver": "openshift-storage.rbd.csi.ceph.com",
+        "error": null,
+        "freesSpace": "No",
+        "name": "snapcontent-d3e4ef4e-30f4-450c-8c3a-aedf02c7bca7",
+        "ready": "Ready",
+        "reason": "The VolumeSnapshot ml-sandbox/gpu-01-before-resize does not exist.",
+        "size": null,
+        "snapshot": "ml-sandbox/gpu-01-before-resize",
+        "snapshotHandle": "0001-0011-openshift-storage-0000000000000001-6509c51a-e328-431a-8972-9ca54a87b916",
+        "sourceNamespace": "ml-sandbox",
+        "status": "Orphan"
+      }
+    },
+    {
+      "ID": "snapcontent-e3f4098d-dd54-4af8-867d-c5bbf389348c",
+      "Cells": {
+        "age": 608400,
+        "class": "ocs-storagecluster-rbdplugin-snapclass-retain",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-e3f4098d-dd54-4af8-867d-c5bbf389348c",
+        "created": "2026-11-12T08:00:00Z",
+        "deletionPolicy": "Retain",
+        "driver": "openshift-storage.rbd.csi.ceph.com",
+        "error": null,
+        "freesSpace": "No",
+        "name": "snapcontent-e3f4098d-dd54-4af8-867d-c5bbf389348c",
+        "ready": "Ready",
+        "reason": "The VolumeSnapshot prod/app-03-old does not exist.",
+        "size": 32212254720,
+        "snapshot": "prod/app-03-old",
+        "snapshotHandle": "0001-0011-openshift-storage-0000000000000001-5f761af9-9c22-4cd5-8733-fdba05f3633a",
+        "sourceNamespace": "prod",
+        "status": "Orphan"
+      }
+    },
+    {
+      "ID": "snapcontent-fe96a0a0-cd16-4531-894f-d5fd48111e10",
+      "Cells": {
+        "age": 572400,
+        "class": "ocs-storagecluster-rbdplugin-snapclass",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-fe96a0a0-cd16-4531-894f-d5fd48111e10",
+        "created": "2026-11-12T18:00:00Z",
+        "deletionPolicy": "Delete",
+        "driver": "openshift-storage.rbd.csi.ceph.com",
+        "error": null,
+        "freesSpace": null,
+        "name": "snapcontent-fe96a0a0-cd16-4531-894f-d5fd48111e10",
+        "ready": "Ready",
+        "reason": "Deletion started at 2026-11-19T08:00:00Z.",
+        "size": 42949672960,
+        "snapshot": "dev/scratch-snap",
+        "snapshotHandle": "0001-0011-openshift-storage-0000000000000001-6bea2a18-97a1-4c33-8a6f-7b1ee5c9f299",
+        "sourceNamespace": "dev",
+        "status": "Being deleted"
+      }
+    }
+  ],
+  "Totals": [
+    {
+      "Key": "class",
+      "Label": "Snapshot class",
+      "Groups": [
+        {
+          "Value": "ibmc-vpc-block-snapclass",
+          "Rows": 1,
+          "Bytes": 214748364800,
+          "UnknownSize": 0,
+          "FreesBytes": 0
+        },
+        {
+          "Value": "ocs-storagecluster-cephfsplugin-snapclass",
+          "Rows": 1,
+          "Bytes": 21474836480,
+          "UnknownSize": 0,
+          "FreesBytes": 21474836480
+        },
+        {
+          "Value": "ocs-storagecluster-rbdplugin-snapclass",
+          "Rows": 1,
+          "Bytes": 53687091200,
+          "UnknownSize": 0,
+          "FreesBytes": 53687091200
+        },
+        {
+          "Value": "ocs-storagecluster-rbdplugin-snapclass-retain",
+          "Rows": 3,
+          "Bytes": 139586437120,
+          "UnknownSize": 1,
+          "FreesBytes": 0
+        }
+      ]
+    },
+    {
+      "Key": "driver",
+      "Label": "Driver",
+      "Groups": [
+        {
+          "Value": "openshift-storage.cephfs.csi.ceph.com",
+          "Rows": 1,
+          "Bytes": 21474836480,
+          "UnknownSize": 0,
+          "FreesBytes": 21474836480
+        },
+        {
+          "Value": "openshift-storage.rbd.csi.ceph.com",
+          "Rows": 4,
+          "Bytes": 193273528320,
+          "UnknownSize": 1,
+          "FreesBytes": 53687091200
+        },
+        {
+          "Value": "vpc.block.csi.ibm.io",
+          "Rows": 1,
+          "Bytes": 214748364800,
+          "UnknownSize": 0,
+          "FreesBytes": 0
+        }
+      ]
+    },
+    {
+      "Key": "sourceNamespace",
+      "Label": "Source namespace",
+      "Groups": [
+        {
+          "Value": "data",
+          "Rows": 1,
+          "Bytes": 214748364800,
+          "UnknownSize": 0,
+          "FreesBytes": 0
+        },
+        {
+          "Value": "dev",
+          "Rows": 1,
+          "Bytes": 53687091200,
+          "UnknownSize": 0,
+          "FreesBytes": 53687091200
+        },
+        {
+          "Value": "edge",
+          "Rows": 1,
+          "Bytes": 21474836480,
+          "UnknownSize": 0,
+          "FreesBytes": 21474836480
+        },
+        {
+          "Value": "ml-sandbox",
+          "Rows": 1,
+          "Bytes": null,
+          "UnknownSize": 1,
+          "FreesBytes": 0
+        },
+        {
+          "Value": "prod",
+          "Rows": 2,
+          "Bytes": 139586437120,
+          "UnknownSize": 0,
+          "FreesBytes": 0
+        }
+      ]
+    }
+  ]
+}

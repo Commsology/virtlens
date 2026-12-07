@@ -1,0 +1,150 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "pools/blk",
+      "Cells": {
+        "accessModes": "ReadWriteMany",
+        "capacity": 53687091200,
+        "category": "App data",
+        "console": null,
+        "created": "2026-10-01T08:00:00Z",
+        "dataVolume": null,
+        "freesSpaceOnDelete": "Yes",
+        "name": "blk",
+        "namespace": "pools",
+        "orphan": "Review",
+        "orphanReason": "No VM, data volume or pod uses it, but nothing says it was made for a disk. A workload scaled to zero, or a stateful set, may mount it again, so it is for review, not deletion.",
+        "pv": "pv-blk",
+        "requested": 53687091200,
+        "status": "Bound",
+        "storageClass": "ibmc-vpc-block-10iops-tier",
+        "used": null,
+        "usedReason": "block volume: the driver cannot see what the guest wrote",
+        "vm": null,
+        "volumeMode": "Block"
+      }
+    },
+    {
+      "ID": "pools/data-a",
+      "Cells": {
+        "accessModes": "ReadWriteMany",
+        "capacity": 21474836480,
+        "category": "App data",
+        "console": null,
+        "created": "2026-10-01T08:00:00Z",
+        "dataVolume": null,
+        "freesSpaceOnDelete": "Yes",
+        "name": "data-a",
+        "namespace": "pools",
+        "orphan": "Review",
+        "orphanReason": "No VM, data volume or pod uses it, but nothing says it was made for a disk. A workload scaled to zero, or a stateful set, may mount it again, so it is for review, not deletion.",
+        "pv": "pv-data-a",
+        "requested": 21474836480,
+        "status": "Bound",
+        "storageClass": "ocs-storagecluster-ceph-rbd",
+        "used": null,
+        "usedReason": "block volume: the driver cannot see what the guest wrote",
+        "vm": null,
+        "volumeMode": "Block"
+      }
+    },
+    {
+      "ID": "pools/data-b",
+      "Cells": {
+        "accessModes": "ReadWriteMany",
+        "capacity": 32212254720,
+        "category": "App data",
+        "console": null,
+        "created": "2026-10-01T08:00:00Z",
+        "dataVolume": null,
+        "freesSpaceOnDelete": "Yes",
+        "name": "data-b",
+        "namespace": "pools",
+        "orphan": "Review",
+        "orphanReason": "No VM, data volume or pod uses it, but nothing says it was made for a disk. A workload scaled to zero, or a stateful set, may mount it again, so it is for review, not deletion.",
+        "pv": "pv-data-b",
+        "requested": 32212254720,
+        "status": "Bound",
+        "storageClass": "ocs-storagecluster-ceph-rbd",
+        "used": null,
+        "usedReason": "block volume: the driver cannot see what the guest wrote",
+        "vm": null,
+        "volumeMode": "Block"
+      }
+    },
+    {
+      "ID": "pools/disk-a",
+      "Cells": {
+        "accessModes": "ReadWriteMany",
+        "capacity": 107374182400,
+        "category": "App data",
+        "console": null,
+        "created": "2026-10-01T08:00:00Z",
+        "dataVolume": null,
+        "freesSpaceOnDelete": "Yes",
+        "name": "disk-a",
+        "namespace": "pools",
+        "orphan": "Review",
+        "orphanReason": "No VM, data volume or pod uses it, but nothing says it was made for a disk. A workload scaled to zero, or a stateful set, may mount it again, so it is for review, not deletion.",
+        "pv": "pv-disk-a",
+        "requested": 107374182400,
+        "status": "Bound",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization",
+        "used": null,
+        "usedReason": "block volume: the driver cannot see what the guest wrote",
+        "vm": null,
+        "volumeMode": "Block"
+      }
+    },
+    {
+      "ID": "pools/disk-b",
+      "Cells": {
+        "accessModes": "ReadWriteMany",
+        "capacity": 214748364800,
+        "category": "App data",
+        "console": null,
+        "created": "2026-10-01T08:00:00Z",
+        "dataVolume": null,
+        "freesSpaceOnDelete": "Yes",
+        "name": "disk-b",
+        "namespace": "pools",
+        "orphan": "Review",
+        "orphanReason": "No VM, data volume or pod uses it, but nothing says it was made for a disk. A workload scaled to zero, or a stateful set, may mount it again, so it is for review, not deletion.",
+        "pv": "pv-disk-b",
+        "requested": 214748364800,
+        "status": "Bound",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization",
+        "used": null,
+        "usedReason": "block volume: the driver cannot see what the guest wrote",
+        "vm": null,
+        "volumeMode": "Block"
+      }
+    },
+    {
+      "ID": "pools/share",
+      "Cells": {
+        "accessModes": "ReadWriteMany",
+        "capacity": 10737418240,
+        "category": "App data",
+        "console": null,
+        "created": "2026-10-01T08:00:00Z",
+        "dataVolume": null,
+        "freesSpaceOnDelete": "Yes",
+        "name": "share",
+        "namespace": "pools",
+        "orphan": "Review",
+        "orphanReason": "No VM, data volume or pod uses it, but nothing says it was made for a disk. A workload scaled to zero, or a stateful set, may mount it again, so it is for review, not deletion.",
+        "pv": "pv-share",
+        "requested": 10737418240,
+        "status": "Bound",
+        "storageClass": "ocs-storagecluster-cephfs",
+        "used": null,
+        "usedReason": "block volume: the driver cannot see what the guest wrote",
+        "vm": null,
+        "volumeMode": "Block"
+      }
+    }
+  ]
+}

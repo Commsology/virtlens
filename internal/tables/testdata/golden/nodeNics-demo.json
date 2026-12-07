@@ -1,0 +1,786 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "node-1/bond0",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": "802.3ad",
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:b7:23:52",
+        "mtu": 9000,
+        "name": "bond0",
+        "node": "node-1",
+        "ports": "eth2, eth3",
+        "speed": null,
+        "state": "up",
+        "type": "bond",
+        "updated": "2026-11-19T08:59:33Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-1/bond0.205",
+      "Cells": {
+        "baseInterface": "bond0",
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": 9000,
+        "name": "bond0.205",
+        "node": "node-1",
+        "ports": null,
+        "speed": null,
+        "state": "up",
+        "type": "vlan",
+        "updated": "2026-11-19T08:59:33Z",
+        "vlanId": 205
+      }
+    },
+    {
+      "ID": "node-1/br-eth1",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:36:ca:3d",
+        "mtu": 9000,
+        "name": "br-eth1",
+        "node": "node-1",
+        "ports": "eth1",
+        "speed": null,
+        "state": "up",
+        "type": "ovs-bridge",
+        "updated": "2026-11-19T08:59:33Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-1/eth0",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": "10.240.0.4/24",
+        "ipv6": "fd00:240::4/64",
+        "mac": "02:00:00:0a:d0:05",
+        "mtu": 1500,
+        "name": "eth0",
+        "node": "node-1",
+        "ports": null,
+        "speed": 25000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:33Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-1/eth1",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "br-eth1",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:e2:df:fe",
+        "mtu": 9000,
+        "name": "eth1",
+        "node": "node-1",
+        "ports": null,
+        "speed": 25000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:33Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-1/eth2",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "bond0",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:01:64:7b",
+        "mtu": 9000,
+        "name": "eth2",
+        "node": "node-1",
+        "ports": null,
+        "speed": 25000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:33Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-1/eth3",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "bond0",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:df:7a:83",
+        "mtu": 9000,
+        "name": "eth3",
+        "node": "node-1",
+        "ports": null,
+        "speed": 25000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:33Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-1/lo",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": "127.0.0.1/8",
+        "ipv6": null,
+        "mac": null,
+        "mtu": 65536,
+        "name": "lo",
+        "node": "node-1",
+        "ports": null,
+        "speed": null,
+        "state": "up",
+        "type": "loopback",
+        "updated": "2026-11-19T08:59:33Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-2/bond0",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": "802.3ad",
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:c1:89:b6",
+        "mtu": 9000,
+        "name": "bond0",
+        "node": "node-2",
+        "ports": "eth2, eth3",
+        "speed": null,
+        "state": "up",
+        "type": "bond",
+        "updated": "2026-11-19T08:59:14Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-2/bond0.205",
+      "Cells": {
+        "baseInterface": "bond0",
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": 9000,
+        "name": "bond0.205",
+        "node": "node-2",
+        "ports": null,
+        "speed": null,
+        "state": "up",
+        "type": "vlan",
+        "updated": "2026-11-19T08:59:14Z",
+        "vlanId": 205
+      }
+    },
+    {
+      "ID": "node-2/br-eth1",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:1d:08:66",
+        "mtu": 9000,
+        "name": "br-eth1",
+        "node": "node-2",
+        "ports": "eth1",
+        "speed": null,
+        "state": "up",
+        "type": "ovs-bridge",
+        "updated": "2026-11-19T08:59:14Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-2/eth0",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": "10.240.0.5/24",
+        "ipv6": "fd00:240::5/64",
+        "mac": "02:00:00:6f:3a:8f",
+        "mtu": 1500,
+        "name": "eth0",
+        "node": "node-2",
+        "ports": null,
+        "speed": 25000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:14Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-2/eth1",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "br-eth1",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:23:4e:e4",
+        "mtu": 9000,
+        "name": "eth1",
+        "node": "node-2",
+        "ports": null,
+        "speed": 25000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:14Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-2/eth2",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "bond0",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:aa:8d:f9",
+        "mtu": 9000,
+        "name": "eth2",
+        "node": "node-2",
+        "ports": null,
+        "speed": 25000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:14Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-2/eth3",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "bond0",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:dd:ef:3b",
+        "mtu": 9000,
+        "name": "eth3",
+        "node": "node-2",
+        "ports": null,
+        "speed": 25000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:14Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-2/lo",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": "127.0.0.1/8",
+        "ipv6": null,
+        "mac": null,
+        "mtu": 65536,
+        "name": "lo",
+        "node": "node-2",
+        "ports": null,
+        "speed": null,
+        "state": "up",
+        "type": "loopback",
+        "updated": "2026-11-19T08:59:14Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-3/bond0",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": "802.3ad",
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:2e:17:cb",
+        "mtu": 9000,
+        "name": "bond0",
+        "node": "node-3",
+        "ports": "eth2, eth3",
+        "speed": null,
+        "state": "up",
+        "type": "bond",
+        "updated": "2026-11-19T08:59:15Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-3/bond0.205",
+      "Cells": {
+        "baseInterface": "bond0",
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": 9000,
+        "name": "bond0.205",
+        "node": "node-3",
+        "ports": null,
+        "speed": null,
+        "state": "up",
+        "type": "vlan",
+        "updated": "2026-11-19T08:59:15Z",
+        "vlanId": 205
+      }
+    },
+    {
+      "ID": "node-3/br-eth1",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:43:7f:57",
+        "mtu": 9000,
+        "name": "br-eth1",
+        "node": "node-3",
+        "ports": "eth1",
+        "speed": null,
+        "state": "up",
+        "type": "ovs-bridge",
+        "updated": "2026-11-19T08:59:15Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-3/eth0",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": "10.240.0.6/24",
+        "ipv6": "fd00:240::6/64",
+        "mac": "02:00:00:3a:70:1b",
+        "mtu": 1500,
+        "name": "eth0",
+        "node": "node-3",
+        "ports": null,
+        "speed": 25000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:15Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-3/eth1",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "br-eth1",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:f5:b1:77",
+        "mtu": 9000,
+        "name": "eth1",
+        "node": "node-3",
+        "ports": null,
+        "speed": 25000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:15Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-3/eth2",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "bond0",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:5c:a7:ff",
+        "mtu": 9000,
+        "name": "eth2",
+        "node": "node-3",
+        "ports": null,
+        "speed": 25000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:15Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-3/eth3",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "bond0",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:7a:34:7d",
+        "mtu": 9000,
+        "name": "eth3",
+        "node": "node-3",
+        "ports": null,
+        "speed": 25000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:15Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-3/lo",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": "127.0.0.1/8",
+        "ipv6": null,
+        "mac": null,
+        "mtu": 65536,
+        "name": "lo",
+        "node": "node-3",
+        "ports": null,
+        "speed": null,
+        "state": "up",
+        "type": "loopback",
+        "updated": "2026-11-19T08:59:15Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-4/bond0",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": "802.3ad",
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:51:67:94",
+        "mtu": 9000,
+        "name": "bond0",
+        "node": "node-4",
+        "ports": "eth2, eth3",
+        "speed": null,
+        "state": "up",
+        "type": "bond",
+        "updated": "2026-11-19T08:59:22Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-4/bond0.205",
+      "Cells": {
+        "baseInterface": "bond0",
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": 9000,
+        "name": "bond0.205",
+        "node": "node-4",
+        "ports": null,
+        "speed": null,
+        "state": "up",
+        "type": "vlan",
+        "updated": "2026-11-19T08:59:22Z",
+        "vlanId": 205
+      }
+    },
+    {
+      "ID": "node-4/br-eth1",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:c3:2b:64",
+        "mtu": 9000,
+        "name": "br-eth1",
+        "node": "node-4",
+        "ports": "eth1",
+        "speed": null,
+        "state": "up",
+        "type": "ovs-bridge",
+        "updated": "2026-11-19T08:59:22Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-4/eth0",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": "10.240.0.7/24",
+        "ipv6": "fd00:240::7/64",
+        "mac": "02:00:00:67:2f:55",
+        "mtu": 1500,
+        "name": "eth0",
+        "node": "node-4",
+        "ports": null,
+        "speed": 25000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:22Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-4/eth1",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "br-eth1",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:a0:df:c6",
+        "mtu": 9000,
+        "name": "eth1",
+        "node": "node-4",
+        "ports": null,
+        "speed": 25000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:22Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-4/eth2",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "bond0",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:84:ab:27",
+        "mtu": 9000,
+        "name": "eth2",
+        "node": "node-4",
+        "ports": null,
+        "speed": 25000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:22Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-4/eth3",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "bond0",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:2a:d4:81",
+        "mtu": 9000,
+        "name": "eth3",
+        "node": "node-4",
+        "ports": null,
+        "speed": 25000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:22Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-4/lo",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": "127.0.0.1/8",
+        "ipv6": null,
+        "mac": null,
+        "mtu": 65536,
+        "name": "lo",
+        "node": "node-4",
+        "ports": null,
+        "speed": null,
+        "state": "up",
+        "type": "loopback",
+        "updated": "2026-11-19T08:59:22Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-5/br-eth1",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:4d:42:4b",
+        "mtu": 9000,
+        "name": "br-eth1",
+        "node": "node-5",
+        "ports": "eth1",
+        "speed": null,
+        "state": "up",
+        "type": "ovs-bridge",
+        "updated": "2026-11-19T08:59:16Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-5/eth0",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": "10.240.0.8/24",
+        "ipv6": "fd00:240::8/64",
+        "mac": "02:00:00:1c:63:a0",
+        "mtu": 1500,
+        "name": "eth0",
+        "node": "node-5",
+        "ports": null,
+        "speed": 25000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:16Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-5/eth1",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "br-eth1",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:9a:53:3d",
+        "mtu": 9000,
+        "name": "eth1",
+        "node": "node-5",
+        "ports": null,
+        "speed": 25000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:16Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-5/eth2",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:c9:0c:42",
+        "mtu": 9000,
+        "name": "eth2",
+        "node": "node-5",
+        "ports": null,
+        "speed": 25000,
+        "state": "down",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:16Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-5/lo",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": "127.0.0.1/8",
+        "ipv6": null,
+        "mac": null,
+        "mtu": 65536,
+        "name": "lo",
+        "node": "node-5",
+        "ports": null,
+        "speed": null,
+        "state": "up",
+        "type": "loopback",
+        "updated": "2026-11-19T08:59:16Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-6/eth0",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": "10.240.0.9/24",
+        "ipv6": "fd00:240::9/64",
+        "mac": "02:00:00:f6:03:1c",
+        "mtu": 1500,
+        "name": "eth0",
+        "node": "node-6",
+        "ports": null,
+        "speed": 25000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:10Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-6/lo",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": "127.0.0.1/8",
+        "ipv6": null,
+        "mac": null,
+        "mtu": 65536,
+        "name": "lo",
+        "node": "node-6",
+        "ports": null,
+        "speed": null,
+        "state": "up",
+        "type": "loopback",
+        "updated": "2026-11-19T08:59:10Z",
+        "vlanId": null
+      }
+    }
+  ]
+}

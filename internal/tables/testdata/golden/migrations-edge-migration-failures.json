@@ -1,0 +1,182 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "prod/kubevirt-migrate-vm-b2",
+      "Cells": {
+        "attempts": 1,
+        "console": null,
+        "crossCluster": "No",
+        "duration": null,
+        "end": null,
+        "failureReason": null,
+        "failures": 0,
+        "mode": "PostCopy",
+        "name": "kubevirt-migrate-vm-b2",
+        "namespace": "prod",
+        "phase": "Running",
+        "reason": "Manual",
+        "sourceNode": "node-2",
+        "start": "2026-11-19T08:10:00Z",
+        "startBasis": "source node",
+        "targetNode": "node-3",
+        "vm": "web-02"
+      }
+    },
+    {
+      "ID": "edge/m4",
+      "Cells": {
+        "attempts": 1,
+        "console": null,
+        "crossCluster": "No",
+        "duration": 300,
+        "end": "2026-11-19T08:05:00Z",
+        "failureReason": "migration timed out after 150 seconds per GiB of data",
+        "failures": 1,
+        "mode": null,
+        "name": "m4",
+        "namespace": "edge",
+        "phase": "Failed",
+        "reason": null,
+        "sourceNode": null,
+        "start": "2026-11-19T08:00:00Z",
+        "startBasis": "source node",
+        "targetNode": null,
+        "vm": "db-01"
+      }
+    },
+    {
+      "ID": "prod/kubevirt-evacuation-a1",
+      "Cells": {
+        "attempts": 1,
+        "console": null,
+        "crossCluster": "No",
+        "duration": 40,
+        "end": "2026-11-19T08:00:40Z",
+        "failureReason": null,
+        "failures": 0,
+        "mode": "PreCopy",
+        "name": "kubevirt-evacuation-a1",
+        "namespace": "prod",
+        "phase": "Succeeded",
+        "reason": "Evacuation",
+        "sourceNode": "node-1",
+        "start": "2026-11-19T08:00:00Z",
+        "startBasis": "source node",
+        "targetNode": "node-2",
+        "vm": "web-01"
+      }
+    },
+    {
+      "ID": "prod/kubevirt-workload-update-c3",
+      "Cells": {
+        "attempts": 1,
+        "console": null,
+        "crossCluster": "No",
+        "duration": null,
+        "end": "2026-11-19T08:03:00Z",
+        "failureReason": null,
+        "failures": 1,
+        "mode": null,
+        "name": "kubevirt-workload-update-c3",
+        "namespace": "prod",
+        "phase": "Failed",
+        "reason": "Workload update",
+        "sourceNode": null,
+        "start": "2026-11-19T08:00:00Z",
+        "startBasis": "first phase change (includes queued time)",
+        "targetNode": null,
+        "vm": "cache-01"
+      }
+    },
+    {
+      "ID": "prod/m1",
+      "Cells": {
+        "attempts": 3,
+        "console": null,
+        "crossCluster": "No",
+        "duration": 300,
+        "end": "2026-11-19T08:05:00Z",
+        "failureReason": "migration timed out after 150 seconds per GiB of data",
+        "failures": 3,
+        "mode": null,
+        "name": "m1",
+        "namespace": "prod",
+        "phase": "Failed",
+        "reason": null,
+        "sourceNode": null,
+        "start": "2026-11-19T08:00:00Z",
+        "startBasis": "source node",
+        "targetNode": null,
+        "vm": "db-01"
+      }
+    },
+    {
+      "ID": "prod/kubevirt-migrate-vm-x1",
+      "Cells": {
+        "attempts": 1,
+        "console": null,
+        "crossCluster": "Yes",
+        "duration": null,
+        "end": null,
+        "failureReason": null,
+        "failures": 0,
+        "mode": null,
+        "name": "kubevirt-migrate-vm-x1",
+        "namespace": "prod",
+        "phase": "Running",
+        "reason": "Manual",
+        "sourceNode": null,
+        "start": "2026-11-19T07:59:00Z",
+        "startBasis": "creation (includes queued time)",
+        "targetNode": null,
+        "vm": "api-01"
+      }
+    },
+    {
+      "ID": "prod/m2",
+      "Cells": {
+        "attempts": 3,
+        "console": null,
+        "crossCluster": "No",
+        "duration": null,
+        "end": null,
+        "failureReason": "dial tcp [address]: i/o timeout",
+        "failures": 3,
+        "mode": null,
+        "name": "m2",
+        "namespace": "prod",
+        "phase": "Running",
+        "reason": null,
+        "sourceNode": null,
+        "start": "2026-11-19T07:59:00Z",
+        "startBasis": "creation (includes queued time)",
+        "targetNode": null,
+        "vm": "db-01"
+      }
+    },
+    {
+      "ID": "prod/m3",
+      "Cells": {
+        "attempts": 3,
+        "console": null,
+        "crossCluster": "No",
+        "duration": null,
+        "end": null,
+        "failureReason": null,
+        "failures": 3,
+        "mode": null,
+        "name": "m3",
+        "namespace": "prod",
+        "phase": "Failed",
+        "reason": null,
+        "sourceNode": null,
+        "start": "2026-11-19T07:59:00Z",
+        "startBasis": "creation (includes queued time)",
+        "targetNode": null,
+        "vm": "db-01"
+      }
+    }
+  ]
+}

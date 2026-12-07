@@ -1,0 +1,52 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "Provider/openshift-mtv/host",
+      "Cells": {
+        "completed": null,
+        "conditions": "ConnectionTestSucceeded=True, Validated=True, InventoryCreated=True, Ready=True",
+        "console": "https://host-060.example.test/k8s/ns/openshift-mtv/forklift.konveyor.io~v1beta1~Provider/host",
+        "failed": null,
+        "kind": "Provider",
+        "message": null,
+        "migrations": null,
+        "name": "host",
+        "namespace": "openshift-mtv",
+        "phase": "Ready",
+        "plan": null,
+        "source": null,
+        "sourceType": "openshift",
+        "started": null,
+        "succeeded": null,
+        "target": null,
+        "vmCount": null,
+        "warm": null
+      }
+    },
+    {
+      "ID": "Provider/openshift-mtv/obj-1974",
+      "Cells": {
+        "completed": null,
+        "conditions": "ConnectionInsecure=True, ConnectionTestSucceeded=True, InventoryCreated=True, Validated=True, Ready=True",
+        "console": "https://host-060.example.test/k8s/ns/openshift-mtv/forklift.konveyor.io~v1beta1~Provider/obj-1974",
+        "failed": null,
+        "kind": "Provider",
+        "message": "see the MTV plan in the console for details",
+        "migrations": null,
+        "name": "obj-1974",
+        "namespace": "openshift-mtv",
+        "phase": "Ready",
+        "plan": null,
+        "source": null,
+        "sourceType": "vsphere",
+        "started": null,
+        "succeeded": null,
+        "target": null,
+        "vmCount": null,
+        "warm": null
+      }
+    }
+  ]
+}

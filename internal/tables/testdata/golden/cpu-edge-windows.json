@@ -1,0 +1,29 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "win/win-01",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.edge.example.test/k8s/ns/win/kubevirt.io~v1~VirtualMachine/win-01",
+        "cores": 4,
+        "dedicatedCPUs": "No",
+        "isolateEmulatorThread": "No",
+        "limits": null,
+        "maxSockets": null,
+        "model": null,
+        "namespace": "win",
+        "node": "node-4",
+        "numa": "No",
+        "ready": null,
+        "requests": null,
+        "sockets": 1,
+        "threads": 1,
+        "usage": null,
+        "vcpus": 4,
+        "vcpusConfigured": 4,
+        "vm": "win-01"
+      }
+    }
+  ]
+}

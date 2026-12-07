@@ -1,0 +1,88 @@
+{
+ "title": "Export the VirtLens inventory to an Excel workbook",
+ "frames": [
+  {
+   "id": "fl",
+   "type": "public",
+   "label": "Your computer",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "em",
+   "icon": "Browser",
+   "label": "Export menu",
+   "x": 0,
+   "y": 188,
+   "in": "vl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "bk",
+   "icon": "Code",
+   "label": "Workbook\nbuilder",
+   "x": 259,
+   "y": 188,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "wb",
+   "icon": "Backup",
+   "label": "Workbook file",
+   "x": 558,
+   "y": 188,
+   "in": "fl",
+   "new": true,
+   "callout": 3
+  },
+  {
+   "id": "api",
+   "icon": "KubernetesAPIServer",
+   "label": "API server",
+   "x": 259,
+   "y": 0,
+   "in": "oc",
+   "label_side": "right"
+  }
+ ],
+ "edges": [
+  {
+   "from": "em",
+   "to": "bk",
+   "label": "export"
+  },
+  {
+   "from": "bk",
+   "to": "wb",
+   "label": "saves"
+  },
+  {
+   "from": "api",
+   "to": "bk",
+   "label": "reads only"
+  }
+ ],
+ "legend": [
+  "Bold: what you use",
+  "1  Export menu in the header",
+  "2  Workbook builder writes one sheet for each table",
+  "3  Workbook file saved by the browser"
+ ]
+}

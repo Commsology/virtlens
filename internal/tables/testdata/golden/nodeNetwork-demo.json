@@ -1,0 +1,198 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "node-1.br-eth1-localnet",
+      "Cells": {
+        "bridgeMappings": "vpc-vlans: br-eth1",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/node-1.br-eth1-localnet",
+        "interfaces": "br-eth1 (ovs-bridge)",
+        "lastChange": "2026-10-29T09:01:00Z",
+        "message": "successfully reconciled",
+        "node": "node-1",
+        "nodeSelector": "node-role.kubernetes.io/worker",
+        "policy": "br-eth1-localnet",
+        "policyStatus": "Degraded",
+        "reason": "SuccessfullyConfigured",
+        "status": "Available"
+      }
+    },
+    {
+      "ID": "node-1.eth1-jumbo",
+      "Cells": {
+        "bridgeMappings": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/node-1.eth1-jumbo",
+        "interfaces": "eth1 (ethernet)",
+        "lastChange": "2026-10-03T09:01:00Z",
+        "message": "successfully reconciled",
+        "node": "node-1",
+        "nodeSelector": "node-role.kubernetes.io/worker",
+        "policy": "eth1-jumbo",
+        "policyStatus": "Available",
+        "reason": "SuccessfullyConfigured",
+        "status": "Available"
+      }
+    },
+    {
+      "ID": "node-2.br-eth1-localnet",
+      "Cells": {
+        "bridgeMappings": "vpc-vlans: br-eth1",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/node-2.br-eth1-localnet",
+        "interfaces": "br-eth1 (ovs-bridge)",
+        "lastChange": "2026-10-29T09:02:00Z",
+        "message": "successfully reconciled",
+        "node": "node-2",
+        "nodeSelector": "node-role.kubernetes.io/worker",
+        "policy": "br-eth1-localnet",
+        "policyStatus": "Degraded",
+        "reason": "SuccessfullyConfigured",
+        "status": "Available"
+      }
+    },
+    {
+      "ID": "node-2.eth1-jumbo",
+      "Cells": {
+        "bridgeMappings": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/node-2.eth1-jumbo",
+        "interfaces": "eth1 (ethernet)",
+        "lastChange": "2026-10-03T09:02:00Z",
+        "message": "successfully reconciled",
+        "node": "node-2",
+        "nodeSelector": "node-role.kubernetes.io/worker",
+        "policy": "eth1-jumbo",
+        "policyStatus": "Available",
+        "reason": "SuccessfullyConfigured",
+        "status": "Available"
+      }
+    },
+    {
+      "ID": "node-3.br-eth1-localnet",
+      "Cells": {
+        "bridgeMappings": "vpc-vlans: br-eth1",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/node-3.br-eth1-localnet",
+        "interfaces": "br-eth1 (ovs-bridge)",
+        "lastChange": "2026-10-29T09:03:00Z",
+        "message": "successfully reconciled",
+        "node": "node-3",
+        "nodeSelector": "node-role.kubernetes.io/worker",
+        "policy": "br-eth1-localnet",
+        "policyStatus": "Degraded",
+        "reason": "SuccessfullyConfigured",
+        "status": "Available"
+      }
+    },
+    {
+      "ID": "node-3.eth1-jumbo",
+      "Cells": {
+        "bridgeMappings": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/node-3.eth1-jumbo",
+        "interfaces": "eth1 (ethernet)",
+        "lastChange": "2026-10-03T09:03:00Z",
+        "message": "successfully reconciled",
+        "node": "node-3",
+        "nodeSelector": "node-role.kubernetes.io/worker",
+        "policy": "eth1-jumbo",
+        "policyStatus": "Available",
+        "reason": "SuccessfullyConfigured",
+        "status": "Available"
+      }
+    },
+    {
+      "ID": "node-4.br-eth1-localnet",
+      "Cells": {
+        "bridgeMappings": "vpc-vlans: br-eth1",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/node-4.br-eth1-localnet",
+        "interfaces": "br-eth1 (ovs-bridge)",
+        "lastChange": "2026-10-29T09:04:00Z",
+        "message": "successfully reconciled",
+        "node": "node-4",
+        "nodeSelector": "node-role.kubernetes.io/worker",
+        "policy": "br-eth1-localnet",
+        "policyStatus": "Degraded",
+        "reason": "SuccessfullyConfigured",
+        "status": "Available"
+      }
+    },
+    {
+      "ID": "node-4.eth1-jumbo",
+      "Cells": {
+        "bridgeMappings": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/node-4.eth1-jumbo",
+        "interfaces": "eth1 (ethernet)",
+        "lastChange": "2026-10-03T09:04:00Z",
+        "message": "successfully reconciled",
+        "node": "node-4",
+        "nodeSelector": "node-role.kubernetes.io/worker",
+        "policy": "eth1-jumbo",
+        "policyStatus": "Available",
+        "reason": "SuccessfullyConfigured",
+        "status": "Available"
+      }
+    },
+    {
+      "ID": "node-5.br-eth1-localnet",
+      "Cells": {
+        "bridgeMappings": "vpc-vlans: br-eth1",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/node-5.br-eth1-localnet",
+        "interfaces": "br-eth1 (ovs-bridge)",
+        "lastChange": "2026-10-29T09:05:00Z",
+        "message": "successfully reconciled",
+        "node": "node-5",
+        "nodeSelector": "node-role.kubernetes.io/worker",
+        "policy": "br-eth1-localnet",
+        "policyStatus": "Degraded",
+        "reason": "SuccessfullyConfigured",
+        "status": "Available"
+      }
+    },
+    {
+      "ID": "node-5.eth1-jumbo",
+      "Cells": {
+        "bridgeMappings": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/node-5.eth1-jumbo",
+        "interfaces": "eth1 (ethernet)",
+        "lastChange": "2026-10-03T09:05:00Z",
+        "message": "successfully reconciled",
+        "node": "node-5",
+        "nodeSelector": "node-role.kubernetes.io/worker",
+        "policy": "eth1-jumbo",
+        "policyStatus": "Available",
+        "reason": "SuccessfullyConfigured",
+        "status": "Available"
+      }
+    },
+    {
+      "ID": "node-6.br-eth1-localnet",
+      "Cells": {
+        "bridgeMappings": "vpc-vlans: br-eth1",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/node-6.br-eth1-localnet",
+        "interfaces": "br-eth1 (ovs-bridge)",
+        "lastChange": "2026-10-29T09:06:00Z",
+        "message": "error reconciling NodeNetworkConfigurationPolicy at desired state apply: failed to execute nmstatectl set: Error: ovs-bridge br-eth1: port eth1 not found",
+        "node": "node-6",
+        "nodeSelector": "node-role.kubernetes.io/worker",
+        "policy": "br-eth1-localnet",
+        "policyStatus": "Degraded",
+        "reason": "FailedToConfigure",
+        "status": "Failing"
+      }
+    },
+    {
+      "ID": "node-6.eth1-jumbo",
+      "Cells": {
+        "bridgeMappings": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/node-6.eth1-jumbo",
+        "interfaces": "eth1 (ethernet)",
+        "lastChange": "2026-10-03T09:06:00Z",
+        "message": "successfully reconciled",
+        "node": "node-6",
+        "nodeSelector": "node-role.kubernetes.io/worker",
+        "policy": "eth1-jumbo",
+        "policyStatus": "Available",
+        "reason": "SuccessfullyConfigured",
+        "status": "Available"
+      }
+    }
+  ]
+}

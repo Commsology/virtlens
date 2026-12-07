@@ -1,0 +1,88 @@
+{
+ "title": "Check a VMware migration against the cluster",
+ "frames": [
+  {
+   "id": "fl",
+   "type": "public",
+   "label": "Your computer",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "rv",
+   "icon": "Backup",
+   "label": "RVTools file",
+   "x": 0,
+   "y": 58,
+   "in": "fl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "mc",
+   "icon": "Auditing",
+   "label": "Migration\ncheck",
+   "x": 259,
+   "y": 58,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "sc",
+   "icon": "KubernetesStorageClass",
+   "label": "Storage classes",
+   "x": 518,
+   "y": 0,
+   "in": "oc"
+  },
+  {
+   "id": "nd",
+   "icon": "KubernetesNode",
+   "label": "Node capacity",
+   "x": 518,
+   "y": 117,
+   "in": "oc"
+  }
+ ],
+ "edges": [
+  {
+   "from": "rv",
+   "to": "mc",
+   "label": "uploads"
+  },
+  {
+   "from": "mc",
+   "to": "sc",
+   "label": "reads",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "mc",
+   "to": "nd",
+   "exit": "right",
+   "entry": "left"
+  }
+ ],
+ "legend": [
+  "Bold: what you upload and run",
+  "1  RVTools file lists the VMware VMs",
+  "2  Migration check compares it with the cluster",
+  "The cluster answers with storage classes and node capacity"
+ ]
+}

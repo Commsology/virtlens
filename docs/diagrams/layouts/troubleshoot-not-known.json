@@ -1,0 +1,60 @@
+{
+ "title": "Find why VirtLens shows Not known or a dash",
+ "frames": [
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "cell",
+   "icon": "ibm2/analytics/analytics",
+   "label": "Cell shows a dash",
+   "x": 0,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "rs",
+   "icon": "ibm2/management/alert_notification",
+   "label": "Reason text",
+   "x": 298,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "fx",
+   "icon": "Code",
+   "label": "What to do",
+   "x": 518,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  }
+ ],
+ "edges": [
+  {
+   "from": "cell",
+   "to": "rs",
+   "label": "read"
+  },
+  {
+   "from": "rs",
+   "to": "fx",
+   "label": "match"
+  }
+ ],
+ "legend": [
+  "Bold: how to use this page",
+  "1  Find the cell or banner",
+  "2  Match the words of the reason",
+  "3  Do what the row says"
+ ]
+}

@@ -1,0 +1,82 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "nic/def-01",
+      "Cells": {
+        "console": null,
+        "guest": 1073741824,
+        "guestConfigured": 1073741824,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "nic",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "def-01"
+      }
+    },
+    {
+      "ID": "nic/down-01",
+      "Cells": {
+        "console": null,
+        "guest": 1073741824,
+        "guestConfigured": 1073741824,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "nic",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "down-01"
+      }
+    },
+    {
+      "ID": "nic/ds-01",
+      "Cells": {
+        "console": null,
+        "guest": 1073741824,
+        "guestConfigured": 1073741824,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "nic",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "ds-01"
+      }
+    },
+    {
+      "ID": "nic/ll-01",
+      "Cells": {
+        "console": null,
+        "guest": 1073741824,
+        "guestConfigured": 1073741824,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "nic",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "ll-01"
+      }
+    }
+  ]
+}

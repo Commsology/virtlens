@@ -1,0 +1,74 @@
+{
+ "title": "Ask VirtLens questions from an AI assistant",
+ "frames": [
+  {
+   "id": "as",
+   "type": "public",
+   "label": "Your assistant",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ai",
+   "icon": "User",
+   "label": "AI assistant",
+   "x": 0,
+   "y": 0,
+   "in": "as",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "mcp",
+   "icon": "Code",
+   "label": "virtlens mcp",
+   "x": 259,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "api",
+   "icon": "KubernetesAPIServer",
+   "label": "API server",
+   "x": 518,
+   "y": 0,
+   "in": "oc",
+   "new": true,
+   "callout": 3
+  }
+ ],
+ "edges": [
+  {
+   "from": "ai",
+   "to": "mcp",
+   "label": "MCP tools"
+  },
+  {
+   "from": "mcp",
+   "to": "api",
+   "label": "reads only"
+  }
+ ],
+ "legend": [
+  "Bold: how the connection works",
+  "1  The assistant calls tools over MCP",
+  "2  virtlens mcp checks every input",
+  "3  The API server answers with what your token may read"
+ ]
+}

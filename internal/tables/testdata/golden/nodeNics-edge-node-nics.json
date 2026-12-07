@@ -1,0 +1,166 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "node-a/bond0",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": "active-backup",
+        "controller": "br-ex",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": 9000,
+        "name": "bond0",
+        "node": "node-a",
+        "ports": "eno2, eno3",
+        "speed": null,
+        "state": "up",
+        "type": "bond",
+        "updated": "2026-11-19T08:59:00Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-a/bond0.205",
+      "Cells": {
+        "baseInterface": "bond0",
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "bond0.205",
+        "node": "node-a",
+        "ports": null,
+        "speed": null,
+        "state": "up",
+        "type": "vlan",
+        "updated": "2026-11-19T08:59:00Z",
+        "vlanId": 205
+      }
+    },
+    {
+      "ID": "node-a/br-ex",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": "192.0.2.10/24",
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "br-ex",
+        "node": "node-a",
+        "ports": "bond0",
+        "speed": null,
+        "state": "up",
+        "type": "ovs-bridge",
+        "updated": "2026-11-19T08:59:00Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-a/eno1",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": "198.51.100.10/24",
+        "ipv6": null,
+        "mac": "02:00:00:aa:00:01",
+        "mtu": 1500,
+        "name": "eno1",
+        "node": "node-a",
+        "ports": null,
+        "speed": 10000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:00Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-a/eno2",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": "bond0",
+        "ipv4": null,
+        "ipv6": null,
+        "mac": "02:00:00:aa:00:02",
+        "mtu": 9000,
+        "name": "eno2",
+        "node": "node-a",
+        "ports": null,
+        "speed": 25000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:00Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-a/eno3",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": "eno3",
+        "node": "node-a",
+        "ports": null,
+        "speed": null,
+        "state": "down",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:00Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-b",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": null,
+        "name": null,
+        "node": "node-b",
+        "ports": null,
+        "speed": null,
+        "state": null,
+        "type": null,
+        "updated": "2026-11-18T01:00:00Z",
+        "vlanId": null
+      }
+    },
+    {
+      "ID": "node-c/eno1",
+      "Cells": {
+        "baseInterface": null,
+        "bondMode": null,
+        "controller": null,
+        "ipv4": null,
+        "ipv6": null,
+        "mac": null,
+        "mtu": 1500,
+        "name": "eno1",
+        "node": "node-c",
+        "ports": null,
+        "speed": 10000,
+        "state": "up",
+        "type": "ethernet",
+        "updated": "2026-11-19T08:59:00Z",
+        "vlanId": null
+      }
+    }
+  ]
+}

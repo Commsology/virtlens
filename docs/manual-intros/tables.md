@@ -1,0 +1,7 @@
+Every table in VirtLens has one page here. A page says what one row is, where the rows come from, what you need to be allowed to read, and then describes each column.
+
+For each column the page gives five facts. **Where the value comes from** names the object and the field, the metric or the rule. A running fact comes from the `VirtualMachineInstance` (the running instance), and a configured fact comes from the `VirtualMachine`; the column says which, and which one wins when both exist. **When the cell is a dash** says in which cases the cell is empty and what that means. A column that says "Never." always has a value. Some cells hold words instead, such as Not known or Not covered; the column says so. The type, filter, sort, search and export lines say what you can do with the column on the screen, in a CSV file and in a workbook.
+
+These pages use three terms. A **dash** is how an empty cell looks. **not known** means VirtLens could not find out the value. **None** means there is nothing to show, for example a VM that has no backup. A dash can mean either of the last two, and the column text says which. A dash is never zero and never "healthy". [What a dash means](not-known.md) lists the cases.
+
+VirtLens reads everything with your own token, so a table holds only what your own rights let you list. The right VirtLens needs for a table is the right to list its resource, named on the page. VirtLens never writes to the cluster; see [how VirtLens stays read-only](read-only.md).

@@ -1,0 +1,65 @@
+{
+ "title": "Download a diagnostics bundle for a VM or node",
+ "frames": [
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "pg",
+   "icon": "Browser",
+   "label": "VM or node page",
+   "x": 0,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "bn",
+   "icon": "Backup",
+   "label": "Diagnostics\nbundle",
+   "x": 219,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "ev",
+   "icon": "Logging",
+   "label": "Logs and events",
+   "x": 518,
+   "y": 0,
+   "in": "oc"
+  }
+ ],
+ "edges": [
+  {
+   "from": "pg",
+   "to": "bn",
+   "label": "download"
+  },
+  {
+   "from": "ev",
+   "to": "bn",
+   "label": "read with your token"
+  }
+ ],
+ "legend": [
+  "Bold: what you use",
+  "1  The page of one VM or node",
+  "2  The bundle holds its logs and events",
+  "Read the bundle before you send it on"
+ ]
+}

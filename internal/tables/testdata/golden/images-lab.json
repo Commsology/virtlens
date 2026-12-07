@@ -1,0 +1,236 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "ns-02/obj-2114",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/ns-02/cdi.kubevirt.io~v1beta1~DataSource/obj-2114",
+        "created": "2026-09-24T21:40:12Z",
+        "cron": null,
+        "name": "obj-2114",
+        "namespace": "ns-02",
+        "ready": "Ready",
+        "size": 21474836480,
+        "source": "obj-2114",
+        "sourceKind": "pvc",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ns-30/obj-2113",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/ns-30/cdi.kubevirt.io~v1beta1~DataSource/obj-2113",
+        "created": "2026-11-03T13:00:11Z",
+        "cron": null,
+        "name": "obj-2113",
+        "namespace": "ns-30",
+        "ready": "Ready",
+        "size": 21474836480,
+        "source": "obj-2113",
+        "sourceKind": "pvc",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "openshift-virtualization-os-images/centos-stream10",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/cdi.kubevirt.io~v1beta1~DataSource/centos-stream10",
+        "created": "2026-09-15T16:41:43Z",
+        "cron": "centos-stream10-image-cron",
+        "importSource": "docker://quay.io/containerdisks/centos-stream:10",
+        "lastImport": "2026-11-20T22:05:42Z",
+        "name": "centos-stream10",
+        "namespace": "openshift-virtualization-os-images",
+        "ready": "Ready",
+        "schedule": "5 10/12 * * *",
+        "source": "obj-172",
+        "sourceKind": "snapshot",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "openshift-virtualization-os-images/centos-stream9",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/cdi.kubevirt.io~v1beta1~DataSource/centos-stream9",
+        "created": "2026-09-15T16:41:43Z",
+        "cron": "centos-stream9-image-cron",
+        "importSource": "docker://quay.io/containerdisks/centos-stream:9",
+        "lastImport": "2026-11-20T22:06:11Z",
+        "name": "centos-stream9",
+        "namespace": "openshift-virtualization-os-images",
+        "ready": "Ready",
+        "schedule": "5 10/12 * * *",
+        "source": "obj-175",
+        "sourceKind": "snapshot",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "openshift-virtualization-os-images/fedora",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/cdi.kubevirt.io~v1beta1~DataSource/fedora",
+        "created": "2026-09-15T16:41:43Z",
+        "cron": "fedora-image-cron",
+        "importSource": "docker://quay.io/containerdisks/fedora:latest",
+        "lastImport": "2026-11-04T10:05:47Z",
+        "name": "fedora",
+        "namespace": "openshift-virtualization-os-images",
+        "ready": "Ready",
+        "schedule": "5 10/12 * * *",
+        "source": "fedora-3c9d3f5c2fac",
+        "sourceKind": "snapshot",
+        "usedBy": 10
+      }
+    },
+    {
+      "ID": "openshift-virtualization-os-images/rhel10",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/cdi.kubevirt.io~v1beta1~DataSource/rhel10",
+        "created": "2026-09-15T16:41:43Z",
+        "cron": "rhel10-image-cron",
+        "importSource": null,
+        "lastImport": "2026-11-11T10:05:55Z",
+        "name": "rhel10",
+        "namespace": "openshift-virtualization-os-images",
+        "ready": "Ready",
+        "schedule": "5 10/12 * * *",
+        "source": "obj-1584",
+        "sourceKind": "snapshot",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "openshift-virtualization-os-images/rhel7",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/cdi.kubevirt.io~v1beta1~DataSource/rhel7",
+        "created": "2026-09-15T16:41:43Z",
+        "cron": null,
+        "name": "rhel7",
+        "namespace": "openshift-virtualization-os-images",
+        "ready": "Not ready",
+        "source": "rhel7",
+        "sourceKind": "pvc",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "openshift-virtualization-os-images/rhel8",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/cdi.kubevirt.io~v1beta1~DataSource/rhel8",
+        "created": "2026-09-15T16:41:43Z",
+        "cron": "rhel8-image-cron",
+        "importSource": null,
+        "lastImport": "2026-09-15T23:09:25Z",
+        "name": "rhel8",
+        "namespace": "openshift-virtualization-os-images",
+        "ready": "Ready",
+        "schedule": "5 10/12 * * *",
+        "source": "obj-1587",
+        "sourceKind": "snapshot",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "openshift-virtualization-os-images/rhel9",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/cdi.kubevirt.io~v1beta1~DataSource/rhel9",
+        "created": "2026-09-15T16:41:43Z",
+        "cron": "rhel9-image-cron",
+        "importSource": null,
+        "lastImport": "2026-11-11T10:05:55Z",
+        "name": "rhel9",
+        "namespace": "openshift-virtualization-os-images",
+        "ready": "Ready",
+        "schedule": "5 10/12 * * *",
+        "source": "obj-1589",
+        "sourceKind": "snapshot",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "openshift-virtualization-os-images/win10",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/cdi.kubevirt.io~v1beta1~DataSource/win10",
+        "created": "2026-09-15T16:41:43Z",
+        "cron": null,
+        "name": "win10",
+        "namespace": "openshift-virtualization-os-images",
+        "ready": "Not ready",
+        "source": "win10",
+        "sourceKind": "pvc",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "openshift-virtualization-os-images/win11",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/cdi.kubevirt.io~v1beta1~DataSource/win11",
+        "created": "2026-09-15T16:41:43Z",
+        "cron": null,
+        "name": "win11",
+        "namespace": "openshift-virtualization-os-images",
+        "ready": "Not ready",
+        "source": "win11",
+        "sourceKind": "pvc",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "openshift-virtualization-os-images/win2k16",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/cdi.kubevirt.io~v1beta1~DataSource/win2k16",
+        "created": "2026-09-15T16:41:43Z",
+        "cron": null,
+        "name": "win2k16",
+        "namespace": "openshift-virtualization-os-images",
+        "ready": "Not ready",
+        "source": "win2k16",
+        "sourceKind": "pvc",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "openshift-virtualization-os-images/win2k19",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/cdi.kubevirt.io~v1beta1~DataSource/win2k19",
+        "created": "2026-09-15T16:41:43Z",
+        "cron": null,
+        "name": "win2k19",
+        "namespace": "openshift-virtualization-os-images",
+        "ready": "Not ready",
+        "source": "win2k19",
+        "sourceKind": "pvc",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "openshift-virtualization-os-images/win2k22",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/cdi.kubevirt.io~v1beta1~DataSource/win2k22",
+        "created": "2026-09-15T16:41:43Z",
+        "cron": null,
+        "name": "win2k22",
+        "namespace": "openshift-virtualization-os-images",
+        "ready": "Not ready",
+        "source": "win2k22",
+        "sourceKind": "pvc",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "openshift-virtualization-os-images/win2k25",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/cdi.kubevirt.io~v1beta1~DataSource/win2k25",
+        "created": "2026-09-15T16:41:43Z",
+        "cron": null,
+        "name": "win2k25",
+        "namespace": "openshift-virtualization-os-images",
+        "ready": "Not ready",
+        "source": "win2k25",
+        "sourceKind": "pvc",
+        "usedBy": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "vol/vol-types/boot",
+      "Cells": {
+        "bus": "sata",
+        "disk": "boot",
+        "hotplug": "No",
+        "image": "quay.io/containerdisks/fedora:42",
+        "namespace": "vol",
+        "node": "node-1",
+        "tray": "closed",
+        "vm": "vol-types",
+        "volume": null,
+        "volumeType": "containerDisk"
+      }
+    }
+  ]
+}

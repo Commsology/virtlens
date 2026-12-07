@@ -1,0 +1,6396 @@
+{
+ "/api/v1/nodes/node-1/findings": {
+  "findings": [],
+  "node": "node-1",
+  "notices": [
+   "CT001 (certificate expiry) did not read the API server serving certificate, the ingress default certificate and KubeVirt's own certificates: their expiry is held in Secrets, which VirtLens does not read, so it cannot tell whether any is close to expiry.",
+   "CT001 (certificate expiry) could not tell for 1 certificate: cert-manager has not issued it yet (status.notAfter is not set); its Ready condition says DoesNotExist (edge/new-tls).",
+   "NW001 (VM interface with no network policy VirtLens can see) could not tell for 3 VM interfaces: The network attachment definition edge/vlan-300 was not read, so what kind of network this is is not known. The network attachment definition prod/vlan-300 was not read, so what kind of network this is is not known. This network uses the \"cnv-bridge\" plugin. OVN-Kubernetes enforces MultiNetworkPolicy on its own networks; on others a separate component does, and VirtLens has not seen it enforced for a VM, so whether a policy applies is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+   "ST008 (storage class near full) could not tell for 1 storage class: Prometheus has no figures for its Ceph pool.",
+   "VM011 could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), so it cannot say whether they run Windows.",
+   "VM012 (IOThreads) could not tell for 1 running VM: Prometheus has no IOPS figure for one of its drives.",
+   "VM012 (CPU model) could not tell for 1 VM that set no CPU model: the cluster's default (the KubeVirt object) or the VM's preference could not be read.",
+   "VM012 (virtio-rng) could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), because only Linux guests are checked.",
+   "VM012 (virtio-rng) could not tell for 3 Linux VMs that name a preference."
+  ]
+ },
+ "/api/v1/nodes/node-3/findings": {
+  "findings": [
+   {
+    "check": "ND006",
+    "docUrl": "https://kubevirt.io/user-guide/compute/dedicated_cpu_resources/",
+    "fix": "Move VMs to other nodes, give some of them fewer vCPUs or dedicated CPUs, or add capacity.",
+    "id": "ND006//node-3",
+    "impact": "The node's CPUs are oversubscribed for these VMs: their guests are slow while looking idle.",
+    "kind": "node",
+    "link": {
+     "filters": [
+      "name:eq:node-3"
+     ],
+     "table": "nodes"
+    },
+    "message": "2 VMs on node node-3 waited for a host CPU more than 5 % of the time per vCPU over the last 5 minutes: data/etl-01 and prod/web-03.",
+    "namespace": null,
+    "object": "node-3",
+    "objectKind": "Node",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-03",
+      "namespace": "prod"
+     }
+    ],
+    "severity": "warning"
+   },
+   {
+    "check": "NR001",
+    "docUrl": "https://kubevirt.io/user-guide/cluster_admin/unresponsive_nodes/",
+    "fix": "Create a NodeHealthCheck whose selector matches this worker and whose remediationTemplate names a Self Node Remediation or Fence Agents Remediation template. If the cluster does not serve NodeHealthCheck, install the Node Health Check operator and a remediation operator from the software catalog first. VirtLens checks the configuration only: it cannot tell that a remediation will work, for example that a watchdog or fence agent can reach the machine or that the node's volumes can be released. It reads a check's phase only: its minHealthy limit, an active storm (StormActive) and a check that is enabled but throttled are not modelled.",
+    "id": "NR001/uncovered//node-3",
+    "impact": "VirtLens found nothing configured that would remove this worker's VMs from it if the worker failed. A VM with runStrategy Always is restarted on another node only after the failed node is remediated or its Node object is deleted.",
+    "kind": "node",
+    "link": {
+     "filters": [
+      "name:eq:node-3"
+     ],
+     "table": "nodes"
+    },
+    "message": "Worker node-3 runs 4 VMs (data/etl-01, edge/proxy-02, prod/legacy-app and prod/web-03) and is not covered by a node health check: NodeHealthCheck node-3-fence is disabled: Remediation template not found: \"fenceagentsremediationtemplates.fence-agents-remediation.medik8s.io \\\"far-node-3\\\" not found\"; no MachineHealthCheck selects a Machine. VirtLens reads only NodeHealthChecks and MachineHealthChecks; a tool it does not read may do this instead.",
+    "namespace": null,
+    "object": "node-3",
+    "objectKind": "Node",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "legacy-app",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-03",
+      "namespace": "prod"
+     }
+    ],
+    "severity": "warning"
+   }
+  ],
+  "node": "node-3",
+  "notices": [
+   "CT001 (certificate expiry) did not read the API server serving certificate, the ingress default certificate and KubeVirt's own certificates: their expiry is held in Secrets, which VirtLens does not read, so it cannot tell whether any is close to expiry.",
+   "CT001 (certificate expiry) could not tell for 1 certificate: cert-manager has not issued it yet (status.notAfter is not set); its Ready condition says DoesNotExist (edge/new-tls).",
+   "NW001 (VM interface with no network policy VirtLens can see) could not tell for 3 VM interfaces: The network attachment definition edge/vlan-300 was not read, so what kind of network this is is not known. The network attachment definition prod/vlan-300 was not read, so what kind of network this is is not known. This network uses the \"cnv-bridge\" plugin. OVN-Kubernetes enforces MultiNetworkPolicy on its own networks; on others a separate component does, and VirtLens has not seen it enforced for a VM, so whether a policy applies is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+   "ST008 (storage class near full) could not tell for 1 storage class: Prometheus has no figures for its Ceph pool.",
+   "VM011 could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), so it cannot say whether they run Windows.",
+   "VM012 (IOThreads) could not tell for 1 running VM: Prometheus has no IOPS figure for one of its drives.",
+   "VM012 (CPU model) could not tell for 1 VM that set no CPU model: the cluster's default (the KubeVirt object) or the VM's preference could not be read.",
+   "VM012 (virtio-rng) could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), because only Linux guests are checked.",
+   "VM012 (virtio-rng) could not tell for 3 Linux VMs that name a preference."
+  ]
+ },
+ "/api/v1/nodes/node-4/findings": {
+  "findings": [],
+  "node": "node-4",
+  "notices": [
+   "CT001 (certificate expiry) did not read the API server serving certificate, the ingress default certificate and KubeVirt's own certificates: their expiry is held in Secrets, which VirtLens does not read, so it cannot tell whether any is close to expiry.",
+   "CT001 (certificate expiry) could not tell for 1 certificate: cert-manager has not issued it yet (status.notAfter is not set); its Ready condition says DoesNotExist (edge/new-tls).",
+   "NW001 (VM interface with no network policy VirtLens can see) could not tell for 3 VM interfaces: The network attachment definition edge/vlan-300 was not read, so what kind of network this is is not known. The network attachment definition prod/vlan-300 was not read, so what kind of network this is is not known. This network uses the \"cnv-bridge\" plugin. OVN-Kubernetes enforces MultiNetworkPolicy on its own networks; on others a separate component does, and VirtLens has not seen it enforced for a VM, so whether a policy applies is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+   "ST008 (storage class near full) could not tell for 1 storage class: Prometheus has no figures for its Ceph pool.",
+   "VM011 could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), so it cannot say whether they run Windows.",
+   "VM012 (IOThreads) could not tell for 1 running VM: Prometheus has no IOPS figure for one of its drives.",
+   "VM012 (CPU model) could not tell for 1 VM that set no CPU model: the cluster's default (the KubeVirt object) or the VM's preference could not be read.",
+   "VM012 (virtio-rng) could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), because only Linux guests are checked.",
+   "VM012 (virtio-rng) could not tell for 3 Linux VMs that name a preference."
+  ]
+ },
+ "/api/v1/nodes/node-5/findings": {
+  "findings": [
+   {
+    "check": "ND002",
+    "docUrl": "https://kubevirt.io/user-guide/compute/node_overcommit/",
+    "fix": "Find what uses the memory, disk or process slots on the node, or what the network plug-in reports; free it or move VMs to another node.",
+    "id": "ND002//node-5",
+    "impact": "The kubelet may evict pods, including the launcher pods of VMs, to recover; a node with a network problem may lose its VMs' connections.",
+    "kind": "node",
+    "link": {
+     "filters": [
+      "name:eq:node-5"
+     ],
+     "table": "nodes"
+    },
+    "message": "Node node-5 reports MemoryPressure.",
+    "namespace": null,
+    "object": "node-5",
+    "objectKind": "Node",
+    "related": [],
+    "severity": "warning"
+   },
+   {
+    "check": "VM006",
+    "docUrl": "https://kubevirt.io/user-guide/compute/resources_requests_and_limits/",
+    "fix": "Give the VM fewer vCPUs than the cores of the smallest node it can run on.",
+    "id": "VM006/data/warehouse-01",
+    "impact": "The vCPUs of the VM can never all run at once, so the guest is slow whenever it needs them all.",
+    "kind": "vm",
+    "link": {
+     "filters": [
+      "namespace:eq:data",
+      "name:eq:warehouse-01"
+     ],
+     "table": "vms"
+    },
+    "message": "VM data/warehouse-01 has 104 vCPUs and its node node-5 has 95.5 cores to give.",
+    "namespace": "data",
+    "object": "warehouse-01",
+    "objectKind": "VirtualMachine",
+    "related": [
+     {
+      "kind": "Node",
+      "name": "node-5",
+      "namespace": ""
+     }
+    ],
+    "severity": "warning"
+   },
+   {
+    "check": "ND003",
+    "docUrl": "https://kubevirt.io/user-guide/cluster_admin/node_maintenance/",
+    "fix": "If maintenance is over, uncordon the node. If it is still going on, this is expected.",
+    "id": "ND003//node-5",
+    "impact": "The capacity of the node is not available to the cluster: no new VMs land here. VMs already on it keep running. 5 VMs run on it: data/warehouse-01, dev/dev-02, edge/app-06, edge/report-08 and prod/cache-01.",
+    "kind": "node",
+    "link": {
+     "filters": [
+      "name:eq:node-5"
+     ],
+     "table": "nodes"
+    },
+    "message": "Node node-5 is cordoned: it is marked unschedulable.",
+    "namespace": null,
+    "object": "node-5",
+    "objectKind": "Node",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "warehouse-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-06",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-08",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "cache-01",
+      "namespace": "prod"
+     }
+    ],
+    "severity": "info"
+   }
+  ],
+  "node": "node-5",
+  "notices": [
+   "CT001 (certificate expiry) did not read the API server serving certificate, the ingress default certificate and KubeVirt's own certificates: their expiry is held in Secrets, which VirtLens does not read, so it cannot tell whether any is close to expiry.",
+   "CT001 (certificate expiry) could not tell for 1 certificate: cert-manager has not issued it yet (status.notAfter is not set); its Ready condition says DoesNotExist (edge/new-tls).",
+   "NW001 (VM interface with no network policy VirtLens can see) could not tell for 3 VM interfaces: The network attachment definition edge/vlan-300 was not read, so what kind of network this is is not known. The network attachment definition prod/vlan-300 was not read, so what kind of network this is is not known. This network uses the \"cnv-bridge\" plugin. OVN-Kubernetes enforces MultiNetworkPolicy on its own networks; on others a separate component does, and VirtLens has not seen it enforced for a VM, so whether a policy applies is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+   "ST008 (storage class near full) could not tell for 1 storage class: Prometheus has no figures for its Ceph pool.",
+   "VM011 could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), so it cannot say whether they run Windows.",
+   "VM012 (IOThreads) could not tell for 1 running VM: Prometheus has no IOPS figure for one of its drives.",
+   "VM012 (CPU model) could not tell for 1 VM that set no CPU model: the cluster's default (the KubeVirt object) or the VM's preference could not be read.",
+   "VM012 (virtio-rng) could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), because only Linux guests are checked.",
+   "VM012 (virtio-rng) could not tell for 3 Linux VMs that name a preference."
+  ]
+ },
+ "/api/v1/reports/drain": {
+  "id": "drain",
+  "notes": [
+   "Not checked: PodDisruptionBudgets of other workloads, node selectors and affinity, and draining one node at a time (a second drain later finds less room). Room is a first-fit placement and can be pessimistic."
+  ],
+  "related": [
+   {
+    "id": "drainVMs",
+    "title": "What a drain does to each VM"
+   }
+  ],
+  "sentences": [
+   "3 of 6 nodes are ready to drain: every VM on them is known, none blocks, none shuts down, and the ones that move have room elsewhere.",
+   "node-6 is blocked by edge/gateway-01: Eviction strategy LiveMigrate, but it cannot be live-migrated: cannot migrate VMI: PVC gateway-01-rootdisk is not shared, live migration requires that all PVCs must be shared (using ReadWriteMany access mode).",
+   "1 node would shut VMs down: they have eviction strategy None, or cannot be live-migrated."
+  ],
+  "summary": {
+   "cards": [
+    {
+     "id": "ready",
+     "label": "Nodes ready to drain",
+     "note": "Not checked: PodDisruptionBudgets of other workloads, node selectors and affinity, and draining one node at a time (a second drain later finds less room).",
+     "value": 3
+    },
+    {
+     "id": "shuts",
+     "label": "Nodes that would shut VMs down",
+     "value": 1
+    },
+    {
+     "id": "blocked",
+     "label": "Nodes a VM would block",
+     "value": 1
+    },
+    {
+     "id": "noroom",
+     "label": "Nodes with no room elsewhere",
+     "value": 1
+    },
+    {
+     "id": "notknown",
+     "label": "Nodes not known",
+     "value": 0
+    }
+   ],
+   "lists": []
+  },
+  "thresholds": [],
+  "title": "Node drain readiness"
+ },
+ "/api/v1/tables/drain?filter=node:eq:node-1&pageSize=100": {
+  "facets": {
+   "room": {
+    "Yes": 1
+   },
+   "status": {
+    "Ready": 1
+   },
+   "verdict": {
+    "Ready": 1
+   }
+  },
+  "page": 1,
+  "pageSize": 100,
+  "rows": [
+   {
+    "cells": {
+     "block": 0,
+     "blockedBy": null,
+     "migrate": 9,
+     "node": "node-1",
+     "room": "Yes",
+     "shutdown": 0,
+     "status": "Ready",
+     "unknown": 0,
+     "verdict": "Ready",
+     "vms": 9
+    },
+    "id": "node-1"
+   }
+  ],
+  "state": "ok",
+  "table": "drain",
+  "total": 1,
+  "unfilteredTotal": 6
+ },
+ "/api/v1/tables/drain?filter=node:eq:node-3&pageSize=100": {
+  "facets": {
+   "room": {
+    "Yes": 1
+   },
+   "status": {
+    "Ready": 1
+   },
+   "verdict": {
+    "Ready": 1
+   }
+  },
+  "page": 1,
+  "pageSize": 100,
+  "rows": [
+   {
+    "cells": {
+     "block": 0,
+     "blockedBy": null,
+     "migrate": 3,
+     "node": "node-3",
+     "room": "Yes",
+     "shutdown": 0,
+     "status": "Ready",
+     "unknown": 0,
+     "verdict": "Ready",
+     "vms": 3
+    },
+    "id": "node-3"
+   }
+  ],
+  "state": "ok",
+  "table": "drain",
+  "total": 1,
+  "unfilteredTotal": 6
+ },
+ "/api/v1/tables/drain?filter=node:eq:node-5&pageSize=100": {
+  "facets": {
+   "room": {
+    "No": 1
+   },
+   "status": {
+    "Ready, cordoned": 1
+   },
+   "verdict": {
+    "No room": 1
+   }
+  },
+  "page": 1,
+  "pageSize": 100,
+  "rows": [
+   {
+    "cells": {
+     "block": 0,
+     "blockedBy": null,
+     "migrate": 4,
+     "node": "node-5",
+     "room": "No",
+     "shutdown": 1,
+     "status": "Ready, cordoned",
+     "unknown": 0,
+     "verdict": "No room",
+     "vms": 5
+    },
+    "id": "node-5"
+   }
+  ],
+  "state": "ok",
+  "table": "drain",
+  "total": 1,
+  "unfilteredTotal": 6
+ },
+ "/api/v1/tables/drainVMs?filter=node:eq:node-1&pageSize=100": {
+  "facets": {
+   "eviction": {
+    "LiveMigrate": 9
+   },
+   "liveMigratable": {
+    "Yes": 9
+   },
+   "namespace": {
+    "dev": 2,
+    "edge": 4,
+    "prod": 3
+   },
+   "node": {
+    "node-1": 9,
+    "node-2": 8,
+    "node-3": 3,
+    "node-4": 6,
+    "node-5": 5,
+    "node-6": 6
+   },
+   "outcome": {
+    "Migrates": 9
+   }
+  },
+  "page": 1,
+  "pageSize": 100,
+  "rows": [
+   {
+    "cells": {
+     "eviction": "LiveMigrate",
+     "liveMigratable": "Yes",
+     "memory": 8589934592,
+     "namespace": "dev",
+     "node": "node-1",
+     "outcome": "Migrates",
+     "reason": "Eviction strategy LiveMigrate and it can be live-migrated.",
+     "vcpus": 4,
+     "vm": "ingest-08"
+    },
+    "id": "dev/ingest-08"
+   },
+   {
+    "cells": {
+     "eviction": "LiveMigrate",
+     "liveMigratable": "Yes",
+     "memory": 17179869184,
+     "namespace": "dev",
+     "node": "node-1",
+     "outcome": "Migrates",
+     "reason": "Eviction strategy LiveMigrate and it can be live-migrated.",
+     "vcpus": 4,
+     "vm": "test-win-01"
+    },
+    "id": "dev/test-win-01"
+   },
+   {
+    "cells": {
+     "eviction": "LiveMigrate",
+     "liveMigratable": "Yes",
+     "memory": 17179869184,
+     "namespace": "edge",
+     "node": "node-1",
+     "outcome": "Migrates",
+     "reason": "Eviction strategy LiveMigrate and it can be live-migrated.",
+     "vcpus": 1,
+     "vm": "app-08"
+    },
+    "id": "edge/app-08"
+   },
+   {
+    "cells": {
+     "eviction": "LiveMigrate",
+     "liveMigratable": "Yes",
+     "memory": 2147483648,
+     "namespace": "edge",
+     "node": "node-1",
+     "outcome": "Migrates",
+     "reason": "Eviction strategy LiveMigrate and it can be live-migrated.",
+     "vcpus": 2,
+     "vm": "gateway-02"
+    },
+    "id": "edge/gateway-02"
+   },
+   {
+    "cells": {
+     "eviction": "LiveMigrate",
+     "liveMigratable": "Yes",
+     "memory": 17179869184,
+     "namespace": "edge",
+     "node": "node-1",
+     "outcome": "Migrates",
+     "reason": "Eviction strategy LiveMigrate and it can be live-migrated.",
+     "vcpus": 8,
+     "vm": "mq-01"
+    },
+    "id": "edge/mq-01"
+   },
+   {
+    "cells": {
+     "eviction": "LiveMigrate",
+     "liveMigratable": "Yes",
+     "memory": 8589934592,
+     "namespace": "edge",
+     "node": "node-1",
+     "outcome": "Migrates",
+     "reason": "Eviction strategy LiveMigrate and it can be live-migrated.",
+     "vcpus": 8,
+     "vm": "report-04"
+    },
+    "id": "edge/report-04"
+   },
+   {
+    "cells": {
+     "eviction": "LiveMigrate",
+     "liveMigratable": "Yes",
+     "memory": 68719476736,
+     "namespace": "prod",
+     "node": "node-1",
+     "outcome": "Migrates",
+     "reason": "Eviction strategy LiveMigrate and it can be live-migrated.",
+     "vcpus": 8,
+     "vm": "db-01"
+    },
+    "id": "prod/db-01"
+   },
+   {
+    "cells": {
+     "eviction": "LiveMigrate",
+     "liveMigratable": "Yes",
+     "memory": 4294967296,
+     "namespace": "prod",
+     "node": "node-1",
+     "outcome": "Migrates",
+     "reason": "Eviction strategy LiveMigrate and it can be live-migrated.",
+     "vcpus": 2,
+     "vm": "jump-06"
+    },
+    "id": "prod/jump-06"
+   },
+   {
+    "cells": {
+     "eviction": "LiveMigrate",
+     "liveMigratable": "Yes",
+     "memory": 4294967296,
+     "namespace": "prod",
+     "node": "node-1",
+     "outcome": "Migrates",
+     "reason": "Eviction strategy LiveMigrate and it can be live-migrated.",
+     "vcpus": 2,
+     "vm": "web-01"
+    },
+    "id": "prod/web-01"
+   }
+  ],
+  "state": "ok",
+  "table": "drainVMs",
+  "total": 9,
+  "unfilteredTotal": 37
+ },
+ "/api/v1/tables/drainVMs?filter=node:eq:node-3&pageSize=100": {
+  "facets": {
+   "eviction": {
+    "LiveMigrate": 3
+   },
+   "liveMigratable": {
+    "Yes": 3
+   },
+   "namespace": {
+    "data": 1,
+    "prod": 2
+   },
+   "node": {
+    "node-1": 9,
+    "node-2": 8,
+    "node-3": 3,
+    "node-4": 6,
+    "node-5": 5,
+    "node-6": 6
+   },
+   "outcome": {
+    "Migrates": 3
+   }
+  },
+  "page": 1,
+  "pageSize": 100,
+  "rows": [
+   {
+    "cells": {
+     "eviction": "LiveMigrate",
+     "liveMigratable": "Yes",
+     "memory": 51539607552,
+     "namespace": "data",
+     "node": "node-3",
+     "outcome": "Migrates",
+     "reason": "Eviction strategy LiveMigrate and it can be live-migrated.",
+     "vcpus": 8,
+     "vm": "etl-01"
+    },
+    "id": "data/etl-01"
+   },
+   {
+    "cells": {
+     "eviction": "LiveMigrate",
+     "liveMigratable": "Yes",
+     "memory": 8589934592,
+     "namespace": "prod",
+     "node": "node-3",
+     "outcome": "Migrates",
+     "reason": "Eviction strategy LiveMigrate and it can be live-migrated.",
+     "vcpus": 2,
+     "vm": "legacy-app"
+    },
+    "id": "prod/legacy-app"
+   },
+   {
+    "cells": {
+     "eviction": "LiveMigrate",
+     "liveMigratable": "Yes",
+     "memory": 4294967296,
+     "namespace": "prod",
+     "node": "node-3",
+     "outcome": "Migrates",
+     "reason": "Eviction strategy LiveMigrate and it can be live-migrated.",
+     "vcpus": 2,
+     "vm": "web-03"
+    },
+    "id": "prod/web-03"
+   }
+  ],
+  "state": "ok",
+  "table": "drainVMs",
+  "total": 3,
+  "unfilteredTotal": 37
+ },
+ "/api/v1/tables/drainVMs?filter=node:eq:node-5&pageSize=100": {
+  "facets": {
+   "eviction": {
+    "LiveMigrate": 4,
+    "None": 1
+   },
+   "liveMigratable": {
+    "Yes": 5
+   },
+   "namespace": {
+    "data": 1,
+    "dev": 1,
+    "edge": 2,
+    "prod": 1
+   },
+   "node": {
+    "node-1": 9,
+    "node-2": 8,
+    "node-3": 3,
+    "node-4": 6,
+    "node-5": 5,
+    "node-6": 6
+   },
+   "outcome": {
+    "Migrates": 4,
+    "Shuts down": 1
+   }
+  },
+  "page": 1,
+  "pageSize": 100,
+  "rows": [
+   {
+    "cells": {
+     "eviction": "LiveMigrate",
+     "liveMigratable": "Yes",
+     "memory": 137438953472,
+     "namespace": "data",
+     "node": "node-5",
+     "outcome": "Migrates",
+     "reason": "Eviction strategy LiveMigrate and it can be live-migrated.",
+     "vcpus": 104,
+     "vm": "warehouse-01"
+    },
+    "id": "data/warehouse-01"
+   },
+   {
+    "cells": {
+     "eviction": "None",
+     "liveMigratable": "Yes",
+     "memory": 4294967296,
+     "namespace": "dev",
+     "node": "node-5",
+     "outcome": "Shuts down",
+     "reason": "Eviction strategy None: it is shut down, not moved.",
+     "vcpus": 2,
+     "vm": "dev-02"
+    },
+    "id": "dev/dev-02"
+   },
+   {
+    "cells": {
+     "eviction": "LiveMigrate",
+     "liveMigratable": "Yes",
+     "memory": 2147483648,
+     "namespace": "edge",
+     "node": "node-5",
+     "outcome": "Migrates",
+     "reason": "Eviction strategy LiveMigrate and it can be live-migrated.",
+     "vcpus": 4,
+     "vm": "app-06"
+    },
+    "id": "edge/app-06"
+   },
+   {
+    "cells": {
+     "eviction": "LiveMigrate",
+     "liveMigratable": "Yes",
+     "memory": 8589934592,
+     "namespace": "edge",
+     "node": "node-5",
+     "outcome": "Migrates",
+     "reason": "Eviction strategy LiveMigrate and it can be live-migrated.",
+     "vcpus": 1,
+     "vm": "report-08"
+    },
+    "id": "edge/report-08"
+   },
+   {
+    "cells": {
+     "eviction": "LiveMigrate",
+     "liveMigratable": "Yes",
+     "memory": 8589934592,
+     "namespace": "prod",
+     "node": "node-5",
+     "outcome": "Migrates",
+     "reason": "Eviction strategy LiveMigrate and it can be live-migrated.",
+     "vcpus": 2,
+     "vm": "cache-01"
+    },
+    "id": "prod/cache-01"
+   }
+  ],
+  "state": "ok",
+  "table": "drainVMs",
+  "total": 5,
+  "unfilteredTotal": 37
+ },
+ "/api/v1/tables/vms?filter=node:eq:node-1&pageSize=100": {
+  "facets": {
+   "agent": {
+    "Connected": 9
+   },
+   "evictionStrategy": {
+    "LiveMigrate": 9
+   },
+   "firmware": {
+    "bios": 9
+   },
+   "liveMigratable": {
+    "Yes": 9
+   },
+   "machineType": {
+    "pc-q35-rhel9.6.0": 9
+   },
+   "namespace": {
+    "dev": 2,
+    "edge": 4,
+    "prod": 3
+   },
+   "node": {
+    "node-1": 9,
+    "node-2": 8,
+    "node-3": 4,
+    "node-4": 6,
+    "node-5": 5,
+    "node-6": 6
+   },
+   "restartRequired": {
+    "No": 8,
+    "Yes": 1
+   },
+   "runStrategy": {
+    "Always": 9
+   },
+   "status": {
+    "Running": 9
+   },
+   "storageLiveMigratable": {},
+   "tpm": {
+    "No": 9
+   }
+  },
+  "page": 1,
+  "pageSize": 100,
+  "rows": [
+   {
+    "cells": {
+     "agent": "Connected",
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/ingest-08",
+     "cpuReady": 220,
+     "cpuUsage": null,
+     "created": "2026-02-19T11:56:37Z",
+     "disks": 1,
+     "evictionStrategy": "LiveMigrate",
+     "firmware": "bios",
+     "hostname": "ingest-08",
+     "instancetype": null,
+     "iopsRead": 6300,
+     "iopsWrite": 2100,
+     "ip": "172.31.8.16",
+     "ips": "172.31.8.16",
+     "labels": "app=ingest-08",
+     "liveMigratable": "Yes",
+     "machineType": "pc-q35-rhel9.6.0",
+     "memUsage": null,
+     "memory": 8589934592,
+     "memoryConfigured": 8589934592,
+     "name": "ingest-08",
+     "namespace": "dev",
+     "netRx": null,
+     "netTx": null,
+     "nics": 1,
+     "node": "node-1",
+     "os": "Fedora Linux 42 (Cloud Edition)",
+     "osConfigured": null,
+     "preference": null,
+     "restartRequired": "No",
+     "runStrategy": "Always",
+     "source": "Created",
+     "started": "2026-11-07T01:46:06Z",
+     "status": "Running",
+     "storage": 32212254720,
+     "storageLiveMigratable": null,
+     "tpm": "No",
+     "uid": "7402265f-a050-4412-8031-6d829d8eb693",
+     "uptime": 1062834,
+     "vcpus": 4,
+     "vcpusConfigured": 4
+    },
+    "id": "dev/ingest-08"
+   },
+   {
+    "cells": {
+     "agent": "Connected",
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/test-win-01",
+     "cpuReady": 40,
+     "cpuUsage": null,
+     "created": "2026-07-15T19:01:39Z",
+     "disks": 1,
+     "evictionStrategy": "LiveMigrate",
+     "firmware": "bios",
+     "hostname": "test-win-01",
+     "instancetype": null,
+     "iopsRead": 26900,
+     "iopsWrite": 8900,
+     "ip": "172.31.8.18",
+     "ips": "172.31.8.18",
+     "labels": "app=test-win-01",
+     "liveMigratable": "Yes",
+     "machineType": "pc-q35-rhel9.6.0",
+     "memUsage": null,
+     "memory": 17179869184,
+     "memoryConfigured": 17179869184,
+     "name": "test-win-01",
+     "namespace": "dev",
+     "netRx": null,
+     "netTx": null,
+     "nics": 1,
+     "node": "node-1",
+     "os": "Windows Server 2022 Standard",
+     "osConfigured": null,
+     "preference": null,
+     "restartRequired": "No",
+     "runStrategy": "Always",
+     "source": "Created",
+     "started": "2026-10-24T01:31:33Z",
+     "status": "Running",
+     "storage": 214748364800,
+     "storageLiveMigratable": null,
+     "tpm": "No",
+     "uid": "fecca1f1-5a57-4eff-8a90-43451269801c",
+     "uptime": 2273307,
+     "vcpus": 4,
+     "vcpusConfigured": 4
+    },
+    "id": "dev/test-win-01"
+   },
+   {
+    "cells": {
+     "agent": "Connected",
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/app-08",
+     "cpuReady": 120,
+     "cpuUsage": null,
+     "created": "2025-10-31T04:39:19Z",
+     "disks": 1,
+     "evictionStrategy": "LiveMigrate",
+     "firmware": "bios",
+     "hostname": "app-08",
+     "instancetype": null,
+     "iopsRead": 27000,
+     "iopsWrite": 9000,
+     "ip": "172.31.16.11",
+     "ips": "172.31.16.11",
+     "labels": "app=app-08",
+     "liveMigratable": "Yes",
+     "machineType": "pc-q35-rhel9.6.0",
+     "memUsage": null,
+     "memory": 17179869184,
+     "memoryConfigured": 17179869184,
+     "name": "app-08",
+     "namespace": "edge",
+     "netRx": null,
+     "netTx": null,
+     "nics": 1,
+     "node": "node-1",
+     "os": "Ubuntu 24.04.2 LTS",
+     "osConfigured": null,
+     "preference": null,
+     "restartRequired": "No",
+     "runStrategy": "Always",
+     "source": "Created",
+     "started": "2026-11-08T12:11:20Z",
+     "status": "Running",
+     "storage": 214748364800,
+     "storageLiveMigratable": null,
+     "tpm": "No",
+     "uid": "70e6d2fe-91ba-41e1-87b9-f0709c967e3a",
+     "uptime": 938920,
+     "vcpus": 1,
+     "vcpusConfigured": 1
+    },
+    "id": "edge/app-08"
+   },
+   {
+    "cells": {
+     "agent": "Connected",
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/gateway-02",
+     "cpuReady": 240,
+     "cpuUsage": null,
+     "created": "2026-07-06T03:52:28Z",
+     "disks": 1,
+     "evictionStrategy": "LiveMigrate",
+     "firmware": "bios",
+     "hostname": "gateway-02",
+     "instancetype": null,
+     "iopsRead": 29900,
+     "iopsWrite": 9900,
+     "ip": "172.31.16.13",
+     "ips": "172.31.16.13",
+     "labels": "app=gateway-02",
+     "liveMigratable": "Yes",
+     "machineType": "pc-q35-rhel9.6.0",
+     "memUsage": null,
+     "memory": 2147483648,
+     "memoryConfigured": 2147483648,
+     "name": "gateway-02",
+     "namespace": "edge",
+     "netRx": null,
+     "netTx": null,
+     "nics": 1,
+     "node": "node-1",
+     "os": "Debian GNU/Linux 12 (bookworm)",
+     "osConfigured": null,
+     "preference": null,
+     "restartRequired": "No",
+     "runStrategy": "Always",
+     "source": "Created",
+     "started": "2026-10-23T12:29:04Z",
+     "status": "Running",
+     "storage": 32212254720,
+     "storageLiveMigratable": null,
+     "tpm": "No",
+     "uid": "99e644bc-e532-4537-8df2-c72618ad5c92",
+     "uptime": 2320256,
+     "vcpus": 2,
+     "vcpusConfigured": 2
+    },
+    "id": "edge/gateway-02"
+   },
+   {
+    "cells": {
+     "agent": "Connected",
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/mq-01",
+     "cpuReady": 60,
+     "cpuUsage": null,
+     "created": "2026-03-28T15:23:40Z",
+     "disks": 1,
+     "evictionStrategy": "LiveMigrate",
+     "firmware": "bios",
+     "hostname": "mq-01",
+     "instancetype": null,
+     "iopsRead": 30000,
+     "iopsWrite": 10000,
+     "ip": "172.31.16.15",
+     "ips": "172.31.16.15",
+     "labels": "app=mq-01",
+     "liveMigratable": "Yes",
+     "machineType": "pc-q35-rhel9.6.0",
+     "memUsage": null,
+     "memory": 17179869184,
+     "memoryConfigured": 17179869184,
+     "name": "mq-01",
+     "namespace": "edge",
+     "netRx": null,
+     "netTx": null,
+     "nics": 1,
+     "node": "node-1",
+     "os": "Red Hat Enterprise Linux 9.6",
+     "osConfigured": null,
+     "preference": null,
+     "restartRequired": "No",
+     "runStrategy": "Always",
+     "source": "Created",
+     "started": "2026-11-08T10:33:27Z",
+     "status": "Running",
+     "storage": 32212254720,
+     "storageLiveMigratable": null,
+     "tpm": "No",
+     "uid": "638ec429-7e06-45f7-8387-de5b5141e706",
+     "uptime": 944793,
+     "vcpus": 8,
+     "vcpusConfigured": 8
+    },
+    "id": "edge/mq-01"
+   },
+   {
+    "cells": {
+     "agent": "Connected",
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/report-04",
+     "cpuReady": 110,
+     "cpuUsage": null,
+     "created": "2026-04-21T03:30:17Z",
+     "disks": 1,
+     "evictionStrategy": "LiveMigrate",
+     "firmware": "bios",
+     "hostname": "report-04",
+     "instancetype": null,
+     "iopsRead": 4700,
+     "iopsWrite": 1500,
+     "ip": "172.31.16.18",
+     "ips": "172.31.16.18",
+     "labels": "app=report-04",
+     "liveMigratable": "Yes",
+     "machineType": "pc-q35-rhel9.6.0",
+     "memUsage": null,
+     "memory": 8589934592,
+     "memoryConfigured": 8589934592,
+     "name": "report-04",
+     "namespace": "edge",
+     "netRx": null,
+     "netTx": null,
+     "nics": 1,
+     "node": "node-1",
+     "os": "Fedora Linux 42 (Cloud Edition)",
+     "osConfigured": null,
+     "preference": null,
+     "restartRequired": "No",
+     "runStrategy": "Always",
+     "source": "Created",
+     "started": "2026-11-16T05:12:13Z",
+     "status": "Running",
+     "storage": 107374182400,
+     "storageLiveMigratable": null,
+     "tpm": "No",
+     "uid": "74945886-087e-4bd0-8845-e0f6cb3decbb",
+     "uptime": 272867,
+     "vcpus": 8,
+     "vcpusConfigured": 8
+    },
+    "id": "edge/report-04"
+   },
+   {
+    "cells": {
+     "agent": "Connected",
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/db-01",
+     "cpuReady": 0,
+     "cpuUsage": null,
+     "created": "2025-12-21T20:42:46Z",
+     "disks": 3,
+     "evictionStrategy": "LiveMigrate",
+     "firmware": "bios",
+     "hostname": "db-01",
+     "instancetype": null,
+     "iopsRead": 109200,
+     "iopsWrite": 37300,
+     "ip": "10.131.0.30",
+     "ips": "10.131.0.30, 10.205.4.21, fd00:205::21",
+     "labels": "app=db-01",
+     "liveMigratable": "Yes",
+     "machineType": "pc-q35-rhel9.6.0",
+     "memUsage": null,
+     "memory": 68719476736,
+     "memoryConfigured": 68719476736,
+     "name": "db-01",
+     "namespace": "prod",
+     "netRx": null,
+     "netTx": null,
+     "nics": 2,
+     "node": "node-1",
+     "os": "Red Hat Enterprise Linux 8.10",
+     "osConfigured": null,
+     "preference": null,
+     "restartRequired": "Yes",
+     "runStrategy": "Always",
+     "source": "Created",
+     "started": "2026-11-06T03:48:01Z",
+     "status": "Running",
+     "storage": 858993459200,
+     "storageLiveMigratable": null,
+     "tpm": "No",
+     "uid": "132a4df0-771a-4cb3-8749-52704270623a",
+     "uptime": 1141919,
+     "vcpus": 8,
+     "vcpusConfigured": 8
+    },
+    "id": "prod/db-01"
+   },
+   {
+    "cells": {
+     "agent": "Connected",
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/jump-06",
+     "cpuReady": 0,
+     "cpuUsage": null,
+     "created": "2025-12-19T18:41:14Z",
+     "disks": 1,
+     "evictionStrategy": "LiveMigrate",
+     "firmware": "bios",
+     "hostname": "jump-06",
+     "instancetype": null,
+     "iopsRead": 24700,
+     "iopsWrite": 8200,
+     "ip": "10.128.12.210",
+     "ips": "10.128.12.210",
+     "labels": "app=jump-06",
+     "liveMigratable": "Yes",
+     "machineType": "pc-q35-rhel9.6.0",
+     "memUsage": null,
+     "memory": 4294967296,
+     "memoryConfigured": 4294967296,
+     "name": "jump-06",
+     "namespace": "prod",
+     "netRx": null,
+     "netTx": null,
+     "nics": 1,
+     "node": "node-1",
+     "os": "Red Hat Enterprise Linux 8.10",
+     "osConfigured": null,
+     "preference": null,
+     "restartRequired": "No",
+     "runStrategy": "Always",
+     "source": "Created",
+     "started": "2026-11-17T15:18:46Z",
+     "status": "Running",
+     "storage": 214748364800,
+     "storageLiveMigratable": null,
+     "tpm": "No",
+     "uid": "e77da3cd-add7-44a0-8aa0-ce5c2f78e04a",
+     "uptime": 150074,
+     "vcpus": 2,
+     "vcpusConfigured": 2
+    },
+    "id": "prod/jump-06"
+   },
+   {
+    "cells": {
+     "agent": "Connected",
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/web-01",
+     "cpuReady": 40,
+     "cpuUsage": null,
+     "created": "2026-05-24T16:50:04Z",
+     "disks": 1,
+     "evictionStrategy": "LiveMigrate",
+     "firmware": "bios",
+     "hostname": "web-01",
+     "instancetype": null,
+     "iopsRead": 25400,
+     "iopsWrite": 8400,
+     "ip": "10.131.0.11",
+     "ips": "10.131.0.11",
+     "labels": "app=web-01",
+     "liveMigratable": "Yes",
+     "machineType": "pc-q35-rhel9.6.0",
+     "memUsage": null,
+     "memory": 4294967296,
+     "memoryConfigured": 4294967296,
+     "name": "web-01",
+     "namespace": "prod",
+     "netRx": null,
+     "netTx": null,
+     "nics": 1,
+     "node": "node-1",
+     "os": "Red Hat Enterprise Linux 9.6",
+     "osConfigured": null,
+     "preference": null,
+     "restartRequired": "No",
+     "runStrategy": "Always",
+     "source": "Created",
+     "started": "2026-11-18T14:55:58Z",
+     "status": "Running",
+     "storage": 214748364800,
+     "storageLiveMigratable": null,
+     "tpm": "No",
+     "uid": "cf9a152a-02a5-4504-8173-df32a7bb31e7",
+     "uptime": 65042,
+     "vcpus": 2,
+     "vcpusConfigured": 2
+    },
+    "id": "prod/web-01"
+   }
+  ],
+  "state": "ok",
+  "table": "vms",
+  "total": 9,
+  "unfilteredTotal": 50
+ },
+ "/api/v1/tables/vms?filter=node:eq:node-3&pageSize=100": {
+  "facets": {
+   "agent": {
+    "Connected": 3,
+    "Not connected": 1
+   },
+   "evictionStrategy": {
+    "LiveMigrate": 4
+   },
+   "firmware": {
+    "bios": 4
+   },
+   "liveMigratable": {
+    "Yes": 4
+   },
+   "machineType": {
+    "pc-q35-rhel8.6.0": 1,
+    "pc-q35-rhel9.6.0": 3
+   },
+   "namespace": {
+    "data": 1,
+    "edge": 1,
+    "prod": 2
+   },
+   "node": {
+    "node-1": 9,
+    "node-2": 8,
+    "node-3": 4,
+    "node-4": 6,
+    "node-5": 5,
+    "node-6": 6
+   },
+   "restartRequired": {
+    "No": 4
+   },
+   "runStrategy": {
+    "Always": 3,
+    "Manual": 1
+   },
+   "status": {
+    "Running": 3,
+    "Stopped": 1
+   },
+   "storageLiveMigratable": {},
+   "tpm": {
+    "No": 4
+   }
+  },
+  "page": 1,
+  "pageSize": 100,
+  "rows": [
+   {
+    "cells": {
+     "agent": "Connected",
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-01",
+     "cpuReady": 1180,
+     "cpuUsage": null,
+     "created": "2025-11-21T16:39:55Z",
+     "disks": 2,
+     "evictionStrategy": "LiveMigrate",
+     "firmware": "bios",
+     "hostname": "etl-01",
+     "instancetype": null,
+     "iopsRead": null,
+     "iopsWrite": null,
+     "ip": "10.129.2.90",
+     "ips": "10.129.2.90, 10.205.4.31",
+     "labels": "app=etl-01",
+     "liveMigratable": "Yes",
+     "machineType": "pc-q35-rhel9.6.0",
+     "memUsage": null,
+     "memory": 51539607552,
+     "memoryConfigured": 51539607552,
+     "name": "etl-01",
+     "namespace": "data",
+     "netRx": null,
+     "netTx": null,
+     "nics": 2,
+     "node": "node-3",
+     "os": "Red Hat Enterprise Linux 9.6",
+     "osConfigured": null,
+     "preference": null,
+     "restartRequired": "No",
+     "runStrategy": "Always",
+     "source": "Created",
+     "started": "2026-10-25T00:12:07Z",
+     "status": "Running",
+     "storage": 268435456000,
+     "storageLiveMigratable": null,
+     "tpm": "No",
+     "uid": "d225280e-b1de-420f-83a4-4d4abfd1a508",
+     "uptime": 2191673,
+     "vcpus": 8,
+     "vcpusConfigured": 8
+    },
+    "id": "data/etl-01"
+   },
+   {
+    "cells": {
+     "agent": "Connected",
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/proxy-02",
+     "cpuReady": null,
+     "cpuUsage": null,
+     "created": "2026-11-05T06:24:32Z",
+     "disks": 1,
+     "evictionStrategy": "LiveMigrate",
+     "firmware": "bios",
+     "hostname": "proxy-02",
+     "instancetype": null,
+     "iopsRead": null,
+     "iopsWrite": null,
+     "ip": "172.31.16.17",
+     "ips": "172.31.16.17",
+     "labels": "app=proxy-02",
+     "liveMigratable": "Yes",
+     "machineType": "pc-q35-rhel9.6.0",
+     "memUsage": null,
+     "memory": 1073741824,
+     "memoryConfigured": 1073741824,
+     "name": "proxy-02",
+     "namespace": "edge",
+     "netRx": null,
+     "netTx": null,
+     "nics": 1,
+     "node": "node-3",
+     "os": "Alpine Linux v3.22",
+     "osConfigured": null,
+     "preference": null,
+     "restartRequired": "No",
+     "runStrategy": "Manual",
+     "source": "Created",
+     "started": "2026-10-24T09:57:52Z",
+     "status": "Stopped",
+     "storage": 53687091200,
+     "storageLiveMigratable": null,
+     "tpm": "No",
+     "uid": "31a7e84b-b73a-4d30-8b64-6c8089452edb",
+     "uptime": 2242928,
+     "vcpus": 1,
+     "vcpusConfigured": 1
+    },
+    "id": "edge/proxy-02"
+   },
+   {
+    "cells": {
+     "agent": "Not connected",
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/legacy-app",
+     "cpuReady": 230,
+     "cpuUsage": null,
+     "created": "2026-09-20T14:48:42Z",
+     "disks": 1,
+     "evictionStrategy": "LiveMigrate",
+     "firmware": "bios",
+     "hostname": "legacy-app",
+     "instancetype": null,
+     "iopsRead": 10100,
+     "iopsWrite": 3300,
+     "ip": "10.129.2.50",
+     "ips": "10.129.2.50, 192.168.77.25",
+     "labels": "app=legacy-app",
+     "liveMigratable": "Yes",
+     "machineType": "pc-q35-rhel8.6.0",
+     "memUsage": null,
+     "memory": 8589934592,
+     "memoryConfigured": 8589934592,
+     "name": "legacy-app",
+     "namespace": "prod",
+     "netRx": null,
+     "netTx": null,
+     "nics": 2,
+     "node": "node-3",
+     "os": "rhel7",
+     "osConfigured": "rhel7",
+     "preference": null,
+     "restartRequired": "No",
+     "runStrategy": "Always",
+     "source": "Created",
+     "started": "2026-10-24T06:16:39Z",
+     "status": "Running",
+     "storage": 214748364800,
+     "storageLiveMigratable": null,
+     "tpm": "No",
+     "uid": "2f6a80fe-aceb-4702-8735-32727d6816bf",
+     "uptime": 2256201,
+     "vcpus": 2,
+     "vcpusConfigured": 2
+    },
+    "id": "prod/legacy-app"
+   },
+   {
+    "cells": {
+     "agent": "Connected",
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/web-03",
+     "cpuReady": 590,
+     "cpuUsage": null,
+     "created": "2026-10-29T08:39:36Z",
+     "disks": 1,
+     "evictionStrategy": "LiveMigrate",
+     "firmware": "bios",
+     "hostname": "web-03",
+     "instancetype": null,
+     "iopsRead": 9200,
+     "iopsWrite": 3000,
+     "ip": "10.129.2.9",
+     "ips": "10.129.2.9",
+     "labels": "app=web-03",
+     "liveMigratable": "Yes",
+     "machineType": "pc-q35-rhel9.6.0",
+     "memUsage": null,
+     "memory": 4294967296,
+     "memoryConfigured": 4294967296,
+     "name": "web-03",
+     "namespace": "prod",
+     "netRx": null,
+     "netTx": null,
+     "nics": 1,
+     "node": "node-3",
+     "os": "Red Hat Enterprise Linux 9.6",
+     "osConfigured": null,
+     "preference": null,
+     "restartRequired": "No",
+     "runStrategy": "Always",
+     "source": "Created",
+     "started": "2026-10-28T02:41:20Z",
+     "status": "Running",
+     "storage": 32212254720,
+     "storageLiveMigratable": null,
+     "tpm": "No",
+     "uid": "4f7e10a6-eb2e-424c-84b4-4f8ac0fd6a3c",
+     "uptime": 1923520,
+     "vcpus": 2,
+     "vcpusConfigured": 2
+    },
+    "id": "prod/web-03"
+   }
+  ],
+  "state": "ok",
+  "table": "vms",
+  "total": 4,
+  "unfilteredTotal": 50
+ },
+ "/api/v1/tables/vms?filter=node:eq:node-5&pageSize=100": {
+  "facets": {
+   "agent": {
+    "Connected": 5
+   },
+   "evictionStrategy": {
+    "LiveMigrate": 4,
+    "None": 1
+   },
+   "firmware": {
+    "bios": 5
+   },
+   "liveMigratable": {
+    "Yes": 5
+   },
+   "machineType": {
+    "pc-q35-rhel9.6.0": 5
+   },
+   "namespace": {
+    "data": 1,
+    "dev": 1,
+    "edge": 2,
+    "prod": 1
+   },
+   "node": {
+    "node-1": 9,
+    "node-2": 8,
+    "node-3": 4,
+    "node-4": 6,
+    "node-5": 5,
+    "node-6": 6
+   },
+   "restartRequired": {
+    "No": 5
+   },
+   "runStrategy": {
+    "Always": 5
+   },
+   "status": {
+    "Running": 5
+   },
+   "storageLiveMigratable": {},
+   "tpm": {
+    "No": 5
+   }
+  },
+  "page": 1,
+  "pageSize": 100,
+  "rows": [
+   {
+    "cells": {
+     "agent": "Connected",
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/warehouse-01",
+     "cpuReady": 20,
+     "cpuUsage": null,
+     "created": "2026-03-21T23:32:40Z",
+     "disks": 1,
+     "evictionStrategy": "LiveMigrate",
+     "firmware": "bios",
+     "hostname": "warehouse-01",
+     "instancetype": null,
+     "iopsRead": 29600,
+     "iopsWrite": 9800,
+     "ip": "10.128.4.100",
+     "ips": "10.128.4.100, 10.205.4.33",
+     "labels": "app=warehouse-01",
+     "liveMigratable": "Yes",
+     "machineType": "pc-q35-rhel9.6.0",
+     "memUsage": null,
+     "memory": 137438953472,
+     "memoryConfigured": 137438953472,
+     "name": "warehouse-01",
+     "namespace": "data",
+     "netRx": null,
+     "netTx": null,
+     "nics": 2,
+     "node": "node-5",
+     "os": "Red Hat Enterprise Linux 8.10",
+     "osConfigured": null,
+     "preference": null,
+     "restartRequired": "No",
+     "runStrategy": "Always",
+     "source": "Created",
+     "started": "2026-10-21T22:42:10Z",
+     "status": "Running",
+     "storage": 32212254720,
+     "storageLiveMigratable": null,
+     "tpm": "No",
+     "uid": "d30629b5-fbd3-4f16-8233-68c26987ed5e",
+     "uptime": 2456270,
+     "vcpus": 104,
+     "vcpusConfigured": 104
+    },
+    "id": "data/warehouse-01"
+   },
+   {
+    "cells": {
+     "agent": "Connected",
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/dev-02",
+     "cpuReady": 140,
+     "cpuUsage": null,
+     "created": "2026-01-08T17:19:07Z",
+     "disks": 1,
+     "evictionStrategy": "None",
+     "firmware": "bios",
+     "hostname": "dev-02",
+     "instancetype": null,
+     "iopsRead": 36000,
+     "iopsWrite": 12000,
+     "ip": "172.31.8.14",
+     "ips": "172.31.8.14",
+     "labels": "app=dev-02",
+     "liveMigratable": "Yes",
+     "machineType": "pc-q35-rhel9.6.0",
+     "memUsage": null,
+     "memory": 4294967296,
+     "memoryConfigured": 4294967296,
+     "name": "dev-02",
+     "namespace": "dev",
+     "netRx": null,
+     "netTx": null,
+     "nics": 1,
+     "node": "node-5",
+     "os": "Ubuntu 24.04.2 LTS",
+     "osConfigured": null,
+     "preference": null,
+     "restartRequired": "No",
+     "runStrategy": "Always",
+     "source": "Created",
+     "started": "2026-10-25T01:40:29Z",
+     "status": "Running",
+     "storage": 32212254720,
+     "storageLiveMigratable": null,
+     "tpm": "No",
+     "uid": "4dd8912d-bc29-407a-8240-3a7081d9bb57",
+     "uptime": 2186371,
+     "vcpus": 2,
+     "vcpusConfigured": 2
+    },
+    "id": "dev/dev-02"
+   },
+   {
+    "cells": {
+     "agent": "Connected",
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/app-06",
+     "cpuReady": 10,
+     "cpuUsage": null,
+     "created": "2026-02-03T13:14:02Z",
+     "disks": 1,
+     "evictionStrategy": "LiveMigrate",
+     "firmware": "bios",
+     "hostname": "app-06",
+     "instancetype": null,
+     "iopsRead": 22800,
+     "iopsWrite": 7600,
+     "ip": "172.31.16.10",
+     "ips": "172.31.16.10",
+     "labels": "app=app-06",
+     "liveMigratable": "Yes",
+     "machineType": "pc-q35-rhel9.6.0",
+     "memUsage": null,
+     "memory": 2147483648,
+     "memoryConfigured": 2147483648,
+     "name": "app-06",
+     "namespace": "edge",
+     "netRx": null,
+     "netTx": null,
+     "nics": 1,
+     "node": "node-5",
+     "os": "Ubuntu 24.04.2 LTS",
+     "osConfigured": null,
+     "preference": null,
+     "restartRequired": "No",
+     "runStrategy": "Always",
+     "source": "Created",
+     "started": "2026-11-08T18:16:27Z",
+     "status": "Running",
+     "storage": 214748364800,
+     "storageLiveMigratable": null,
+     "tpm": "No",
+     "uid": "0ed14455-3ee0-486c-82f5-58c6cd386323",
+     "uptime": 917013,
+     "vcpus": 4,
+     "vcpusConfigured": 4
+    },
+    "id": "edge/app-06"
+   },
+   {
+    "cells": {
+     "agent": "Connected",
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/report-08",
+     "cpuReady": 80,
+     "cpuUsage": null,
+     "created": "2026-10-26T15:10:12Z",
+     "disks": 1,
+     "evictionStrategy": "LiveMigrate",
+     "firmware": "bios",
+     "hostname": "report-08",
+     "instancetype": null,
+     "iopsRead": 22700,
+     "iopsWrite": 7500,
+     "ip": "172.31.16.19",
+     "ips": "172.31.16.19",
+     "labels": "app=report-08",
+     "liveMigratable": "Yes",
+     "machineType": "pc-q35-rhel9.6.0",
+     "memUsage": null,
+     "memory": 8589934592,
+     "memoryConfigured": 8589934592,
+     "name": "report-08",
+     "namespace": "edge",
+     "netRx": null,
+     "netTx": null,
+     "nics": 1,
+     "node": "node-5",
+     "os": "Fedora Linux 42 (Cloud Edition)",
+     "osConfigured": null,
+     "preference": null,
+     "restartRequired": "No",
+     "runStrategy": "Always",
+     "source": "Created",
+     "started": "2026-10-29T02:01:48Z",
+     "status": "Running",
+     "storage": 214748364800,
+     "storageLiveMigratable": null,
+     "tpm": "No",
+     "uid": "da00f11f-d49c-4915-84b2-3e45545daf0e",
+     "uptime": 1839492,
+     "vcpus": 1,
+     "vcpusConfigured": 1
+    },
+    "id": "edge/report-08"
+   },
+   {
+    "cells": {
+     "agent": "Connected",
+     "annotations": null,
+     "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/cache-01",
+     "cpuReady": 120,
+     "cpuUsage": null,
+     "created": "2025-12-24T16:52:50Z",
+     "disks": 1,
+     "evictionStrategy": "LiveMigrate",
+     "firmware": "bios",
+     "hostname": "cache-01",
+     "instancetype": null,
+     "iopsRead": 30600,
+     "iopsWrite": 10200,
+     "ip": "10.128.4.7",
+     "ips": "10.128.4.7, 192.168.30.8",
+     "labels": "app=cache-01",
+     "liveMigratable": "Yes",
+     "machineType": "pc-q35-rhel9.6.0",
+     "memUsage": null,
+     "memory": 8589934592,
+     "memoryConfigured": 8589934592,
+     "name": "cache-01",
+     "namespace": "prod",
+     "netRx": null,
+     "netTx": null,
+     "nics": 2,
+     "node": "node-5",
+     "os": "Fedora Linux 42 (Cloud Edition)",
+     "osConfigured": null,
+     "preference": null,
+     "restartRequired": "No",
+     "runStrategy": "Always",
+     "source": "Created",
+     "started": "2026-11-14T06:59:28Z",
+     "status": "Running",
+     "storage": 32212254720,
+     "storageLiveMigratable": null,
+     "tpm": "No",
+     "uid": "84e1c829-52bd-47b6-88f3-83017968dedb",
+     "uptime": 439232,
+     "vcpus": 2,
+     "vcpusConfigured": 2
+    },
+    "id": "prod/cache-01"
+   }
+  ],
+  "state": "ok",
+  "table": "vms",
+  "total": 5,
+  "unfilteredTotal": 50
+ },
+ "/api/v1/vms/data/etl-01/activity": {
+  "columns": [
+   {
+    "default": true,
+    "filter": "none",
+    "help": "When it happened, in your browser's time zone. Empty when the object records no time.",
+    "key": "time",
+    "label": "Time",
+    "sort": true,
+    "type": "time"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "Created, Started, Restarted, Stopped, Crashed, Migration, Snapshot, Restore, or Event for a cluster event with no more specific name.",
+    "key": "task",
+    "label": "Task",
+    "sort": true,
+    "type": "badge"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "Succeeded, Failed, In progress, Not complete, Refused (the cluster said it would not) or Warning. Empty when the record does not say.",
+    "key": "outcome",
+    "label": "Outcome",
+    "sort": true,
+    "type": "badge"
+   },
+   {
+    "default": false,
+    "filter": "text",
+    "help": "The VM it happened to. Opens the VM's page.",
+    "key": "vm",
+    "label": "VM",
+    "linkColumn": "name",
+    "linkTable": "vms",
+    "sort": true,
+    "type": "link"
+   },
+   {
+    "default": false,
+    "filter": "enum",
+    "help": "The namespace of the VM.",
+    "key": "namespace",
+    "label": "Namespace",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "The cluster, when KubeVirt's own code shows it did this on its own (a drain, an automated update, a restart after a crash). Empty when it is not known: a person's name needs the cluster's audit log, which this version does not read. The Basis column says how each is known.",
+    "key": "initiator",
+    "label": "Who",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "text",
+    "help": "What happened. For a failed migration, how far it got; for an event, what the cluster said, with addresses replaced.",
+    "key": "detail",
+    "label": "Detail",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "range",
+    "help": "For the current run's start, the time from the instance being created to its running. For a migration, the time from when the source node began to when it ended. Empty for anything else, and for a start of an earlier run.",
+    "key": "took",
+    "label": "Took",
+    "sort": true,
+    "type": "duration",
+    "unit": "seconds"
+   },
+   {
+    "default": false,
+    "filter": "text",
+    "help": "How the Who column is known, or why it is not.",
+    "key": "basis",
+    "label": "Basis",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": false,
+    "filter": "enum",
+    "help": "VM, Instance, Migration, Snapshot, Restore or Event; a row two of them record reads \"X and Event\". Pod event is a Normal event about the VM's launcher pod (a volume mount, an image pull, a container start), which the VM page hides unless asked.",
+    "key": "source",
+    "label": "Read from",
+    "sort": true,
+    "type": "string"
+   }
+  ],
+  "coverage": {
+   "events": 25,
+   "eventsSince": "2026-11-18T12:00:00Z"
+  },
+  "hiddenPodEvents": 2,
+  "rows": [
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": null,
+     "initiator": null,
+     "namespace": "data",
+     "outcome": "Succeeded",
+     "source": "Instance",
+     "task": "Started",
+     "time": "2026-10-25T00:12:07Z",
+     "took": 0,
+     "vm": "etl-01"
+    },
+    "id": "data/etl-01/Instance/1792887127/Started"
+   },
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": "Created",
+     "initiator": null,
+     "namespace": "data",
+     "outcome": null,
+     "source": "VM",
+     "task": "Created",
+     "time": "2025-11-21T16:39:55Z",
+     "took": null,
+     "vm": "etl-01"
+    },
+    "id": "data/etl-01/VM/1763743195/Created"
+   }
+  ],
+  "state": "ok",
+  "stateMessage": "Who did it is not known: it needs the cluster's audit log, which this version does not read. The cluster keeps an event for about an hour, so earlier starts, stops and refusals show only where an object records them: migrations while the cluster keeps the object (the last five of each VM), snapshots and restores while they exist, and the VM's current run.",
+  "vm": "data/etl-01"
+ },
+ "/api/v1/vms/data/etl-01/activity?podEvents=true": {
+  "columns": [
+   {
+    "default": true,
+    "filter": "none",
+    "help": "When it happened, in your browser's time zone. Empty when the object records no time.",
+    "key": "time",
+    "label": "Time",
+    "sort": true,
+    "type": "time"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "Created, Started, Restarted, Stopped, Crashed, Migration, Snapshot, Restore, or Event for a cluster event with no more specific name.",
+    "key": "task",
+    "label": "Task",
+    "sort": true,
+    "type": "badge"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "Succeeded, Failed, In progress, Not complete, Refused (the cluster said it would not) or Warning. Empty when the record does not say.",
+    "key": "outcome",
+    "label": "Outcome",
+    "sort": true,
+    "type": "badge"
+   },
+   {
+    "default": false,
+    "filter": "text",
+    "help": "The VM it happened to. Opens the VM's page.",
+    "key": "vm",
+    "label": "VM",
+    "linkColumn": "name",
+    "linkTable": "vms",
+    "sort": true,
+    "type": "link"
+   },
+   {
+    "default": false,
+    "filter": "enum",
+    "help": "The namespace of the VM.",
+    "key": "namespace",
+    "label": "Namespace",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "The cluster, when KubeVirt's own code shows it did this on its own (a drain, an automated update, a restart after a crash). Empty when it is not known: a person's name needs the cluster's audit log, which this version does not read. The Basis column says how each is known.",
+    "key": "initiator",
+    "label": "Who",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "text",
+    "help": "What happened. For a failed migration, how far it got; for an event, what the cluster said, with addresses replaced.",
+    "key": "detail",
+    "label": "Detail",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "range",
+    "help": "For the current run's start, the time from the instance being created to its running. For a migration, the time from when the source node began to when it ended. Empty for anything else, and for a start of an earlier run.",
+    "key": "took",
+    "label": "Took",
+    "sort": true,
+    "type": "duration",
+    "unit": "seconds"
+   },
+   {
+    "default": false,
+    "filter": "text",
+    "help": "How the Who column is known, or why it is not.",
+    "key": "basis",
+    "label": "Basis",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": false,
+    "filter": "enum",
+    "help": "VM, Instance, Migration, Snapshot, Restore or Event; a row two of them record reads \"X and Event\". Pod event is a Normal event about the VM's launcher pod (a volume mount, an image pull, a container start), which the VM page hides unless asked.",
+    "key": "source",
+    "label": "Read from",
+    "sort": true,
+    "type": "string"
+   }
+  ],
+  "coverage": {
+   "events": 25,
+   "eventsSince": "2026-11-18T12:00:00Z"
+  },
+  "hiddenPodEvents": 0,
+  "rows": [
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": "Started: Started container compute",
+     "initiator": null,
+     "namespace": "data",
+     "outcome": null,
+     "source": "Pod event",
+     "task": "Event",
+     "time": "2026-11-18T18:00:01Z",
+     "took": null,
+     "vm": "etl-01"
+    },
+    "id": "data/etl-01/Pod event/1795024801/Event"
+   },
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": "Created: Created container compute",
+     "initiator": null,
+     "namespace": "data",
+     "outcome": null,
+     "source": "Pod event",
+     "task": "Event",
+     "time": "2026-11-18T18:00:00Z",
+     "took": null,
+     "vm": "etl-01"
+    },
+    "id": "data/etl-01/Pod event/1795024800/Event"
+   },
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": null,
+     "initiator": null,
+     "namespace": "data",
+     "outcome": "Succeeded",
+     "source": "Instance",
+     "task": "Started",
+     "time": "2026-10-25T00:12:07Z",
+     "took": 0,
+     "vm": "etl-01"
+    },
+    "id": "data/etl-01/Instance/1792887127/Started"
+   },
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": "Created",
+     "initiator": null,
+     "namespace": "data",
+     "outcome": null,
+     "source": "VM",
+     "task": "Created",
+     "time": "2025-11-21T16:39:55Z",
+     "took": null,
+     "vm": "etl-01"
+    },
+    "id": "data/etl-01/VM/1763743195/Created"
+   }
+  ],
+  "state": "ok",
+  "stateMessage": "Who did it is not known: it needs the cluster's audit log, which this version does not read. The cluster keeps an event for about an hour, so earlier starts, stops and refusals show only where an object records them: migrations while the cluster keeps the object (the last five of each VM), snapshots and restores while they exist, and the VM's current run.",
+  "vm": "data/etl-01"
+ },
+ "/api/v1/vms/data/etl-01/findings": {
+  "findings": [
+   {
+    "check": "VM008",
+    "docUrl": "https://kubevirt.io/user-guide/compute/dedicated_cpu_resources/",
+    "fix": "Move VMs off its node, give it fewer vCPUs, or give it dedicated CPUs.",
+    "id": "VM008/data/etl-01",
+    "impact": "The guest is slow while its own CPU use looks low, because its vCPUs wait in the host's queue.",
+    "kind": "vm",
+    "link": {
+     "filters": [
+      "namespace:eq:data",
+      "name:eq:etl-01"
+     ],
+     "table": "vms"
+    },
+    "message": "VM data/etl-01 waited for a host CPU 11.8 % of the time per vCPU over the last 5 minutes (VirtLens warns above 5 % and reports an error above 10 %, thresholds based on common VMware guidance).",
+    "namespace": "data",
+    "object": "etl-01",
+    "objectKind": "VirtualMachine",
+    "related": [],
+    "severity": "error"
+   },
+   {
+    "check": "NR001",
+    "docUrl": "https://kubevirt.io/user-guide/cluster_admin/unresponsive_nodes/",
+    "fix": "Read the check's conditions (oc get nodehealthcheck node-3-fence -o yaml). The operator disables a check whose remediation template is missing or invalid, or that a MachineHealthCheck conflicts with, and pauses it while a pause request is set. VirtLens checks the configuration only: it cannot tell that a remediation will work, for example that a watchdog or fence agent can reach the machine or that the node's volumes can be released. It reads a check's phase only: its minHealthy limit, an active storm (StormActive) and a check that is enabled but throttled are not modelled.",
+    "id": "NR001/disabled//node-3-fence",
+    "impact": "A check that is disabled or paused starts no remediation, so what it selects is as exposed as if it did not exist.",
+    "kind": "node",
+    "link": null,
+    "message": "NodeHealthCheck node-3-fence is disabled: Remediation template not found: \"fenceagentsremediationtemplates.fence-agents-remediation.medik8s.io \\\"far-node-3\\\" not found\". It selects 1 worker (node-3).",
+    "namespace": null,
+    "object": "node-3-fence",
+    "objectKind": "NodeHealthCheck",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "legacy-app",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-03",
+      "namespace": "prod"
+     }
+    ],
+    "severity": "warning"
+   },
+   {
+    "check": "NR003",
+    "docUrl": "https://kubevirt.io/user-guide/storage/disks_and_volumes/",
+    "fix": "Put the disks on storage every node can reach (a replicated class such as ODF), or keep backups (see BK001) and plan the restore.",
+    "id": "NR003/local",
+    "impact": "The VM stays down until its node returns, or its data is restored from a backup or snapshot kept elsewhere. Remediation cannot move a disk that is on the failed node.",
+    "kind": "vm",
+    "link": null,
+    "message": "1 running VM has a disk on storage that exists only on one node: data/etl-01 (class hostpath-csi). If that node fails the VM cannot start on another node, because its disk is on the failed one.",
+    "namespace": null,
+    "object": null,
+    "objectKind": "VirtualMachines",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-01",
+      "namespace": "data"
+     }
+    ],
+    "severity": "warning"
+   },
+   {
+    "check": "NW001",
+    "docUrl": "https://kubevirt.io/user-guide/network/networkpolicy/",
+    "fix": "Add a NetworkPolicy (a default deny for the namespace, then rules for what each VM needs); for a secondary network, a MultiNetworkPolicy that names the network. Or confirm that a firewall or security group outside VirtLens's view restricts them.",
+    "id": "NW001/none",
+    "impact": "If nothing VirtLens does not read restricts them, any pod or VM that can reach these networks can reach these VMs, and they can reach it.",
+    "kind": "vm",
+    "link": null,
+    "message": "30 VMs have an interface that no network policy VirtLens can see selects: data/etl-01, data/etl-02, data/warehouse-01, dev/api-03, dev/build-01 and 25 more. VirtLens reads NetworkPolicy and MultiNetworkPolicy objects and whether MultiNetworkPolicy is switched on. It does not read AdminNetworkPolicy, BaselineAdminNetworkPolicy, EgressFirewall, firewalls or security groups outside the cluster, so an interface shown as having no policy VirtLens can see may still be restricted by one of them.",
+    "namespace": null,
+    "object": null,
+    "objectKind": "VirtualMachines",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-02",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "warehouse-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "api-03",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "build-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "build-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "custom-it-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-03",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-04",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-06",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-08",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "legacy-it-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mq-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "pending-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "sandbox-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "test-win-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "test-win-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-06",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-08",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "gateway-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "gateway-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-09",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "monitor-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mq-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-04",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-08",
+      "namespace": "edge"
+     }
+    ],
+    "severity": "warning"
+   },
+   {
+    "check": "BK001",
+    "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+    "fix": "Schedule snapshots or backups of these VMs, or confirm that your backup tool covers them. VirtLens sees KubeVirt snapshots and OADP/Velero backups; backups made by other tools (Veeam, Cohesity, Kasten, IBM Cloud Backup and Recovery) are not seen. A backup that selects a VM may not hold its disks: Velero and its KubeVirt plug-in decide, volume by volume, which disks are copied, and VirtLens does not read that.",
+    "id": "BK001",
+    "impact": "If nothing else backs them up, a failure now loses the changes of more than 48 hours.",
+    "kind": "snapshot",
+    "link": null,
+    "message": "23 running VMs have no ready KubeVirt snapshot and no completed Velero backup in the last 48 hours: data/etl-01, data/etl-02, data/etl-03, data/warehouse-01, dev/api-03 and 18 more. A backup tool VirtLens does not read may protect them.",
+    "namespace": null,
+    "object": null,
+    "objectKind": "VirtualMachines",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-02",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-03",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "warehouse-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "api-03",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "build-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-06",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-08",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mq-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "test-win-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "test-win-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-06",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-08",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "gateway-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "gateway-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-09",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mq-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-04",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-08",
+      "namespace": "edge"
+     }
+    ],
+    "severity": "info"
+   },
+   {
+    "check": "VM012",
+    "docUrl": "https://kubevirt.io/user-guide/compute/virtual_hardware/",
+    "fix": "Use host-model, or host-passthrough where all nodes have the same CPU.",
+    "id": "VM012/cpu-model",
+    "impact": "A named CPU model hides CPU features from the guest and can stop live migration between nodes of different CPUs.",
+    "kind": "vm",
+    "link": null,
+    "message": "49 VMs use a CPU model that is not host-model or host-passthrough: data/archive-01, data/etl-01, data/etl-02, data/etl-03, data/import-01 and 44 more.",
+    "namespace": null,
+    "object": null,
+    "objectKind": "VirtualMachines",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "archive-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-02",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-03",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "import-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "svc-08",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "warehouse-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "api-03",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "build-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "build-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "custom-it-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-03",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-04",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-06",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-08",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mq-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "pending-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "sandbox-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "test-win-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "test-win-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-06",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-08",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "gateway-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "gateway-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-09",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "monitor-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mq-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-04",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-08",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "api-07",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-03",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "batch-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "cache-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-02",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "jump-06",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "legacy-app",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mig-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "queue-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "svc-06",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-02",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-03",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "worker-08",
+      "namespace": "prod"
+     }
+    ],
+    "severity": "info"
+   },
+   {
+    "check": "VM012",
+    "docUrl": "https://kubevirt.io/user-guide/compute/virtual_hardware/",
+    "fix": "Move the disk to bus virtio (the guest needs the virtio storage driver; Windows needs it installed first).",
+    "id": "VM012/disk-bus",
+    "impact": "Disks on sata, scsi or usb are slower than virtio and cost more host CPU.",
+    "kind": "vm",
+    "link": null,
+    "message": "2 VMs use a disk bus that is not virtio: data/etl-01 and prod/db-01.",
+    "namespace": null,
+    "object": null,
+    "objectKind": "VirtualMachines",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-01",
+      "namespace": "prod"
+     }
+    ],
+    "severity": "info"
+   },
+   {
+    "check": "VM012",
+    "docUrl": "https://kubevirt.io/user-guide/compute/virtual_hardware/",
+    "fix": "Add an rng device to the VM.",
+    "id": "VM012/virtio-rng",
+    "impact": "A guest short of entropy can stall at boot or in programs that need random numbers.",
+    "kind": "vm",
+    "link": null,
+    "message": "41 VMs have no virtio random number generator: data/etl-01, data/etl-02, data/svc-08, data/warehouse-01, dev/api-03 and 36 more.",
+    "namespace": null,
+    "object": null,
+    "objectKind": "VirtualMachines",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-02",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "svc-08",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "warehouse-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "api-03",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "build-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "build-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-03",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-04",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-06",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-08",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mq-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-06",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-08",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "gateway-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "gateway-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-09",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "monitor-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mq-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-04",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-08",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "api-07",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-03",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "batch-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "cache-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-02",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "jump-06",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "legacy-app",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mig-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "queue-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "svc-06",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-02",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-03",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "worker-08",
+      "namespace": "prod"
+     }
+    ],
+    "severity": "info"
+   },
+   {
+    "check": "VM017",
+    "docUrl": "https://kubevirt.io/user-guide/compute/resources_requests_and_limits/",
+    "fix": "Set a limit on the VM, or give the namespace a LimitRange with default limits.",
+    "id": "VM017/data/etl-01",
+    "impact": "A VM without a limit can take more than it asked for and slow its neighbours.",
+    "kind": "vm",
+    "link": {
+     "filters": [
+      "namespace:eq:data",
+      "name:eq:etl-01"
+     ],
+     "table": "vms"
+    },
+    "message": "VM data/etl-01 sets no CPU or memory limit, and its namespace has no LimitRange that sets a default.",
+    "namespace": "data",
+    "object": "etl-01",
+    "objectKind": "VirtualMachine",
+    "related": [],
+    "severity": "info"
+   }
+  ],
+  "node": "node-3",
+  "nodeFindings": [
+   {
+    "check": "ND006",
+    "docUrl": "https://kubevirt.io/user-guide/compute/dedicated_cpu_resources/",
+    "fix": "Move VMs to other nodes, give some of them fewer vCPUs or dedicated CPUs, or add capacity.",
+    "id": "ND006//node-3",
+    "impact": "The node's CPUs are oversubscribed for these VMs: their guests are slow while looking idle.",
+    "kind": "node",
+    "link": {
+     "filters": [
+      "name:eq:node-3"
+     ],
+     "table": "nodes"
+    },
+    "message": "2 VMs on node node-3 waited for a host CPU more than 5 % of the time per vCPU over the last 5 minutes: data/etl-01 and prod/web-03.",
+    "namespace": null,
+    "object": "node-3",
+    "objectKind": "Node",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-03",
+      "namespace": "prod"
+     }
+    ],
+    "severity": "warning"
+   },
+   {
+    "check": "NR001",
+    "docUrl": "https://kubevirt.io/user-guide/cluster_admin/unresponsive_nodes/",
+    "fix": "Create a NodeHealthCheck whose selector matches this worker and whose remediationTemplate names a Self Node Remediation or Fence Agents Remediation template. If the cluster does not serve NodeHealthCheck, install the Node Health Check operator and a remediation operator from the software catalog first. VirtLens checks the configuration only: it cannot tell that a remediation will work, for example that a watchdog or fence agent can reach the machine or that the node's volumes can be released. It reads a check's phase only: its minHealthy limit, an active storm (StormActive) and a check that is enabled but throttled are not modelled.",
+    "id": "NR001/uncovered//node-3",
+    "impact": "VirtLens found nothing configured that would remove this worker's VMs from it if the worker failed. A VM with runStrategy Always is restarted on another node only after the failed node is remediated or its Node object is deleted.",
+    "kind": "node",
+    "link": {
+     "filters": [
+      "name:eq:node-3"
+     ],
+     "table": "nodes"
+    },
+    "message": "Worker node-3 runs 4 VMs (data/etl-01, edge/proxy-02, prod/legacy-app and prod/web-03) and is not covered by a node health check: NodeHealthCheck node-3-fence is disabled: Remediation template not found: \"fenceagentsremediationtemplates.fence-agents-remediation.medik8s.io \\\"far-node-3\\\" not found\"; no MachineHealthCheck selects a Machine. VirtLens reads only NodeHealthChecks and MachineHealthChecks; a tool it does not read may do this instead.",
+    "namespace": null,
+    "object": "node-3",
+    "objectKind": "Node",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "legacy-app",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-03",
+      "namespace": "prod"
+     }
+    ],
+    "severity": "warning"
+   }
+  ],
+  "notices": [
+   "CT001 (certificate expiry) did not read the API server serving certificate, the ingress default certificate and KubeVirt's own certificates: their expiry is held in Secrets, which VirtLens does not read, so it cannot tell whether any is close to expiry.",
+   "CT001 (certificate expiry) could not tell for 1 certificate: cert-manager has not issued it yet (status.notAfter is not set); its Ready condition says DoesNotExist (edge/new-tls).",
+   "NW001 (VM interface with no network policy VirtLens can see) could not tell for 3 VM interfaces: The network attachment definition edge/vlan-300 was not read, so what kind of network this is is not known. The network attachment definition prod/vlan-300 was not read, so what kind of network this is is not known. This network uses the \"cnv-bridge\" plugin. OVN-Kubernetes enforces MultiNetworkPolicy on its own networks; on others a separate component does, and VirtLens has not seen it enforced for a VM, so whether a policy applies is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+   "ST008 (storage class near full) could not tell for 1 storage class: Prometheus has no figures for its Ceph pool.",
+   "VM011 could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), so it cannot say whether they run Windows.",
+   "VM012 (IOThreads) could not tell for 1 running VM: Prometheus has no IOPS figure for one of its drives.",
+   "VM012 (CPU model) could not tell for 1 VM that set no CPU model: the cluster's default (the KubeVirt object) or the VM's preference could not be read.",
+   "VM012 (virtio-rng) could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), because only Linux guests are checked.",
+   "VM012 (virtio-rng) could not tell for 3 Linux VMs that name a preference."
+  ],
+  "vm": "data/etl-01"
+ },
+ "/api/v1/vms/data/etl-01/guest": {
+  "fileSystems": {
+   "items": [
+    {
+     "capacityBytes": 42949672960,
+     "diskName": "vda4",
+     "freeBytes": 21474836510,
+     "freePercent": 50,
+     "fsType": "xfs",
+     "mountPoint": "/",
+     "usedBytes": 21474836450
+    },
+    {
+     "capacityBytes": 1073741824,
+     "diskName": "vda3",
+     "freeBytes": 837518628,
+     "freePercent": 78,
+     "fsType": "xfs",
+     "mountPoint": "/boot",
+     "usedBytes": 236223196
+    },
+    {
+     "capacityBytes": 536870912000,
+     "diskName": "vdb",
+     "freeBytes": 343597383680,
+     "freePercent": 64,
+     "fsType": "xfs",
+     "mountPoint": "/var/lib/data",
+     "usedBytes": 193273528320
+    }
+   ],
+   "source": "guest agent",
+   "state": "ok"
+  },
+  "info": {
+   "agentVersion": "9.0.0",
+   "hostname": "etl-01",
+   "os": {
+    "kernelRelease": "5.14.0-570.12.1.el9_6.x86_64",
+    "machine": "x86_64",
+    "prettyName": "Red Hat Enterprise Linux 9.6"
+   },
+   "state": "ok",
+   "timezone": "UTC, 0"
+  },
+  "state": "ok",
+  "users": {
+   "items": [
+    {
+     "loginTime": "2026-11-17T07:00:00Z",
+     "name": "admin"
+    }
+   ],
+   "state": "ok"
+  }
+ },
+ "/api/v1/vms/data/etl-01/metrics": {
+  "availability": {
+   "percent": null,
+   "reason": "This server shows recorded data, which holds no history.",
+   "state": "not_known"
+  },
+  "dials": {
+   "cpu": {
+    "max": null,
+    "reason": "Prometheus has no figure for this VM.",
+    "unit": "cores",
+    "value": null
+   },
+   "cpuReady": {
+    "max": null,
+    "unit": "percent",
+    "value": 11.8
+   },
+   "iopsRead": {
+    "max": null,
+    "reason": "Prometheus has no figure for this VM.",
+    "unit": "ops/s",
+    "value": null
+   },
+   "iopsWrite": {
+    "max": null,
+    "reason": "Prometheus has no figure for this VM.",
+    "unit": "ops/s",
+    "value": null
+   },
+   "latencyRead": {
+    "max": null,
+    "reason": "No drive did one operation a second, so there is no latency to average.",
+    "unit": "ms",
+    "value": null
+   },
+   "latencyWrite": {
+    "max": null,
+    "reason": "No drive did one operation a second, so there is no latency to average.",
+    "unit": "ms",
+    "value": null
+   },
+   "memory": {
+    "max": null,
+    "reason": "Prometheus has no figure for this VM.",
+    "unit": "bytes",
+    "value": null
+   },
+   "netRx": {
+    "max": null,
+    "reason": "Prometheus has no figure for this VM.",
+    "unit": "bytes/s",
+    "value": null
+   },
+   "netTx": {
+    "max": null,
+    "reason": "Prometheus has no figure for this VM.",
+    "unit": "bytes/s",
+    "value": null
+   },
+   "storage": {
+    "max": null,
+    "reason": "The claim etl-01-rootdisk is a block volume: the driver cannot see what the guest wrote.",
+    "unit": "bytes",
+    "value": null
+   }
+  },
+  "loading": false,
+  "range": "1h",
+  "running": true,
+  "series": {
+   "data": {},
+   "reason": "This server shows recorded data, which holds no history.",
+   "state": "unavailable",
+   "stepSeconds": 60
+  }
+ },
+ "/api/v1/vms/prod/legacy-app/activity": {
+  "columns": [
+   {
+    "default": true,
+    "filter": "none",
+    "help": "When it happened, in your browser's time zone. Empty when the object records no time.",
+    "key": "time",
+    "label": "Time",
+    "sort": true,
+    "type": "time"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "Created, Started, Restarted, Stopped, Crashed, Migration, Snapshot, Restore, or Event for a cluster event with no more specific name.",
+    "key": "task",
+    "label": "Task",
+    "sort": true,
+    "type": "badge"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "Succeeded, Failed, In progress, Not complete, Refused (the cluster said it would not) or Warning. Empty when the record does not say.",
+    "key": "outcome",
+    "label": "Outcome",
+    "sort": true,
+    "type": "badge"
+   },
+   {
+    "default": false,
+    "filter": "text",
+    "help": "The VM it happened to. Opens the VM's page.",
+    "key": "vm",
+    "label": "VM",
+    "linkColumn": "name",
+    "linkTable": "vms",
+    "sort": true,
+    "type": "link"
+   },
+   {
+    "default": false,
+    "filter": "enum",
+    "help": "The namespace of the VM.",
+    "key": "namespace",
+    "label": "Namespace",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "The cluster, when KubeVirt's own code shows it did this on its own (a drain, an automated update, a restart after a crash). Empty when it is not known: a person's name needs the cluster's audit log, which this version does not read. The Basis column says how each is known.",
+    "key": "initiator",
+    "label": "Who",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "text",
+    "help": "What happened. For a failed migration, how far it got; for an event, what the cluster said, with addresses replaced.",
+    "key": "detail",
+    "label": "Detail",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "range",
+    "help": "For the current run's start, the time from the instance being created to its running. For a migration, the time from when the source node began to when it ended. Empty for anything else, and for a start of an earlier run.",
+    "key": "took",
+    "label": "Took",
+    "sort": true,
+    "type": "duration",
+    "unit": "seconds"
+   },
+   {
+    "default": false,
+    "filter": "text",
+    "help": "How the Who column is known, or why it is not.",
+    "key": "basis",
+    "label": "Basis",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": false,
+    "filter": "enum",
+    "help": "VM, Instance, Migration, Snapshot, Restore or Event; a row two of them record reads \"X and Event\". Pod event is a Normal event about the VM's launcher pod (a volume mount, an image pull, a container start), which the VM page hides unless asked.",
+    "key": "source",
+    "label": "Read from",
+    "sort": true,
+    "type": "string"
+   }
+  ],
+  "coverage": {
+   "events": 25,
+   "eventsSince": "2026-11-18T12:00:00Z"
+  },
+  "hiddenPodEvents": 0,
+  "rows": [
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": "VirtualMachineInstance started.",
+     "initiator": null,
+     "namespace": "prod",
+     "outcome": null,
+     "source": "Event",
+     "task": "Started",
+     "time": "2026-11-18T14:00:00Z",
+     "took": null,
+     "vm": "legacy-app"
+    },
+    "id": "prod/legacy-app/Event/1795010400/Started"
+   },
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": null,
+     "initiator": null,
+     "namespace": "prod",
+     "outcome": "Succeeded",
+     "source": "Instance",
+     "task": "Started",
+     "time": "2026-10-24T06:16:39Z",
+     "took": 0,
+     "vm": "legacy-app"
+    },
+    "id": "prod/legacy-app/Instance/1792822599/Started"
+   },
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": "Snapshot legacy-app-snap-4",
+     "initiator": null,
+     "namespace": "prod",
+     "outcome": "Succeeded",
+     "source": "Snapshot",
+     "task": "Snapshot",
+     "time": "2026-10-12T17:07:18Z",
+     "took": null,
+     "vm": "legacy-app"
+    },
+    "id": "prod/legacy-app/Snapshot/1791824838/Snapshot"
+   },
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": "Snapshot legacy-app-snap-7: failed to take snapshot: volume snapshot class not found",
+     "initiator": null,
+     "namespace": "prod",
+     "outcome": "Failed",
+     "source": "Snapshot",
+     "task": "Snapshot",
+     "time": "2026-10-11T00:00:22Z",
+     "took": null,
+     "vm": "legacy-app"
+    },
+    "id": "prod/legacy-app/Snapshot/1791676822/Snapshot"
+   },
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": "Created",
+     "initiator": null,
+     "namespace": "prod",
+     "outcome": null,
+     "source": "VM",
+     "task": "Created",
+     "time": "2026-09-20T14:48:42Z",
+     "took": null,
+     "vm": "legacy-app"
+    },
+    "id": "prod/legacy-app/VM/1789915722/Created"
+   }
+  ],
+  "state": "ok",
+  "stateMessage": "Who did it is not known: it needs the cluster's audit log, which this version does not read. The cluster keeps an event for about an hour, so earlier starts, stops and refusals show only where an object records them: migrations while the cluster keeps the object (the last five of each VM), snapshots and restores while they exist, and the VM's current run.",
+  "vm": "prod/legacy-app"
+ },
+ "/api/v1/vms/prod/legacy-app/activity?podEvents=true": {
+  "columns": [
+   {
+    "default": true,
+    "filter": "none",
+    "help": "When it happened, in your browser's time zone. Empty when the object records no time.",
+    "key": "time",
+    "label": "Time",
+    "sort": true,
+    "type": "time"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "Created, Started, Restarted, Stopped, Crashed, Migration, Snapshot, Restore, or Event for a cluster event with no more specific name.",
+    "key": "task",
+    "label": "Task",
+    "sort": true,
+    "type": "badge"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "Succeeded, Failed, In progress, Not complete, Refused (the cluster said it would not) or Warning. Empty when the record does not say.",
+    "key": "outcome",
+    "label": "Outcome",
+    "sort": true,
+    "type": "badge"
+   },
+   {
+    "default": false,
+    "filter": "text",
+    "help": "The VM it happened to. Opens the VM's page.",
+    "key": "vm",
+    "label": "VM",
+    "linkColumn": "name",
+    "linkTable": "vms",
+    "sort": true,
+    "type": "link"
+   },
+   {
+    "default": false,
+    "filter": "enum",
+    "help": "The namespace of the VM.",
+    "key": "namespace",
+    "label": "Namespace",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "The cluster, when KubeVirt's own code shows it did this on its own (a drain, an automated update, a restart after a crash). Empty when it is not known: a person's name needs the cluster's audit log, which this version does not read. The Basis column says how each is known.",
+    "key": "initiator",
+    "label": "Who",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "text",
+    "help": "What happened. For a failed migration, how far it got; for an event, what the cluster said, with addresses replaced.",
+    "key": "detail",
+    "label": "Detail",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "range",
+    "help": "For the current run's start, the time from the instance being created to its running. For a migration, the time from when the source node began to when it ended. Empty for anything else, and for a start of an earlier run.",
+    "key": "took",
+    "label": "Took",
+    "sort": true,
+    "type": "duration",
+    "unit": "seconds"
+   },
+   {
+    "default": false,
+    "filter": "text",
+    "help": "How the Who column is known, or why it is not.",
+    "key": "basis",
+    "label": "Basis",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": false,
+    "filter": "enum",
+    "help": "VM, Instance, Migration, Snapshot, Restore or Event; a row two of them record reads \"X and Event\". Pod event is a Normal event about the VM's launcher pod (a volume mount, an image pull, a container start), which the VM page hides unless asked.",
+    "key": "source",
+    "label": "Read from",
+    "sort": true,
+    "type": "string"
+   }
+  ],
+  "coverage": {
+   "events": 25,
+   "eventsSince": "2026-11-18T12:00:00Z"
+  },
+  "hiddenPodEvents": 0,
+  "rows": [
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": "VirtualMachineInstance started.",
+     "initiator": null,
+     "namespace": "prod",
+     "outcome": null,
+     "source": "Event",
+     "task": "Started",
+     "time": "2026-11-18T14:00:00Z",
+     "took": null,
+     "vm": "legacy-app"
+    },
+    "id": "prod/legacy-app/Event/1795010400/Started"
+   },
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": null,
+     "initiator": null,
+     "namespace": "prod",
+     "outcome": "Succeeded",
+     "source": "Instance",
+     "task": "Started",
+     "time": "2026-10-24T06:16:39Z",
+     "took": 0,
+     "vm": "legacy-app"
+    },
+    "id": "prod/legacy-app/Instance/1792822599/Started"
+   },
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": "Snapshot legacy-app-snap-4",
+     "initiator": null,
+     "namespace": "prod",
+     "outcome": "Succeeded",
+     "source": "Snapshot",
+     "task": "Snapshot",
+     "time": "2026-10-12T17:07:18Z",
+     "took": null,
+     "vm": "legacy-app"
+    },
+    "id": "prod/legacy-app/Snapshot/1791824838/Snapshot"
+   },
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": "Snapshot legacy-app-snap-7: failed to take snapshot: volume snapshot class not found",
+     "initiator": null,
+     "namespace": "prod",
+     "outcome": "Failed",
+     "source": "Snapshot",
+     "task": "Snapshot",
+     "time": "2026-10-11T00:00:22Z",
+     "took": null,
+     "vm": "legacy-app"
+    },
+    "id": "prod/legacy-app/Snapshot/1791676822/Snapshot"
+   },
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": "Created",
+     "initiator": null,
+     "namespace": "prod",
+     "outcome": null,
+     "source": "VM",
+     "task": "Created",
+     "time": "2026-09-20T14:48:42Z",
+     "took": null,
+     "vm": "legacy-app"
+    },
+    "id": "prod/legacy-app/VM/1789915722/Created"
+   }
+  ],
+  "state": "ok",
+  "stateMessage": "Who did it is not known: it needs the cluster's audit log, which this version does not read. The cluster keeps an event for about an hour, so earlier starts, stops and refusals show only where an object records them: migrations while the cluster keeps the object (the last five of each VM), snapshots and restores while they exist, and the VM's current run.",
+  "vm": "prod/legacy-app"
+ },
+ "/api/v1/vms/prod/legacy-app/findings": {
+  "findings": [
+   {
+    "check": "VM002",
+    "docUrl": "https://kubevirt.io/user-guide/user_workloads/liveness_and_readiness_probes/",
+    "fix": "Open the console of the VM and check that the guest finished booting; read the VM's conditions for the reason it is not ready.",
+    "id": "VM002/prod/legacy-app",
+    "impact": "The guest may be down or hung even though the VM is on.",
+    "kind": "vm",
+    "link": {
+     "filters": [
+      "namespace:eq:prod",
+      "name:eq:legacy-app"
+     ],
+     "table": "vms"
+    },
+    "message": "VM prod/legacy-app is running but has not been ready for 40 minutes.",
+    "namespace": "prod",
+    "object": "legacy-app",
+    "objectKind": "VirtualMachine",
+    "related": [],
+    "severity": "error"
+   },
+   {
+    "check": "NR001",
+    "docUrl": "https://kubevirt.io/user-guide/cluster_admin/unresponsive_nodes/",
+    "fix": "Read the check's conditions (oc get nodehealthcheck node-3-fence -o yaml). The operator disables a check whose remediation template is missing or invalid, or that a MachineHealthCheck conflicts with, and pauses it while a pause request is set. VirtLens checks the configuration only: it cannot tell that a remediation will work, for example that a watchdog or fence agent can reach the machine or that the node's volumes can be released. It reads a check's phase only: its minHealthy limit, an active storm (StormActive) and a check that is enabled but throttled are not modelled.",
+    "id": "NR001/disabled//node-3-fence",
+    "impact": "A check that is disabled or paused starts no remediation, so what it selects is as exposed as if it did not exist.",
+    "kind": "node",
+    "link": null,
+    "message": "NodeHealthCheck node-3-fence is disabled: Remediation template not found: \"fenceagentsremediationtemplates.fence-agents-remediation.medik8s.io \\\"far-node-3\\\" not found\". It selects 1 worker (node-3).",
+    "namespace": null,
+    "object": "node-3-fence",
+    "objectKind": "NodeHealthCheck",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "legacy-app",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-03",
+      "namespace": "prod"
+     }
+    ],
+    "severity": "warning"
+   },
+   {
+    "check": "VM013",
+    "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+    "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+    "id": "VM013/prod/legacy-app",
+    "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+    "kind": "vm",
+    "link": {
+     "filters": [
+      "namespace:eq:prod",
+      "name:eq:legacy-app"
+     ],
+     "table": "vms"
+    },
+    "message": "VM prod/legacy-app is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+    "namespace": "prod",
+    "object": "legacy-app",
+    "objectKind": "VirtualMachine",
+    "related": [],
+    "severity": "warning"
+   },
+   {
+    "check": "NW001",
+    "docUrl": "https://kubevirt.io/user-guide/network/networkpolicy/",
+    "fix": "Add a policy that names the other direction (a deny-all with no rules for it, then rules for what the VM needs), or confirm that a firewall or security group VirtLens does not read restricts it.",
+    "id": "NW001/one-direction",
+    "impact": "A policy that names one direction says nothing of the other; if nothing VirtLens does not read restricts it, traffic that way is not limited.",
+    "kind": "vm",
+    "link": null,
+    "message": "16 VMs have an interface where no policy VirtLens can see selects the direction in brackets: prod/api-07 (egress), prod/app-03 (egress), prod/batch-01 (egress), prod/cache-01 (egress), prod/db-01 (egress) and 11 more. A policy's rules are not read, so a direction a policy does select may still allow everything.",
+    "namespace": null,
+    "object": null,
+    "objectKind": "VirtualMachines",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "api-07",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-03",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "batch-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "cache-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-02",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "jump-06",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "legacy-app",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mig-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "queue-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "svc-06",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-02",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-03",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "worker-08",
+      "namespace": "prod"
+     }
+    ],
+    "severity": "info"
+   },
+   {
+    "check": "VM012",
+    "docUrl": "https://kubevirt.io/user-guide/compute/virtual_hardware/",
+    "fix": "Use host-model, or host-passthrough where all nodes have the same CPU.",
+    "id": "VM012/cpu-model",
+    "impact": "A named CPU model hides CPU features from the guest and can stop live migration between nodes of different CPUs.",
+    "kind": "vm",
+    "link": null,
+    "message": "49 VMs use a CPU model that is not host-model or host-passthrough: data/archive-01, data/etl-01, data/etl-02, data/etl-03, data/import-01 and 44 more.",
+    "namespace": null,
+    "object": null,
+    "objectKind": "VirtualMachines",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "archive-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-02",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-03",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "import-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "svc-08",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "warehouse-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "api-03",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "build-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "build-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "custom-it-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-03",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-04",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-06",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-08",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mq-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "pending-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "sandbox-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "test-win-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "test-win-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-06",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-08",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "gateway-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "gateway-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-09",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "monitor-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mq-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-04",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-08",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "api-07",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-03",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "batch-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "cache-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-02",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "jump-06",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "legacy-app",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mig-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "queue-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "svc-06",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-02",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-03",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "worker-08",
+      "namespace": "prod"
+     }
+    ],
+    "severity": "info"
+   },
+   {
+    "check": "VM012",
+    "docUrl": "https://kubevirt.io/user-guide/compute/virtual_hardware/",
+    "fix": "Add an rng device to the VM.",
+    "id": "VM012/virtio-rng",
+    "impact": "A guest short of entropy can stall at boot or in programs that need random numbers.",
+    "kind": "vm",
+    "link": null,
+    "message": "41 VMs have no virtio random number generator: data/etl-01, data/etl-02, data/svc-08, data/warehouse-01, dev/api-03 and 36 more.",
+    "namespace": null,
+    "object": null,
+    "objectKind": "VirtualMachines",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-02",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "svc-08",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "warehouse-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "api-03",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "build-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "build-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-03",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-04",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-06",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-08",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mq-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-06",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-08",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "gateway-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "gateway-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-09",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "monitor-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mq-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-04",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-08",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "api-07",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-03",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "batch-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "cache-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-02",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "jump-06",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "legacy-app",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mig-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "queue-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "svc-06",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-02",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-03",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "worker-08",
+      "namespace": "prod"
+     }
+    ],
+    "severity": "info"
+   },
+   {
+    "check": "VM019",
+    "docUrl": "https://kubevirt.io/monitoring/runbooks/DeprecatedMachineType.html",
+    "fix": "Change the machine type of the VM to a current one (or remove it so KubeVirt picks the newest), and restart the VM.",
+    "id": "VM019/prod/legacy-app",
+    "impact": "It will break on a future upgrade: a newer node may not support the type, so the VM may fail to migrate or to start.",
+    "kind": "vm",
+    "link": {
+     "filters": [
+      "namespace:eq:prod",
+      "name:eq:legacy-app"
+     ],
+     "table": "vms"
+    },
+    "message": "VM prod/legacy-app uses the machine type pc-q35-rhel8.6.0, which its node's libvirt marks as deprecated.",
+    "namespace": "prod",
+    "object": "legacy-app",
+    "objectKind": "VirtualMachine",
+    "related": [],
+    "severity": "info"
+   }
+  ],
+  "node": "node-3",
+  "nodeFindings": [
+   {
+    "check": "ND006",
+    "docUrl": "https://kubevirt.io/user-guide/compute/dedicated_cpu_resources/",
+    "fix": "Move VMs to other nodes, give some of them fewer vCPUs or dedicated CPUs, or add capacity.",
+    "id": "ND006//node-3",
+    "impact": "The node's CPUs are oversubscribed for these VMs: their guests are slow while looking idle.",
+    "kind": "node",
+    "link": {
+     "filters": [
+      "name:eq:node-3"
+     ],
+     "table": "nodes"
+    },
+    "message": "2 VMs on node node-3 waited for a host CPU more than 5 % of the time per vCPU over the last 5 minutes: data/etl-01 and prod/web-03.",
+    "namespace": null,
+    "object": "node-3",
+    "objectKind": "Node",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-03",
+      "namespace": "prod"
+     }
+    ],
+    "severity": "warning"
+   },
+   {
+    "check": "NR001",
+    "docUrl": "https://kubevirt.io/user-guide/cluster_admin/unresponsive_nodes/",
+    "fix": "Create a NodeHealthCheck whose selector matches this worker and whose remediationTemplate names a Self Node Remediation or Fence Agents Remediation template. If the cluster does not serve NodeHealthCheck, install the Node Health Check operator and a remediation operator from the software catalog first. VirtLens checks the configuration only: it cannot tell that a remediation will work, for example that a watchdog or fence agent can reach the machine or that the node's volumes can be released. It reads a check's phase only: its minHealthy limit, an active storm (StormActive) and a check that is enabled but throttled are not modelled.",
+    "id": "NR001/uncovered//node-3",
+    "impact": "VirtLens found nothing configured that would remove this worker's VMs from it if the worker failed. A VM with runStrategy Always is restarted on another node only after the failed node is remediated or its Node object is deleted.",
+    "kind": "node",
+    "link": {
+     "filters": [
+      "name:eq:node-3"
+     ],
+     "table": "nodes"
+    },
+    "message": "Worker node-3 runs 4 VMs (data/etl-01, edge/proxy-02, prod/legacy-app and prod/web-03) and is not covered by a node health check: NodeHealthCheck node-3-fence is disabled: Remediation template not found: \"fenceagentsremediationtemplates.fence-agents-remediation.medik8s.io \\\"far-node-3\\\" not found\"; no MachineHealthCheck selects a Machine. VirtLens reads only NodeHealthChecks and MachineHealthChecks; a tool it does not read may do this instead.",
+    "namespace": null,
+    "object": "node-3",
+    "objectKind": "Node",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "legacy-app",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-03",
+      "namespace": "prod"
+     }
+    ],
+    "severity": "warning"
+   }
+  ],
+  "notices": [
+   "CT001 (certificate expiry) did not read the API server serving certificate, the ingress default certificate and KubeVirt's own certificates: their expiry is held in Secrets, which VirtLens does not read, so it cannot tell whether any is close to expiry.",
+   "CT001 (certificate expiry) could not tell for 1 certificate: cert-manager has not issued it yet (status.notAfter is not set); its Ready condition says DoesNotExist (edge/new-tls).",
+   "NW001 (VM interface with no network policy VirtLens can see) could not tell for 3 VM interfaces: The network attachment definition edge/vlan-300 was not read, so what kind of network this is is not known. The network attachment definition prod/vlan-300 was not read, so what kind of network this is is not known. This network uses the \"cnv-bridge\" plugin. OVN-Kubernetes enforces MultiNetworkPolicy on its own networks; on others a separate component does, and VirtLens has not seen it enforced for a VM, so whether a policy applies is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+   "ST008 (storage class near full) could not tell for 1 storage class: Prometheus has no figures for its Ceph pool.",
+   "VM011 could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), so it cannot say whether they run Windows.",
+   "VM012 (IOThreads) could not tell for 1 running VM: Prometheus has no IOPS figure for one of its drives.",
+   "VM012 (CPU model) could not tell for 1 VM that set no CPU model: the cluster's default (the KubeVirt object) or the VM's preference could not be read.",
+   "VM012 (virtio-rng) could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), because only Linux guests are checked.",
+   "VM012 (virtio-rng) could not tell for 3 Linux VMs that name a preference."
+  ],
+  "vm": "prod/legacy-app"
+ },
+ "/api/v1/vms/prod/legacy-app/guest": {
+  "fileSystems": {
+   "items": [],
+   "reason": "Guest agent not connected: it lists file systems only once it is connected.",
+   "source": null,
+   "state": "not_read"
+  },
+  "info": {
+   "os": {},
+   "reason": "Guest agent not connected: it lists file systems only once it is connected.",
+   "state": "not_read"
+  },
+  "reason": "Guest agent not connected: it lists file systems only once it is connected.",
+  "state": "not_connected",
+  "users": {
+   "items": [],
+   "reason": "Guest agent not connected: it lists file systems only once it is connected.",
+   "state": "not_read"
+  }
+ },
+ "/api/v1/vms/prod/legacy-app/metrics": {
+  "availability": {
+   "percent": null,
+   "reason": "This server shows recorded data, which holds no history.",
+   "state": "not_known"
+  },
+  "dials": {
+   "cpu": {
+    "max": null,
+    "reason": "Prometheus has no figure for this VM.",
+    "unit": "cores",
+    "value": null
+   },
+   "cpuReady": {
+    "max": null,
+    "unit": "percent",
+    "value": 2.3
+   },
+   "iopsRead": {
+    "max": null,
+    "unit": "ops/s",
+    "value": 101
+   },
+   "iopsWrite": {
+    "max": null,
+    "unit": "ops/s",
+    "value": 33
+   },
+   "latencyRead": {
+    "max": null,
+    "reason": "No drive did one operation a second, so there is no latency to average.",
+    "unit": "ms",
+    "value": null
+   },
+   "latencyWrite": {
+    "max": null,
+    "reason": "No drive did one operation a second, so there is no latency to average.",
+    "unit": "ms",
+    "value": null
+   },
+   "memory": {
+    "max": null,
+    "reason": "Prometheus has no figure for this VM.",
+    "unit": "bytes",
+    "value": null
+   },
+   "netRx": {
+    "max": null,
+    "reason": "Prometheus has no figure for this VM.",
+    "unit": "bytes/s",
+    "value": null
+   },
+   "netTx": {
+    "max": null,
+    "reason": "Prometheus has no figure for this VM.",
+    "unit": "bytes/s",
+    "value": null
+   },
+   "storage": {
+    "max": null,
+    "reason": "The claim legacy-app-rootdisk is a block volume: the driver cannot see what the guest wrote.",
+    "unit": "bytes",
+    "value": null
+   }
+  },
+  "loading": false,
+  "range": "1h",
+  "running": true,
+  "series": {
+   "data": {},
+   "reason": "This server shows recorded data, which holds no history.",
+   "state": "unavailable",
+   "stepSeconds": 60
+  }
+ },
+ "/api/v1/vms/prod/nosuch/findings": {
+  "json": {
+   "error": "No such VM."
+  },
+  "status": 404
+ },
+ "/api/v1/vms/prod/report-01/activity": {
+  "columns": [
+   {
+    "default": true,
+    "filter": "none",
+    "help": "When it happened, in your browser's time zone. Empty when the object records no time.",
+    "key": "time",
+    "label": "Time",
+    "sort": true,
+    "type": "time"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "Created, Started, Restarted, Stopped, Crashed, Migration, Snapshot, Restore, or Event for a cluster event with no more specific name.",
+    "key": "task",
+    "label": "Task",
+    "sort": true,
+    "type": "badge"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "Succeeded, Failed, In progress, Not complete, Refused (the cluster said it would not) or Warning. Empty when the record does not say.",
+    "key": "outcome",
+    "label": "Outcome",
+    "sort": true,
+    "type": "badge"
+   },
+   {
+    "default": false,
+    "filter": "text",
+    "help": "The VM it happened to. Opens the VM's page.",
+    "key": "vm",
+    "label": "VM",
+    "linkColumn": "name",
+    "linkTable": "vms",
+    "sort": true,
+    "type": "link"
+   },
+   {
+    "default": false,
+    "filter": "enum",
+    "help": "The namespace of the VM.",
+    "key": "namespace",
+    "label": "Namespace",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "The cluster, when KubeVirt's own code shows it did this on its own (a drain, an automated update, a restart after a crash). Empty when it is not known: a person's name needs the cluster's audit log, which this version does not read. The Basis column says how each is known.",
+    "key": "initiator",
+    "label": "Who",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "text",
+    "help": "What happened. For a failed migration, how far it got; for an event, what the cluster said, with addresses replaced.",
+    "key": "detail",
+    "label": "Detail",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "range",
+    "help": "For the current run's start, the time from the instance being created to its running. For a migration, the time from when the source node began to when it ended. Empty for anything else, and for a start of an earlier run.",
+    "key": "took",
+    "label": "Took",
+    "sort": true,
+    "type": "duration",
+    "unit": "seconds"
+   },
+   {
+    "default": false,
+    "filter": "text",
+    "help": "How the Who column is known, or why it is not.",
+    "key": "basis",
+    "label": "Basis",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": false,
+    "filter": "enum",
+    "help": "VM, Instance, Migration, Snapshot, Restore or Event; a row two of them record reads \"X and Event\". Pod event is a Normal event about the VM's launcher pod (a volume mount, an image pull, a container start), which the VM page hides unless asked.",
+    "key": "source",
+    "label": "Read from",
+    "sort": true,
+    "type": "string"
+   }
+  ],
+  "coverage": {
+   "events": 25,
+   "eventsSince": "2026-11-18T12:00:00Z"
+  },
+  "hiddenPodEvents": 0,
+  "rows": [
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": "Created",
+     "initiator": null,
+     "namespace": "prod",
+     "outcome": null,
+     "source": "VM",
+     "task": "Created",
+     "time": "2026-11-01T21:01:01Z",
+     "took": null,
+     "vm": "report-01"
+    },
+    "id": "prod/report-01/VM/1793566861/Created"
+   },
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": "The VM records no stop time.",
+     "initiator": null,
+     "namespace": "prod",
+     "outcome": null,
+     "source": "VM",
+     "task": "Stopped",
+     "time": null,
+     "took": null,
+     "vm": "report-01"
+    },
+    "id": "prod/report-01/VM/none/Stopped"
+   }
+  ],
+  "state": "ok",
+  "stateMessage": "Who did it is not known: it needs the cluster's audit log, which this version does not read. The cluster keeps an event for about an hour, so earlier starts, stops and refusals show only where an object records them: migrations while the cluster keeps the object (the last five of each VM), snapshots and restores while they exist, and the VM's current run.",
+  "vm": "prod/report-01"
+ },
+ "/api/v1/vms/prod/report-01/activity?podEvents=true": {
+  "columns": [
+   {
+    "default": true,
+    "filter": "none",
+    "help": "When it happened, in your browser's time zone. Empty when the object records no time.",
+    "key": "time",
+    "label": "Time",
+    "sort": true,
+    "type": "time"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "Created, Started, Restarted, Stopped, Crashed, Migration, Snapshot, Restore, or Event for a cluster event with no more specific name.",
+    "key": "task",
+    "label": "Task",
+    "sort": true,
+    "type": "badge"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "Succeeded, Failed, In progress, Not complete, Refused (the cluster said it would not) or Warning. Empty when the record does not say.",
+    "key": "outcome",
+    "label": "Outcome",
+    "sort": true,
+    "type": "badge"
+   },
+   {
+    "default": false,
+    "filter": "text",
+    "help": "The VM it happened to. Opens the VM's page.",
+    "key": "vm",
+    "label": "VM",
+    "linkColumn": "name",
+    "linkTable": "vms",
+    "sort": true,
+    "type": "link"
+   },
+   {
+    "default": false,
+    "filter": "enum",
+    "help": "The namespace of the VM.",
+    "key": "namespace",
+    "label": "Namespace",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "The cluster, when KubeVirt's own code shows it did this on its own (a drain, an automated update, a restart after a crash). Empty when it is not known: a person's name needs the cluster's audit log, which this version does not read. The Basis column says how each is known.",
+    "key": "initiator",
+    "label": "Who",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "text",
+    "help": "What happened. For a failed migration, how far it got; for an event, what the cluster said, with addresses replaced.",
+    "key": "detail",
+    "label": "Detail",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "range",
+    "help": "For the current run's start, the time from the instance being created to its running. For a migration, the time from when the source node began to when it ended. Empty for anything else, and for a start of an earlier run.",
+    "key": "took",
+    "label": "Took",
+    "sort": true,
+    "type": "duration",
+    "unit": "seconds"
+   },
+   {
+    "default": false,
+    "filter": "text",
+    "help": "How the Who column is known, or why it is not.",
+    "key": "basis",
+    "label": "Basis",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": false,
+    "filter": "enum",
+    "help": "VM, Instance, Migration, Snapshot, Restore or Event; a row two of them record reads \"X and Event\". Pod event is a Normal event about the VM's launcher pod (a volume mount, an image pull, a container start), which the VM page hides unless asked.",
+    "key": "source",
+    "label": "Read from",
+    "sort": true,
+    "type": "string"
+   }
+  ],
+  "coverage": {
+   "events": 25,
+   "eventsSince": "2026-11-18T12:00:00Z"
+  },
+  "hiddenPodEvents": 0,
+  "rows": [
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": "Created",
+     "initiator": null,
+     "namespace": "prod",
+     "outcome": null,
+     "source": "VM",
+     "task": "Created",
+     "time": "2026-11-01T21:01:01Z",
+     "took": null,
+     "vm": "report-01"
+    },
+    "id": "prod/report-01/VM/1793566861/Created"
+   },
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": "The VM records no stop time.",
+     "initiator": null,
+     "namespace": "prod",
+     "outcome": null,
+     "source": "VM",
+     "task": "Stopped",
+     "time": null,
+     "took": null,
+     "vm": "report-01"
+    },
+    "id": "prod/report-01/VM/none/Stopped"
+   }
+  ],
+  "state": "ok",
+  "stateMessage": "Who did it is not known: it needs the cluster's audit log, which this version does not read. The cluster keeps an event for about an hour, so earlier starts, stops and refusals show only where an object records them: migrations while the cluster keeps the object (the last five of each VM), snapshots and restores while they exist, and the VM's current run.",
+  "vm": "prod/report-01"
+ },
+ "/api/v1/vms/prod/report-01/findings": {
+  "findings": [
+   {
+    "check": "NW001",
+    "docUrl": "https://kubevirt.io/user-guide/network/networkpolicy/",
+    "fix": "Add a policy that names the other direction (a deny-all with no rules for it, then rules for what the VM needs), or confirm that a firewall or security group VirtLens does not read restricts it.",
+    "id": "NW001/one-direction",
+    "impact": "A policy that names one direction says nothing of the other; if nothing VirtLens does not read restricts it, traffic that way is not limited.",
+    "kind": "vm",
+    "link": null,
+    "message": "16 VMs have an interface where no policy VirtLens can see selects the direction in brackets: prod/api-07 (egress), prod/app-03 (egress), prod/batch-01 (egress), prod/cache-01 (egress), prod/db-01 (egress) and 11 more. A policy's rules are not read, so a direction a policy does select may still allow everything.",
+    "namespace": null,
+    "object": null,
+    "objectKind": "VirtualMachines",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "api-07",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-03",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "batch-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "cache-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-02",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "jump-06",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "legacy-app",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mig-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "queue-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "svc-06",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-02",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-03",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "worker-08",
+      "namespace": "prod"
+     }
+    ],
+    "severity": "info"
+   },
+   {
+    "check": "VM012",
+    "docUrl": "https://kubevirt.io/user-guide/compute/virtual_hardware/",
+    "fix": "Use host-model, or host-passthrough where all nodes have the same CPU.",
+    "id": "VM012/cpu-model",
+    "impact": "A named CPU model hides CPU features from the guest and can stop live migration between nodes of different CPUs.",
+    "kind": "vm",
+    "link": null,
+    "message": "49 VMs use a CPU model that is not host-model or host-passthrough: data/archive-01, data/etl-01, data/etl-02, data/etl-03, data/import-01 and 44 more.",
+    "namespace": null,
+    "object": null,
+    "objectKind": "VirtualMachines",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "archive-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-02",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-03",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "import-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "svc-08",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "warehouse-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "api-03",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "build-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "build-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "custom-it-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-03",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-04",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-06",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-08",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mq-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "pending-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "sandbox-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "test-win-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "test-win-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-06",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-08",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "gateway-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "gateway-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-09",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "monitor-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mq-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-04",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-08",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "api-07",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-03",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "batch-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "cache-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-02",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "jump-06",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "legacy-app",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mig-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "queue-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "svc-06",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-02",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-03",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "worker-08",
+      "namespace": "prod"
+     }
+    ],
+    "severity": "info"
+   },
+   {
+    "check": "VM012",
+    "docUrl": "https://kubevirt.io/user-guide/compute/virtual_hardware/",
+    "fix": "Add an rng device to the VM.",
+    "id": "VM012/virtio-rng",
+    "impact": "A guest short of entropy can stall at boot or in programs that need random numbers.",
+    "kind": "vm",
+    "link": null,
+    "message": "41 VMs have no virtio random number generator: data/etl-01, data/etl-02, data/svc-08, data/warehouse-01, dev/api-03 and 36 more.",
+    "namespace": null,
+    "object": null,
+    "objectKind": "VirtualMachines",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-02",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "svc-08",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "warehouse-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "api-03",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "build-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "build-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-03",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-04",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-06",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-08",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mq-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-06",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-08",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "gateway-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "gateway-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-09",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "monitor-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mq-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-04",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-08",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "api-07",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-03",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "batch-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "cache-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-02",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "jump-06",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "legacy-app",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mig-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "queue-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "svc-06",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-02",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-03",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "worker-08",
+      "namespace": "prod"
+     }
+    ],
+    "severity": "info"
+   }
+  ],
+  "node": null,
+  "nodeFindings": [],
+  "notices": [
+   "CT001 (certificate expiry) did not read the API server serving certificate, the ingress default certificate and KubeVirt's own certificates: their expiry is held in Secrets, which VirtLens does not read, so it cannot tell whether any is close to expiry.",
+   "CT001 (certificate expiry) could not tell for 1 certificate: cert-manager has not issued it yet (status.notAfter is not set); its Ready condition says DoesNotExist (edge/new-tls).",
+   "NW001 (VM interface with no network policy VirtLens can see) could not tell for 3 VM interfaces: The network attachment definition edge/vlan-300 was not read, so what kind of network this is is not known. The network attachment definition prod/vlan-300 was not read, so what kind of network this is is not known. This network uses the \"cnv-bridge\" plugin. OVN-Kubernetes enforces MultiNetworkPolicy on its own networks; on others a separate component does, and VirtLens has not seen it enforced for a VM, so whether a policy applies is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+   "ST008 (storage class near full) could not tell for 1 storage class: Prometheus has no figures for its Ceph pool.",
+   "VM011 could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), so it cannot say whether they run Windows.",
+   "VM012 (IOThreads) could not tell for 1 running VM: Prometheus has no IOPS figure for one of its drives.",
+   "VM012 (CPU model) could not tell for 1 VM that set no CPU model: the cluster's default (the KubeVirt object) or the VM's preference could not be read.",
+   "VM012 (virtio-rng) could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), because only Linux guests are checked.",
+   "VM012 (virtio-rng) could not tell for 3 Linux VMs that name a preference."
+  ],
+  "vm": "prod/report-01"
+ },
+ "/api/v1/vms/prod/report-01/guest": {
+  "fileSystems": {
+   "items": [],
+   "reason": "VM not running: the guest agent reports only while the VM runs.",
+   "source": null,
+   "state": "not_read"
+  },
+  "info": {
+   "os": {},
+   "reason": "VM not running: the guest agent reports only while the VM runs.",
+   "state": "not_read"
+  },
+  "reason": "VM not running: the guest agent reports only while the VM runs.",
+  "state": "not_running",
+  "users": {
+   "items": [],
+   "reason": "VM not running: the guest agent reports only while the VM runs.",
+   "state": "not_read"
+  }
+ },
+ "/api/v1/vms/prod/report-01/metrics": {
+  "availability": {
+   "percent": null,
+   "reason": "This server shows recorded data, which holds no history.",
+   "state": "not_known"
+  },
+  "dials": {
+   "cpu": {
+    "max": null,
+    "reason": "The VM is not running.",
+    "unit": "cores",
+    "value": null
+   },
+   "cpuReady": {
+    "max": null,
+    "reason": "The VM is not running.",
+    "unit": "percent",
+    "value": null
+   },
+   "iopsRead": {
+    "max": null,
+    "reason": "The VM is not running.",
+    "unit": "ops/s",
+    "value": null
+   },
+   "iopsWrite": {
+    "max": null,
+    "reason": "The VM is not running.",
+    "unit": "ops/s",
+    "value": null
+   },
+   "latencyRead": {
+    "max": null,
+    "reason": "The VM is not running.",
+    "unit": "ms",
+    "value": null
+   },
+   "latencyWrite": {
+    "max": null,
+    "reason": "The VM is not running.",
+    "unit": "ms",
+    "value": null
+   },
+   "memory": {
+    "max": null,
+    "reason": "The VM is not running.",
+    "unit": "bytes",
+    "value": null
+   },
+   "netRx": {
+    "max": null,
+    "reason": "The VM is not running.",
+    "unit": "bytes/s",
+    "value": null
+   },
+   "netTx": {
+    "max": null,
+    "reason": "The VM is not running.",
+    "unit": "bytes/s",
+    "value": null
+   },
+   "storage": {
+    "max": null,
+    "reason": "The VM is not running.",
+    "unit": "bytes",
+    "value": null
+   }
+  },
+  "loading": false,
+  "range": "1h",
+  "running": false,
+  "series": {
+   "data": {},
+   "reason": "This server shows recorded data, which holds no history.",
+   "state": "unavailable",
+   "stepSeconds": 60
+  }
+ },
+ "/api/v1/vms/prod/web-01/activity": {
+  "columns": [
+   {
+    "default": true,
+    "filter": "none",
+    "help": "When it happened, in your browser's time zone. Empty when the object records no time.",
+    "key": "time",
+    "label": "Time",
+    "sort": true,
+    "type": "time"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "Created, Started, Restarted, Stopped, Crashed, Migration, Snapshot, Restore, or Event for a cluster event with no more specific name.",
+    "key": "task",
+    "label": "Task",
+    "sort": true,
+    "type": "badge"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "Succeeded, Failed, In progress, Not complete, Refused (the cluster said it would not) or Warning. Empty when the record does not say.",
+    "key": "outcome",
+    "label": "Outcome",
+    "sort": true,
+    "type": "badge"
+   },
+   {
+    "default": false,
+    "filter": "text",
+    "help": "The VM it happened to. Opens the VM's page.",
+    "key": "vm",
+    "label": "VM",
+    "linkColumn": "name",
+    "linkTable": "vms",
+    "sort": true,
+    "type": "link"
+   },
+   {
+    "default": false,
+    "filter": "enum",
+    "help": "The namespace of the VM.",
+    "key": "namespace",
+    "label": "Namespace",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "The cluster, when KubeVirt's own code shows it did this on its own (a drain, an automated update, a restart after a crash). Empty when it is not known: a person's name needs the cluster's audit log, which this version does not read. The Basis column says how each is known.",
+    "key": "initiator",
+    "label": "Who",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "text",
+    "help": "What happened. For a failed migration, how far it got; for an event, what the cluster said, with addresses replaced.",
+    "key": "detail",
+    "label": "Detail",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "range",
+    "help": "For the current run's start, the time from the instance being created to its running. For a migration, the time from when the source node began to when it ended. Empty for anything else, and for a start of an earlier run.",
+    "key": "took",
+    "label": "Took",
+    "sort": true,
+    "type": "duration",
+    "unit": "seconds"
+   },
+   {
+    "default": false,
+    "filter": "text",
+    "help": "How the Who column is known, or why it is not.",
+    "key": "basis",
+    "label": "Basis",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": false,
+    "filter": "enum",
+    "help": "VM, Instance, Migration, Snapshot, Restore or Event; a row two of them record reads \"X and Event\". Pod event is a Normal event about the VM's launcher pod (a volume mount, an image pull, a container start), which the VM page hides unless asked.",
+    "key": "source",
+    "label": "Read from",
+    "sort": true,
+    "type": "string"
+   }
+  ],
+  "coverage": {
+   "events": 25,
+   "eventsSince": "2026-11-18T12:00:00Z"
+  },
+  "hiddenPodEvents": 2,
+  "rows": [
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": null,
+     "initiator": null,
+     "namespace": "prod",
+     "outcome": "Succeeded",
+     "source": "Instance",
+     "task": "Started",
+     "time": "2026-11-18T14:55:58Z",
+     "took": 0,
+     "vm": "web-01"
+    },
+    "id": "prod/web-01/Instance/1795013758/Started"
+   },
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": "Created",
+     "initiator": null,
+     "namespace": "prod",
+     "outcome": null,
+     "source": "VM",
+     "task": "Created",
+     "time": "2026-05-24T16:50:04Z",
+     "took": null,
+     "vm": "web-01"
+    },
+    "id": "prod/web-01/VM/1779641404/Created"
+   }
+  ],
+  "state": "ok",
+  "stateMessage": "Who did it is not known: it needs the cluster's audit log, which this version does not read. The cluster keeps an event for about an hour, so earlier starts, stops and refusals show only where an object records them: migrations while the cluster keeps the object (the last five of each VM), snapshots and restores while they exist, and the VM's current run.",
+  "vm": "prod/web-01"
+ },
+ "/api/v1/vms/prod/web-01/activity?podEvents=true": {
+  "columns": [
+   {
+    "default": true,
+    "filter": "none",
+    "help": "When it happened, in your browser's time zone. Empty when the object records no time.",
+    "key": "time",
+    "label": "Time",
+    "sort": true,
+    "type": "time"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "Created, Started, Restarted, Stopped, Crashed, Migration, Snapshot, Restore, or Event for a cluster event with no more specific name.",
+    "key": "task",
+    "label": "Task",
+    "sort": true,
+    "type": "badge"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "Succeeded, Failed, In progress, Not complete, Refused (the cluster said it would not) or Warning. Empty when the record does not say.",
+    "key": "outcome",
+    "label": "Outcome",
+    "sort": true,
+    "type": "badge"
+   },
+   {
+    "default": false,
+    "filter": "text",
+    "help": "The VM it happened to. Opens the VM's page.",
+    "key": "vm",
+    "label": "VM",
+    "linkColumn": "name",
+    "linkTable": "vms",
+    "sort": true,
+    "type": "link"
+   },
+   {
+    "default": false,
+    "filter": "enum",
+    "help": "The namespace of the VM.",
+    "key": "namespace",
+    "label": "Namespace",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "enum",
+    "help": "The cluster, when KubeVirt's own code shows it did this on its own (a drain, an automated update, a restart after a crash). Empty when it is not known: a person's name needs the cluster's audit log, which this version does not read. The Basis column says how each is known.",
+    "key": "initiator",
+    "label": "Who",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "text",
+    "help": "What happened. For a failed migration, how far it got; for an event, what the cluster said, with addresses replaced.",
+    "key": "detail",
+    "label": "Detail",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": true,
+    "filter": "range",
+    "help": "For the current run's start, the time from the instance being created to its running. For a migration, the time from when the source node began to when it ended. Empty for anything else, and for a start of an earlier run.",
+    "key": "took",
+    "label": "Took",
+    "sort": true,
+    "type": "duration",
+    "unit": "seconds"
+   },
+   {
+    "default": false,
+    "filter": "text",
+    "help": "How the Who column is known, or why it is not.",
+    "key": "basis",
+    "label": "Basis",
+    "sort": true,
+    "type": "string"
+   },
+   {
+    "default": false,
+    "filter": "enum",
+    "help": "VM, Instance, Migration, Snapshot, Restore or Event; a row two of them record reads \"X and Event\". Pod event is a Normal event about the VM's launcher pod (a volume mount, an image pull, a container start), which the VM page hides unless asked.",
+    "key": "source",
+    "label": "Read from",
+    "sort": true,
+    "type": "string"
+   }
+  ],
+  "coverage": {
+   "events": 25,
+   "eventsSince": "2026-11-18T12:00:00Z"
+  },
+  "hiddenPodEvents": 0,
+  "rows": [
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": "Started: Started container compute",
+     "initiator": null,
+     "namespace": "prod",
+     "outcome": null,
+     "source": "Pod event",
+     "task": "Event",
+     "time": "2026-11-19T06:00:01Z",
+     "took": null,
+     "vm": "web-01"
+    },
+    "id": "prod/web-01/Pod event/1795068001/Event"
+   },
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": "Created: Created container compute",
+     "initiator": null,
+     "namespace": "prod",
+     "outcome": null,
+     "source": "Pod event",
+     "task": "Event",
+     "time": "2026-11-19T06:00:00Z",
+     "took": null,
+     "vm": "web-01"
+    },
+    "id": "prod/web-01/Pod event/1795068000/Event"
+   },
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": null,
+     "initiator": null,
+     "namespace": "prod",
+     "outcome": "Succeeded",
+     "source": "Instance",
+     "task": "Started",
+     "time": "2026-11-18T14:55:58Z",
+     "took": 0,
+     "vm": "web-01"
+    },
+    "id": "prod/web-01/Instance/1795013758/Started"
+   },
+   {
+    "cells": {
+     "basis": "Who did it is not known: it needs the cluster's audit log, which this version does not read.",
+     "detail": "Created",
+     "initiator": null,
+     "namespace": "prod",
+     "outcome": null,
+     "source": "VM",
+     "task": "Created",
+     "time": "2026-05-24T16:50:04Z",
+     "took": null,
+     "vm": "web-01"
+    },
+    "id": "prod/web-01/VM/1779641404/Created"
+   }
+  ],
+  "state": "ok",
+  "stateMessage": "Who did it is not known: it needs the cluster's audit log, which this version does not read. The cluster keeps an event for about an hour, so earlier starts, stops and refusals show only where an object records them: migrations while the cluster keeps the object (the last five of each VM), snapshots and restores while they exist, and the VM's current run.",
+  "vm": "prod/web-01"
+ },
+ "/api/v1/vms/prod/web-01/findings": {
+  "findings": [
+   {
+    "check": "NW001",
+    "docUrl": "https://kubevirt.io/user-guide/network/networkpolicy/",
+    "fix": "Add a policy that names the other direction (a deny-all with no rules for it, then rules for what the VM needs), or confirm that a firewall or security group VirtLens does not read restricts it.",
+    "id": "NW001/one-direction",
+    "impact": "A policy that names one direction says nothing of the other; if nothing VirtLens does not read restricts it, traffic that way is not limited.",
+    "kind": "vm",
+    "link": null,
+    "message": "16 VMs have an interface where no policy VirtLens can see selects the direction in brackets: prod/api-07 (egress), prod/app-03 (egress), prod/batch-01 (egress), prod/cache-01 (egress), prod/db-01 (egress) and 11 more. A policy's rules are not read, so a direction a policy does select may still allow everything.",
+    "namespace": null,
+    "object": null,
+    "objectKind": "VirtualMachines",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "api-07",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-03",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "batch-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "cache-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-02",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "jump-06",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "legacy-app",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mig-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "queue-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "svc-06",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-02",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-03",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "worker-08",
+      "namespace": "prod"
+     }
+    ],
+    "severity": "info"
+   },
+   {
+    "check": "VM012",
+    "docUrl": "https://kubevirt.io/user-guide/compute/virtual_hardware/",
+    "fix": "Use host-model, or host-passthrough where all nodes have the same CPU.",
+    "id": "VM012/cpu-model",
+    "impact": "A named CPU model hides CPU features from the guest and can stop live migration between nodes of different CPUs.",
+    "kind": "vm",
+    "link": null,
+    "message": "49 VMs use a CPU model that is not host-model or host-passthrough: data/archive-01, data/etl-01, data/etl-02, data/etl-03, data/import-01 and 44 more.",
+    "namespace": null,
+    "object": null,
+    "objectKind": "VirtualMachines",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "archive-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-02",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-03",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "import-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "svc-08",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "warehouse-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "api-03",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "build-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "build-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "custom-it-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-03",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-04",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-06",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-08",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mq-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "pending-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "sandbox-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "test-win-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "test-win-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-06",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-08",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "gateway-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "gateway-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-09",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "monitor-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mq-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-04",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-08",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "api-07",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-03",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "batch-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "cache-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-02",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "jump-06",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "legacy-app",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mig-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "queue-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "svc-06",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-02",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-03",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "worker-08",
+      "namespace": "prod"
+     }
+    ],
+    "severity": "info"
+   },
+   {
+    "check": "VM012",
+    "docUrl": "https://kubevirt.io/user-guide/compute/virtual_hardware/",
+    "fix": "Add an rng device to the VM.",
+    "id": "VM012/virtio-rng",
+    "impact": "A guest short of entropy can stall at boot or in programs that need random numbers.",
+    "kind": "vm",
+    "link": null,
+    "message": "41 VMs have no virtio random number generator: data/etl-01, data/etl-02, data/svc-08, data/warehouse-01, dev/api-03 and 36 more.",
+    "namespace": null,
+    "object": null,
+    "objectKind": "VirtualMachines",
+    "related": [
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "etl-02",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "svc-08",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "warehouse-01",
+      "namespace": "data"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "api-03",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "build-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "build-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-02",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-03",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "dev-04",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-06",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-08",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mq-01",
+      "namespace": "dev"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-06",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-08",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "gateway-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "gateway-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "ingest-09",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "monitor-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mq-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-01",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "proxy-02",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-04",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-08",
+      "namespace": "edge"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "api-07",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "app-03",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "batch-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "cache-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "db-02",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "jump-06",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "legacy-app",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "mig-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "queue-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "report-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "svc-06",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-01",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-02",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "web-03",
+      "namespace": "prod"
+     },
+     {
+      "kind": "VirtualMachine",
+      "name": "worker-08",
+      "namespace": "prod"
+     }
+    ],
+    "severity": "info"
+   }
+  ],
+  "node": "node-1",
+  "nodeFindings": [],
+  "notices": [
+   "CT001 (certificate expiry) did not read the API server serving certificate, the ingress default certificate and KubeVirt's own certificates: their expiry is held in Secrets, which VirtLens does not read, so it cannot tell whether any is close to expiry.",
+   "CT001 (certificate expiry) could not tell for 1 certificate: cert-manager has not issued it yet (status.notAfter is not set); its Ready condition says DoesNotExist (edge/new-tls).",
+   "NW001 (VM interface with no network policy VirtLens can see) could not tell for 3 VM interfaces: The network attachment definition edge/vlan-300 was not read, so what kind of network this is is not known. The network attachment definition prod/vlan-300 was not read, so what kind of network this is is not known. This network uses the \"cnv-bridge\" plugin. OVN-Kubernetes enforces MultiNetworkPolicy on its own networks; on others a separate component does, and VirtLens has not seen it enforced for a VM, so whether a policy applies is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+   "ST008 (storage class near full) could not tell for 1 storage class: Prometheus has no figures for its Ceph pool.",
+   "VM011 could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), so it cannot say whether they run Windows.",
+   "VM012 (IOThreads) could not tell for 1 running VM: Prometheus has no IOPS figure for one of its drives.",
+   "VM012 (CPU model) could not tell for 1 VM that set no CPU model: the cluster's default (the KubeVirt object) or the VM's preference could not be read.",
+   "VM012 (virtio-rng) could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), because only Linux guests are checked.",
+   "VM012 (virtio-rng) could not tell for 3 Linux VMs that name a preference."
+  ],
+  "vm": "prod/web-01"
+ },
+ "/api/v1/vms/prod/web-01/guest": {
+  "fileSystems": {
+   "items": [
+    {
+     "capacityBytes": 42949672960,
+     "diskName": "vda4",
+     "freeBytes": 20186346323,
+     "freePercent": 47,
+     "fsType": "xfs",
+     "mountPoint": "/",
+     "usedBytes": 22763326637
+    },
+    {
+     "capacityBytes": 1073741824,
+     "diskName": "vda3",
+     "freeBytes": 461708998,
+     "freePercent": 43,
+     "fsType": "xfs",
+     "mountPoint": "/boot",
+     "usedBytes": 612032826
+    }
+   ],
+   "source": "guest agent",
+   "state": "ok"
+  },
+  "info": {
+   "agentVersion": "9.0.0",
+   "hostname": "web-01",
+   "os": {
+    "kernelRelease": "5.14.0-570.12.1.el9_6.x86_64",
+    "machine": "x86_64",
+    "prettyName": "Red Hat Enterprise Linux 9.6"
+   },
+   "state": "ok",
+   "timezone": "UTC, 0"
+  },
+  "state": "ok",
+  "users": {
+   "items": [
+    {
+     "loginTime": "2026-11-17T20:00:00Z",
+     "name": "admin"
+    }
+   ],
+   "state": "ok"
+  }
+ },
+ "/api/v1/vms/prod/web-01/metrics": {
+  "availability": {
+   "percent": null,
+   "reason": "This server shows recorded data, which holds no history.",
+   "state": "not_known"
+  },
+  "dials": {
+   "cpu": {
+    "max": null,
+    "reason": "Prometheus has no figure for this VM.",
+    "unit": "cores",
+    "value": null
+   },
+   "cpuReady": {
+    "max": null,
+    "unit": "percent",
+    "value": 0.4
+   },
+   "iopsRead": {
+    "max": null,
+    "unit": "ops/s",
+    "value": 254
+   },
+   "iopsWrite": {
+    "max": null,
+    "unit": "ops/s",
+    "value": 84
+   },
+   "latencyRead": {
+    "max": null,
+    "reason": "No drive did one operation a second, so there is no latency to average.",
+    "unit": "ms",
+    "value": null
+   },
+   "latencyWrite": {
+    "max": null,
+    "reason": "No drive did one operation a second, so there is no latency to average.",
+    "unit": "ms",
+    "value": null
+   },
+   "memory": {
+    "max": null,
+    "reason": "Prometheus has no figure for this VM.",
+    "unit": "bytes",
+    "value": null
+   },
+   "netRx": {
+    "max": null,
+    "reason": "Prometheus has no figure for this VM.",
+    "unit": "bytes/s",
+    "value": null
+   },
+   "netTx": {
+    "max": null,
+    "reason": "Prometheus has no figure for this VM.",
+    "unit": "bytes/s",
+    "value": null
+   },
+   "storage": {
+    "max": null,
+    "reason": "The claim web-01-rootdisk is a block volume: the driver cannot see what the guest wrote.",
+    "unit": "bytes",
+    "value": null
+   }
+  },
+  "loading": false,
+  "range": "1h",
+  "running": true,
+  "series": {
+   "data": {},
+   "reason": "This server shows recorded data, which holds no history.",
+   "state": "unavailable",
+   "stepSeconds": 60
+  }
+ }
+}

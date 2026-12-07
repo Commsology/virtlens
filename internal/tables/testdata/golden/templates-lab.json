@@ -1,0 +1,3122 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "Template/openshift/centos-stream9-desktop-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/centos-stream9-desktop-large",
+        "created": "2026-09-15T16:41:44Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "centos-stream9-desktop-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/centos-stream9-desktop-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/centos-stream9-desktop-medium",
+        "created": "2026-09-15T16:41:44Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "centos-stream9-desktop-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/centos-stream9-desktop-small",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/centos-stream9-desktop-small",
+        "created": "2026-09-15T16:41:44Z",
+        "deprecated": "No",
+        "flavor": "small",
+        "kind": "Template",
+        "memory": 2147483648,
+        "name": "centos-stream9-desktop-small",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/centos-stream9-desktop-tiny",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/centos-stream9-desktop-tiny",
+        "created": "2026-09-15T16:41:44Z",
+        "deprecated": "No",
+        "flavor": "tiny",
+        "kind": "Template",
+        "memory": 1610612736,
+        "name": "centos-stream9-desktop-tiny",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/centos-stream9-server-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/centos-stream9-server-large",
+        "created": "2026-09-15T16:41:44Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "centos-stream9-server-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/centos-stream9-server-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/centos-stream9-server-medium",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "centos-stream9-server-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/centos-stream9-server-small",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/centos-stream9-server-small",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "small",
+        "kind": "Template",
+        "memory": 2147483648,
+        "name": "centos-stream9-server-small",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/centos-stream9-server-tiny",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/centos-stream9-server-tiny",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "tiny",
+        "kind": "Template",
+        "memory": 1610612736,
+        "name": "centos-stream9-server-tiny",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/fedora-desktop-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/fedora-desktop-large",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "fedora-desktop-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/fedora-desktop-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/fedora-desktop-medium",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "fedora-desktop-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/fedora-desktop-small",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/fedora-desktop-small",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "small",
+        "kind": "Template",
+        "memory": 2147483648,
+        "name": "fedora-desktop-small",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/fedora-highperformance-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/fedora-highperformance-large",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "fedora-highperformance-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/fedora-highperformance-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/fedora-highperformance-medium",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "fedora-highperformance-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/fedora-highperformance-small",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/fedora-highperformance-small",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "small",
+        "kind": "Template",
+        "memory": 2147483648,
+        "name": "fedora-highperformance-small",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/fedora-server-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/fedora-server-large",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "fedora-server-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/fedora-server-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/fedora-server-medium",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "fedora-server-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/fedora-server-small",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/fedora-server-small",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "small",
+        "kind": "Template",
+        "memory": 2147483648,
+        "name": "fedora-server-small",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel7-desktop-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel7-desktop-large",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "rhel7-desktop-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel7-desktop-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel7-desktop-medium",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "rhel7-desktop-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel7-desktop-small",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel7-desktop-small",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "small",
+        "kind": "Template",
+        "memory": 2147483648,
+        "name": "rhel7-desktop-small",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel7-desktop-tiny",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel7-desktop-tiny",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "tiny",
+        "kind": "Template",
+        "memory": 1073741824,
+        "name": "rhel7-desktop-tiny",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel7-highperformance-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel7-highperformance-large",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "rhel7-highperformance-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel7-highperformance-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel7-highperformance-medium",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "rhel7-highperformance-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel7-highperformance-small",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel7-highperformance-small",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "small",
+        "kind": "Template",
+        "memory": 2147483648,
+        "name": "rhel7-highperformance-small",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel7-highperformance-tiny",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel7-highperformance-tiny",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "tiny",
+        "kind": "Template",
+        "memory": 1073741824,
+        "name": "rhel7-highperformance-tiny",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel7-server-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel7-server-large",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "rhel7-server-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel7-server-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel7-server-medium",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "rhel7-server-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel7-server-small",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel7-server-small",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "small",
+        "kind": "Template",
+        "memory": 2147483648,
+        "name": "rhel7-server-small",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel7-server-tiny",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel7-server-tiny",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "tiny",
+        "kind": "Template",
+        "memory": 1073741824,
+        "name": "rhel7-server-tiny",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel8-desktop-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel8-desktop-large",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "rhel8-desktop-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel8-desktop-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel8-desktop-medium",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "rhel8-desktop-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel8-desktop-small",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel8-desktop-small",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "small",
+        "kind": "Template",
+        "memory": 2147483648,
+        "name": "rhel8-desktop-small",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel8-desktop-tiny",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel8-desktop-tiny",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "tiny",
+        "kind": "Template",
+        "memory": 1610612736,
+        "name": "rhel8-desktop-tiny",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel8-highperformance-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel8-highperformance-large",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "rhel8-highperformance-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel8-highperformance-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel8-highperformance-medium",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "rhel8-highperformance-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel8-highperformance-small",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel8-highperformance-small",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "small",
+        "kind": "Template",
+        "memory": 2147483648,
+        "name": "rhel8-highperformance-small",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel8-highperformance-tiny",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel8-highperformance-tiny",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "tiny",
+        "kind": "Template",
+        "memory": 1610612736,
+        "name": "rhel8-highperformance-tiny",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel8-server-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel8-server-large",
+        "created": "2026-09-15T16:41:45Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "rhel8-server-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel8-server-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel8-server-medium",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "rhel8-server-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel8-server-small",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel8-server-small",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "small",
+        "kind": "Template",
+        "memory": 2147483648,
+        "name": "rhel8-server-small",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel8-server-tiny",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel8-server-tiny",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "tiny",
+        "kind": "Template",
+        "memory": 1610612736,
+        "name": "rhel8-server-tiny",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel9-desktop-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel9-desktop-large",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "rhel9-desktop-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel9-desktop-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel9-desktop-medium",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "rhel9-desktop-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel9-desktop-small",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel9-desktop-small",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "small",
+        "kind": "Template",
+        "memory": 2147483648,
+        "name": "rhel9-desktop-small",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel9-desktop-tiny",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel9-desktop-tiny",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "tiny",
+        "kind": "Template",
+        "memory": 1610612736,
+        "name": "rhel9-desktop-tiny",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel9-highperformance-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel9-highperformance-large",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "rhel9-highperformance-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel9-highperformance-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel9-highperformance-medium",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "rhel9-highperformance-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel9-highperformance-small",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel9-highperformance-small",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "small",
+        "kind": "Template",
+        "memory": 2147483648,
+        "name": "rhel9-highperformance-small",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel9-highperformance-tiny",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel9-highperformance-tiny",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "tiny",
+        "kind": "Template",
+        "memory": 1610612736,
+        "name": "rhel9-highperformance-tiny",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel9-server-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel9-server-large",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "rhel9-server-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel9-server-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel9-server-medium",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "rhel9-server-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel9-server-small",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel9-server-small",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "small",
+        "kind": "Template",
+        "memory": 2147483648,
+        "name": "rhel9-server-small",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/rhel9-server-tiny",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/rhel9-server-tiny",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "tiny",
+        "kind": "Template",
+        "memory": 1610612736,
+        "name": "rhel9-server-tiny",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows10-desktop-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows10-desktop-large",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "windows10-desktop-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows10-desktop-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows10-desktop-medium",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "windows10-desktop-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows10-highperformance-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows10-highperformance-large",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "windows10-highperformance-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows10-highperformance-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows10-highperformance-medium",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "windows10-highperformance-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows11-desktop-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows11-desktop-large",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "windows11-desktop-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 4,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows11-desktop-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows11-desktop-medium",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "windows11-desktop-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "desktop"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows11-highperformance-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows11-highperformance-large",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "windows11-highperformance-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 4,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows11-highperformance-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows11-highperformance-medium",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "windows11-highperformance-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows2k16-highperformance-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows2k16-highperformance-large",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "windows2k16-highperformance-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows2k16-highperformance-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows2k16-highperformance-medium",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "windows2k16-highperformance-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows2k16-server-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows2k16-server-large",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "windows2k16-server-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows2k16-server-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows2k16-server-medium",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "windows2k16-server-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows2k19-highperformance-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows2k19-highperformance-large",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "windows2k19-highperformance-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows2k19-highperformance-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows2k19-highperformance-medium",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "windows2k19-highperformance-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows2k19-server-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows2k19-server-large",
+        "created": "2026-09-15T16:41:46Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "windows2k19-server-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows2k19-server-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows2k19-server-medium",
+        "created": "2026-09-15T16:41:47Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "windows2k19-server-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows2k22-highperformance-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows2k22-highperformance-large",
+        "created": "2026-09-15T16:41:47Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "windows2k22-highperformance-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows2k22-highperformance-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows2k22-highperformance-medium",
+        "created": "2026-09-15T16:41:47Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "windows2k22-highperformance-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows2k22-server-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows2k22-server-large",
+        "created": "2026-09-15T16:41:47Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "windows2k22-server-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows2k22-server-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows2k22-server-medium",
+        "created": "2026-09-15T16:41:47Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "windows2k22-server-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows2k25-highperformance-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows2k25-highperformance-large",
+        "created": "2026-09-15T16:41:47Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "windows2k25-highperformance-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows2k25-highperformance-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows2k25-highperformance-medium",
+        "created": "2026-09-15T16:41:47Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "windows2k25-highperformance-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "highperformance"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows2k25-server-large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows2k25-server-large",
+        "created": "2026-09-15T16:41:47Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Template",
+        "memory": 8589934592,
+        "name": "windows2k25-server-large",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "Template/openshift/windows2k25-server-medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift/template.openshift.io~v1~Template/windows2k25-server-medium",
+        "created": "2026-09-15T16:41:47Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Template",
+        "memory": 4294967296,
+        "name": "windows2k25-server-medium",
+        "namespace": "openshift",
+        "os": "redacted",
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "server"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/cx1.2xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/cx1.2xlarge",
+        "created": "2026-09-15T16:42:37Z",
+        "deprecated": "No",
+        "flavor": "2xlarge",
+        "kind": "Cluster instance type",
+        "memory": 17179869184,
+        "name": "cx1.2xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 8,
+        "workload": "compute.exclusive"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/cx1.2xlarge1gi",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/cx1.2xlarge1gi",
+        "created": "2026-09-15T16:42:37Z",
+        "deprecated": "No",
+        "flavor": "2xlarge1gi",
+        "kind": "Cluster instance type",
+        "memory": 17179869184,
+        "name": "cx1.2xlarge1gi",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 8,
+        "workload": "compute.exclusive"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/cx1.4xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/cx1.4xlarge",
+        "created": "2026-09-15T16:42:37Z",
+        "deprecated": "No",
+        "flavor": "4xlarge",
+        "kind": "Cluster instance type",
+        "memory": 34359738368,
+        "name": "cx1.4xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 16,
+        "workload": "compute.exclusive"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/cx1.4xlarge1gi",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/cx1.4xlarge1gi",
+        "created": "2026-09-15T16:42:37Z",
+        "deprecated": "No",
+        "flavor": "4xlarge1gi",
+        "kind": "Cluster instance type",
+        "memory": 34359738368,
+        "name": "cx1.4xlarge1gi",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 16,
+        "workload": "compute.exclusive"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/cx1.8xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/cx1.8xlarge",
+        "created": "2026-09-15T16:42:37Z",
+        "deprecated": "No",
+        "flavor": "8xlarge",
+        "kind": "Cluster instance type",
+        "memory": 68719476736,
+        "name": "cx1.8xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 32,
+        "workload": "compute.exclusive"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/cx1.8xlarge1gi",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/cx1.8xlarge1gi",
+        "created": "2026-09-15T16:42:37Z",
+        "deprecated": "No",
+        "flavor": "8xlarge1gi",
+        "kind": "Cluster instance type",
+        "memory": 68719476736,
+        "name": "cx1.8xlarge1gi",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 32,
+        "workload": "compute.exclusive"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/cx1.large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/cx1.large",
+        "created": "2026-09-15T16:42:37Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Cluster instance type",
+        "memory": 4294967296,
+        "name": "cx1.large",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "compute.exclusive"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/cx1.large1gi",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/cx1.large1gi",
+        "created": "2026-09-15T16:42:37Z",
+        "deprecated": "No",
+        "flavor": "large1gi",
+        "kind": "Cluster instance type",
+        "memory": 4294967296,
+        "name": "cx1.large1gi",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "compute.exclusive"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/cx1.medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/cx1.medium",
+        "created": "2026-09-15T16:42:37Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Cluster instance type",
+        "memory": 2147483648,
+        "name": "cx1.medium",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "compute.exclusive"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/cx1.medium1gi",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/cx1.medium1gi",
+        "created": "2026-09-15T16:42:37Z",
+        "deprecated": "No",
+        "flavor": "medium1gi",
+        "kind": "Cluster instance type",
+        "memory": 2147483648,
+        "name": "cx1.medium1gi",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "compute.exclusive"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/cx1.xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/cx1.xlarge",
+        "created": "2026-09-15T16:42:37Z",
+        "deprecated": "No",
+        "flavor": "xlarge",
+        "kind": "Cluster instance type",
+        "memory": 8589934592,
+        "name": "cx1.xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 4,
+        "workload": "compute.exclusive"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/cx1.xlarge1gi",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/cx1.xlarge1gi",
+        "created": "2026-09-15T16:42:37Z",
+        "deprecated": "No",
+        "flavor": "xlarge1gi",
+        "kind": "Cluster instance type",
+        "memory": 8589934592,
+        "name": "cx1.xlarge1gi",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 4,
+        "workload": "compute.exclusive"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/d1.2xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/d1.2xlarge",
+        "created": "2026-09-15T16:42:38Z",
+        "deprecated": "No",
+        "flavor": "2xlarge",
+        "kind": "Cluster instance type",
+        "memory": 34359738368,
+        "name": "d1.2xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 8,
+        "workload": "dedicated.vcpu"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/d1.2xmedium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/d1.2xmedium",
+        "created": "2026-09-15T16:42:38Z",
+        "deprecated": "No",
+        "flavor": "2xmedium",
+        "kind": "Cluster instance type",
+        "memory": 4294967296,
+        "name": "d1.2xmedium",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "dedicated.vcpu"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/d1.4xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/d1.4xlarge",
+        "created": "2026-09-15T16:42:38Z",
+        "deprecated": "No",
+        "flavor": "4xlarge",
+        "kind": "Cluster instance type",
+        "memory": 68719476736,
+        "name": "d1.4xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 16,
+        "workload": "dedicated.vcpu"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/d1.8xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/d1.8xlarge",
+        "created": "2026-09-15T16:42:38Z",
+        "deprecated": "No",
+        "flavor": "8xlarge",
+        "kind": "Cluster instance type",
+        "memory": 137438953472,
+        "name": "d1.8xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 32,
+        "workload": "dedicated.vcpu"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/d1.large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/d1.large",
+        "created": "2026-09-15T16:42:38Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Cluster instance type",
+        "memory": 8589934592,
+        "name": "d1.large",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "dedicated.vcpu"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/d1.medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/d1.medium",
+        "created": "2026-09-15T16:42:39Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Cluster instance type",
+        "memory": 4294967296,
+        "name": "d1.medium",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "dedicated.vcpu"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/d1.micro",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/d1.micro",
+        "created": "2026-09-15T16:42:39Z",
+        "deprecated": "No",
+        "flavor": "micro",
+        "kind": "Cluster instance type",
+        "memory": 1073741824,
+        "name": "d1.micro",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "dedicated.vcpu"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/d1.nano",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/d1.nano",
+        "created": "2026-09-15T16:42:39Z",
+        "deprecated": "No",
+        "flavor": "nano",
+        "kind": "Cluster instance type",
+        "memory": 536870912,
+        "name": "d1.nano",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "dedicated.vcpu"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/d1.small",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/d1.small",
+        "created": "2026-09-15T16:42:39Z",
+        "deprecated": "No",
+        "flavor": "small",
+        "kind": "Cluster instance type",
+        "memory": 2147483648,
+        "name": "d1.small",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "dedicated.vcpu"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/d1.xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/d1.xlarge",
+        "created": "2026-09-15T16:42:39Z",
+        "deprecated": "No",
+        "flavor": "xlarge",
+        "kind": "Cluster instance type",
+        "memory": 17179869184,
+        "name": "d1.xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 4,
+        "workload": "dedicated.vcpu"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/m1.2xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/m1.2xlarge",
+        "created": "2026-09-15T16:42:40Z",
+        "deprecated": "No",
+        "flavor": "2xlarge",
+        "kind": "Cluster instance type",
+        "memory": 68719476736,
+        "name": "m1.2xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 8,
+        "workload": "memory.intensive"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/m1.2xlarge1gi",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/m1.2xlarge1gi",
+        "created": "2026-09-15T16:42:40Z",
+        "deprecated": "No",
+        "flavor": "2xlarge1gi",
+        "kind": "Cluster instance type",
+        "memory": 68719476736,
+        "name": "m1.2xlarge1gi",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 8,
+        "workload": "memory.intensive"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/m1.4xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/m1.4xlarge",
+        "created": "2026-09-15T16:42:40Z",
+        "deprecated": "No",
+        "flavor": "4xlarge",
+        "kind": "Cluster instance type",
+        "memory": 137438953472,
+        "name": "m1.4xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 16,
+        "workload": "memory.intensive"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/m1.4xlarge1gi",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/m1.4xlarge1gi",
+        "created": "2026-09-15T16:42:40Z",
+        "deprecated": "No",
+        "flavor": "4xlarge1gi",
+        "kind": "Cluster instance type",
+        "memory": 137438953472,
+        "name": "m1.4xlarge1gi",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 16,
+        "workload": "memory.intensive"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/m1.8xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/m1.8xlarge",
+        "created": "2026-09-15T16:42:40Z",
+        "deprecated": "No",
+        "flavor": "8xlarge",
+        "kind": "Cluster instance type",
+        "memory": 274877906944,
+        "name": "m1.8xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 32,
+        "workload": "memory.intensive"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/m1.8xlarge1gi",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/m1.8xlarge1gi",
+        "created": "2026-09-15T16:42:41Z",
+        "deprecated": "No",
+        "flavor": "8xlarge1gi",
+        "kind": "Cluster instance type",
+        "memory": 274877906944,
+        "name": "m1.8xlarge1gi",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 32,
+        "workload": "memory.intensive"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/m1.large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/m1.large",
+        "created": "2026-09-15T16:42:41Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Cluster instance type",
+        "memory": 17179869184,
+        "name": "m1.large",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "memory.intensive"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/m1.large1gi",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/m1.large1gi",
+        "created": "2026-09-15T16:42:41Z",
+        "deprecated": "No",
+        "flavor": "large1gi",
+        "kind": "Cluster instance type",
+        "memory": 17179869184,
+        "name": "m1.large1gi",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "memory.intensive"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/m1.xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/m1.xlarge",
+        "created": "2026-09-15T16:42:41Z",
+        "deprecated": "No",
+        "flavor": "xlarge",
+        "kind": "Cluster instance type",
+        "memory": 34359738368,
+        "name": "m1.xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 4,
+        "workload": "memory.intensive"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/m1.xlarge1gi",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/m1.xlarge1gi",
+        "created": "2026-09-15T16:42:41Z",
+        "deprecated": "No",
+        "flavor": "xlarge1gi",
+        "kind": "Cluster instance type",
+        "memory": 34359738368,
+        "name": "m1.xlarge1gi",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 4,
+        "workload": "memory.intensive"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/n1.2xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/n1.2xlarge",
+        "created": "2026-09-15T16:42:42Z",
+        "deprecated": "No",
+        "flavor": "2xlarge",
+        "kind": "Cluster instance type",
+        "memory": 34359738368,
+        "name": "n1.2xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 16,
+        "workload": "obj-1040"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/n1.4xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/n1.4xlarge",
+        "created": "2026-09-15T16:42:42Z",
+        "deprecated": "No",
+        "flavor": "4xlarge",
+        "kind": "Cluster instance type",
+        "memory": 68719476736,
+        "name": "n1.4xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 32,
+        "workload": "obj-1040"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/n1.8xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/n1.8xlarge",
+        "created": "2026-09-15T16:42:42Z",
+        "deprecated": "No",
+        "flavor": "8xlarge",
+        "kind": "Cluster instance type",
+        "memory": 137438953472,
+        "name": "n1.8xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 64,
+        "workload": "obj-1040"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/n1.large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/n1.large",
+        "created": "2026-09-15T16:42:42Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Cluster instance type",
+        "memory": 8589934592,
+        "name": "n1.large",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 4,
+        "workload": "obj-1040"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/n1.medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/n1.medium",
+        "created": "2026-09-15T16:42:42Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Cluster instance type",
+        "memory": 4294967296,
+        "name": "n1.medium",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 4,
+        "workload": "obj-1040"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/n1.xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/n1.xlarge",
+        "created": "2026-09-15T16:42:43Z",
+        "deprecated": "No",
+        "flavor": "xlarge",
+        "kind": "Cluster instance type",
+        "memory": 17179869184,
+        "name": "n1.xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 8,
+        "workload": "obj-1040"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/o1.2xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/o1.2xlarge",
+        "created": "2026-09-15T16:42:43Z",
+        "deprecated": "No",
+        "flavor": "2xlarge",
+        "kind": "Cluster instance type",
+        "memory": 34359738368,
+        "name": "o1.2xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 8,
+        "workload": "overcommitted"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/o1.4xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/o1.4xlarge",
+        "created": "2026-09-15T16:42:43Z",
+        "deprecated": "No",
+        "flavor": "4xlarge",
+        "kind": "Cluster instance type",
+        "memory": 68719476736,
+        "name": "o1.4xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 16,
+        "workload": "overcommitted"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/o1.8xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/o1.8xlarge",
+        "created": "2026-09-15T16:42:43Z",
+        "deprecated": "No",
+        "flavor": "8xlarge",
+        "kind": "Cluster instance type",
+        "memory": 137438953472,
+        "name": "o1.8xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 32,
+        "workload": "overcommitted"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/o1.large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/o1.large",
+        "created": "2026-09-15T16:42:43Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Cluster instance type",
+        "memory": 8589934592,
+        "name": "o1.large",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "overcommitted"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/o1.medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/o1.medium",
+        "created": "2026-09-15T16:42:44Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Cluster instance type",
+        "memory": 4294967296,
+        "name": "o1.medium",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "overcommitted"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/o1.micro",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/o1.micro",
+        "created": "2026-09-15T16:42:44Z",
+        "deprecated": "No",
+        "flavor": "micro",
+        "kind": "Cluster instance type",
+        "memory": 1073741824,
+        "name": "o1.micro",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "overcommitted"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/o1.nano",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/o1.nano",
+        "created": "2026-09-15T16:42:44Z",
+        "deprecated": "No",
+        "flavor": "nano",
+        "kind": "Cluster instance type",
+        "memory": 536870912,
+        "name": "o1.nano",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "overcommitted"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/o1.small",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/o1.small",
+        "created": "2026-09-15T16:42:44Z",
+        "deprecated": "No",
+        "flavor": "small",
+        "kind": "Cluster instance type",
+        "memory": 2147483648,
+        "name": "o1.small",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "overcommitted"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/o1.xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/o1.xlarge",
+        "created": "2026-09-15T16:42:44Z",
+        "deprecated": "No",
+        "flavor": "xlarge",
+        "kind": "Cluster instance type",
+        "memory": 17179869184,
+        "name": "o1.xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 4,
+        "workload": "overcommitted"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/rt1.2xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/rt1.2xlarge",
+        "created": "2026-09-15T16:42:45Z",
+        "deprecated": "No",
+        "flavor": "2xlarge",
+        "kind": "Cluster instance type",
+        "memory": 34359738368,
+        "name": "rt1.2xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 8,
+        "workload": "realtime"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/rt1.4xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/rt1.4xlarge",
+        "created": "2026-09-15T16:42:45Z",
+        "deprecated": "No",
+        "flavor": "4xlarge",
+        "kind": "Cluster instance type",
+        "memory": 68719476736,
+        "name": "rt1.4xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 16,
+        "workload": "realtime"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/rt1.8xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/rt1.8xlarge",
+        "created": "2026-09-15T16:42:45Z",
+        "deprecated": "No",
+        "flavor": "8xlarge",
+        "kind": "Cluster instance type",
+        "memory": 137438953472,
+        "name": "rt1.8xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 32,
+        "workload": "realtime"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/rt1.large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/rt1.large",
+        "created": "2026-09-15T16:42:45Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Cluster instance type",
+        "memory": 8589934592,
+        "name": "rt1.large",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "realtime"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/rt1.medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/rt1.medium",
+        "created": "2026-09-15T16:42:45Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Cluster instance type",
+        "memory": 4294967296,
+        "name": "rt1.medium",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "realtime"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/rt1.micro",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/rt1.micro",
+        "created": "2026-09-15T16:42:46Z",
+        "deprecated": "No",
+        "flavor": "micro",
+        "kind": "Cluster instance type",
+        "memory": 1073741824,
+        "name": "rt1.micro",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "realtime"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/rt1.small",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/rt1.small",
+        "created": "2026-09-15T16:42:46Z",
+        "deprecated": "No",
+        "flavor": "small",
+        "kind": "Cluster instance type",
+        "memory": 2147483648,
+        "name": "rt1.small",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "realtime"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/rt1.xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/rt1.xlarge",
+        "created": "2026-09-15T16:42:46Z",
+        "deprecated": "No",
+        "flavor": "xlarge",
+        "kind": "Cluster instance type",
+        "memory": 17179869184,
+        "name": "rt1.xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 4,
+        "workload": "realtime"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/u1.2xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/u1.2xlarge",
+        "created": "2026-09-15T16:42:46Z",
+        "deprecated": "No",
+        "flavor": "2xlarge",
+        "kind": "Cluster instance type",
+        "memory": 34359738368,
+        "name": "u1.2xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 8,
+        "workload": "general.purpose"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/u1.2xmedium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/u1.2xmedium",
+        "created": "2026-09-15T16:42:46Z",
+        "deprecated": "No",
+        "flavor": "2xmedium",
+        "kind": "Cluster instance type",
+        "memory": 4294967296,
+        "name": "u1.2xmedium",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "general.purpose"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/u1.4xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/u1.4xlarge",
+        "created": "2026-09-15T16:42:47Z",
+        "deprecated": "No",
+        "flavor": "4xlarge",
+        "kind": "Cluster instance type",
+        "memory": 68719476736,
+        "name": "u1.4xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 16,
+        "workload": "general.purpose"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/u1.8xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/u1.8xlarge",
+        "created": "2026-09-15T16:42:47Z",
+        "deprecated": "No",
+        "flavor": "8xlarge",
+        "kind": "Cluster instance type",
+        "memory": 137438953472,
+        "name": "u1.8xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 32,
+        "workload": "general.purpose"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/u1.large",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/u1.large",
+        "created": "2026-09-15T16:42:47Z",
+        "deprecated": "No",
+        "flavor": "large",
+        "kind": "Cluster instance type",
+        "memory": 8589934592,
+        "name": "u1.large",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 2,
+        "workload": "general.purpose"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/u1.medium",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/u1.medium",
+        "created": "2026-09-15T16:42:47Z",
+        "deprecated": "No",
+        "flavor": "medium",
+        "kind": "Cluster instance type",
+        "memory": 4294967296,
+        "name": "u1.medium",
+        "namespace": null,
+        "os": null,
+        "usedBy": 10,
+        "vcpus": 1,
+        "workload": "general.purpose"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/u1.micro",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/u1.micro",
+        "created": "2026-09-15T16:42:47Z",
+        "deprecated": "No",
+        "flavor": "micro",
+        "kind": "Cluster instance type",
+        "memory": 1073741824,
+        "name": "u1.micro",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "general.purpose"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/u1.nano",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/u1.nano",
+        "created": "2026-09-15T16:42:48Z",
+        "deprecated": "No",
+        "flavor": "nano",
+        "kind": "Cluster instance type",
+        "memory": 536870912,
+        "name": "u1.nano",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "general.purpose"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/u1.small",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/u1.small",
+        "created": "2026-09-15T16:42:48Z",
+        "deprecated": "No",
+        "flavor": "small",
+        "kind": "Cluster instance type",
+        "memory": 2147483648,
+        "name": "u1.small",
+        "namespace": null,
+        "os": null,
+        "usedBy": 0,
+        "vcpus": 1,
+        "workload": "general.purpose"
+      }
+    },
+    {
+      "ID": "ClusterInstanceType/u1.xlarge",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterInstancetype/u1.xlarge",
+        "created": "2026-09-15T16:42:48Z",
+        "deprecated": "No",
+        "flavor": "xlarge",
+        "kind": "Cluster instance type",
+        "memory": 17179869184,
+        "name": "u1.xlarge",
+        "namespace": null,
+        "os": null,
+        "usedBy": 1,
+        "vcpus": 4,
+        "workload": "general.purpose"
+      }
+    },
+    {
+      "ID": "ClusterPreference/alpine",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/alpine",
+        "created": "2026-09-15T16:42:48Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "alpine",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/centos.stream10",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/centos.stream10",
+        "created": "2026-09-15T16:42:48Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "centos.stream10",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/centos.stream10.desktop",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/centos.stream10.desktop",
+        "created": "2026-09-15T16:42:49Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "centos.stream10.desktop",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/centos.stream9",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/centos.stream9",
+        "created": "2026-09-15T16:42:49Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "centos.stream9",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/centos.stream9.desktop",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/centos.stream9.desktop",
+        "created": "2026-09-15T16:42:49Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "centos.stream9.desktop",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/centos.stream9.dpdk",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/centos.stream9.dpdk",
+        "created": "2026-09-15T16:42:49Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "centos.stream9.dpdk",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/cirros",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/cirros",
+        "created": "2026-09-15T16:42:49Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "cirros",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/debian",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/debian",
+        "created": "2026-09-15T16:42:50Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "debian",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/fedora",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/fedora",
+        "created": "2026-09-15T16:42:50Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "fedora",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 10
+      }
+    },
+    {
+      "ID": "ClusterPreference/fedora.arm64",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/fedora.arm64",
+        "created": "2026-09-15T16:42:50Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "fedora.arm64",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/fedora.s390x",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/fedora.s390x",
+        "created": "2026-09-15T16:42:50Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "fedora.s390x",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/legacy",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/legacy",
+        "created": "2026-09-15T16:42:50Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "legacy",
+        "namespace": null,
+        "os": "legacy",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/linux",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/linux",
+        "created": "2026-09-15T16:42:51Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "linux",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/linux.efi",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/linux.efi",
+        "created": "2026-09-15T16:42:51Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "linux.efi",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/linux.virtiotransitional",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/linux.virtiotransitional",
+        "created": "2026-09-15T16:42:51Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "linux.virtiotransitional",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/opensuse.leap",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/opensuse.leap",
+        "created": "2026-09-15T16:42:51Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "opensuse.leap",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/opensuse.tumbleweed",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/opensuse.tumbleweed",
+        "created": "2026-09-15T16:42:51Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "opensuse.tumbleweed",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/oraclelinux",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/oraclelinux",
+        "created": "2026-09-15T16:42:52Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "oraclelinux",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/rhel.10",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/rhel.10",
+        "created": "2026-09-15T16:42:52Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "rhel.10",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/rhel.10.arm64",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/rhel.10.arm64",
+        "created": "2026-09-15T16:42:52Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "rhel.10.arm64",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/rhel.10.s390x",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/rhel.10.s390x",
+        "created": "2026-09-15T16:42:52Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "rhel.10.s390x",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/rhel.7",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/rhel.7",
+        "created": "2026-09-15T16:42:52Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "rhel.7",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/rhel.7.desktop",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/rhel.7.desktop",
+        "created": "2026-09-15T16:42:53Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "rhel.7.desktop",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/rhel.8",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/rhel.8",
+        "created": "2026-09-15T16:42:53Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "rhel.8",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/rhel.8.desktop",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/rhel.8.desktop",
+        "created": "2026-09-15T16:42:53Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "rhel.8.desktop",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/rhel.8.dpdk",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/rhel.8.dpdk",
+        "created": "2026-09-15T16:42:53Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "rhel.8.dpdk",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/rhel.9",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/rhel.9",
+        "created": "2026-09-15T16:42:53Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "rhel.9",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/rhel.9.arm64",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/rhel.9.arm64",
+        "created": "2026-09-15T16:42:54Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "rhel.9.arm64",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/rhel.9.desktop",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/rhel.9.desktop",
+        "created": "2026-09-15T16:42:54Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "rhel.9.desktop",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/rhel.9.dpdk",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/rhel.9.dpdk",
+        "created": "2026-09-15T16:42:54Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "rhel.9.dpdk",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/rhel.9.realtime",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/rhel.9.realtime",
+        "created": "2026-09-15T16:42:54Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "rhel.9.realtime",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/rhel.9.s390x",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/rhel.9.s390x",
+        "created": "2026-09-15T16:42:54Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "rhel.9.s390x",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/sles",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/sles",
+        "created": "2026-09-15T16:42:55Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "sles",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/ubuntu",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/ubuntu",
+        "created": "2026-09-15T16:42:55Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "ubuntu",
+        "namespace": null,
+        "os": "linux",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/windows.10",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/windows.10",
+        "created": "2026-09-15T16:42:55Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "windows.10",
+        "namespace": null,
+        "os": "windows",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/windows.10.virtio",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/windows.10.virtio",
+        "created": "2026-09-15T16:42:55Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "windows.10.virtio",
+        "namespace": null,
+        "os": "windows",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/windows.11",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/windows.11",
+        "created": "2026-09-15T16:42:55Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "windows.11",
+        "namespace": null,
+        "os": "windows",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/windows.11.virtio",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/windows.11.virtio",
+        "created": "2026-09-15T16:42:56Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "windows.11.virtio",
+        "namespace": null,
+        "os": "windows",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/windows.2k12",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/windows.2k12",
+        "created": "2026-09-15T16:42:56Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "windows.2k12",
+        "namespace": null,
+        "os": "windows",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/windows.2k12.virtio",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/windows.2k12.virtio",
+        "created": "2026-09-15T16:42:56Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "windows.2k12.virtio",
+        "namespace": null,
+        "os": "windows",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/windows.2k16",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/windows.2k16",
+        "created": "2026-09-15T16:42:56Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "windows.2k16",
+        "namespace": null,
+        "os": "windows",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/windows.2k16.virtio",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/windows.2k16.virtio",
+        "created": "2026-09-15T16:42:56Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "windows.2k16.virtio",
+        "namespace": null,
+        "os": "windows",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/windows.2k19",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/windows.2k19",
+        "created": "2026-09-15T16:42:57Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "windows.2k19",
+        "namespace": null,
+        "os": "windows",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/windows.2k19.virtio",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/windows.2k19.virtio",
+        "created": "2026-09-15T16:42:57Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "windows.2k19.virtio",
+        "namespace": null,
+        "os": "windows",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/windows.2k22",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/windows.2k22",
+        "created": "2026-09-15T16:42:57Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "windows.2k22",
+        "namespace": null,
+        "os": "windows",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/windows.2k22.virtio",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/windows.2k22.virtio",
+        "created": "2026-09-15T16:42:57Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "windows.2k22.virtio",
+        "namespace": null,
+        "os": "windows",
+        "usedBy": 1
+      }
+    },
+    {
+      "ID": "ClusterPreference/windows.2k25",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/windows.2k25",
+        "created": "2026-09-15T16:42:57Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "windows.2k25",
+        "namespace": null,
+        "os": "windows",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/windows.2k25.virtio",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/windows.2k25.virtio",
+        "created": "2026-09-15T16:42:58Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "windows.2k25.virtio",
+        "namespace": null,
+        "os": "windows",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/windows.2k3",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/windows.2k3",
+        "created": "2026-09-15T16:42:58Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "windows.2k3",
+        "namespace": null,
+        "os": "windows",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/windows.2k8",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/windows.2k8",
+        "created": "2026-09-15T16:42:58Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "windows.2k8",
+        "namespace": null,
+        "os": "windows",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/windows.2k8.virtio",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/windows.2k8.virtio",
+        "created": "2026-09-15T16:42:58Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "windows.2k8.virtio",
+        "namespace": null,
+        "os": "windows",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/windows.7",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/windows.7",
+        "created": "2026-09-15T16:42:58Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "windows.7",
+        "namespace": null,
+        "os": "windows",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/windows.7.virtio",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/windows.7.virtio",
+        "created": "2026-09-15T16:42:59Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "windows.7.virtio",
+        "namespace": null,
+        "os": "windows",
+        "usedBy": 0
+      }
+    },
+    {
+      "ID": "ClusterPreference/windows.xp",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/cluster/instancetype.kubevirt.io~v1beta1~VirtualMachineClusterPreference/windows.xp",
+        "created": "2026-09-15T16:42:59Z",
+        "deprecated": "No",
+        "kind": "Cluster preference",
+        "name": "windows.xp",
+        "namespace": null,
+        "os": "windows",
+        "usedBy": 0
+      }
+    }
+  ]
+}

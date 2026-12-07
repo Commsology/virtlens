@@ -1,0 +1,1349 @@
+{
+  "State": "ok",
+  "Message": "CT001 (certificate expiry) did not read the API server serving certificate, the ingress default certificate and KubeVirt's own certificates: their expiry is held in Secrets, which VirtLens does not read, so it cannot tell whether any is close to expiry. CT001 (certificate expiry) could not tell for 1 certificate: cert-manager has not issued it yet (status.notAfter is not set); its Ready condition says DoesNotExist (edge/new-tls). NW001 (VM interface with no network policy VirtLens can see) could not tell for 3 VM interfaces: The network attachment definition edge/vlan-300 was not read, so what kind of network this is is not known. The network attachment definition prod/vlan-300 was not read, so what kind of network this is is not known. This network uses the \"cnv-bridge\" plugin. OVN-Kubernetes enforces MultiNetworkPolicy on its own networks; on others a separate component does, and VirtLens has not seen it enforced for a VM, so whether a policy applies is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can. ST008 (storage class near full) could not tell for 1 storage class: Prometheus has no figures for its Ceph pool. VM011 could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), so it cannot say whether they run Windows. VM012 (CPU model) could not tell for 1 VM that set no CPU model: the cluster's default (the KubeVirt object) or the VM's preference could not be read. VM012 (virtio-rng) could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), because only Linux guests are checked. VM012 (virtio-rng) could not tell for 3 Linux VMs that name a preference.",
+  "Rows": [
+    {
+      "ID": "CT001/dev/legacy-tls",
+      "Cells": {
+        "check": "CT001",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/cert-manager.io~v1~Certificate/legacy-tls",
+        "docUrl": "https://kubernetes.io/docs/tasks/tls/certificate-rotation/",
+        "fix": "Describe the Certificate and its issuer for the reason it is not renewed; cert-manager renews a certificate by itself once its issuer can sign. VirtLens reads the dates from the Certificate's status, never from the Secret that holds the certificate.",
+        "impact": "API, console or VM access fails at expiry.",
+        "kind": "platform",
+        "message": "cert-manager Certificate dev/legacy-tls expires in 5 days (2026-11-24T09:00:00Z). Its renewal is overdue: cert-manager was to renew it at 2026-11-16T09:00:00Z.",
+        "namespace": "dev",
+        "object": "legacy-tls",
+        "objectKind": "Certificate",
+        "related": null,
+        "severity": "error"
+      }
+    },
+    {
+      "ID": "ST002/data/import-01-rootdisk",
+      "Cells": {
+        "check": "ST002",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/cdi.kubevirt.io~v1beta1~DataVolume/import-01-rootdisk",
+        "docUrl": "https://kubevirt.io/monitoring/runbooks/CDIDataVolumeUnusualRestartCount.html",
+        "fix": "Read the data volume's conditions and the importer pod's log; fix the source address, the credentials or the storage class, then create the data volume again.",
+        "impact": "The VM that needs this disk cannot be created, or starts without its data.",
+        "kind": "storage",
+        "message": "Data volume data/import-01-rootdisk failed.",
+        "namespace": "data",
+        "object": "import-01-rootdisk",
+        "objectKind": "DataVolume",
+        "related": null,
+        "severity": "error"
+      }
+    },
+    {
+      "ID": "VM001/data/etl-03",
+      "Cells": {
+        "check": "VM001",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-03",
+        "docUrl": "https://kubevirt.io/monitoring/runbooks/VirtualMachineStuckInUnhealthyState.html",
+        "fix": "Free capacity on a node, lower what the VM asks for, or fix its node selector, then check that the VM is scheduled.",
+        "impact": "The VM cannot run, so whatever depends on it is down.",
+        "kind": "vm",
+        "message": "VM data/etl-03 cannot run: its status is ErrorUnschedulable, so no node can run it with the CPU, memory, devices or labels it asks for.",
+        "namespace": "data",
+        "object": "etl-03",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "error"
+      }
+    },
+    {
+      "ID": "VM001/data/import-01",
+      "Cells": {
+        "check": "VM001",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/import-01",
+        "docUrl": "https://kubevirt.io/monitoring/runbooks/VirtualMachineStuckInUnhealthyState.html",
+        "fix": "Open the VM's data volume and read its conditions; fix the source or the storage, then recreate the volume.",
+        "impact": "The VM cannot run, so whatever depends on it is down.",
+        "kind": "vm",
+        "message": "VM data/import-01 cannot run: its status is DataVolumeError, so a data volume it needs failed.",
+        "namespace": "data",
+        "object": "import-01",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "error"
+      }
+    },
+    {
+      "ID": "VM002/prod/legacy-app",
+      "Cells": {
+        "check": "VM002",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/legacy-app",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/liveness_and_readiness_probes/",
+        "fix": "Open the console of the VM and check that the guest finished booting; read the VM's conditions for the reason it is not ready.",
+        "impact": "The guest may be down or hung even though the VM is on.",
+        "kind": "vm",
+        "message": "VM prod/legacy-app is running but has not been ready for 40 minutes.",
+        "namespace": "prod",
+        "object": "legacy-app",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "error"
+      }
+    },
+    {
+      "ID": "VM003/edge/proxy-02",
+      "Cells": {
+        "check": "VM003",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/proxy-02",
+        "docUrl": "https://kubevirt.io/user-guide/compute/resources_requests_and_limits/",
+        "fix": "Read the events of the VM and the log of its virt-launcher pod for why it ended, then start it again.",
+        "impact": "The VM crashed and is not running.",
+        "kind": "vm",
+        "message": "VM edge/proxy-02 crashed: its instance is in phase Failed.",
+        "namespace": "edge",
+        "object": "proxy-02",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "error"
+      }
+    },
+    {
+      "ID": "VM008/data/etl-01",
+      "Cells": {
+        "check": "VM008",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-01",
+        "docUrl": "https://kubevirt.io/user-guide/compute/dedicated_cpu_resources/",
+        "fix": "Move VMs off its node, give it fewer vCPUs, or give it dedicated CPUs.",
+        "impact": "The guest is slow while its own CPU use looks low, because its vCPUs wait in the host's queue.",
+        "kind": "vm",
+        "message": "VM data/etl-01 waited for a host CPU 11.8 % of the time per vCPU over the last 5 minutes (VirtLens warns above 5 % and reports an error above 10 %, thresholds based on common VMware guidance).",
+        "namespace": "data",
+        "object": "etl-01",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "error"
+      }
+    },
+    {
+      "ID": "VM009/02:00:00:5a:c8:02/data/archive-01",
+      "Cells": {
+        "check": "VM009",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/archive-01",
+        "docUrl": "https://kubevirt.io/monitoring/runbooks/KubemacpoolMACCollisionDetected.html",
+        "fix": "Give each VM its own MAC address: remove the pinned address from one VM so KubeVirt assigns one, or change it, then restart the VM.",
+        "impact": "The VMs get each other's traffic and lose packets.",
+        "kind": "vm",
+        "message": "The MAC address 02:00:00:5a:c8:02 is in use by a running VM and pinned in the spec of another: data/archive-01 and prod/cache-01.",
+        "namespace": "data",
+        "object": "archive-01",
+        "objectKind": "VirtualMachine",
+        "related": "prod/cache-01",
+        "severity": "error"
+      }
+    },
+    {
+      "ID": "VM009/02:00:00:ce:f0:16/prod/web-02",
+      "Cells": {
+        "check": "VM009",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/web-02",
+        "docUrl": "https://kubevirt.io/monitoring/runbooks/KubemacpoolMACCollisionDetected.html",
+        "fix": "Give each VM its own MAC address: remove the pinned address from one VM so KubeVirt assigns one, or change it, then restart the VM.",
+        "impact": "The VMs get each other's traffic and lose packets.",
+        "kind": "vm",
+        "message": "The MAC address 02:00:00:ce:f0:16 is in use by the running VMs prod/web-02 and prod/web-03.",
+        "namespace": "prod",
+        "object": "web-02",
+        "objectKind": "VirtualMachine",
+        "related": "prod/web-03",
+        "severity": "error"
+      }
+    },
+    {
+      "ID": "VM010/10.205.4.21@prod/vpc-vlan-205/prod/db-01",
+      "Cells": {
+        "check": "VM010",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/db-01",
+        "docUrl": "https://kubevirt.io/user-guide/network/interfaces_and_networks/",
+        "fix": "Give one of the VMs another address (change its static address in the guest, or its DHCP reservation).",
+        "impact": "Two machines with one address on one network break each other's connections.",
+        "kind": "vm",
+        "message": "The address 10.205.4.21 on the network prod/vpc-vlan-205 is reported by prod/db-01 and prod/db-02.",
+        "namespace": "prod",
+        "object": "db-01",
+        "objectKind": "VirtualMachine",
+        "related": "prod/db-02",
+        "severity": "error"
+      }
+    },
+    {
+      "ID": "CT001/data/reports-tls",
+      "Cells": {
+        "check": "CT001",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/cert-manager.io~v1~Certificate/reports-tls",
+        "docUrl": "https://kubernetes.io/docs/tasks/tls/certificate-rotation/",
+        "fix": "Describe the Certificate and its issuer for the reason it is not renewed; cert-manager renews a certificate by itself once its issuer can sign. VirtLens reads the dates from the Certificate's status, never from the Secret that holds the certificate.",
+        "impact": "API, console or VM access fails at expiry.",
+        "kind": "platform",
+        "message": "cert-manager Certificate data/reports-tls expires in 12 days (2026-12-01T09:00:00Z). Its renewal is overdue: cert-manager was to renew it at 2026-11-18T03:00:00Z.",
+        "namespace": "data",
+        "object": "reports-tls",
+        "objectKind": "Certificate",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "DR001/prod/db-01",
+      "Cells": {
+        "check": "DR001",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/db-01",
+        "docUrl": "https://docs.ceph.com/en/latest/rbd/rbd-mirroring/",
+        "fix": "Look at the volume replication group prod-apps-drpc on this cluster and at the DRPlacementControl on the hub. A replication group that lists a VM's disk is not proof that the VM can be recovered, and VirtLens never states a recovery point objective: it shows the schedule interval and the time of the last sync. VirtLens does not show whether the peer can start the VM.",
+        "impact": "A failover may start the VM from older data than the schedule plans for, or the disks may not be replicating.",
+        "kind": "storage",
+        "message": "prod/db-01 is in Regional DR on this cluster. The replication group prod-apps-drpc lists db-01-rootdisk, db-01-data but not db-01-scratch.",
+        "namespace": "prod",
+        "object": "db-01",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "DR001/prod/web-02",
+      "Cells": {
+        "check": "DR001",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/web-02",
+        "docUrl": "https://docs.ceph.com/en/latest/rbd/rbd-mirroring/",
+        "fix": "Look at the volume replication group prod-apps-drpc on this cluster and at the DRPlacementControl on the hub. A replication group that lists a VM's disk is not proof that the VM can be recovered, and VirtLens never states a recovery point objective: it shows the schedule interval and the time of the last sync. VirtLens does not show whether the peer can start the VM.",
+        "impact": "A failover may start the VM from older data than the schedule plans for, or the disks may not be replicating.",
+        "kind": "storage",
+        "message": "prod/web-02 is in Regional DR on this cluster. web-02-rootdisk last synced 27 minutes ago, more than twice the 5m schedule.",
+        "namespace": "prod",
+        "object": "web-02",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "DR001/prod/web-03",
+      "Cells": {
+        "check": "DR001",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/web-03",
+        "docUrl": "https://docs.ceph.com/en/latest/rbd/rbd-mirroring/",
+        "fix": "Look at the volume replication group prod-apps-drpc on this cluster and at the DRPlacementControl on the hub. A replication group that lists a VM's disk is not proof that the VM can be recovered, and VirtLens never states a recovery point objective: it shows the schedule interval and the time of the last sync. VirtLens does not show whether the peer can start the VM.",
+        "impact": "A failover may start the VM from older data than the schedule plans for, or the disks may not be replicating.",
+        "kind": "storage",
+        "message": "prod/web-03 is in Regional DR on this cluster. Regional DR reports the data of web-03-rootdisk not in sync (the group's DataProtected condition is False, reason Progressing).",
+        "namespace": "prod",
+        "object": "web-03",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "DR002/prod/web-03",
+      "Cells": {
+        "check": "DR002",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/web-03",
+        "docUrl": "https://docs.ceph.com/en/latest/rbd/rbd-mirroring/",
+        "fix": "Set flattenMode to force in the VolumeReplicationClass (and the VolumeGroupReplicationClass, if one is used) that protects the disk, or flatten the disk. VirtLens cannot read an RBD image's parent; it reads that the disk was made from a snapshot.",
+        "impact": "Ceph CSI refuses to enable replication on a disk that has an RBD parent unless the class forces flattening or the parent is itself mirrored, so where the parent is not mirrored replication cannot be enabled on the disk.",
+        "kind": "storage",
+        "message": "prod/web-03: disk web-03-rootdisk was made from a snapshot in a namespace Regional DR covers, and the replication class rbd-volumereplicationclass-5m does not set flattenMode to force.",
+        "namespace": "prod",
+        "object": "web-03",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ND002//node-5",
+      "Cells": {
+        "check": "ND002",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-5",
+        "docUrl": "https://kubevirt.io/user-guide/compute/node_overcommit/",
+        "fix": "Find what uses the memory, disk or process slots on the node, or what the network plug-in reports; free it or move VMs to another node.",
+        "impact": "The kubelet may evict pods, including the launcher pods of VMs, to recover; a node with a network problem may lose its VMs' connections.",
+        "kind": "node",
+        "message": "Node node-5 reports MemoryPressure.",
+        "namespace": null,
+        "object": "node-5",
+        "objectKind": "Node",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ND005/br-eth1-localnet//node-6",
+      "Cells": {
+        "check": "ND005",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-6",
+        "docUrl": "https://kubevirt.io/user-guide/network/interfaces_and_networks/",
+        "fix": "Read the failing enactment's message in the Node network policies table or the console, correct the policy, and let NMState apply it again.",
+        "impact": "The VM networks this policy sets up are missing on this node: NMState rolls the node back to its earlier network settings when an enactment fails.",
+        "kind": "node",
+        "message": "Node node-6 failed to apply the node network policy br-eth1-localnet (reason: FailedToConfigure).",
+        "namespace": null,
+        "object": "node-6",
+        "objectKind": "Node",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ND006//node-3",
+      "Cells": {
+        "check": "ND006",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-3",
+        "docUrl": "https://kubevirt.io/user-guide/compute/dedicated_cpu_resources/",
+        "fix": "Move VMs to other nodes, give some of them fewer vCPUs or dedicated CPUs, or add capacity.",
+        "impact": "The node's CPUs are oversubscribed for these VMs: their guests are slow while looking idle.",
+        "kind": "node",
+        "message": "2 VMs on node node-3 waited for a host CPU more than 5 % of the time per vCPU over the last 5 minutes: data/etl-01 and prod/web-03.",
+        "namespace": null,
+        "object": "node-3",
+        "objectKind": "Node",
+        "related": "data/etl-01, prod/web-03",
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "NR001/disabled//node-3-fence",
+      "Cells": {
+        "check": "NR001",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/remediation.medik8s.io~v1alpha1~NodeHealthCheck/node-3-fence",
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/unresponsive_nodes/",
+        "fix": "Read the check's conditions (oc get nodehealthcheck node-3-fence -o yaml). The operator disables a check whose remediation template is missing or invalid, or that a MachineHealthCheck conflicts with, and pauses it while a pause request is set. VirtLens checks the configuration only: it cannot tell that a remediation will work, for example that a watchdog or fence agent can reach the machine or that the node's volumes can be released. It reads a check's phase only: its minHealthy limit, an active storm (StormActive) and a check that is enabled but throttled are not modelled.",
+        "impact": "A check that is disabled or paused starts no remediation, so what it selects is as exposed as if it did not exist.",
+        "kind": "node",
+        "message": "NodeHealthCheck node-3-fence is disabled: Remediation template not found: \"fenceagentsremediationtemplates.fence-agents-remediation.medik8s.io \\\"far-node-3\\\" not found\". It selects 1 worker (node-3).",
+        "namespace": null,
+        "object": "node-3-fence",
+        "objectKind": "NodeHealthCheck",
+        "related": "data/etl-01, edge/proxy-02, prod/legacy-app, prod/web-03",
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "NR001/operator/openshift-workload-availability/fence-agents-remediation.v0.8.0",
+      "Cells": {
+        "check": "NR001",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift-workload-availability/operators.coreos.com~v1alpha1~ClusterServiceVersion/fence-agents-remediation.v0.8.0",
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/unresponsive_nodes/",
+        "fix": "Read the operator's ClusterServiceVersion and its pods in its namespace; the Operators table shows the same status. VirtLens checks the configuration only: it cannot tell that a remediation will work, for example that a watchdog or fence agent can reach the machine or that the node's volumes can be released. It reads a check's phase only: its minHealthy limit, an active storm (StormActive) and a check that is enabled but throttled are not modelled.",
+        "impact": "A node health check can only act through its operators; a degraded one may start no remediation when a node fails.",
+        "kind": "platform",
+        "message": "The Fence Agents Remediation operator (fence-agents-remediation.v0.8.0) is degraded. It says: install failed: deployment fence-agents-remediation-controller-manager not ready before timeout: deployment \"fence-agents-remediation-controller-manager\" exceeded its progress deadline",
+        "namespace": "openshift-workload-availability",
+        "object": "fence-agents-remediation.v0.8.0",
+        "objectKind": "ClusterServiceVersion",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "NR001/uncovered//node-3",
+      "Cells": {
+        "check": "NR001",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-3",
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/unresponsive_nodes/",
+        "fix": "Create a NodeHealthCheck whose selector matches this worker and whose remediationTemplate names a Self Node Remediation or Fence Agents Remediation template. If the cluster does not serve NodeHealthCheck, install the Node Health Check operator and a remediation operator from the software catalog first. VirtLens checks the configuration only: it cannot tell that a remediation will work, for example that a watchdog or fence agent can reach the machine or that the node's volumes can be released. It reads a check's phase only: its minHealthy limit, an active storm (StormActive) and a check that is enabled but throttled are not modelled.",
+        "impact": "VirtLens found nothing configured that would remove this worker's VMs from it if the worker failed. A VM with runStrategy Always is restarted on another node only after the failed node is remediated or its Node object is deleted.",
+        "kind": "node",
+        "message": "Worker node-3 runs 4 VMs (data/etl-01, edge/proxy-02, prod/legacy-app and prod/web-03) and is not covered by a node health check: NodeHealthCheck node-3-fence is disabled: Remediation template not found: \"fenceagentsremediationtemplates.fence-agents-remediation.medik8s.io \\\"far-node-3\\\" not found\"; no MachineHealthCheck selects a Machine. VirtLens reads only NodeHealthChecks and MachineHealthChecks; a tool it does not read may do this instead.",
+        "namespace": null,
+        "object": "node-3",
+        "objectKind": "Node",
+        "related": "data/etl-01, edge/proxy-02, prod/legacy-app, prod/web-03",
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "NR001/uncovered//node-6",
+      "Cells": {
+        "check": "NR001",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-6",
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/unresponsive_nodes/",
+        "fix": "Create a NodeHealthCheck whose selector matches this worker and whose remediationTemplate names a Self Node Remediation or Fence Agents Remediation template. If the cluster does not serve NodeHealthCheck, install the Node Health Check operator and a remediation operator from the software catalog first. VirtLens checks the configuration only: it cannot tell that a remediation will work, for example that a watchdog or fence agent can reach the machine or that the node's volumes can be released. It reads a check's phase only: its minHealthy limit, an active storm (StormActive) and a check that is enabled but throttled are not modelled.",
+        "impact": "VirtLens found nothing configured that would remove this worker's VMs from it if the worker failed. A VM with runStrategy Always is restarted on another node only after the failed node is remediated or its Node object is deleted.",
+        "kind": "node",
+        "message": "Worker node-6 runs 6 VMs (dev/build-01, dev/build-02, edge/gateway-01, prod/api-07, prod/queue-01 and 1 more) and is not covered by a node health check: no NodeHealthCheck selects it; no MachineHealthCheck selects a Machine. VirtLens reads only NodeHealthChecks and MachineHealthChecks; a tool it does not read may do this instead.",
+        "namespace": null,
+        "object": "node-6",
+        "objectKind": "Node",
+        "related": "dev/build-01, dev/build-02, edge/gateway-01, prod/api-07, prod/queue-01, prod/svc-06",
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "NR003/local",
+      "Cells": {
+        "check": "NR003",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/storage/disks_and_volumes/",
+        "fix": "Put the disks on storage every node can reach (a replicated class such as ODF), or keep backups (see BK001) and plan the restore.",
+        "impact": "The VM stays down until its node returns, or its data is restored from a backup or snapshot kept elsewhere. Remediation cannot move a disk that is on the failed node.",
+        "kind": "vm",
+        "message": "1 running VM has a disk on storage that exists only on one node: data/etl-01 (class hostpath-csi). If that node fails the VM cannot start on another node, because its disk is on the failed one.",
+        "namespace": null,
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "data/etl-01",
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "NW001/none",
+      "Cells": {
+        "check": "NW001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/network/networkpolicy/",
+        "fix": "Add a NetworkPolicy (a default deny for the namespace, then rules for what each VM needs); for a secondary network, a MultiNetworkPolicy that names the network. Or confirm that a firewall or security group outside VirtLens's view restricts them.",
+        "impact": "If nothing VirtLens does not read restricts them, any pod or VM that can reach these networks can reach these VMs, and they can reach it.",
+        "kind": "vm",
+        "message": "30 VMs have an interface that no network policy VirtLens can see selects: data/etl-01, data/etl-02, data/warehouse-01, dev/api-03, dev/build-01 and 25 more. VirtLens reads NetworkPolicy and MultiNetworkPolicy objects and whether MultiNetworkPolicy is switched on. It does not read AdminNetworkPolicy, BaselineAdminNetworkPolicy, EgressFirewall, firewalls or security groups outside the cluster, so an interface shown as having no policy VirtLens can see may still be restricted by one of them. 3 more VM interfaces could not be checked, so this may not be all of them.",
+        "namespace": null,
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "data/etl-01, data/etl-02, data/warehouse-01, dev/api-03, dev/build-01, dev/build-02, dev/custom-it-01, dev/dev-01, dev/dev-02, dev/dev-03, dev/dev-04, dev/ingest-06, dev/ingest-08, dev/legacy-it-01, dev/mq-01, dev/pending-01, dev/sandbox-01, dev/test-win-01, dev/test-win-02, edge/app-06, edge/app-08, edge/gateway-01, edge/gateway-02, edge/ingest-09, edge/monitor-01, edge/mq-01, edge/proxy-01, edge/proxy-02, edge/report-04, edge/report-08",
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "PL002",
+      "Cells": {
+        "check": "PL002",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/component_monitoring/",
+        "fix": "See the firing alerts (PL003) and the operator status (PL001); the alert descriptions say what to do.",
+        "impact": "The virtualization platform is impaired; the operator derives this from the alerts it watches.",
+        "kind": "platform",
+        "message": "The HyperConverged operator reports its system health as warning (kubevirt_hco_system_health_status is 1).",
+        "namespace": null,
+        "object": null,
+        "objectKind": "HyperConverged",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "PL003//KubeVirtVMIExcessiveMigrations",
+      "Cells": {
+        "check": "PL003",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/component_monitoring/",
+        "fix": "Open the alert in the Alerting page of the console for its description and runbook. VirtLens reads firing state from Alertmanager and leaves out what a silence or an inhibition holds back.",
+        "impact": "As the alert says: it watches a condition of the virtualization platform that is wrong now.",
+        "kind": "platform",
+        "message": "The alert KubeVirtVMIExcessiveMigrations is firing (1 instance, severity warning, operator health impact warning). 1 more silenced or inhibited in Alertmanager, not counted.",
+        "namespace": null,
+        "object": "KubeVirtVMIExcessiveMigrations",
+        "objectKind": "Alert",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST003/data/old-import-scratch",
+      "Cells": {
+        "check": "ST003",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/persistentvolumeclaims/old-import-scratch",
+        "docUrl": "https://kubevirt.io/user-guide/storage/disks_and_volumes/",
+        "fix": "Check the claim in the PVCs table (the Orphan reason column), and delete it only when you are sure nothing needs it.",
+        "impact": "It holds storage that nothing uses, which is paid for and cannot be given to another VM.",
+        "kind": "storage",
+        "message": "Claim data/old-import-scratch of 50 GiB is an orphan. Made for a VM disk by CDI, and nothing references it now: no VM, data volume or golden image.",
+        "namespace": "data",
+        "object": "old-import-scratch",
+        "objectKind": "PersistentVolumeClaim",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST004//snapcontent-4de3c226-3639-45c0-8ebe-b47959ef2dfa",
+      "Cells": {
+        "check": "ST004",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-4de3c226-3639-45c0-8ebe-b47959ef2dfa",
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Check the content in the table of orphaned snapshot contents; delete it when nothing needs it. The snapshot driver may have failed to clean up.",
+        "impact": "It holds storage that no snapshot refers to.",
+        "kind": "snapshot",
+        "message": "Snapshot content snapcontent-4de3c226-3639-45c0-8ebe-b47959ef2dfa of 200 GiB is an orphan. The VolumeSnapshot data/warehouse-pre-load does not exist. Deleting it does not free space: its deletion policy is Retain, so the data stays on the storage.",
+        "namespace": null,
+        "object": "snapcontent-4de3c226-3639-45c0-8ebe-b47959ef2dfa",
+        "objectKind": "VolumeSnapshotContent",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST004//snapcontent-75d03bcc-2cb7-42e4-8cf7-035f921c00c0",
+      "Cells": {
+        "check": "ST004",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-75d03bcc-2cb7-42e4-8cf7-035f921c00c0",
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Check the content in the table of orphaned snapshot contents; delete it when nothing needs it. The snapshot driver may have failed to clean up.",
+        "impact": "It holds storage that no snapshot refers to.",
+        "kind": "snapshot",
+        "message": "Snapshot content snapcontent-75d03bcc-2cb7-42e4-8cf7-035f921c00c0 of 100 GiB is an orphan. The VolumeSnapshot prod/db-01-nightly-7 does not exist. Deleting it does not free space: its deletion policy is Retain, so the data stays on the storage.",
+        "namespace": null,
+        "object": "snapcontent-75d03bcc-2cb7-42e4-8cf7-035f921c00c0",
+        "objectKind": "VolumeSnapshotContent",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST004//snapcontent-7a82bbb0-ee98-467a-8336-7fa7e9538a0a",
+      "Cells": {
+        "check": "ST004",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-7a82bbb0-ee98-467a-8336-7fa7e9538a0a",
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Check the content in the table of orphaned snapshot contents; delete it when nothing needs it. The snapshot driver may have failed to clean up.",
+        "impact": "It holds storage that no snapshot refers to.",
+        "kind": "snapshot",
+        "message": "Snapshot content snapcontent-7a82bbb0-ee98-467a-8336-7fa7e9538a0a of 50 GiB is an orphan. The VolumeSnapshot dev/build-01-snap does not exist. The controller would normally have deleted it already: check the driver. Deleting it frees space on the storage.",
+        "namespace": null,
+        "object": "snapcontent-7a82bbb0-ee98-467a-8336-7fa7e9538a0a",
+        "objectKind": "VolumeSnapshotContent",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST004//snapcontent-a7211481-56fa-412f-8942-4623c0d6409e",
+      "Cells": {
+        "check": "ST004",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-a7211481-56fa-412f-8942-4623c0d6409e",
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Check the content in the table of orphaned snapshot contents; delete it when nothing needs it. The snapshot driver may have failed to clean up.",
+        "impact": "It holds storage that no snapshot refers to.",
+        "kind": "snapshot",
+        "message": "Snapshot content snapcontent-a7211481-56fa-412f-8942-4623c0d6409e of 20 GiB is an orphan. The VolumeSnapshot edge/kiosk-12-golden does not exist. The controller would normally have deleted it already: check the driver. Deleting it frees space on the storage.",
+        "namespace": null,
+        "object": "snapcontent-a7211481-56fa-412f-8942-4623c0d6409e",
+        "objectKind": "VolumeSnapshotContent",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST004//snapcontent-d3e4ef4e-30f4-450c-8c3a-aedf02c7bca7",
+      "Cells": {
+        "check": "ST004",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-d3e4ef4e-30f4-450c-8c3a-aedf02c7bca7",
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Check the content in the table of orphaned snapshot contents; delete it when nothing needs it. The snapshot driver may have failed to clean up.",
+        "impact": "It holds storage that no snapshot refers to.",
+        "kind": "snapshot",
+        "message": "Snapshot content snapcontent-d3e4ef4e-30f4-450c-8c3a-aedf02c7bca7 is an orphan. The VolumeSnapshot ml-sandbox/gpu-01-before-resize does not exist. Deleting it does not free space: its deletion policy is Retain, so the data stays on the storage.",
+        "namespace": null,
+        "object": "snapcontent-d3e4ef4e-30f4-450c-8c3a-aedf02c7bca7",
+        "objectKind": "VolumeSnapshotContent",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST004//snapcontent-e3f4098d-dd54-4af8-867d-c5bbf389348c",
+      "Cells": {
+        "check": "ST004",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-e3f4098d-dd54-4af8-867d-c5bbf389348c",
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Check the content in the table of orphaned snapshot contents; delete it when nothing needs it. The snapshot driver may have failed to clean up.",
+        "impact": "It holds storage that no snapshot refers to.",
+        "kind": "snapshot",
+        "message": "Snapshot content snapcontent-e3f4098d-dd54-4af8-867d-c5bbf389348c of 30 GiB is an orphan. The VolumeSnapshot prod/app-03-old does not exist. Deleting it does not free space: its deletion policy is Retain, so the data stays on the storage.",
+        "namespace": null,
+        "object": "snapcontent-e3f4098d-dd54-4af8-867d-c5bbf389348c",
+        "objectKind": "VolumeSnapshotContent",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST005/dev/build-01-snap-6",
+      "Cells": {
+        "check": "ST005",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/snapshot.kubevirt.io~v1beta1~VirtualMachineSnapshot/build-01-snap-6",
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Delete the snapshot if a newer one or a backup replaces it.",
+        "impact": "A snapshot grows as the disk changes, so an old one takes more storage and slows the disk; it is also not a recent restore point.",
+        "kind": "snapshot",
+        "message": "VM snapshot dev/build-01-snap-6 of build-01 is 39 days old (VirtLens reports a snapshot older than 30 days).",
+        "namespace": "dev",
+        "object": "build-01-snap-6",
+        "objectKind": "VirtualMachineSnapshot",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST005/edge/ingest-09-snap-1",
+      "Cells": {
+        "check": "ST005",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/snapshot.kubevirt.io~v1beta1~VirtualMachineSnapshot/ingest-09-snap-1",
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Delete the snapshot if a newer one or a backup replaces it.",
+        "impact": "A snapshot grows as the disk changes, so an old one takes more storage and slows the disk; it is also not a recent restore point.",
+        "kind": "snapshot",
+        "message": "VM snapshot edge/ingest-09-snap-1 of ingest-09 is 43 days old (VirtLens reports a snapshot older than 30 days).",
+        "namespace": "edge",
+        "object": "ingest-09-snap-1",
+        "objectKind": "VirtualMachineSnapshot",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST005/edge/report-08-snap-3",
+      "Cells": {
+        "check": "ST005",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/snapshot.kubevirt.io~v1beta1~VirtualMachineSnapshot/report-08-snap-3",
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Delete the snapshot if a newer one or a backup replaces it.",
+        "impact": "A snapshot grows as the disk changes, so an old one takes more storage and slows the disk; it is also not a recent restore point.",
+        "kind": "snapshot",
+        "message": "VM snapshot edge/report-08-snap-3 of report-08 is 44 days old (VirtLens reports a snapshot older than 30 days).",
+        "namespace": "edge",
+        "object": "report-08-snap-3",
+        "objectKind": "VirtualMachineSnapshot",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST005/prod/legacy-app-snap-4",
+      "Cells": {
+        "check": "ST005",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/snapshot.kubevirt.io~v1beta1~VirtualMachineSnapshot/legacy-app-snap-4",
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Delete the snapshot if a newer one or a backup replaces it.",
+        "impact": "A snapshot grows as the disk changes, so an old one takes more storage and slows the disk; it is also not a recent restore point.",
+        "kind": "snapshot",
+        "message": "VM snapshot prod/legacy-app-snap-4 of legacy-app is 37 days old (VirtLens reports a snapshot older than 30 days).",
+        "namespace": "prod",
+        "object": "legacy-app-snap-4",
+        "objectKind": "VirtualMachineSnapshot",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST005/prod/legacy-app-snap-7",
+      "Cells": {
+        "check": "ST005",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/snapshot.kubevirt.io~v1beta1~VirtualMachineSnapshot/legacy-app-snap-7",
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Delete the snapshot if a newer one or a backup replaces it.",
+        "impact": "A snapshot grows as the disk changes, so an old one takes more storage and slows the disk; it is also not a recent restore point.",
+        "kind": "snapshot",
+        "message": "VM snapshot prod/legacy-app-snap-7 of legacy-app is 39 days old (VirtLens reports a snapshot older than 30 days).",
+        "namespace": "prod",
+        "object": "legacy-app-snap-7",
+        "objectKind": "VirtualMachineSnapshot",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST005/prod/web-02-snap-2",
+      "Cells": {
+        "check": "ST005",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/snapshot.kubevirt.io~v1beta1~VirtualMachineSnapshot/web-02-snap-2",
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Delete the snapshot if a newer one or a backup replaces it.",
+        "impact": "A snapshot grows as the disk changes, so an old one takes more storage and slows the disk; it is also not a recent restore point.",
+        "kind": "snapshot",
+        "message": "VM snapshot prod/web-02-snap-2 of web-02 is 60 days old (VirtLens reports a snapshot older than 30 days).",
+        "namespace": "prod",
+        "object": "web-02-snap-2",
+        "objectKind": "VirtualMachineSnapshot",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST007/POOL_NEAR_FULL",
+      "Cells": {
+        "check": "ST007",
+        "console": null,
+        "docUrl": "https://docs.ceph.com/en/latest/rados/operations/health-checks/",
+        "fix": "Look the check up in the Ceph health checks page (the link), and read its detail with `ceph health detail`.",
+        "impact": "The cluster's storage is degraded in the way this check names.",
+        "kind": "storage",
+        "message": "Ceph health check POOL_NEAR_FULL is raised (HEALTH_WARN).",
+        "namespace": null,
+        "object": null,
+        "objectKind": "CephCluster",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST007/health",
+      "Cells": {
+        "check": "ST007",
+        "console": null,
+        "docUrl": "https://docs.ceph.com/en/latest/rados/operations/health-checks/",
+        "fix": "Run `ceph health detail` in the Ceph tools pod, or read the raised checks below, and fix the cause before another failure adds to it.",
+        "impact": "The storage under the VMs' disks is at risk: reads and writes may slow down, stop, or lose redundancy.",
+        "kind": "storage",
+        "message": "Ceph reports HEALTH_WARN.",
+        "namespace": null,
+        "object": null,
+        "objectKind": "CephCluster",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST008/openshift-storage/ocs-storagecluster-cephblockpool",
+      "Cells": {
+        "check": "ST008",
+        "console": null,
+        "docUrl": "https://docs.ceph.com/en/latest/rados/operations/health-checks/",
+        "fix": "Add storage to the Ceph cluster or free space (delete orphaned claims and old snapshots, listed above); a pool is full well before 100 % because Ceph stops writes at its full ratio.",
+        "impact": "When the pool is full, writes fail: VMs see disk errors and may stop.",
+        "kind": "storage",
+        "message": "The Ceph pool openshift-storage/ocs-storagecluster-cephblockpool, shared by storage classes ocs-storagecluster-ceph-rbd and ocs-storagecluster-ceph-rbd-virtualization, is 85 % full (8.5 TiB of 10 TiB). VirtLens warns above 80 % and reports an error above 90 %, common defaults, not read from the cluster.",
+        "namespace": null,
+        "object": null,
+        "objectKind": "StorageClasses",
+        "related": "ocs-storagecluster-ceph-rbd, ocs-storagecluster-ceph-rbd-virtualization",
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM004/edge/gateway-01",
+      "Cells": {
+        "check": "VM004",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/gateway-01",
+        "docUrl": "https://kubevirt.io/monitoring/runbooks/VMCannotBeEvicted.html",
+        "fix": "Remove what stops the migration (a ReadWriteOnce disk, a passed-through device or a node-local resource), or set the eviction strategy to LiveMigrateIfPossible or None if shutting the VM down is acceptable.",
+        "impact": "It blocks draining its node: a drain waits for it, so node maintenance and updates stall.",
+        "kind": "vm",
+        "message": "VM edge/gateway-01 must be live-migrated off its node (eviction strategy LiveMigrate) but cannot be live-migrated. The cluster says: cannot migrate VMI: PVC gateway-01-rootdisk is not shared, live migration requires that all PVCs must be shared (using ReadWriteMany access mode)",
+        "namespace": "edge",
+        "object": "gateway-01",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM005/dev/build-01",
+      "Cells": {
+        "check": "VM005",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/build-01",
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/node_maintenance/",
+        "fix": "Set the eviction strategy of the VM to LiveMigrate (or LiveMigrateIfPossible) if its disks and devices allow live migration.",
+        "impact": "The VM shuts down during node maintenance.",
+        "kind": "vm",
+        "message": "VM dev/build-01 has eviction strategy None: when its node is drained it is not migrated.",
+        "namespace": "dev",
+        "object": "build-01",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM005/dev/dev-01",
+      "Cells": {
+        "check": "VM005",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/dev-01",
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/node_maintenance/",
+        "fix": "Set the eviction strategy of the VM to LiveMigrate (or LiveMigrateIfPossible) if its disks and devices allow live migration.",
+        "impact": "The VM shuts down during node maintenance.",
+        "kind": "vm",
+        "message": "VM dev/dev-01 has eviction strategy None: when its node is drained it is not migrated.",
+        "namespace": "dev",
+        "object": "dev-01",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM005/dev/dev-02",
+      "Cells": {
+        "check": "VM005",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/dev-02",
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/node_maintenance/",
+        "fix": "Set the eviction strategy of the VM to LiveMigrate (or LiveMigrateIfPossible) if its disks and devices allow live migration.",
+        "impact": "The VM shuts down during node maintenance.",
+        "kind": "vm",
+        "message": "VM dev/dev-02 has eviction strategy None: when its node is drained it is not migrated.",
+        "namespace": "dev",
+        "object": "dev-02",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM005/dev/sandbox-01",
+      "Cells": {
+        "check": "VM005",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/sandbox-01",
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/node_maintenance/",
+        "fix": "Set the eviction strategy of the VM to LiveMigrate (or LiveMigrateIfPossible) if its disks and devices allow live migration.",
+        "impact": "The VM shuts down during node maintenance.",
+        "kind": "vm",
+        "message": "VM dev/sandbox-01 has eviction strategy None: when its node is drained it is not migrated.",
+        "namespace": "dev",
+        "object": "sandbox-01",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM006/data/warehouse-01",
+      "Cells": {
+        "check": "VM006",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/warehouse-01",
+        "docUrl": "https://kubevirt.io/user-guide/compute/resources_requests_and_limits/",
+        "fix": "Give the VM fewer vCPUs than the cores of the smallest node it can run on.",
+        "impact": "The vCPUs of the VM can never all run at once, so the guest is slow whenever it needs them all.",
+        "kind": "vm",
+        "message": "VM data/warehouse-01 has 104 vCPUs and its node node-5 has 95.5 cores to give.",
+        "namespace": "data",
+        "object": "warehouse-01",
+        "objectKind": "VirtualMachine",
+        "related": "node-5",
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM007/prod/batch-01",
+      "Cells": {
+        "check": "VM007",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/batch-01",
+        "docUrl": "https://kubevirt.io/user-guide/compute/cpu_hotplug/",
+        "fix": "Wait for the change to reach the running VM; if it does not, restart the VM.",
+        "impact": "The change that was asked for is not applied: the guest has the old number of vCPUs.",
+        "kind": "vm",
+        "message": "VM prod/batch-01 is set to 4 vCPUs and runs with 8; the change has not been applied yet.",
+        "namespace": "prod",
+        "object": "batch-01",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM008/dev/build-01",
+      "Cells": {
+        "check": "VM008",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/build-01",
+        "docUrl": "https://kubevirt.io/user-guide/compute/dedicated_cpu_resources/",
+        "fix": "Move VMs off its node, give it fewer vCPUs, or give it dedicated CPUs.",
+        "impact": "The guest is slow while its own CPU use looks low, because its vCPUs wait in the host's queue.",
+        "kind": "vm",
+        "message": "VM dev/build-01 waited for a host CPU 6.4 % of the time per vCPU over the last 5 minutes (VirtLens warns above 5 % and reports an error above 10 %, thresholds based on common VMware guidance).",
+        "namespace": "dev",
+        "object": "build-01",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM008/prod/web-03",
+      "Cells": {
+        "check": "VM008",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/web-03",
+        "docUrl": "https://kubevirt.io/user-guide/compute/dedicated_cpu_resources/",
+        "fix": "Move VMs off its node, give it fewer vCPUs, or give it dedicated CPUs.",
+        "impact": "The guest is slow while its own CPU use looks low, because its vCPUs wait in the host's queue.",
+        "kind": "vm",
+        "message": "VM prod/web-03 waited for a host CPU 5.9 % of the time per vCPU over the last 5 minutes (VirtLens warns above 5 % and reports an error above 10 %, thresholds based on common VMware guidance).",
+        "namespace": "prod",
+        "object": "web-03",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM009/02:00:00:26:68:ef/dev/dev-03",
+      "Cells": {
+        "check": "VM009",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/dev-03",
+        "docUrl": "https://kubevirt.io/monitoring/runbooks/KubemacpoolMACCollisionDetected.html",
+        "fix": "Give each VM its own MAC address: remove the pinned address from one VM so KubeVirt assigns one, or change it, then restart the VM.",
+        "impact": "When they run together on this network they get each other's traffic and lose packets.",
+        "kind": "vm",
+        "message": "The MAC address 02:00:00:26:68:ef is pinned in the specs of dev/dev-03 and dev/dev-04.",
+        "namespace": "dev",
+        "object": "dev-03",
+        "objectKind": "VirtualMachine",
+        "related": "dev/dev-04",
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM011",
+      "Cells": {
+        "check": "VM011",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/compute/virtual_hardware/",
+        "fix": "Turn on the Hyper-V features in the VM (or choose a Windows preference that sets them) and restart the VMs.",
+        "impact": "Windows guests are slower and use more host CPU without them, mostly in timers and interrupts.",
+        "kind": "vm",
+        "message": "2 VMs run Windows without Hyper-V enlightenments: dev/test-win-01 and dev/test-win-02.",
+        "namespace": null,
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "dev/test-win-01, dev/test-win-02",
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/dev/test-win-02",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/test-win-02",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM dev/test-win-02 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "dev",
+        "object": "test-win-02",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/prod/legacy-app",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/legacy-app",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM prod/legacy-app is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "prod",
+        "object": "legacy-app",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM014/prod/db-01",
+      "Cells": {
+        "check": "VM014",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/db-01",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/vm_rollout_strategies/",
+        "fix": "Restart the VM when it suits, so it starts with the new configuration.",
+        "impact": "The configuration that was asked for is not what the running VM has.",
+        "kind": "vm",
+        "message": "VM prod/db-01 has a change that waits for a restart. The cluster says: a memory change waits for a restart",
+        "namespace": "prod",
+        "object": "db-01",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM015/prod/cache-01",
+      "Cells": {
+        "check": "VM015",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/cache-01",
+        "docUrl": "https://kubevirt.io/user-guide/network/interfaces_and_networks/",
+        "fix": "Create the network attachment definition (or the user-defined network that makes it), or correct the network name in the VM.",
+        "impact": "The VM will not start (or, if it runs, the interface was made before the network was removed).",
+        "kind": "vm",
+        "message": "VM prod/cache-01 names the network prod/vlan-300, which does not exist.",
+        "namespace": "prod",
+        "object": "cache-01",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM016/edge/gateway-01",
+      "Cells": {
+        "check": "VM016",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/gateway-01",
+        "docUrl": "https://kubevirt.io/user-guide/compute/live_migration/",
+        "fix": "Read the failed migration's reason and the virt-launcher log on the source node; fix it before the next drain.",
+        "impact": "Node maintenance is at risk: a drain that has to move this VM may fail or wait.",
+        "kind": "vm",
+        "message": "Live migration of VM edge/gateway-01 failed 4 times in the last 7 days; the latest was on 2026-11-19 03:05 UTC (reason: migration timed out after 150 seconds per GiB of data).",
+        "namespace": "edge",
+        "object": "gateway-01",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM016/prod/db-02",
+      "Cells": {
+        "check": "VM016",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/db-02",
+        "docUrl": "https://kubevirt.io/user-guide/compute/live_migration/",
+        "fix": "Read the failed migration's reason and the virt-launcher log on the source node; fix it before the next drain.",
+        "impact": "Node maintenance is at risk: a drain that has to move this VM may fail or wait.",
+        "kind": "vm",
+        "message": "Live migration of VM prod/db-02 failed 1 time in the last 7 days; the latest was on 2026-11-14 09:06 UTC (reason: migration timed out after 150 seconds per GiB of data).",
+        "namespace": "prod",
+        "object": "db-02",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM018/prod/web-03",
+      "Cells": {
+        "check": "VM018",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/web-03",
+        "docUrl": "https://kubevirt.io/monitoring/runbooks/OutdatedVirtualMachineInstanceWorkloads.html",
+        "fix": "Live-migrate or restart the VM so it gets a current launcher; check the KubeVirt workload update strategy if VMs are not moved on their own.",
+        "impact": "The VM does not have the fixes and features of the current launcher until it is moved or restarted.",
+        "kind": "vm",
+        "message": "VM prod/web-03 runs in a launcher pod from before the last KubeVirt update.",
+        "namespace": "prod",
+        "object": "web-03",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "AC001/group//audit",
+      "Cells": {
+        "check": "AC001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/authorization/",
+        "fix": "Check that the access is meant. If it is not, bind the role in the namespaces that need it with a RoleBinding, and remove the cluster-wide binding.",
+        "impact": "The subject can reach every VM in the cluster, including those of other teams.",
+        "kind": "platform",
+        "message": "Group audit holds a wildcard rule covering kubevirt.io in every namespace, through vm-auditor. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one. A group's members are not known to the cluster.",
+        "namespace": null,
+        "object": "audit",
+        "objectKind": "Group",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "AC001/group//platform-sre",
+      "Cells": {
+        "check": "AC001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/authorization/",
+        "fix": "Check that the access is meant. If it is not, bind the role in the namespaces that need it with a RoleBinding, and remove the cluster-wide binding.",
+        "impact": "The subject can reach every VM in the cluster, including those of other teams.",
+        "kind": "platform",
+        "message": "Group platform-sre can delete VMs and open a console in every namespace, through kubevirt.io:admin. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one. A group's members are not known to the cluster.",
+        "namespace": null,
+        "object": "platform-sre",
+        "objectKind": "Group",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "AC001/user//ops-lead",
+      "Cells": {
+        "check": "AC001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/authorization/",
+        "fix": "Check that the access is meant. If it is not, bind the role in the namespaces that need it with a RoleBinding, and remove the cluster-wide binding.",
+        "impact": "The subject can reach every VM in the cluster, including those of other teams.",
+        "kind": "platform",
+        "message": "User ops-lead can delete VMs and open a console, and holds a wildcard rule covering kubevirt.io in every namespace, through cluster-admin. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one.",
+        "namespace": null,
+        "object": "ops-lead",
+        "objectKind": "User",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "BK001",
+      "Cells": {
+        "check": "BK001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Schedule snapshots or backups of these VMs, or confirm that your backup tool covers them. VirtLens sees KubeVirt snapshots and OADP/Velero backups; backups made by other tools (Veeam, Cohesity, Kasten, IBM Cloud Backup and Recovery) are not seen. A backup that selects a VM may not hold its disks: Velero and its KubeVirt plug-in decide, volume by volume, which disks are copied, and VirtLens does not read that.",
+        "impact": "If nothing else backs them up, a failure now loses the changes of more than 48 hours.",
+        "kind": "snapshot",
+        "message": "23 running VMs have no ready KubeVirt snapshot and no completed Velero backup in the last 48 hours: data/etl-01, data/etl-02, data/etl-03, data/warehouse-01, dev/api-03 and 18 more. A backup tool VirtLens does not read may protect them.",
+        "namespace": null,
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "data/etl-01, data/etl-02, data/etl-03, data/warehouse-01, dev/api-03, dev/build-02, dev/dev-01, dev/dev-02, dev/ingest-06, dev/ingest-08, dev/mq-01, dev/test-win-01, dev/test-win-02, edge/app-06, edge/app-08, edge/gateway-01, edge/gateway-02, edge/ingest-09, edge/mq-01, edge/proxy-01, edge/proxy-02, edge/report-04, edge/report-08",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "CT001//Kubelet client certificate, node-3",
+      "Cells": {
+        "check": "CT001",
+        "console": null,
+        "docUrl": "https://kubernetes.io/docs/tasks/tls/certificate-rotation/",
+        "fix": "The kubelet asks for a new certificate by itself. List the pending CertificateSigningRequests (oc get csr) and read the kubelet's log on the node; a request nobody approved is the usual cause.",
+        "impact": "API, console or VM access fails at expiry.",
+        "kind": "platform",
+        "message": "Kubelet client certificate, node-3 expires in 2 days (2026-11-21T09:00:00Z). The platform renews it at 70 to 90 percent of its life and its lifetime is not read, so being close to its end is information, not a warning.",
+        "namespace": null,
+        "object": "Kubelet client certificate, node-3",
+        "objectKind": "Certificate",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "ND003//node-5",
+      "Cells": {
+        "check": "ND003",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/cluster/nodes/node-5",
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/node_maintenance/",
+        "fix": "If maintenance is over, uncordon the node. If it is still going on, this is expected.",
+        "impact": "The capacity of the node is not available to the cluster: no new VMs land here. VMs already on it keep running. 5 VMs run on it: data/warehouse-01, dev/dev-02, edge/app-06, edge/report-08 and prod/cache-01.",
+        "kind": "node",
+        "message": "Node node-5 is cordoned: it is marked unschedulable.",
+        "namespace": null,
+        "object": "node-5",
+        "objectKind": "Node",
+        "related": "data/warehouse-01, dev/dev-02, edge/app-06, edge/report-08, prod/cache-01",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "NR002/Manual",
+      "Cells": {
+        "check": "NR002",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/compute/run_strategies/",
+        "fix": "If the VM should come back by itself, set runStrategy to Always, or to RerunOnFailure to restart it only after a crash or a node failure.",
+        "impact": "These VMs stay down after a node failure until someone starts them by hand. That is the VM's own setting, and right for a VM that must never restart by itself.",
+        "kind": "vm",
+        "message": "1 running VM has run strategy Manual: dev/build-01. KubeVirt's documentation says the strategy leaves starting them to a person, so after a node failure they are not expected to be restarted on another node (the documentation's statement, not seen on a cluster).",
+        "namespace": null,
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "dev/build-01",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "NW001/one-direction",
+      "Cells": {
+        "check": "NW001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/network/networkpolicy/",
+        "fix": "Add a policy that names the other direction (a deny-all with no rules for it, then rules for what the VM needs), or confirm that a firewall or security group VirtLens does not read restricts it.",
+        "impact": "A policy that names one direction says nothing of the other; if nothing VirtLens does not read restricts it, traffic that way is not limited.",
+        "kind": "vm",
+        "message": "16 VMs have an interface where no policy VirtLens can see selects the direction in brackets: prod/api-07 (egress), prod/app-03 (egress), prod/batch-01 (egress), prod/cache-01 (egress), prod/db-01 (egress) and 11 more. A policy's rules are not read, so a direction a policy does select may still allow everything. 3 more VM interfaces could not be checked, so this may not be all of them.",
+        "namespace": null,
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "prod/api-07, prod/app-03, prod/batch-01, prod/cache-01, prod/db-01, prod/db-02, prod/jump-06, prod/legacy-app, prod/mig-01, prod/queue-01, prod/report-01, prod/svc-06, prod/web-01, prod/web-02, prod/web-03, prod/worker-08",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "PL005/openshift-monitoring/cluster-monitoring-config",
+      "Cells": {
+        "check": "PL005",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/openshift-monitoring/configmaps/cluster-monitoring-config",
+        "docUrl": "https://docs.redhat.com/en/documentation/monitoring_stack_for_red_hat_openshift/5.0/html/configuring_core_platform_monitoring/storing-and-recording-data#configuring-a-persistent-volume-claim_storing-and-recording-data",
+        "fix": "Add a volumeClaimTemplate under prometheusK8s in the cluster-monitoring-config ConfigMap of openshift-monitoring, with a storage class and a size.",
+        "impact": "Prometheus loses its history each time its pod restarts, so availability over 30 days and right-sizing over 7 days read \"not known\" until enough history builds up again.",
+        "kind": "platform",
+        "message": "The monitoring configuration has no volumeClaimTemplate for prometheusK8s, so Prometheus does not keep its data on persistent storage.",
+        "namespace": "openshift-monitoring",
+        "object": "cluster-monitoring-config",
+        "objectKind": "ConfigMap",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "ST003/review",
+      "Cells": {
+        "check": "ST003",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/storage/disks_and_volumes/",
+        "fix": "Open the PVCs table, filter the Orphan column to Review, and read each claim's reason before deleting any.",
+        "impact": "They may hold storage that nothing uses.",
+        "kind": "storage",
+        "message": "2 claims may be orphans and are for review (data/legacy-erp-disk-0 and data/reports-archive; 450 GiB in all): nothing that VirtLens can see uses them now, but a migration still running, a workload scaled to zero or a restore may need them.",
+        "namespace": null,
+        "object": null,
+        "objectKind": "PersistentVolumeClaims",
+        "related": "data/legacy-erp-disk-0, data/reports-archive",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "VM012/cpu-model",
+      "Cells": {
+        "check": "VM012",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/compute/virtual_hardware/",
+        "fix": "Use host-model, or host-passthrough where all nodes have the same CPU.",
+        "impact": "A named CPU model hides CPU features from the guest and can stop live migration between nodes of different CPUs.",
+        "kind": "vm",
+        "message": "49 VMs use a CPU model that is not host-model or host-passthrough: data/archive-01, data/etl-01, data/etl-02, data/etl-03, data/import-01 and 44 more.",
+        "namespace": null,
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "data/archive-01, data/etl-01, data/etl-02, data/etl-03, data/import-01, data/svc-08, data/warehouse-01, dev/api-03, dev/build-01, dev/build-02, dev/custom-it-01, dev/dev-01, dev/dev-02, dev/dev-03, dev/dev-04, dev/ingest-06, dev/ingest-08, dev/mq-01, dev/pending-01, dev/sandbox-01, dev/test-win-01, dev/test-win-02, edge/app-06, edge/app-08, edge/gateway-01, edge/gateway-02, edge/ingest-09, edge/monitor-01, edge/mq-01, edge/proxy-01, edge/proxy-02, edge/report-04, edge/report-08, prod/api-07, prod/app-03, prod/batch-01, prod/cache-01, prod/db-01, prod/db-02, prod/jump-06, prod/legacy-app, prod/mig-01, prod/queue-01, prod/report-01, prod/svc-06, prod/web-01, prod/web-02, prod/web-03, prod/worker-08",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "VM012/disk-bus",
+      "Cells": {
+        "check": "VM012",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/compute/virtual_hardware/",
+        "fix": "Move the disk to bus virtio (the guest needs the virtio storage driver; Windows needs it installed first).",
+        "impact": "Disks on sata, scsi or usb are slower than virtio and cost more host CPU.",
+        "kind": "vm",
+        "message": "2 VMs use a disk bus that is not virtio: data/etl-01 and prod/db-01.",
+        "namespace": null,
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "data/etl-01, prod/db-01",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "VM012/iothreads",
+      "Cells": {
+        "check": "VM012",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/compute/virtual_hardware/",
+        "fix": "Set dedicatedIOThread on the busy disk, or ioThreadsPolicy on the VM. IOPS here is the read plus write rate over the last 5 minutes, not the 95th percentile, which VirtLens does not keep.",
+        "impact": "A busy disk shares the VM's main thread, which caps its speed and slows the rest of the guest.",
+        "kind": "vm",
+        "message": "1 VM have a disk above 1 000 IOPS and no dedicated IOThread: prod/db-01.",
+        "namespace": null,
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "prod/db-01",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "VM012/virtio-rng",
+      "Cells": {
+        "check": "VM012",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/compute/virtual_hardware/",
+        "fix": "Add an rng device to the VM.",
+        "impact": "A guest short of entropy can stall at boot or in programs that need random numbers.",
+        "kind": "vm",
+        "message": "41 VMs have no virtio random number generator: data/etl-01, data/etl-02, data/svc-08, data/warehouse-01, dev/api-03 and 36 more.",
+        "namespace": null,
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "data/etl-01, data/etl-02, data/svc-08, data/warehouse-01, dev/api-03, dev/build-01, dev/build-02, dev/dev-01, dev/dev-02, dev/dev-03, dev/dev-04, dev/ingest-06, dev/ingest-08, dev/mq-01, edge/app-06, edge/app-08, edge/gateway-01, edge/gateway-02, edge/ingest-09, edge/monitor-01, edge/mq-01, edge/proxy-01, edge/proxy-02, edge/report-04, edge/report-08, prod/api-07, prod/app-03, prod/batch-01, prod/cache-01, prod/db-01, prod/db-02, prod/jump-06, prod/legacy-app, prod/mig-01, prod/queue-01, prod/report-01, prod/svc-06, prod/web-01, prod/web-02, prod/web-03, prod/worker-08",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "VM015/edge/monitor-01",
+      "Cells": {
+        "check": "VM015",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/monitor-01",
+        "docUrl": "https://kubevirt.io/user-guide/network/interfaces_and_networks/",
+        "fix": "Create the network attachment definition (or the user-defined network that makes it), or correct the network name in the VM.",
+        "impact": "The VM will not start (or, if it runs, the interface was made before the network was removed).",
+        "kind": "vm",
+        "message": "VM edge/monitor-01 names the network edge/vlan-300, which does not exist.",
+        "namespace": "edge",
+        "object": "monitor-01",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "VM017/data",
+      "Cells": {
+        "check": "VM017",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/compute/resources_requests_and_limits/",
+        "fix": "Set a limit on each VM, or give the namespace a LimitRange with default limits.",
+        "impact": "A VM without a limit can take more than it asked for and slow its neighbours.",
+        "kind": "vm",
+        "message": "7 VMs in namespace data set no CPU or memory limit, and the namespace has no LimitRange that sets a default: data/archive-01, data/etl-01, data/etl-02, data/etl-03, data/import-01 and 2 more.",
+        "namespace": "data",
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "data/archive-01, data/etl-01, data/etl-02, data/etl-03, data/import-01, data/svc-08, data/warehouse-01",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "VM017/dev",
+      "Cells": {
+        "check": "VM017",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/compute/resources_requests_and_limits/",
+        "fix": "Set a limit on each VM, or give the namespace a LimitRange with default limits.",
+        "impact": "A VM without a limit can take more than it asked for and slow its neighbours.",
+        "kind": "vm",
+        "message": "16 VMs in namespace dev set no CPU or memory limit, and the namespace has no LimitRange that sets a default: dev/api-03, dev/build-01, dev/build-02, dev/custom-it-01, dev/dev-01 and 11 more.",
+        "namespace": "dev",
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "dev/api-03, dev/build-01, dev/build-02, dev/custom-it-01, dev/dev-01, dev/dev-02, dev/dev-03, dev/dev-04, dev/ingest-06, dev/ingest-08, dev/legacy-it-01, dev/mq-01, dev/pending-01, dev/sandbox-01, dev/test-win-01, dev/test-win-02",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "VM017/edge",
+      "Cells": {
+        "check": "VM017",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/compute/resources_requests_and_limits/",
+        "fix": "Set a limit on each VM, or give the namespace a LimitRange with default limits.",
+        "impact": "A VM without a limit can take more than it asked for and slow its neighbours.",
+        "kind": "vm",
+        "message": "11 VMs in namespace edge set no CPU or memory limit, and the namespace has no LimitRange that sets a default: edge/app-06, edge/app-08, edge/gateway-01, edge/gateway-02, edge/ingest-09 and 6 more.",
+        "namespace": "edge",
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "edge/app-06, edge/app-08, edge/gateway-01, edge/gateway-02, edge/ingest-09, edge/monitor-01, edge/mq-01, edge/proxy-01, edge/proxy-02, edge/report-04, edge/report-08",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "VM019/prod/legacy-app",
+      "Cells": {
+        "check": "VM019",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/legacy-app",
+        "docUrl": "https://kubevirt.io/monitoring/runbooks/DeprecatedMachineType.html",
+        "fix": "Change the machine type of the VM to a current one (or remove it so KubeVirt picks the newest), and restart the VM.",
+        "impact": "It will break on a future upgrade: a newer node may not support the type, so the VM may fail to migrate or to start.",
+        "kind": "vm",
+        "message": "VM prod/legacy-app uses the machine type pc-q35-rhel8.6.0, which its node's libvirt marks as deprecated.",
+        "namespace": "prod",
+        "object": "legacy-app",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "info"
+      }
+    }
+  ]
+}

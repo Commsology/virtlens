@@ -1,0 +1,568 @@
+## vInfo
+VM | Powerstate | DNS Name | PowerOn | Creation date | CPUs | Memory | NICs | Disks | Total disk capacity MiB | Primary IP Address | Resource pool | Provisioned MiB | Firmware | HW version | Cluster | Host | OS according to the configuration file | OS according to the VMware Tools | VM UUID | VI SDK Server | VI SDK UUID
+archive-01 | poweredOff | archive-01 |  | 46116.493159722224 | 2 | 8192 | 1 | 1 | 102400 |  | data | 102400 | bios |  | demo-cluster |  |  |  | 49adb9ea-0040-4ba4-862d-d973e5731ad2 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-01 | poweredOn | etl-01 | 46320.008414351854 | 45982.694386574076 | 8 | 49152 | 2 | 2 | 256000 | 10.129.2.90 | data | 256000 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-3 |  | Red Hat Enterprise Linux 9.6 | d225280e-b1de-420f-83a4-4d4abfd1a508 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-02 | poweredOn | etl-02 | 46316.71649305556 | 46256.592465277776 | 8 | 49152 | 3 | 1 | 30720 | 10.130.2.91 | data | 30720 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-4 |  | Red Hat Enterprise Linux 9.6 | b9c6d487-9626-4d4b-8131-77eda652dbae | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-03 |  | etl-03 |  | 46326.64231481482 | 32 | 524288 | 1 | 1 | 30720 |  | data | 30720 | bios |  | demo-cluster |  |  |  | a1122f71-1cf4-4a03-86d8-e2314724f2c8 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+import-01 |  | import-01 |  | 46315.92101851852 | 2 | 8192 | 1 | 1 | 51200 |  | data | 51200 | bios |  | demo-cluster |  |  |  | 997cffdf-a6a4-4742-88b7-3a918e939906 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+svc-08 | poweredOff | svc-08 |  | 45971.223599537036 | 4 | 32768 | 1 | 1 | 30720 |  | data | 30720 | bios |  | demo-cluster |  | fedora | fedora | 72d9f6f3-c41d-48eb-8646-fcae31f85ca1 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+warehouse-01 | poweredOn | warehouse-01 | 46316.94594907408 | 46102.98101851852 | 104 | 131072 | 2 | 1 | 30720 | 10.128.4.100 | data | 30720 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-5 |  | Red Hat Enterprise Linux 8.10 | d30629b5-fbd3-4f16-8233-68c26987ed5e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+api-03 | poweredOn | api-03 | 46315.073113425926 | 45987.394641203704 | 4 | 32768 | 1 | 1 | 204800 | 172.31.8.10 | dev | 204800 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-2 |  | Red Hat Enterprise Linux 8.10 | 0e484f71-1d23-4255-8abb-756252180950 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+build-01 | poweredOn | build-01 | 46319.95542824074 | 46295.70284722222 | 8 | 32768 | 1 | 1 | 51200 | 172.31.8.11 | dev | 51200 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-6 |  | Red Hat Enterprise Linux 9.6 | e062e077-b390-4c27-8b23-6a22d5ada862 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+build-02 | suspended | build-02 | 46317.72409722222 | 46165.28524305556 | 8 | 32768 | 1 | 1 | 102400 | 172.31.8.12 | dev | 102400 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-6 |  | Red Hat Enterprise Linux 9.6 | f30c7abf-ffb7-4630-8e17-e774b4532f8d | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+custom-it-01 | poweredOff | custom-it-01 |  | 46287.92762731481 | 4 | 4096 | 1 | 1 |  |  | dev |  |  |  | demo-cluster |  | rhel.9 | rhel.9 | 3c62d8ab-3431-47ec-8aef-61a6d8c5489e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-01 | poweredOn | dev-01 | 46344.363229166665 | 46245.17266203704 | 2 | 4096 | 1 | 1 | 30720 | 172.31.8.13 | dev | 30720 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-4 |  | Red Hat Enterprise Linux 9.6 | de96e15f-5361-4c77-8b15-1588c4267eac | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-02 | poweredOn | dev-02 | 46320.06978009259 | 46030.721608796295 | 2 | 4096 | 1 | 1 | 30720 | 172.31.8.14 | dev | 30720 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-5 |  | Ubuntu 24.04.2 LTS | 4dd8912d-bc29-407a-8240-3a7081d9bb57 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-03 | poweredOff | dev-03 |  | 46047.32927083333 | 2 | 4096 | 1 | 2 | 208896 |  | dev | 208896 | bios |  | demo-cluster |  | ubuntu | ubuntu | 517c84a8-2247-4a42-8cea-43f3d3506c2c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-04 | poweredOff | dev-04 |  | 46016.764027777775 | 1 | 2048 | 1 | 2 | 102400 |  | dev | 102400 | bios |  | demo-cluster |  | fedora | fedora | 6f00e767-961f-435f-8dc9-266a0742b29f | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-06 | poweredOn | ingest-06 | 46320.308854166666 | 46010.28493055556 | 2 | 32768 | 1 | 1 | 204800 | 172.31.8.15 | dev | 204800 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-2 |  | Debian GNU/Linux 12 (bookworm) | f27b37f2-276a-48db-8d55-c1b46bfbfb9e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-08 | poweredOn | ingest-08 | 46333.07368055556 | 46072.49765046296 | 4 | 8192 | 1 | 1 | 30720 | 172.31.8.16 | dev | 30720 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-1 |  | Fedora Linux 42 (Cloud Edition) | 7402265f-a050-4412-8031-6d829d8eb693 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+legacy-it-01 | poweredOff | legacy-it-01 |  | 46213.95575231482 |  |  | 1 | 1 | 51200 |  | dev | 51200 |  |  | demo-cluster |  | rhel.9 | rhel.9 | 4ec52a02-41e9-471f-8714-3c3cbf02abff | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mq-01 (dev) | poweredOn | mq-01 | 46344.6877662037 | 46053.047430555554 | 1 | 16384 | 1 | 1 | 204800 | 172.31.8.17 | dev | 204800 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-4 |  | Debian GNU/Linux 12 (bookworm) | d89496c0-be76-4314-8b94-7a55b3e6fe5e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+pending-01 |  | pending-01 |  | 46167.76568287037 | 2 | 4096 | 1 | 1 | 30720 |  | dev | 30720 | bios |  | demo-cluster |  |  |  | f229f9dd-4323-4b10-89e4-5a17f43a8225 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+sandbox-01 | poweredOff | sandbox-01 |  | 46198.236909722225 | 1 | 4096 | 1 | 1 | 51200 |  | dev | 51200 |  |  | demo-cluster |  | rhel.9 | rhel.9 | 38e1f3e3-3f34-4576-89e5-8bf868f7de0e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+test-win-01 | poweredOn | test-win-01 | 46319.063576388886 | 46218.7928125 | 4 | 16384 | 1 | 1 | 204800 | 172.31.8.18 | dev | 204800 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-1 |  | Windows Server 2022 Standard | fecca1f1-5a57-4eff-8a90-43451269801c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+test-win-02 | poweredOn | test-win-02 | 46317.8396875 | 46075.64877314815 | 4 | 16384 | 1 | 1 | 51200 | 172.31.8.19 | dev | 51200 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-2 |  | Windows Server 2019 Standard | 881421b1-57e8-471f-81ed-9fc46d2c4e87 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-06 | poweredOn | app-06 | 46334.76142361111 | 46056.551412037035 | 4 | 2048 | 1 | 1 | 204800 | 172.31.16.10 | edge | 204800 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-5 |  | Ubuntu 24.04.2 LTS | 0ed14455-3ee0-486c-82f5-58c6cd386323 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-08 | poweredOn | app-08 | 46334.50787037037 | 45961.19396990741 | 1 | 16384 | 1 | 1 | 204800 | 172.31.16.11 | edge | 204800 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-1 |  | Ubuntu 24.04.2 LTS | 70e6d2fe-91ba-41e1-87b9-f0709c967e3a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+gateway-01 | poweredOn | gateway-01 | 46314.55243055556 | 46184.16804398148 | 2 | 2048 | 1 | 1 | 102400 | 172.31.16.12 | edge | 102400 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-6 |  | Debian GNU/Linux 12 (bookworm) | 95c6b747-7a14-4abd-8d66-692bca497d09 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+gateway-02 | poweredOn | gateway-02 | 46318.52018518518 | 46209.16143518518 | 2 | 2048 | 1 | 1 | 30720 | 172.31.16.13 | edge | 30720 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-1 |  | Debian GNU/Linux 12 (bookworm) | 99e644bc-e532-4537-8df2-c72618ad5c92 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-09 | poweredOn | ingest-09 | 46328.85717592593 | 46271.91793981481 | 8 | 2048 | 1 | 1 | 30720 | 172.31.16.14 | edge | 30720 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-2 |  | Fedora Linux 42 (Cloud Edition) | 091220d9-5397-4b49-87de-7a34a2e0d3b6 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+monitor-01 | poweredOff | monitor-01 |  | 46327.20515046296 | 2 | 4096 | 2 | 1 | 30720 |  | edge | 30720 | bios |  | demo-cluster |  | ubuntu | ubuntu | 992d3364-d3f1-4cc6-8069-7c2198dbf9d5 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mq-01 (edge) | poweredOn | mq-01 | 46334.43989583333 | 46109.641435185185 | 8 | 16384 | 1 | 1 | 30720 | 172.31.16.15 | edge | 30720 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-1 |  | Red Hat Enterprise Linux 9.6 | 638ec429-7e06-45f7-8387-de5b5141e706 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+proxy-01 | poweredOn | proxy-01 | 46322.46341435185 | 46153.376909722225 | 1 | 1024 | 1 | 1 | 102400 | 172.31.16.16 | edge | 102400 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-2 |  | Alpine Linux v3.22 | 8c46116b-7dcc-41d2-8ff2-d797075ef73c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+proxy-02 | poweredOff | proxy-02 | 46319.415185185186 | 46331.26703703704 | 1 | 1024 | 1 | 1 | 51200 | 172.31.16.17 | edge | 51200 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-3 |  | Alpine Linux v3.22 | 31a7e84b-b73a-4d30-8b64-6c8089452edb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-04 | poweredOn | report-04 | 46342.21681712963 | 46133.14603009259 | 8 | 8192 | 1 | 1 | 102400 | 172.31.16.18 | edge | 102400 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-1 |  | Fedora Linux 42 (Cloud Edition) | 74945886-087e-4bd0-8845-e0f6cb3decbb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-08 | poweredOn | report-08 | 46324.08458333334 | 46321.63208333333 | 1 | 8192 | 1 | 1 | 204800 | 172.31.16.19 | edge | 204800 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-5 |  | Fedora Linux 42 (Cloud Edition) | da00f11f-d49c-4915-84b2-3e45545daf0e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+api-07 | poweredOn | api-07 | 46328.498460648145 | 46284.3191087963 | 2 | 4096 | 1 | 1 | 204800 | 10.133.27.32 | prod | 204800 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-6 |  | Red Hat Enterprise Linux 9.6 | 3eb513de-6b97-4cfc-8b9a-8f3b631b7459 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-03 | poweredOn | app-03 | 46341.631898148145 | 46296.495520833334 | 2 | 32768 | 1 | 1 | 51200 | 10.131.35.179 | prod | 51200 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-4 |  | Fedora Linux 42 (Cloud Edition) | ab29d937-d207-4dfd-8f79-b5cc3152c1e7 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+batch-01 | poweredOn | batch-01 | 46332.82071759259 | 45996.406863425924 | 8 | 24576 | 1 | 1 | 51200 | 10.128.2.40 | prod | 51200 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-2 |  | Red Hat Enterprise Linux 9.6 | cab7789b-1c79-46a3-8acd-05ddaaf1f516 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+cache-01 | poweredOn | cache-01 | 46340.291296296295 | 46015.703356481485 | 2 | 8192 | 2 | 1 | 30720 | 10.128.4.7 | prod | 30720 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-5 |  | Fedora Linux 42 (Cloud Edition) | 84e1c829-52bd-47b6-88f3-83017968dedb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-01 | poweredOn | db-01 | 46332.15834490741 | 46012.863032407404 | 8 | 65536 | 2 | 3 | 819200 | 10.131.0.30 | prod | 819200 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-1 |  | Red Hat Enterprise Linux 8.10 | 132a4df0-771a-4cb3-8749-52704270623a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-02 | poweredOn | db-02 | 46341.76578703704 | 46270.39896990741 | 8 | 65536 | 2 | 1 | 30720 | 10.130.2.31 | prod | 30720 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-4 |  | Red Hat Enterprise Linux 8.10 | e32f406e-d595-4f3d-80ed-7b7ec63c5354 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+jump-06 | poweredOn | jump-06 | 46343.638032407405 | 46010.77863425926 | 2 | 4096 | 1 | 1 | 204800 | 10.128.12.210 | prod | 204800 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-1 |  | Red Hat Enterprise Linux 8.10 | e77da3cd-add7-44a0-8aa0-ce5c2f78e04a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+legacy-app | poweredOn | legacy-app | 46319.2615625 | 46285.61715277778 | 2 | 8192 | 2 | 1 | 204800 | 10.129.2.50 | prod | 204800 | bios | pc-q35-rhel8.6.0 | demo-cluster | node-3 | rhel7 | rhel7 | 2f6a80fe-aceb-4702-8735-32727d6816bf | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mig-01 | poweredOn | mig-01 | 46326.65741898148 | 45947.57200231482 | 4 | 16384 | 1 | 1 | 102400 | 10.129.18.162 | prod | 102400 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-2 |  | Red Hat Enterprise Linux 9.6 | 0a70cb91-f66b-43ed-873a-f3c7fb243a52 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+queue-01 | poweredOn | queue-01 | 46337.14892361111 | 46162.12605324074 | 4 | 16384 | 1 | 1 | 204800 | 10.129.4.21 | prod | 204800 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-6 |  | Ubuntu 24.04.2 LTS | bbbff9f4-cacf-4067-8283-63447fee01fc | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-01 | poweredOff | report-01 |  | 46327.875706018516 | 2 | 8192 | 1 | 1 | 51200 |  | prod | 51200 | bios |  | demo-cluster |  | rhel9 | rhel9 | fd9fec83-e8a6-4e90-8c22-b3246b415a9b | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+svc-06 | poweredOn | svc-06 | 46317.842685185184 | 46187.226168981484 | 8 | 2048 | 1 | 1 | 51200 | 10.133.33.182 | prod | 51200 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-6 |  | Ubuntu 24.04.2 LTS | 02186989-d33a-44ad-8210-b9ae232aed2e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-01 | poweredOn | web-01 | 46344.622199074074 | 46166.70143518518 | 2 | 4096 | 1 | 1 | 204800 | 10.131.0.11 | prod | 204800 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-1 |  | Red Hat Enterprise Linux 9.6 | cf9a152a-02a5-4504-8173-df32a7bb31e7 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-02 | poweredOn | web-02 | 46341.5156712963 | 46004.85172453704 | 2 | 4096 | 1 | 1 | 51200 | 10.128.2.14 | prod | 51200 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-2 |  | Red Hat Enterprise Linux 9.6 | 26fddb4a-09d1-41bd-882d-0713f681f87d | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-03 | poweredOn | web-03 | 46323.11203703703 | 46324.36083333333 | 2 | 4096 | 1 | 1 | 30720 | 10.129.2.9 | prod | 30720 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-3 |  | Red Hat Enterprise Linux 9.6 | 4f7e10a6-eb2e-424c-84b4-4f8ac0fd6a3c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+worker-08 | poweredOn | worker-08 | 46320.78109953704 | 46063.72494212963 | 4 | 2048 | 1 | 1 | 102400 | 10.131.53.80 | prod | 102400 | bios | pc-q35-rhel9.6.0 | demo-cluster | node-4 |  | Red Hat Enterprise Linux 8.10 | e311afc8-e0ff-4f41-8e2a-30d2748c2329 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+## vCPU
+VM | Powerstate | CPUs | Sockets | Cores p/s | Cluster | Host | VM UUID | VI SDK Server | VI SDK UUID
+archive-01 | poweredOff | 2 | 1 | 2 | demo-cluster |  | 49adb9ea-0040-4ba4-862d-d973e5731ad2 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-01 | poweredOn | 8 | 2 | 4 | demo-cluster | node-3 | d225280e-b1de-420f-83a4-4d4abfd1a508 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-02 | poweredOn | 8 | 2 | 4 | demo-cluster | node-4 | b9c6d487-9626-4d4b-8131-77eda652dbae | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-03 |  | 32 | 4 | 8 | demo-cluster |  | a1122f71-1cf4-4a03-86d8-e2314724f2c8 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+import-01 |  | 2 | 1 | 2 | demo-cluster |  | 997cffdf-a6a4-4742-88b7-3a918e939906 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+svc-08 | poweredOff | 4 | 1 | 4 | demo-cluster |  | 72d9f6f3-c41d-48eb-8646-fcae31f85ca1 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+warehouse-01 | poweredOn | 104 | 8 | 13 | demo-cluster | node-5 | d30629b5-fbd3-4f16-8233-68c26987ed5e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+api-03 | poweredOn | 4 | 1 | 4 | demo-cluster | node-2 | 0e484f71-1d23-4255-8abb-756252180950 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+build-01 | poweredOn | 8 | 1 | 8 | demo-cluster | node-6 | e062e077-b390-4c27-8b23-6a22d5ada862 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+build-02 | suspended | 8 | 1 | 8 | demo-cluster | node-6 | f30c7abf-ffb7-4630-8e17-e774b4532f8d | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+custom-it-01 | poweredOff | 4 |  |  | demo-cluster |  | 3c62d8ab-3431-47ec-8aef-61a6d8c5489e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-01 | poweredOn | 2 | 1 | 2 | demo-cluster | node-4 | de96e15f-5361-4c77-8b15-1588c4267eac | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-02 | poweredOn | 2 | 1 | 2 | demo-cluster | node-5 | 4dd8912d-bc29-407a-8240-3a7081d9bb57 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-03 | poweredOff | 2 | 1 | 2 | demo-cluster |  | 517c84a8-2247-4a42-8cea-43f3d3506c2c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-04 | poweredOff | 1 | 1 | 1 | demo-cluster |  | 6f00e767-961f-435f-8dc9-266a0742b29f | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-06 | poweredOn | 2 | 1 | 2 | demo-cluster | node-2 | f27b37f2-276a-48db-8d55-c1b46bfbfb9e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-08 | poweredOn | 4 | 1 | 4 | demo-cluster | node-1 | 7402265f-a050-4412-8031-6d829d8eb693 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+legacy-it-01 | poweredOff |  |  |  | demo-cluster |  | 4ec52a02-41e9-471f-8714-3c3cbf02abff | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mq-01 (dev) | poweredOn | 1 | 1 | 1 | demo-cluster | node-4 | d89496c0-be76-4314-8b94-7a55b3e6fe5e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+pending-01 |  | 2 | 1 | 2 | demo-cluster |  | f229f9dd-4323-4b10-89e4-5a17f43a8225 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+sandbox-01 | poweredOff | 1 |  |  | demo-cluster |  | 38e1f3e3-3f34-4576-89e5-8bf868f7de0e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+test-win-01 | poweredOn | 4 | 1 | 4 | demo-cluster | node-1 | fecca1f1-5a57-4eff-8a90-43451269801c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+test-win-02 | poweredOn | 4 | 1 | 4 | demo-cluster | node-2 | 881421b1-57e8-471f-81ed-9fc46d2c4e87 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-06 | poweredOn | 4 | 1 | 4 | demo-cluster | node-5 | 0ed14455-3ee0-486c-82f5-58c6cd386323 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-08 | poweredOn | 1 | 1 | 1 | demo-cluster | node-1 | 70e6d2fe-91ba-41e1-87b9-f0709c967e3a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+gateway-01 | poweredOn | 2 | 1 | 2 | demo-cluster | node-6 | 95c6b747-7a14-4abd-8d66-692bca497d09 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+gateway-02 | poweredOn | 2 | 1 | 2 | demo-cluster | node-1 | 99e644bc-e532-4537-8df2-c72618ad5c92 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-09 | poweredOn | 8 | 1 | 8 | demo-cluster | node-2 | 091220d9-5397-4b49-87de-7a34a2e0d3b6 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+monitor-01 | poweredOff | 2 | 1 | 2 | demo-cluster |  | 992d3364-d3f1-4cc6-8069-7c2198dbf9d5 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mq-01 (edge) | poweredOn | 8 | 1 | 8 | demo-cluster | node-1 | 638ec429-7e06-45f7-8387-de5b5141e706 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+proxy-01 | poweredOn | 1 | 1 | 1 | demo-cluster | node-2 | 8c46116b-7dcc-41d2-8ff2-d797075ef73c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+proxy-02 | poweredOff | 1 | 1 | 1 | demo-cluster | node-3 | 31a7e84b-b73a-4d30-8b64-6c8089452edb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-04 | poweredOn | 8 | 1 | 8 | demo-cluster | node-1 | 74945886-087e-4bd0-8845-e0f6cb3decbb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-08 | poweredOn | 1 | 1 | 1 | demo-cluster | node-5 | da00f11f-d49c-4915-84b2-3e45545daf0e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+api-07 | poweredOn | 2 | 1 | 2 | demo-cluster | node-6 | 3eb513de-6b97-4cfc-8b9a-8f3b631b7459 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-03 | poweredOn | 2 | 1 | 2 | demo-cluster | node-4 | ab29d937-d207-4dfd-8f79-b5cc3152c1e7 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+batch-01 | poweredOn | 8 | 2 | 4 | demo-cluster | node-2 | cab7789b-1c79-46a3-8acd-05ddaaf1f516 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+cache-01 | poweredOn | 2 | 1 | 2 | demo-cluster | node-5 | 84e1c829-52bd-47b6-88f3-83017968dedb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-01 | poweredOn | 8 | 2 | 4 | demo-cluster | node-1 | 132a4df0-771a-4cb3-8749-52704270623a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-02 | poweredOn | 8 | 2 | 4 | demo-cluster | node-4 | e32f406e-d595-4f3d-80ed-7b7ec63c5354 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+jump-06 | poweredOn | 2 | 1 | 2 | demo-cluster | node-1 | e77da3cd-add7-44a0-8aa0-ce5c2f78e04a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+legacy-app | poweredOn | 2 | 1 | 2 | demo-cluster | node-3 | 2f6a80fe-aceb-4702-8735-32727d6816bf | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mig-01 | poweredOn | 4 | 1 | 4 | demo-cluster | node-2 | 0a70cb91-f66b-43ed-873a-f3c7fb243a52 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+queue-01 | poweredOn | 4 | 1 | 4 | demo-cluster | node-6 | bbbff9f4-cacf-4067-8283-63447fee01fc | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-01 | poweredOff | 2 | 1 | 2 | demo-cluster |  | fd9fec83-e8a6-4e90-8c22-b3246b415a9b | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+svc-06 | poweredOn | 8 | 1 | 8 | demo-cluster | node-6 | 02186989-d33a-44ad-8210-b9ae232aed2e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-01 | poweredOn | 2 | 1 | 2 | demo-cluster | node-1 | cf9a152a-02a5-4504-8173-df32a7bb31e7 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-02 | poweredOn | 2 | 1 | 2 | demo-cluster | node-2 | 26fddb4a-09d1-41bd-882d-0713f681f87d | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-03 | poweredOn | 2 | 1 | 2 | demo-cluster | node-3 | 4f7e10a6-eb2e-424c-84b4-4f8ac0fd6a3c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+worker-08 | poweredOn | 4 | 1 | 4 | demo-cluster | node-4 | e311afc8-e0ff-4f41-8e2a-30d2748c2329 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+## vMemory
+VM | Powerstate | Size MiB | Cluster | Host | VM UUID | VI SDK Server | VI SDK UUID
+archive-01 | poweredOff | 8192 | demo-cluster |  | 49adb9ea-0040-4ba4-862d-d973e5731ad2 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-01 | poweredOn | 49152 | demo-cluster | node-3 | d225280e-b1de-420f-83a4-4d4abfd1a508 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-02 | poweredOn | 49152 | demo-cluster | node-4 | b9c6d487-9626-4d4b-8131-77eda652dbae | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-03 |  | 524288 | demo-cluster |  | a1122f71-1cf4-4a03-86d8-e2314724f2c8 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+import-01 |  | 8192 | demo-cluster |  | 997cffdf-a6a4-4742-88b7-3a918e939906 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+svc-08 | poweredOff | 32768 | demo-cluster |  | 72d9f6f3-c41d-48eb-8646-fcae31f85ca1 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+warehouse-01 | poweredOn | 131072 | demo-cluster | node-5 | d30629b5-fbd3-4f16-8233-68c26987ed5e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+api-03 | poweredOn | 32768 | demo-cluster | node-2 | 0e484f71-1d23-4255-8abb-756252180950 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+build-01 | poweredOn | 32768 | demo-cluster | node-6 | e062e077-b390-4c27-8b23-6a22d5ada862 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+build-02 | suspended | 32768 | demo-cluster | node-6 | f30c7abf-ffb7-4630-8e17-e774b4532f8d | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+custom-it-01 | poweredOff | 4096 | demo-cluster |  | 3c62d8ab-3431-47ec-8aef-61a6d8c5489e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-01 | poweredOn | 4096 | demo-cluster | node-4 | de96e15f-5361-4c77-8b15-1588c4267eac | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-02 | poweredOn | 4096 | demo-cluster | node-5 | 4dd8912d-bc29-407a-8240-3a7081d9bb57 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-03 | poweredOff | 4096 | demo-cluster |  | 517c84a8-2247-4a42-8cea-43f3d3506c2c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-04 | poweredOff | 2048 | demo-cluster |  | 6f00e767-961f-435f-8dc9-266a0742b29f | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-06 | poweredOn | 32768 | demo-cluster | node-2 | f27b37f2-276a-48db-8d55-c1b46bfbfb9e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-08 | poweredOn | 8192 | demo-cluster | node-1 | 7402265f-a050-4412-8031-6d829d8eb693 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+legacy-it-01 | poweredOff |  | demo-cluster |  | 4ec52a02-41e9-471f-8714-3c3cbf02abff | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mq-01 (dev) | poweredOn | 16384 | demo-cluster | node-4 | d89496c0-be76-4314-8b94-7a55b3e6fe5e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+pending-01 |  | 4096 | demo-cluster |  | f229f9dd-4323-4b10-89e4-5a17f43a8225 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+sandbox-01 | poweredOff | 4096 | demo-cluster |  | 38e1f3e3-3f34-4576-89e5-8bf868f7de0e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+test-win-01 | poweredOn | 16384 | demo-cluster | node-1 | fecca1f1-5a57-4eff-8a90-43451269801c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+test-win-02 | poweredOn | 16384 | demo-cluster | node-2 | 881421b1-57e8-471f-81ed-9fc46d2c4e87 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-06 | poweredOn | 2048 | demo-cluster | node-5 | 0ed14455-3ee0-486c-82f5-58c6cd386323 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-08 | poweredOn | 16384 | demo-cluster | node-1 | 70e6d2fe-91ba-41e1-87b9-f0709c967e3a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+gateway-01 | poweredOn | 2048 | demo-cluster | node-6 | 95c6b747-7a14-4abd-8d66-692bca497d09 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+gateway-02 | poweredOn | 2048 | demo-cluster | node-1 | 99e644bc-e532-4537-8df2-c72618ad5c92 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-09 | poweredOn | 2048 | demo-cluster | node-2 | 091220d9-5397-4b49-87de-7a34a2e0d3b6 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+monitor-01 | poweredOff | 4096 | demo-cluster |  | 992d3364-d3f1-4cc6-8069-7c2198dbf9d5 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mq-01 (edge) | poweredOn | 16384 | demo-cluster | node-1 | 638ec429-7e06-45f7-8387-de5b5141e706 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+proxy-01 | poweredOn | 1024 | demo-cluster | node-2 | 8c46116b-7dcc-41d2-8ff2-d797075ef73c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+proxy-02 | poweredOff | 1024 | demo-cluster | node-3 | 31a7e84b-b73a-4d30-8b64-6c8089452edb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-04 | poweredOn | 8192 | demo-cluster | node-1 | 74945886-087e-4bd0-8845-e0f6cb3decbb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-08 | poweredOn | 8192 | demo-cluster | node-5 | da00f11f-d49c-4915-84b2-3e45545daf0e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+api-07 | poweredOn | 4096 | demo-cluster | node-6 | 3eb513de-6b97-4cfc-8b9a-8f3b631b7459 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-03 | poweredOn | 32768 | demo-cluster | node-4 | ab29d937-d207-4dfd-8f79-b5cc3152c1e7 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+batch-01 | poweredOn | 24576 | demo-cluster | node-2 | cab7789b-1c79-46a3-8acd-05ddaaf1f516 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+cache-01 | poweredOn | 8192 | demo-cluster | node-5 | 84e1c829-52bd-47b6-88f3-83017968dedb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-01 | poweredOn | 65536 | demo-cluster | node-1 | 132a4df0-771a-4cb3-8749-52704270623a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-02 | poweredOn | 65536 | demo-cluster | node-4 | e32f406e-d595-4f3d-80ed-7b7ec63c5354 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+jump-06 | poweredOn | 4096 | demo-cluster | node-1 | e77da3cd-add7-44a0-8aa0-ce5c2f78e04a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+legacy-app | poweredOn | 8192 | demo-cluster | node-3 | 2f6a80fe-aceb-4702-8735-32727d6816bf | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mig-01 | poweredOn | 16384 | demo-cluster | node-2 | 0a70cb91-f66b-43ed-873a-f3c7fb243a52 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+queue-01 | poweredOn | 16384 | demo-cluster | node-6 | bbbff9f4-cacf-4067-8283-63447fee01fc | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-01 | poweredOff | 8192 | demo-cluster |  | fd9fec83-e8a6-4e90-8c22-b3246b415a9b | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+svc-06 | poweredOn | 2048 | demo-cluster | node-6 | 02186989-d33a-44ad-8210-b9ae232aed2e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-01 | poweredOn | 4096 | demo-cluster | node-1 | cf9a152a-02a5-4504-8173-df32a7bb31e7 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-02 | poweredOn | 4096 | demo-cluster | node-2 | 26fddb4a-09d1-41bd-882d-0713f681f87d | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-03 | poweredOn | 4096 | demo-cluster | node-3 | 4f7e10a6-eb2e-424c-84b4-4f8ac0fd6a3c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+worker-08 | poweredOn | 2048 | demo-cluster | node-4 | e311afc8-e0ff-4f41-8e2a-30d2748c2329 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+## vDisk
+VM | Powerstate | Disk | Capacity MiB | Cluster | Host | VM UUID | VI SDK Server | VI SDK UUID
+archive-01 | poweredOff | rootdisk | 102400 | demo-cluster |  | 49adb9ea-0040-4ba4-862d-d973e5731ad2 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-01 | poweredOn | rootdisk | 51200 | demo-cluster | node-3 | d225280e-b1de-420f-83a4-4d4abfd1a508 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-01 | poweredOn | spool | 204800 | demo-cluster | node-3 | d225280e-b1de-420f-83a4-4d4abfd1a508 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-02 | poweredOn | rootdisk | 30720 | demo-cluster | node-4 | b9c6d487-9626-4d4b-8131-77eda652dbae | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-03 |  | rootdisk | 30720 | demo-cluster |  | a1122f71-1cf4-4a03-86d8-e2314724f2c8 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+import-01 |  | rootdisk | 51200 | demo-cluster |  | 997cffdf-a6a4-4742-88b7-3a918e939906 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+svc-08 | poweredOff | rootdisk | 30720 | demo-cluster |  | 72d9f6f3-c41d-48eb-8646-fcae31f85ca1 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+warehouse-01 | poweredOn | rootdisk | 30720 | demo-cluster | node-5 | d30629b5-fbd3-4f16-8233-68c26987ed5e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+api-03 | poweredOn | rootdisk | 204800 | demo-cluster | node-2 | 0e484f71-1d23-4255-8abb-756252180950 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+build-01 | poweredOn | rootdisk | 51200 | demo-cluster | node-6 | e062e077-b390-4c27-8b23-6a22d5ada862 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+build-02 | suspended | rootdisk | 102400 | demo-cluster | node-6 | f30c7abf-ffb7-4630-8e17-e774b4532f8d | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+custom-it-01 | poweredOff | rootdisk | 102400 | demo-cluster |  | 3c62d8ab-3431-47ec-8aef-61a6d8c5489e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-01 | poweredOn | rootdisk | 30720 | demo-cluster | node-4 | de96e15f-5361-4c77-8b15-1588c4267eac | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-02 | poweredOn | rootdisk | 30720 | demo-cluster | node-5 | 4dd8912d-bc29-407a-8240-3a7081d9bb57 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-03 | poweredOff | rootdisk | 204800 | demo-cluster |  | 517c84a8-2247-4a42-8cea-43f3d3506c2c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-04 | poweredOff | rootdisk | 102400 | demo-cluster |  | 6f00e767-961f-435f-8dc9-266a0742b29f | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-06 | poweredOn | rootdisk | 204800 | demo-cluster | node-2 | f27b37f2-276a-48db-8d55-c1b46bfbfb9e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-08 | poweredOn | rootdisk | 30720 | demo-cluster | node-1 | 7402265f-a050-4412-8031-6d829d8eb693 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+legacy-it-01 | poweredOff | rootdisk | 51200 | demo-cluster |  | 4ec52a02-41e9-471f-8714-3c3cbf02abff | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mq-01 (dev) | poweredOn | rootdisk | 204800 | demo-cluster | node-4 | d89496c0-be76-4314-8b94-7a55b3e6fe5e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+pending-01 |  | rootdisk | 30720 | demo-cluster |  | f229f9dd-4323-4b10-89e4-5a17f43a8225 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+sandbox-01 | poweredOff | rootdisk | 51200 | demo-cluster |  | 38e1f3e3-3f34-4576-89e5-8bf868f7de0e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+test-win-01 | poweredOn | rootdisk | 204800 | demo-cluster | node-1 | fecca1f1-5a57-4eff-8a90-43451269801c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+test-win-02 | poweredOn | rootdisk | 51200 | demo-cluster | node-2 | 881421b1-57e8-471f-81ed-9fc46d2c4e87 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-06 | poweredOn | rootdisk | 204800 | demo-cluster | node-5 | 0ed14455-3ee0-486c-82f5-58c6cd386323 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-08 | poweredOn | rootdisk | 204800 | demo-cluster | node-1 | 70e6d2fe-91ba-41e1-87b9-f0709c967e3a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+gateway-01 | poweredOn | rootdisk | 102400 | demo-cluster | node-6 | 95c6b747-7a14-4abd-8d66-692bca497d09 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+gateway-02 | poweredOn | rootdisk | 30720 | demo-cluster | node-1 | 99e644bc-e532-4537-8df2-c72618ad5c92 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-09 | poweredOn | rootdisk | 30720 | demo-cluster | node-2 | 091220d9-5397-4b49-87de-7a34a2e0d3b6 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+monitor-01 | poweredOff | rootdisk | 30720 | demo-cluster |  | 992d3364-d3f1-4cc6-8069-7c2198dbf9d5 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mq-01 (edge) | poweredOn | rootdisk | 30720 | demo-cluster | node-1 | 638ec429-7e06-45f7-8387-de5b5141e706 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+proxy-01 | poweredOn | rootdisk | 102400 | demo-cluster | node-2 | 8c46116b-7dcc-41d2-8ff2-d797075ef73c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+proxy-02 | poweredOff | rootdisk | 51200 | demo-cluster | node-3 | 31a7e84b-b73a-4d30-8b64-6c8089452edb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-04 | poweredOn | rootdisk | 102400 | demo-cluster | node-1 | 74945886-087e-4bd0-8845-e0f6cb3decbb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-08 | poweredOn | rootdisk | 204800 | demo-cluster | node-5 | da00f11f-d49c-4915-84b2-3e45545daf0e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+api-07 | poweredOn | rootdisk | 204800 | demo-cluster | node-6 | 3eb513de-6b97-4cfc-8b9a-8f3b631b7459 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-03 | poweredOn | rootdisk | 51200 | demo-cluster | node-4 | ab29d937-d207-4dfd-8f79-b5cc3152c1e7 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+batch-01 | poweredOn | rootdisk | 51200 | demo-cluster | node-2 | cab7789b-1c79-46a3-8acd-05ddaaf1f516 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+cache-01 | poweredOn | rootdisk | 30720 | demo-cluster | node-5 | 84e1c829-52bd-47b6-88f3-83017968dedb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-01 | poweredOn | rootdisk | 204800 | demo-cluster | node-1 | 132a4df0-771a-4cb3-8749-52704270623a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-01 | poweredOn | data | 512000 | demo-cluster | node-1 | 132a4df0-771a-4cb3-8749-52704270623a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-01 | poweredOn | scratch | 102400 | demo-cluster | node-1 | 132a4df0-771a-4cb3-8749-52704270623a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-02 | poweredOn | rootdisk | 30720 | demo-cluster | node-4 | e32f406e-d595-4f3d-80ed-7b7ec63c5354 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+jump-06 | poweredOn | rootdisk | 204800 | demo-cluster | node-1 | e77da3cd-add7-44a0-8aa0-ce5c2f78e04a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+legacy-app | poweredOn | rootdisk | 204800 | demo-cluster | node-3 | 2f6a80fe-aceb-4702-8735-32727d6816bf | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mig-01 | poweredOn | rootdisk | 102400 | demo-cluster | node-2 | 0a70cb91-f66b-43ed-873a-f3c7fb243a52 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+queue-01 | poweredOn | rootdisk | 204800 | demo-cluster | node-6 | bbbff9f4-cacf-4067-8283-63447fee01fc | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-01 | poweredOff | rootdisk | 51200 | demo-cluster |  | fd9fec83-e8a6-4e90-8c22-b3246b415a9b | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+svc-06 | poweredOn | rootdisk | 51200 | demo-cluster | node-6 | 02186989-d33a-44ad-8210-b9ae232aed2e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-01 | poweredOn | rootdisk | 204800 | demo-cluster | node-1 | cf9a152a-02a5-4504-8173-df32a7bb31e7 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-02 | poweredOn | rootdisk | 51200 | demo-cluster | node-2 | 26fddb4a-09d1-41bd-882d-0713f681f87d | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-03 | poweredOn | rootdisk | 30720 | demo-cluster | node-3 | 4f7e10a6-eb2e-424c-84b4-4f8ac0fd6a3c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+worker-08 | poweredOn | rootdisk | 102400 | demo-cluster | node-4 | e311afc8-e0ff-4f41-8e2a-30d2748c2329 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+## vPartition
+VM | Powerstate | Disk | Capacity MiB | Consumed MiB | Free MiB | Free % | Cluster | Host | VM UUID | VI SDK Server | VI SDK UUID
+etl-01 | poweredOn | / | 40960 | 20480 | 20480 | 50 | demo-cluster | node-3 | d225280e-b1de-420f-83a4-4d4abfd1a508 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-01 | poweredOn | /boot | 1024 | 225 | 799 | 78 | demo-cluster | node-3 | d225280e-b1de-420f-83a4-4d4abfd1a508 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-01 | poweredOn | /var/lib/data | 512000 | 184320 | 327680 | 64 | demo-cluster | node-3 | d225280e-b1de-420f-83a4-4d4abfd1a508 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-02 | poweredOn | / | 40960 | 25805 | 15155 | 37 | demo-cluster | node-4 | b9c6d487-9626-4d4b-8131-77eda652dbae | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-02 | poweredOn | /boot | 1024 | 481 | 543 | 53 | demo-cluster | node-4 | b9c6d487-9626-4d4b-8131-77eda652dbae | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-02 | poweredOn | /var/lib/data | 512000 | 271360 | 240640 | 47 | demo-cluster | node-4 | b9c6d487-9626-4d4b-8131-77eda652dbae | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+warehouse-01 | poweredOn | / | 40960 | 15565 | 25395 | 62 | demo-cluster | node-5 | d30629b5-fbd3-4f16-8233-68c26987ed5e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+warehouse-01 | poweredOn | /boot | 1024 | 225 | 799 | 78 | demo-cluster | node-5 | d30629b5-fbd3-4f16-8233-68c26987ed5e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+warehouse-01 | poweredOn | /var/lib/data | 512000 | 143360 | 368640 | 72 | demo-cluster | node-5 | d30629b5-fbd3-4f16-8233-68c26987ed5e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+api-03 | poweredOn | / | 40960 | 10240 | 30720 | 75 | demo-cluster | node-2 | 0e484f71-1d23-4255-8abb-756252180950 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+api-03 | poweredOn | /boot | 1024 | 788 | 236 | 23 | demo-cluster | node-2 | 0e484f71-1d23-4255-8abb-756252180950 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+build-01 | poweredOn | / | 40960 | 19251 | 21709 | 53 | demo-cluster | node-6 | e062e077-b390-4c27-8b23-6a22d5ada862 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+build-01 | poweredOn | /boot | 1024 | 809 | 215 | 21 | demo-cluster | node-6 | e062e077-b390-4c27-8b23-6a22d5ada862 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+build-02 | suspended | / | 40960 | 31949 | 9011 | 22 | demo-cluster | node-6 | f30c7abf-ffb7-4630-8e17-e774b4532f8d | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+build-02 | suspended | /boot | 1024 | 307 | 717 | 70 | demo-cluster | node-6 | f30c7abf-ffb7-4630-8e17-e774b4532f8d | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-01 | poweredOn | / | 40960 | 27034 | 13926 | 34 | demo-cluster | node-4 | de96e15f-5361-4c77-8b15-1588c4267eac | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-01 | poweredOn | /boot | 1024 | 553 | 471 | 46 | demo-cluster | node-4 | de96e15f-5361-4c77-8b15-1588c4267eac | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-02 | poweredOn | / | 40960 | 32358 | 8602 | 21 | demo-cluster | node-5 | 4dd8912d-bc29-407a-8240-3a7081d9bb57 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-02 | poweredOn | /boot | 1024 | 645 | 379 | 37 | demo-cluster | node-5 | 4dd8912d-bc29-407a-8240-3a7081d9bb57 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-06 | poweredOn | / | 40960 | 14746 | 26214 | 64 | demo-cluster | node-2 | f27b37f2-276a-48db-8d55-c1b46bfbfb9e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-06 | poweredOn | /boot | 1024 | 532 | 492 | 48 | demo-cluster | node-2 | f27b37f2-276a-48db-8d55-c1b46bfbfb9e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-08 | poweredOn | / | 40960 | 28672 | 12288 | 30 | demo-cluster | node-1 | 7402265f-a050-4412-8031-6d829d8eb693 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-08 | poweredOn | /boot | 1024 | 266 | 758 | 74 | demo-cluster | node-1 | 7402265f-a050-4412-8031-6d829d8eb693 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mq-01 (dev) | poweredOn | / | 40960 | 32358 | 8602 | 21 | demo-cluster | node-4 | d89496c0-be76-4314-8b94-7a55b3e6fe5e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mq-01 (dev) | poweredOn | /boot | 1024 | 727 | 297 | 29 | demo-cluster | node-4 | d89496c0-be76-4314-8b94-7a55b3e6fe5e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+test-win-01 | poweredOn | C:\ | 102400 | 30720 | 71680 | 70 | demo-cluster | node-1 | fecca1f1-5a57-4eff-8a90-43451269801c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-06 | poweredOn | / | 40960 | 32358 | 8602 | 21 | demo-cluster | node-5 | 0ed14455-3ee0-486c-82f5-58c6cd386323 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-06 | poweredOn | /boot | 1024 | 236 | 788 | 77 | demo-cluster | node-5 | 0ed14455-3ee0-486c-82f5-58c6cd386323 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-08 | poweredOn | / | 40960 | 15155 | 25805 | 63 | demo-cluster | node-1 | 70e6d2fe-91ba-41e1-87b9-f0709c967e3a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-08 | poweredOn | /boot | 1024 | 543 | 481 | 47 | demo-cluster | node-1 | 70e6d2fe-91ba-41e1-87b9-f0709c967e3a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+gateway-01 | poweredOn | / | 40960 | 10240 | 30720 | 75 | demo-cluster | node-6 | 95c6b747-7a14-4abd-8d66-692bca497d09 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+gateway-01 | poweredOn | /boot | 1024 | 788 | 236 | 23 | demo-cluster | node-6 | 95c6b747-7a14-4abd-8d66-692bca497d09 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+gateway-02 | poweredOn | / | 40960 | 24576 | 16384 | 40 | demo-cluster | node-1 | 99e644bc-e532-4537-8df2-c72618ad5c92 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+gateway-02 | poweredOn | /boot | 1024 | 778 | 246 | 24 | demo-cluster | node-1 | 99e644bc-e532-4537-8df2-c72618ad5c92 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-09 | poweredOn | / | 40960 | 10240 | 30720 | 75 | demo-cluster | node-2 | 091220d9-5397-4b49-87de-7a34a2e0d3b6 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-09 | poweredOn | /boot | 1024 | 420 | 604 | 59 | demo-cluster | node-2 | 091220d9-5397-4b49-87de-7a34a2e0d3b6 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mq-01 (edge) | poweredOn | / | 40960 | 32358 | 8602 | 21 | demo-cluster | node-1 | 638ec429-7e06-45f7-8387-de5b5141e706 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mq-01 (edge) | poweredOn | /boot | 1024 | 727 | 297 | 29 | demo-cluster | node-1 | 638ec429-7e06-45f7-8387-de5b5141e706 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+proxy-01 | poweredOn | / | 40960 | 25805 | 15155 | 37 | demo-cluster | node-2 | 8c46116b-7dcc-41d2-8ff2-d797075ef73c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+proxy-01 | poweredOn | /boot | 1024 | 809 | 215 | 21 | demo-cluster | node-2 | 8c46116b-7dcc-41d2-8ff2-d797075ef73c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+proxy-02 | poweredOff | / | 40960 | 20480 | 20480 | 50 | demo-cluster | node-3 | 31a7e84b-b73a-4d30-8b64-6c8089452edb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+proxy-02 | poweredOff | /boot | 1024 | 225 | 799 | 78 | demo-cluster | node-3 | 31a7e84b-b73a-4d30-8b64-6c8089452edb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-04 | poweredOn | / | 40960 | 26214 | 14746 | 36 | demo-cluster | node-1 | 74945886-087e-4bd0-8845-e0f6cb3decbb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-04 | poweredOn | /boot | 1024 | 287 | 737 | 72 | demo-cluster | node-1 | 74945886-087e-4bd0-8845-e0f6cb3decbb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-08 | poweredOn | / | 40960 | 26214 | 14746 | 36 | demo-cluster | node-5 | da00f11f-d49c-4915-84b2-3e45545daf0e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-08 | poweredOn | /boot | 1024 | 205 | 819 | 80 | demo-cluster | node-5 | da00f11f-d49c-4915-84b2-3e45545daf0e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+api-07 | poweredOn | / | 40960 | 15155 | 25805 | 63 | demo-cluster | node-6 | 3eb513de-6b97-4cfc-8b9a-8f3b631b7459 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+api-07 | poweredOn | /boot | 1024 | 625 | 399 | 39 | demo-cluster | node-6 | 3eb513de-6b97-4cfc-8b9a-8f3b631b7459 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-03 | poweredOn | / | 40960 | 19661 | 21299 | 52 | demo-cluster | node-4 | ab29d937-d207-4dfd-8f79-b5cc3152c1e7 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-03 | poweredOn | /boot | 1024 | 492 | 532 | 52 | demo-cluster | node-4 | ab29d937-d207-4dfd-8f79-b5cc3152c1e7 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+batch-01 | poweredOn | / | 40960 | 17613 | 23347 | 57 | demo-cluster | node-2 | cab7789b-1c79-46a3-8acd-05ddaaf1f516 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+batch-01 | poweredOn | /boot | 1024 | 727 | 297 | 29 | demo-cluster | node-2 | cab7789b-1c79-46a3-8acd-05ddaaf1f516 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+cache-01 | poweredOn | / | 40960 | 23347 | 17613 | 43 | demo-cluster | node-5 | 84e1c829-52bd-47b6-88f3-83017968dedb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+cache-01 | poweredOn | /boot | 1024 | 666 | 358 | 35 | demo-cluster | node-5 | 84e1c829-52bd-47b6-88f3-83017968dedb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-01 | poweredOn | / | 40960 | 29082 | 11878 | 29 | demo-cluster | node-1 | 132a4df0-771a-4cb3-8749-52704270623a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-01 | poweredOn | /boot | 1024 | 236 | 788 | 77 | demo-cluster | node-1 | 132a4df0-771a-4cb3-8749-52704270623a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-01 | poweredOn | /var/lib/data | 512000 | 168960 | 343040 | 67 | demo-cluster | node-1 | 132a4df0-771a-4cb3-8749-52704270623a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-02 | poweredOn | / | 40960 | 27034 | 13926 | 34 | demo-cluster | node-4 | e32f406e-d595-4f3d-80ed-7b7ec63c5354 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-02 | poweredOn | /boot | 1024 | 676 | 348 | 34 | demo-cluster | node-4 | e32f406e-d595-4f3d-80ed-7b7ec63c5354 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-02 | poweredOn | /var/lib/data | 512000 | 225280 | 286720 | 56 | demo-cluster | node-4 | e32f406e-d595-4f3d-80ed-7b7ec63c5354 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+jump-06 | poweredOn | / | 40960 | 19661 | 21299 | 52 | demo-cluster | node-1 | e77da3cd-add7-44a0-8aa0-ce5c2f78e04a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+jump-06 | poweredOn | /boot | 1024 | 778 | 246 | 24 | demo-cluster | node-1 | e77da3cd-add7-44a0-8aa0-ce5c2f78e04a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mig-01 | poweredOn | / | 40960 | 20480 | 20480 | 50 | demo-cluster | node-2 | 0a70cb91-f66b-43ed-873a-f3c7fb243a52 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mig-01 | poweredOn | /boot | 1024 | 471 | 553 | 54 | demo-cluster | node-2 | 0a70cb91-f66b-43ed-873a-f3c7fb243a52 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+queue-01 | poweredOn | / | 40960 | 23757 | 17203 | 42 | demo-cluster | node-6 | bbbff9f4-cacf-4067-8283-63447fee01fc | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+queue-01 | poweredOn | /boot | 1024 | 225 | 799 | 78 | demo-cluster | node-6 | bbbff9f4-cacf-4067-8283-63447fee01fc | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+svc-06 | poweredOn | / | 40960 | 11469 | 29491 | 72 | demo-cluster | node-6 | 02186989-d33a-44ad-8210-b9ae232aed2e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+svc-06 | poweredOn | /boot | 1024 | 614 | 410 | 40 | demo-cluster | node-6 | 02186989-d33a-44ad-8210-b9ae232aed2e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-01 | poweredOn | / | 40960 | 21709 | 19251 | 47 | demo-cluster | node-1 | cf9a152a-02a5-4504-8173-df32a7bb31e7 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-01 | poweredOn | /boot | 1024 | 584 | 440 | 43 | demo-cluster | node-1 | cf9a152a-02a5-4504-8173-df32a7bb31e7 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-02 | poweredOn | / | 40960 | 31130 | 9830 | 24 | demo-cluster | node-2 | 26fddb4a-09d1-41bd-882d-0713f681f87d | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-02 | poweredOn | /boot | 1024 | 287 | 737 | 72 | demo-cluster | node-2 | 26fddb4a-09d1-41bd-882d-0713f681f87d | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-03 | poweredOn | / | 40960 | 30720 | 10240 | 25 | demo-cluster | node-3 | 4f7e10a6-eb2e-424c-84b4-4f8ac0fd6a3c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-03 | poweredOn | /boot | 1024 | 522 | 502 | 49 | demo-cluster | node-3 | 4f7e10a6-eb2e-424c-84b4-4f8ac0fd6a3c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+worker-08 | poweredOn | / | 40960 | 18022 | 22938 | 56 | demo-cluster | node-4 | e311afc8-e0ff-4f41-8e2a-30d2748c2329 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+worker-08 | poweredOn | /boot | 1024 | 614 | 410 | 40 | demo-cluster | node-4 | e311afc8-e0ff-4f41-8e2a-30d2748c2329 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+## vNetwork
+VM | Powerstate | NIC label | Adapter | Network | Mac Address | IPv4 Address | IPv6 Address | Cluster | Host | VM UUID | VI SDK Server | VI SDK UUID
+archive-01 | poweredOff | default | virtio | Pod network | 02:00:00:5a:c8:02 |  |  | demo-cluster |  | 49adb9ea-0040-4ba4-862d-d973e5731ad2 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-01 | poweredOn | default | virtio | Pod network | 02:00:00:42:ca:b7 | 10.129.2.90 |  | demo-cluster | node-3 | d225280e-b1de-420f-83a4-4d4abfd1a508 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-01 | poweredOn | net1 | virtio | Secondary network | 02:00:00:8f:e7:df | 10.205.4.31 |  | demo-cluster | node-3 | d225280e-b1de-420f-83a4-4d4abfd1a508 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-02 | poweredOn | default | virtio | Pod network | 02:00:00:d9:f2:6e | 10.130.2.91 |  | demo-cluster | node-4 | b9c6d487-9626-4d4b-8131-77eda652dbae | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-02 | poweredOn | net1 | virtio | Secondary network | 02:00:00:ed:07:72 | 10.205.4.32 |  | demo-cluster | node-4 | b9c6d487-9626-4d4b-8131-77eda652dbae | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-02 | poweredOn | net2 | virtio | Secondary network | 02:00:00:dd:8a:71 | 10.150.3.7 |  | demo-cluster | node-4 | b9c6d487-9626-4d4b-8131-77eda652dbae | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-03 |  | default | virtio | Pod network | 02:00:00:3d:85:be |  |  | demo-cluster |  | a1122f71-1cf4-4a03-86d8-e2314724f2c8 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+import-01 |  | default | virtio | Pod network | 02:00:00:f2:a3:36 |  |  | demo-cluster |  | 997cffdf-a6a4-4742-88b7-3a918e939906 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+svc-08 | poweredOff | default | virtio | Pod network | 02:00:00:ff:e7:aa |  |  | demo-cluster |  | 72d9f6f3-c41d-48eb-8646-fcae31f85ca1 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+warehouse-01 | poweredOn | default | virtio | Pod network | 02:00:00:34:db:e8 | 10.128.4.100 |  | demo-cluster | node-5 | d30629b5-fbd3-4f16-8233-68c26987ed5e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+warehouse-01 | poweredOn | net1 | virtio | Secondary network | 02:00:00:d6:85:06 | 10.205.4.33 |  | demo-cluster | node-5 | d30629b5-fbd3-4f16-8233-68c26987ed5e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+api-03 | poweredOn | default | virtio | Primary UDN | 02:00:00:81:78:3f | 172.31.8.10 |  | demo-cluster | node-2 | 0e484f71-1d23-4255-8abb-756252180950 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+build-01 | poweredOn | default | virtio | Primary UDN | 02:00:00:9e:73:45 | 172.31.8.11 |  | demo-cluster | node-6 | e062e077-b390-4c27-8b23-6a22d5ada862 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+build-02 | suspended | default | virtio | Primary UDN | 02:00:00:77:af:7a | 172.31.8.12 |  | demo-cluster | node-6 | f30c7abf-ffb7-4630-8e17-e774b4532f8d | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+custom-it-01 | poweredOff | default | virtio | Primary UDN | 02:00:00:94:01:7d |  |  | demo-cluster |  | 3c62d8ab-3431-47ec-8aef-61a6d8c5489e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-01 | poweredOn | default | virtio | Primary UDN | 02:00:00:6a:4f:38 | 172.31.8.13 |  | demo-cluster | node-4 | de96e15f-5361-4c77-8b15-1588c4267eac | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-02 | poweredOn | default | virtio | Primary UDN | 02:00:00:73:0b:80 | 172.31.8.14 |  | demo-cluster | node-5 | 4dd8912d-bc29-407a-8240-3a7081d9bb57 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-03 | poweredOff | default | virtio | Primary UDN | 02:00:00:26:68:ef |  |  | demo-cluster |  | 517c84a8-2247-4a42-8cea-43f3d3506c2c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-04 | poweredOff | default | virtio | Primary UDN | 02:00:00:26:68:ef |  |  | demo-cluster |  | 6f00e767-961f-435f-8dc9-266a0742b29f | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-06 | poweredOn | default | virtio | Primary UDN | 02:00:00:05:9a:42 | 172.31.8.15 |  | demo-cluster | node-2 | f27b37f2-276a-48db-8d55-c1b46bfbfb9e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-08 | poweredOn | default | virtio | Primary UDN | 02:00:00:2f:de:f0 | 172.31.8.16 |  | demo-cluster | node-1 | 7402265f-a050-4412-8031-6d829d8eb693 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+legacy-it-01 | poweredOff | default | virtio | Primary UDN | 02:00:00:49:20:0f |  |  | demo-cluster |  | 4ec52a02-41e9-471f-8714-3c3cbf02abff | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mq-01 (dev) | poweredOn | default | virtio | Primary UDN | 02:00:00:b9:3e:d8 | 172.31.8.17 |  | demo-cluster | node-4 | d89496c0-be76-4314-8b94-7a55b3e6fe5e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+pending-01 |  | default | virtio | Primary UDN | 02:00:00:e4:5a:99 |  |  | demo-cluster |  | f229f9dd-4323-4b10-89e4-5a17f43a8225 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+sandbox-01 | poweredOff | default | virtio | Primary UDN | 02:00:00:4e:5e:5c |  |  | demo-cluster |  | 38e1f3e3-3f34-4576-89e5-8bf868f7de0e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+test-win-01 | poweredOn | default | virtio | Primary UDN | 02:00:00:e5:98:41 | 172.31.8.18 |  | demo-cluster | node-1 | fecca1f1-5a57-4eff-8a90-43451269801c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+test-win-02 | poweredOn | default | virtio | Primary UDN | 02:00:00:ee:f7:33 | 172.31.8.19 |  | demo-cluster | node-2 | 881421b1-57e8-471f-81ed-9fc46d2c4e87 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-06 | poweredOn | default | virtio | Primary CUDN | 02:00:00:a0:9c:a7 | 172.31.16.10 |  | demo-cluster | node-5 | 0ed14455-3ee0-486c-82f5-58c6cd386323 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-08 | poweredOn | default | virtio | Primary CUDN | 02:00:00:69:46:a1 | 172.31.16.11 |  | demo-cluster | node-1 | 70e6d2fe-91ba-41e1-87b9-f0709c967e3a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+gateway-01 | poweredOn | default | virtio | Primary CUDN | 02:00:00:a8:9b:d2 | 172.31.16.12 |  | demo-cluster | node-6 | 95c6b747-7a14-4abd-8d66-692bca497d09 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+gateway-02 | poweredOn | default | virtio | Primary CUDN | 02:00:00:96:09:78 | 172.31.16.13 |  | demo-cluster | node-1 | 99e644bc-e532-4537-8df2-c72618ad5c92 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-09 | poweredOn | default | virtio | Primary CUDN | 02:00:00:6d:d1:20 | 172.31.16.14 |  | demo-cluster | node-2 | 091220d9-5397-4b49-87de-7a34a2e0d3b6 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+monitor-01 | poweredOff | default | virtio | Primary CUDN | 02:00:00:a5:10:39 |  |  | demo-cluster |  | 992d3364-d3f1-4cc6-8069-7c2198dbf9d5 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+monitor-01 | poweredOff | net1 | virtio | Secondary network | 02:00:00:bd:31:f1 |  |  | demo-cluster |  | 992d3364-d3f1-4cc6-8069-7c2198dbf9d5 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mq-01 (edge) | poweredOn | default | virtio | Primary CUDN | 02:00:00:11:15:60 | 172.31.16.15 |  | demo-cluster | node-1 | 638ec429-7e06-45f7-8387-de5b5141e706 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+proxy-01 | poweredOn | default | virtio | Primary CUDN | 02:00:00:6b:70:ba | 172.31.16.16 |  | demo-cluster | node-2 | 8c46116b-7dcc-41d2-8ff2-d797075ef73c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+proxy-02 | poweredOff | default | virtio | Primary CUDN | 02:00:00:d1:33:84 | 172.31.16.17 |  | demo-cluster | node-3 | 31a7e84b-b73a-4d30-8b64-6c8089452edb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-04 | poweredOn | default | virtio | Primary CUDN | 02:00:00:86:b2:92 | 172.31.16.18 |  | demo-cluster | node-1 | 74945886-087e-4bd0-8845-e0f6cb3decbb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-08 | poweredOn | default | virtio | Primary CUDN | 02:00:00:3b:d5:fe | 172.31.16.19 |  | demo-cluster | node-5 | da00f11f-d49c-4915-84b2-3e45545daf0e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+api-07 | poweredOn | default | virtio | Pod network | 02:00:00:d8:25:ea | 10.133.27.32 |  | demo-cluster | node-6 | 3eb513de-6b97-4cfc-8b9a-8f3b631b7459 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-03 | poweredOn | default | virtio | Pod network | 02:00:00:15:be:2e | 10.131.35.179 |  | demo-cluster | node-4 | ab29d937-d207-4dfd-8f79-b5cc3152c1e7 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+batch-01 | poweredOn | default | virtio | Pod network | 02:00:00:e4:0a:b9 | 10.128.2.40 |  | demo-cluster | node-2 | cab7789b-1c79-46a3-8acd-05ddaaf1f516 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+cache-01 | poweredOn | default | virtio | Pod network | 02:00:00:5a:c8:02 | 10.128.4.7 |  | demo-cluster | node-5 | 84e1c829-52bd-47b6-88f3-83017968dedb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+cache-01 | poweredOn | net1 | virtio | Secondary network | 02:00:00:c6:e3:cb | 192.168.30.8 |  | demo-cluster | node-5 | 84e1c829-52bd-47b6-88f3-83017968dedb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-01 | poweredOn | default | virtio | Pod network | 02:00:00:c2:68:91 | 10.131.0.30 |  | demo-cluster | node-1 | 132a4df0-771a-4cb3-8749-52704270623a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-01 | poweredOn | net1 | virtio | Secondary network | 02:00:00:2c:27:f7 | 10.205.4.21 | fd00:205::21 | demo-cluster | node-1 | 132a4df0-771a-4cb3-8749-52704270623a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-02 | poweredOn | default | virtio | Pod network | 02:00:00:a8:5f:8c | 10.130.2.31 |  | demo-cluster | node-4 | e32f406e-d595-4f3d-80ed-7b7ec63c5354 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-02 | poweredOn | net1 | virtio | Secondary network | 02:00:00:c9:6f:cc | 10.205.4.21 |  | demo-cluster | node-4 | e32f406e-d595-4f3d-80ed-7b7ec63c5354 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+jump-06 | poweredOn | default | virtio | Pod network | 02:00:00:c4:c3:03 | 10.128.12.210 |  | demo-cluster | node-1 | e77da3cd-add7-44a0-8aa0-ce5c2f78e04a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+legacy-app | poweredOn | default | virtio | Pod network | 02:00:00:a4:cf:f4 | 10.129.2.50 |  | demo-cluster | node-3 | 2f6a80fe-aceb-4702-8735-32727d6816bf | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+legacy-app | poweredOn | net1 | virtio | Secondary network | 02:00:00:23:85:e5 | 192.168.77.25 |  | demo-cluster | node-3 | 2f6a80fe-aceb-4702-8735-32727d6816bf | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mig-01 | poweredOn | default | virtio | Pod network | 02:00:00:bd:64:6a | 10.129.18.162 |  | demo-cluster | node-2 | 0a70cb91-f66b-43ed-873a-f3c7fb243a52 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+queue-01 | poweredOn | default | virtio | Pod network | 02:00:00:2b:07:dd | 10.129.4.21 |  | demo-cluster | node-6 | bbbff9f4-cacf-4067-8283-63447fee01fc | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-01 | poweredOff | default | virtio | Pod network | 02:00:00:f9:05:a8 |  |  | demo-cluster |  | fd9fec83-e8a6-4e90-8c22-b3246b415a9b | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+svc-06 | poweredOn | default | virtio | Pod network | 02:00:00:0e:05:85 | 10.133.33.182 |  | demo-cluster | node-6 | 02186989-d33a-44ad-8210-b9ae232aed2e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-01 | poweredOn | default | virtio | Pod network | 02:00:00:bf:a9:11 | 10.131.0.11 |  | demo-cluster | node-1 | cf9a152a-02a5-4504-8173-df32a7bb31e7 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-02 | poweredOn | default | virtio | Pod network | 02:00:00:ce:f0:16 | 10.128.2.14 |  | demo-cluster | node-2 | 26fddb4a-09d1-41bd-882d-0713f681f87d | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-03 | poweredOn | default | virtio | Pod network | 02:00:00:ce:f0:16 | 10.129.2.9 |  | demo-cluster | node-3 | 4f7e10a6-eb2e-424c-84b4-4f8ac0fd6a3c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+worker-08 | poweredOn | default | virtio | Pod network | 02:00:00:3a:c2:18 | 10.131.53.80 |  | demo-cluster | node-4 | e311afc8-e0ff-4f41-8e2a-30d2748c2329 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+## vCD
+VM | Powerstate | Device Node | Cluster | Host | VM UUID | VI SDK Server | VI SDK UUID
+dev-03 | poweredOff | iso | demo-cluster |  | 517c84a8-2247-4a42-8cea-43f3d3506c2c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-04 | poweredOff | installer | demo-cluster |  | 6f00e767-961f-435f-8dc9-266a0742b29f | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+## vSnapshot
+VM | Powerstate | Name | Date / time | Cluster | Host | VM UUID | VI SDK Server | VI SDK UUID
+build-01 | poweredOn | build-01-snap-6 | 46305.72170138889 | demo-cluster | node-6 | e062e077-b390-4c27-8b23-6a22d5ada862 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+build-01 | poweredOn | build-01-snap-nightly | 46345.25 | demo-cluster | node-6 | e062e077-b390-4c27-8b23-6a22d5ada862 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-09 | poweredOn | ingest-09-snap-1 | 46301.943125 | demo-cluster | node-2 | 091220d9-5397-4b49-87de-7a34a2e0d3b6 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-08 | poweredOn | report-08-snap-3 | 46300.69773148148 | demo-cluster | node-5 | da00f11f-d49c-4915-84b2-3e45545daf0e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+legacy-app | poweredOn | legacy-app-snap-4 | 46307.71340277778 | demo-cluster | node-3 | 2f6a80fe-aceb-4702-8735-32727d6816bf | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+legacy-app | poweredOn | legacy-app-snap-7 | 46306.00025462963 | demo-cluster | node-3 | 2f6a80fe-aceb-4702-8735-32727d6816bf | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mig-01 | poweredOn | mig-01-snap-5 | 46328.357395833336 | demo-cluster | node-2 | 0a70cb91-f66b-43ed-873a-f3c7fb243a52 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-02 | poweredOn | web-02-snap-2 | 46284.56947916667 | demo-cluster | node-2 | 26fddb4a-09d1-41bd-882d-0713f681f87d | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-02 | poweredOn | web-02-snap-nightly | 46345.166666666664 | demo-cluster | node-2 | 26fddb4a-09d1-41bd-882d-0713f681f87d | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+## vTools
+VM | Powerstate | VM Version | Tools | Cluster | Host | VM UUID | VI SDK Server | VI SDK UUID
+archive-01 | poweredOff |  |  | demo-cluster |  | 49adb9ea-0040-4ba4-862d-d973e5731ad2 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-01 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-3 | d225280e-b1de-420f-83a4-4d4abfd1a508 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-02 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-4 | b9c6d487-9626-4d4b-8131-77eda652dbae | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-03 |  |  |  | demo-cluster |  | a1122f71-1cf4-4a03-86d8-e2314724f2c8 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+import-01 |  |  |  | demo-cluster |  | 997cffdf-a6a4-4742-88b7-3a918e939906 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+svc-08 | poweredOff |  |  | demo-cluster |  | 72d9f6f3-c41d-48eb-8646-fcae31f85ca1 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+warehouse-01 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-5 | d30629b5-fbd3-4f16-8233-68c26987ed5e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+api-03 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-2 | 0e484f71-1d23-4255-8abb-756252180950 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+build-01 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-6 | e062e077-b390-4c27-8b23-6a22d5ada862 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+build-02 | suspended | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-6 | f30c7abf-ffb7-4630-8e17-e774b4532f8d | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+custom-it-01 | poweredOff |  |  | demo-cluster |  | 3c62d8ab-3431-47ec-8aef-61a6d8c5489e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-01 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-4 | de96e15f-5361-4c77-8b15-1588c4267eac | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-02 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-5 | 4dd8912d-bc29-407a-8240-3a7081d9bb57 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-03 | poweredOff |  |  | demo-cluster |  | 517c84a8-2247-4a42-8cea-43f3d3506c2c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-04 | poweredOff |  |  | demo-cluster |  | 6f00e767-961f-435f-8dc9-266a0742b29f | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-06 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-2 | f27b37f2-276a-48db-8d55-c1b46bfbfb9e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-08 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-1 | 7402265f-a050-4412-8031-6d829d8eb693 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+legacy-it-01 | poweredOff |  |  | demo-cluster |  | 4ec52a02-41e9-471f-8714-3c3cbf02abff | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mq-01 (dev) | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-4 | d89496c0-be76-4314-8b94-7a55b3e6fe5e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+pending-01 |  |  |  | demo-cluster |  | f229f9dd-4323-4b10-89e4-5a17f43a8225 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+sandbox-01 | poweredOff |  |  | demo-cluster |  | 38e1f3e3-3f34-4576-89e5-8bf868f7de0e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+test-win-01 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-1 | fecca1f1-5a57-4eff-8a90-43451269801c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+test-win-02 | poweredOn | pc-q35-rhel9.6.0 |  | demo-cluster | node-2 | 881421b1-57e8-471f-81ed-9fc46d2c4e87 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-06 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-5 | 0ed14455-3ee0-486c-82f5-58c6cd386323 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-08 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-1 | 70e6d2fe-91ba-41e1-87b9-f0709c967e3a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+gateway-01 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-6 | 95c6b747-7a14-4abd-8d66-692bca497d09 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+gateway-02 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-1 | 99e644bc-e532-4537-8df2-c72618ad5c92 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-09 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-2 | 091220d9-5397-4b49-87de-7a34a2e0d3b6 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+monitor-01 | poweredOff |  |  | demo-cluster |  | 992d3364-d3f1-4cc6-8069-7c2198dbf9d5 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mq-01 (edge) | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-1 | 638ec429-7e06-45f7-8387-de5b5141e706 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+proxy-01 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-2 | 8c46116b-7dcc-41d2-8ff2-d797075ef73c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+proxy-02 | poweredOff | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-3 | 31a7e84b-b73a-4d30-8b64-6c8089452edb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-04 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-1 | 74945886-087e-4bd0-8845-e0f6cb3decbb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-08 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-5 | da00f11f-d49c-4915-84b2-3e45545daf0e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+api-07 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-6 | 3eb513de-6b97-4cfc-8b9a-8f3b631b7459 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+app-03 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-4 | ab29d937-d207-4dfd-8f79-b5cc3152c1e7 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+batch-01 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-2 | cab7789b-1c79-46a3-8acd-05ddaaf1f516 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+cache-01 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-5 | 84e1c829-52bd-47b6-88f3-83017968dedb | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-01 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-1 | 132a4df0-771a-4cb3-8749-52704270623a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-02 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-4 | e32f406e-d595-4f3d-80ed-7b7ec63c5354 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+jump-06 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-1 | e77da3cd-add7-44a0-8aa0-ce5c2f78e04a | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+legacy-app | poweredOn | pc-q35-rhel8.6.0 |  | demo-cluster | node-3 | 2f6a80fe-aceb-4702-8735-32727d6816bf | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+mig-01 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-2 | 0a70cb91-f66b-43ed-873a-f3c7fb243a52 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+queue-01 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-6 | bbbff9f4-cacf-4067-8283-63447fee01fc | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-01 | poweredOff |  |  | demo-cluster |  | fd9fec83-e8a6-4e90-8c22-b3246b415a9b | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+svc-06 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-6 | 02186989-d33a-44ad-8210-b9ae232aed2e | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-01 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-1 | cf9a152a-02a5-4504-8173-df32a7bb31e7 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-02 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-2 | 26fddb4a-09d1-41bd-882d-0713f681f87d | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-03 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-3 | 4f7e10a6-eb2e-424c-84b4-4f8ac0fd6a3c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+worker-08 | poweredOn | pc-q35-rhel9.6.0 | toolsOk | demo-cluster | node-4 | e311afc8-e0ff-4f41-8e2a-30d2748c2329 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+## vSource
+Name | Version | VI SDK Server | VI SDK UUID
+demo-cluster | 4.21.9 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+## vCluster
+Name | NumHosts | VI SDK Server | VI SDK UUID
+demo-cluster | 6 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+## vHost
+Host | Cluster | CPU Model | # Cores | # Memory | # VMs | # vCPUs | vRAM | VI SDK Server | VI SDK UUID
+node-1 | demo-cluster | Cascadelake-Server-noTSX | 48 | 385000 | 9 | 39 | 141312 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-2 | demo-cluster | Cascadelake-Server-noTSX | 48 | 385000 | 8 | 33 | 130048 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-3 | demo-cluster | Cascadelake-Server-noTSX | 48 | 385000 | 3 | 12 | 61440 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-4 | demo-cluster | Cascadelake-Server-noTSX | 48 | 385000 | 7 | 29 | 186368 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-5 | demo-cluster | Cascadelake-Server-noTSX | 48 | 770000 | 5 | 113 | 153600 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-6 | demo-cluster | Cascadelake-Server-noTSX | 48 | 770000 | 6 | 32 | 90112 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+## vNIC
+Host | Cluster | Network Device | Speed | MAC | VI SDK Server | VI SDK UUID
+node-1 | demo-cluster | eth0 | 25000 | 02:00:00:0a:d0:05 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-1 | demo-cluster | eth1 | 25000 | 02:00:00:e2:df:fe | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-1 | demo-cluster | eth2 | 25000 | 02:00:00:01:64:7b | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-1 | demo-cluster | eth3 | 25000 | 02:00:00:df:7a:83 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-2 | demo-cluster | eth0 | 25000 | 02:00:00:6f:3a:8f | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-2 | demo-cluster | eth1 | 25000 | 02:00:00:23:4e:e4 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-2 | demo-cluster | eth2 | 25000 | 02:00:00:aa:8d:f9 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-2 | demo-cluster | eth3 | 25000 | 02:00:00:dd:ef:3b | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-3 | demo-cluster | eth0 | 25000 | 02:00:00:3a:70:1b | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-3 | demo-cluster | eth1 | 25000 | 02:00:00:f5:b1:77 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-3 | demo-cluster | eth2 | 25000 | 02:00:00:5c:a7:ff | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-3 | demo-cluster | eth3 | 25000 | 02:00:00:7a:34:7d | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-4 | demo-cluster | eth0 | 25000 | 02:00:00:67:2f:55 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-4 | demo-cluster | eth1 | 25000 | 02:00:00:a0:df:c6 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-4 | demo-cluster | eth2 | 25000 | 02:00:00:84:ab:27 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-4 | demo-cluster | eth3 | 25000 | 02:00:00:2a:d4:81 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-5 | demo-cluster | eth0 | 25000 | 02:00:00:1c:63:a0 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-5 | demo-cluster | eth1 | 25000 | 02:00:00:9a:53:3d | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-5 | demo-cluster | eth2 | 25000 | 02:00:00:c9:0c:42 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-6 | demo-cluster | eth0 | 25000 | 02:00:00:f6:03:1c | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+## vSwitch
+Host | Cluster | Switch | MTU | VI SDK Server | VI SDK UUID
+node-1 | demo-cluster | br-eth1 | 9000 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-2 | demo-cluster | br-eth1 | 9000 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-3 | demo-cluster | br-eth1 | 9000 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-4 | demo-cluster | br-eth1 | 9000 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-5 | demo-cluster | br-eth1 | 9000 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+## vDatastore
+Name | Type | Capacity MiB | Provisioned MiB | In Use MiB | Free MiB | VI SDK Server | VI SDK UUID
+hostpath-csi | kubevirt.io.hostpath-provisioner |  | 204800 |  |  | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ibmc-vpc-block-10iops-tier | vpc.block.csi.ibm.io |  | 983040 |  |  | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ocs-storagecluster-ceph-rbd | openshift-storage.rbd.csi.ceph.com | 10485760 | 0 | 8912896 | 1572864 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ocs-storagecluster-ceph-rbd-virtualization | openshift-storage.rbd.csi.ceph.com | 10485760 | 3889162 | 8912896 | 1572864 | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ocs-storagecluster-cephfs | openshift-storage.cephfs.csi.ceph.com |  | 1914880 |  |  | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+## vHealth
+Name | Message | Message type | VI SDK Server | VI SDK UUID
+legacy-tls | cert-manager Certificate dev/legacy-tls expires in 5 days (2026-11-24T09:00:00Z). Its renewal is overdue: cert-manager was to renew it at 2026-11-16T09:00:00Z. | error | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+import-01-rootdisk | Data volume data/import-01-rootdisk failed. | error | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-03 | VM data/etl-03 cannot run: its status is ErrorUnschedulable, so no node can run it with the CPU, memory, devices or labels it asks for. | error | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+import-01 | VM data/import-01 cannot run: its status is DataVolumeError, so a data volume it needs failed. | error | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+legacy-app | VM prod/legacy-app is running but has not been ready for 40 minutes. | error | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+proxy-02 | VM edge/proxy-02 crashed: its instance is in phase Failed. | error | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+etl-01 | VM data/etl-01 waited for a host CPU 11.8 % of the time per vCPU over the last 5 minutes (VirtLens warns above 5 % and reports an error above 10 %, thresholds based on common VMware guidance). | error | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+archive-01 | The MAC address 02:00:00:5a:c8:02 is in use by a running VM and pinned in the spec of another: data/archive-01 and prod/cache-01. | error | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-02 | The MAC address 02:00:00:ce:f0:16 is in use by the running VMs prod/web-02 and prod/web-03. | error | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-01 | The address 10.205.4.21 on the network prod/vpc-vlan-205 is reported by prod/db-01 and prod/db-02. | error | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+reports-tls | cert-manager Certificate data/reports-tls expires in 12 days (2026-12-01T09:00:00Z). Its renewal is overdue: cert-manager was to renew it at 2026-11-18T03:00:00Z. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-01 | prod/db-01 is in Regional DR on this cluster. The replication group prod-apps-drpc lists db-01-rootdisk, db-01-data but not db-01-scratch. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-02 | prod/web-02 is in Regional DR on this cluster. web-02-rootdisk last synced 27 minutes ago, more than twice the 5m schedule. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-03 | prod/web-03 is in Regional DR on this cluster. Regional DR reports the data of web-03-rootdisk not in sync (the group's DataProtected condition is False, reason Progressing). | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-03 | prod/web-03: disk web-03-rootdisk was made from a snapshot in a namespace Regional DR covers, and the replication class rbd-volumereplicationclass-5m does not set flattenMode to force. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-5 | Node node-5 reports MemoryPressure. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-6 | Node node-6 failed to apply the node network policy br-eth1-localnet (reason: FailedToConfigure). | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-3 | 2 VMs on node node-3 waited for a host CPU more than 5 % of the time per vCPU over the last 5 minutes: data/etl-01 and prod/web-03. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-3-fence | NodeHealthCheck node-3-fence is disabled: Remediation template not found: "fenceagentsremediationtemplates.fence-agents-remediation.medik8s.io \"far-node-3\" not found". It selects 1 worker (node-3). | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+fence-agents-remediation.v0.8.0 | The Fence Agents Remediation operator (fence-agents-remediation.v0.8.0) is degraded. It says: install failed: deployment fence-agents-remediation-controller-manager not ready before timeout: deployment "fence-agents-remediation-controller-manager" exceeded its progress deadline | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-3 | Worker node-3 runs 4 VMs (data/etl-01, edge/proxy-02, prod/legacy-app and prod/web-03) and is not covered by a node health check: NodeHealthCheck node-3-fence is disabled: Remediation template not found: "fenceagentsremediationtemplates.fence-agents-remediation.medik8s.io \"far-node-3\" not found"; no MachineHealthCheck selects a Machine. VirtLens reads only NodeHealthChecks and MachineHealthChecks; a tool it does not read may do this instead. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-6 | Worker node-6 runs 6 VMs (dev/build-01, dev/build-02, edge/gateway-01, prod/api-07, prod/queue-01 and 1 more) and is not covered by a node health check: no NodeHealthCheck selects it; no MachineHealthCheck selects a Machine. VirtLens reads only NodeHealthChecks and MachineHealthChecks; a tool it does not read may do this instead. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ | 1 running VM has a disk on storage that exists only on one node: data/etl-01 (class hostpath-csi). If that node fails the VM cannot start on another node, because its disk is on the failed one. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ | 30 VMs have an interface that no network policy VirtLens can see selects: data/etl-01, data/etl-02, data/warehouse-01, dev/api-03, dev/build-01 and 25 more. VirtLens reads NetworkPolicy and MultiNetworkPolicy objects and whether MultiNetworkPolicy is switched on. It does not read AdminNetworkPolicy, BaselineAdminNetworkPolicy, EgressFirewall, firewalls or security groups outside the cluster, so an interface shown as having no policy VirtLens can see may still be restricted by one of them. 3 more VM interfaces could not be checked, so this may not be all of them. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ | The HyperConverged operator reports its system health as warning (kubevirt_hco_system_health_status is 1). | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+KubeVirtVMIExcessiveMigrations | The alert KubeVirtVMIExcessiveMigrations is firing (1 instance, severity warning, operator health impact warning). 1 more silenced or inhibited in Alertmanager, not counted. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+old-import-scratch | Claim data/old-import-scratch of 50 GiB is an orphan. Made for a VM disk by CDI, and nothing references it now: no VM, data volume or golden image. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+snapcontent-4de3c226-3639-45c0-8ebe-b47959ef2dfa | Snapshot content snapcontent-4de3c226-3639-45c0-8ebe-b47959ef2dfa of 200 GiB is an orphan. The VolumeSnapshot data/warehouse-pre-load does not exist. Deleting it does not free space: its deletion policy is Retain, so the data stays on the storage. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+snapcontent-75d03bcc-2cb7-42e4-8cf7-035f921c00c0 | Snapshot content snapcontent-75d03bcc-2cb7-42e4-8cf7-035f921c00c0 of 100 GiB is an orphan. The VolumeSnapshot prod/db-01-nightly-7 does not exist. Deleting it does not free space: its deletion policy is Retain, so the data stays on the storage. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+snapcontent-7a82bbb0-ee98-467a-8336-7fa7e9538a0a | Snapshot content snapcontent-7a82bbb0-ee98-467a-8336-7fa7e9538a0a of 50 GiB is an orphan. The VolumeSnapshot dev/build-01-snap does not exist. The controller would normally have deleted it already: check the driver. Deleting it frees space on the storage. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+snapcontent-a7211481-56fa-412f-8942-4623c0d6409e | Snapshot content snapcontent-a7211481-56fa-412f-8942-4623c0d6409e of 20 GiB is an orphan. The VolumeSnapshot edge/kiosk-12-golden does not exist. The controller would normally have deleted it already: check the driver. Deleting it frees space on the storage. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+snapcontent-d3e4ef4e-30f4-450c-8c3a-aedf02c7bca7 | Snapshot content snapcontent-d3e4ef4e-30f4-450c-8c3a-aedf02c7bca7 is an orphan. The VolumeSnapshot ml-sandbox/gpu-01-before-resize does not exist. Deleting it does not free space: its deletion policy is Retain, so the data stays on the storage. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+snapcontent-e3f4098d-dd54-4af8-867d-c5bbf389348c | Snapshot content snapcontent-e3f4098d-dd54-4af8-867d-c5bbf389348c of 30 GiB is an orphan. The VolumeSnapshot prod/app-03-old does not exist. Deleting it does not free space: its deletion policy is Retain, so the data stays on the storage. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+build-01-snap-6 | VM snapshot dev/build-01-snap-6 of build-01 is 39 days old (VirtLens reports a snapshot older than 30 days). | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ingest-09-snap-1 | VM snapshot edge/ingest-09-snap-1 of ingest-09 is 43 days old (VirtLens reports a snapshot older than 30 days). | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+report-08-snap-3 | VM snapshot edge/report-08-snap-3 of report-08 is 44 days old (VirtLens reports a snapshot older than 30 days). | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+legacy-app-snap-4 | VM snapshot prod/legacy-app-snap-4 of legacy-app is 37 days old (VirtLens reports a snapshot older than 30 days). | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+legacy-app-snap-7 | VM snapshot prod/legacy-app-snap-7 of legacy-app is 39 days old (VirtLens reports a snapshot older than 30 days). | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-02-snap-2 | VM snapshot prod/web-02-snap-2 of web-02 is 60 days old (VirtLens reports a snapshot older than 30 days). | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ | Ceph health check POOL_NEAR_FULL is raised (HEALTH_WARN). | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ | Ceph reports HEALTH_WARN. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ | The Ceph pool openshift-storage/ocs-storagecluster-cephblockpool, shared by storage classes ocs-storagecluster-ceph-rbd and ocs-storagecluster-ceph-rbd-virtualization, is 85 % full (8.5 TiB of 10 TiB). VirtLens warns above 80 % and reports an error above 90 %, common defaults, not read from the cluster. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+gateway-01 | VM edge/gateway-01 must be live-migrated off its node (eviction strategy LiveMigrate) but cannot be live-migrated. The cluster says: cannot migrate VMI: PVC gateway-01-rootdisk is not shared, live migration requires that all PVCs must be shared (using ReadWriteMany access mode) | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+build-01 | VM dev/build-01 has eviction strategy None: when its node is drained it is not migrated. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-01 | VM dev/dev-01 has eviction strategy None: when its node is drained it is not migrated. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-02 | VM dev/dev-02 has eviction strategy None: when its node is drained it is not migrated. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+sandbox-01 | VM dev/sandbox-01 has eviction strategy None: when its node is drained it is not migrated. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+warehouse-01 | VM data/warehouse-01 has 104 vCPUs and its node node-5 has 95.5 cores to give. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+batch-01 | VM prod/batch-01 is set to 4 vCPUs and runs with 8; the change has not been applied yet. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+build-01 | VM dev/build-01 waited for a host CPU 6.4 % of the time per vCPU over the last 5 minutes (VirtLens warns above 5 % and reports an error above 10 %, thresholds based on common VMware guidance). | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-03 | VM prod/web-03 waited for a host CPU 5.9 % of the time per vCPU over the last 5 minutes (VirtLens warns above 5 % and reports an error above 10 %, thresholds based on common VMware guidance). | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+dev-03 | The MAC address 02:00:00:26:68:ef is pinned in the specs of dev/dev-03 and dev/dev-04. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ | 2 VMs run Windows without Hyper-V enlightenments: dev/test-win-01 and dev/test-win-02. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+test-win-02 | VM dev/test-win-02 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host). | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+legacy-app | VM prod/legacy-app is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host). | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-01 | VM prod/db-01 has a change that waits for a restart. The cluster says: a memory change waits for a restart | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+cache-01 | VM prod/cache-01 names the network prod/vlan-300, which does not exist. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+gateway-01 | Live migration of VM edge/gateway-01 failed 4 times in the last 7 days; the latest was on 2026-11-19 03:05 UTC (reason: migration timed out after 150 seconds per GiB of data). | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+db-02 | Live migration of VM prod/db-02 failed 1 time in the last 7 days; the latest was on 2026-11-14 09:06 UTC (reason: migration timed out after 150 seconds per GiB of data). | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+web-03 | VM prod/web-03 runs in a launcher pod from before the last KubeVirt update. | warning | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+audit | Group audit holds a wildcard rule covering kubevirt.io in every namespace, through vm-auditor. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one. A group's members are not known to the cluster. | info | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+platform-sre | Group platform-sre can delete VMs and open a console in every namespace, through kubevirt.io:admin. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one. A group's members are not known to the cluster. | info | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ops-lead | User ops-lead can delete VMs and open a console, and holds a wildcard rule covering kubevirt.io in every namespace, through cluster-admin. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one. | info | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ | 23 running VMs have no ready KubeVirt snapshot and no completed Velero backup in the last 48 hours: data/etl-01, data/etl-02, data/etl-03, data/warehouse-01, dev/api-03 and 18 more. A backup tool VirtLens does not read may protect them. | info | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+Kubelet client certificate, node-3 | Kubelet client certificate, node-3 expires in 2 days (2026-11-21T09:00:00Z). The platform renews it at 70 to 90 percent of its life and its lifetime is not read, so being close to its end is information, not a warning. | info | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+node-5 | Node node-5 is cordoned: it is marked unschedulable. | info | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ | 1 running VM has run strategy Manual: dev/build-01. KubeVirt's documentation says the strategy leaves starting them to a person, so after a node failure they are not expected to be restarted on another node (the documentation's statement, not seen on a cluster). | info | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ | 16 VMs have an interface where no policy VirtLens can see selects the direction in brackets: prod/api-07 (egress), prod/app-03 (egress), prod/batch-01 (egress), prod/cache-01 (egress), prod/db-01 (egress) and 11 more. A policy's rules are not read, so a direction a policy does select may still allow everything. 3 more VM interfaces could not be checked, so this may not be all of them. | info | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+cluster-monitoring-config | The monitoring configuration has no volumeClaimTemplate for prometheusK8s, so Prometheus does not keep its data on persistent storage. | info | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ | 2 claims may be orphans and are for review (data/legacy-erp-disk-0 and data/reports-archive; 450 GiB in all): nothing that VirtLens can see uses them now, but a migration still running, a workload scaled to zero or a restore may need them. | info | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ | 49 VMs use a CPU model that is not host-model or host-passthrough: data/archive-01, data/etl-01, data/etl-02, data/etl-03, data/import-01 and 44 more. | info | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ | 2 VMs use a disk bus that is not virtio: data/etl-01 and prod/db-01. | info | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ | 1 VM have a disk above 1 000 IOPS and no dedicated IOThread: prod/db-01. | info | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ | 41 VMs have no virtio random number generator: data/etl-01, data/etl-02, data/svc-08, data/warehouse-01, dev/api-03 and 36 more. | info | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+monitor-01 | VM edge/monitor-01 names the network edge/vlan-300, which does not exist. | info | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ | 7 VMs in namespace data set no CPU or memory limit, and the namespace has no LimitRange that sets a default: data/archive-01, data/etl-01, data/etl-02, data/etl-03, data/import-01 and 2 more. | info | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ | 16 VMs in namespace dev set no CPU or memory limit, and the namespace has no LimitRange that sets a default: dev/api-03, dev/build-01, dev/build-02, dev/custom-it-01, dev/dev-01 and 11 more. | info | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+ | 11 VMs in namespace edge set no CPU or memory limit, and the namespace has no LimitRange that sets a default: edge/app-06, edge/app-08, edge/gateway-01, edge/gateway-02, edge/ingest-09 and 6 more. | info | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+legacy-app | VM prod/legacy-app uses the machine type pc-q35-rhel8.6.0, which its node's libvirt marks as deprecated. | info | demo-cluster | 5d1c0f7e-3a42-4c8e-9b61-7f2a8e6d4c10
+## README
+Topic | Detail
+What this is | An inventory of the OpenShift cluster demo-cluster laid out like an RVTools export, so tools that read RVTools files can read it. It was written by VirtLens v9.9.9, not by RVTools, for kube:admin at 2026-11-20 14:05:09 UTC.
+Only what exists | A column appears only when the cluster has a value that means the same thing. There are no placeholder columns. A cell with no known value is empty, never 0.
+Sheets | Sheet names and column headings are RVTools'. Memory and disk sizes are MiB. Times are UTC. Powerstate is poweredOn, poweredOff or suspended; a VM in any other state (for example starting or unschedulable) has an empty Powerstate.
+Cluster | VI SDK Server and VI SDK UUID hold the OpenShift cluster's name and unique ID on every row, as RVTools holds the vCenter's, so files from several clusters can be merged and told apart. Cluster holds the cluster name too: an OpenShift cluster is the nearest thing to a vSphere cluster.
+VM names | The VM column is the VM's name. When the same name exists in more than one namespace, it is written as name (namespace) so that VMs stay one row each wherever a tool joins on name. The namespace is also Resource pool on vInfo.
+Not written: vUSB | VirtLens lists passed-through devices (USB client passthrough, GPUs, host devices). None of vUSB's columns (family, speed, bus, unit) has a KubeVirt value.
+Not written: vRP | The nearest thing to a resource pool is a namespace, but its limits are ResourceQuota objects, not CPU and memory shares and reservations. The namespace is written as Resource pool on vInfo.
+Not written: vHBA | Host bus adapters are not part of the Kubernetes API.
+Not written: vPort | Networks are network attachments and user-defined networks. They have no port group, VLAN policy or uplink to list per host; the Networks table keeps them.
+Not written: dvSwitch | OpenShift has no distributed switch. Networks are network attachments and user-defined networks; the Networks table keeps them.
+Not written: dvPort | OpenShift has no distributed port group. Networks are network attachments and user-defined networks; the Networks table keeps them.
+Not written: vSC_VMK | There are no VMkernel ports. Node addresses are in the Node interfaces table. Classic Analyser joins hosts to Classic servers on vmk0 of this sheet, so a VirtLens file never joins a host to a Classic server.
+Not written: vMultiPath | Multipathing is set up on the node, outside the Kubernetes API.
+Not written: vLicense | The cluster holds no licence object to read.
+Not written: vFileInfo | RVTools fills it only on request and it lists datastore files. VirtLens lists claims and data volumes in its own tables.
+Not read: Network policy coverage | Note. VirtLens reads NetworkPolicy and MultiNetworkPolicy objects and whether MultiNetworkPolicy is switched on. It does not read AdminNetworkPolicy, BaselineAdminNetworkPolicy, EgressFirewall, firewalls or security groups outside the cluster, so an interface shown as having no policy VirtLens can see may still be restricted by one of them.
+Not read: Certificates | Note. VirtLens does not read Secrets, because they hold private keys, so a certificate whose expiry is held only in one is shown as Not known.
+Not read: Health findings | Note. CT001 (certificate expiry) did not read the API server serving certificate, the ingress default certificate and KubeVirt's own certificates: their expiry is held in Secrets, which VirtLens does not read, so it cannot tell whether any is close to expiry. CT001 (certificate expiry) could not tell for 1 certificate: cert-manager has not issued it yet (status.notAfter is not set); its Ready condition says DoesNotExist (edge/new-tls). NW001 (VM interface with no network policy VirtLens can see) could not tell for 3 VM interfaces: The network attachment definition edge/vlan-300 was not read, so what kind of network this is is not known. The network attachment definition prod/vlan-300 was not read, so what kind of network this is is not known. This network uses the "cnv-bridge" plugin. OVN-Kubernetes enforces MultiNetworkPolicy on its own networks; on others a separate component does, and VirtLens has not seen it enforced for a VM, so whether a policy applies is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can. ST008 (storage class near full) could not tell for 1 storage class: Prometheus has no figures for its Ceph pool. VM011 could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), so it cannot say whether they run Windows. VM012 (CPU model) could not tell for 1 VM that set no CPU model: the cluster's default (the KubeVirt object) or the VM's preference could not be read. VM012 (virtio-rng) could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), because only Linux guests are checked. VM012 (virtio-rng) could not tell for 3 Linux VMs that name a preference.

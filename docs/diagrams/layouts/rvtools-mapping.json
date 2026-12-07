@@ -1,0 +1,102 @@
+{
+ "title": "See which VirtLens column fills each RVTools column",
+ "frames": [
+  {
+   "id": "br",
+   "type": "public",
+   "label": "Your tool",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "lft",
+   "icon": "User",
+   "label": "RVTools-based\ntool",
+   "x": 0,
+   "y": 0,
+   "in": "br"
+  },
+  {
+   "id": "m0",
+   "icon": "ibm2/analytics/analytics",
+   "label": "VirtLens table\ncolumn",
+   "x": 259,
+   "y": 0,
+   "in": "vl",
+   "label_side": "top",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "m1",
+   "icon": "Auditing",
+   "label": "Mapped RVTools\ncolumn",
+   "x": 478,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "m2",
+   "icon": "Code",
+   "label": "RVTools-compatible\nworkbook",
+   "x": 737,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  },
+  {
+   "id": "rgt",
+   "icon": "KubernetesAPIServer",
+   "label": "API server",
+   "x": 518,
+   "y": 188,
+   "in": "oc",
+   "label_side": "right"
+  }
+ ],
+ "edges": [
+  {
+   "from": "lft",
+   "to": "m0"
+  },
+  {
+   "from": "m0",
+   "to": "m1",
+   "label": "maps to"
+  },
+  {
+   "from": "m1",
+   "to": "m2"
+  },
+  {
+   "from": "rgt",
+   "to": "m0",
+   "label": "reads",
+   "exit": "left",
+   "entry": "bottom"
+  }
+ ],
+ "legend": [
+  "Bold: what the mapping page lists",
+  "1  A VirtLens table holds each value",
+  "2  The mapping names the RVTools sheet and column",
+  "3  The workbook layout rvtools writes those sheets"
+ ]
+}

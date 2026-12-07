@@ -1,0 +1,139 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "data/kubevirt-vm-latency-checkup-config",
+      "Cells": {
+        "checkup": "Network latency",
+        "completed": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/configmaps/kubevirt-vm-latency-checkup-config",
+        "failureReason": null,
+        "image": "registry.redhat.io/container-native-virtualization/vm-network-latency-checkup-rhel9:v4.21.0",
+        "madeBy": "Not VirtLens",
+        "name": "kubevirt-vm-latency-checkup-config",
+        "namespace": "data",
+        "reason": "Job failed: DeadlineExceeded. The Job ran past its deadline before the checkup wrote a result.",
+        "runId": null,
+        "started": "2026-11-18T07:00:04Z",
+        "state": "Timed out",
+        "succeeded": null,
+        "summary": null
+      }
+    },
+    {
+      "ID": "dev/virtlens-latency-3d4e5f6a7b",
+      "Cells": {
+        "checkup": "Network latency",
+        "completed": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/configmaps/virtlens-latency-3d4e5f6a7b",
+        "failureReason": null,
+        "image": "registry.redhat.io/container-native-virtualization/vm-network-latency-checkup-rhel9:v4.21.0",
+        "madeBy": "VirtLens",
+        "name": "virtlens-latency-3d4e5f6a7b",
+        "namespace": "dev",
+        "reason": null,
+        "runId": "3d4e5f6a7b",
+        "started": "2026-11-19T08:58:05Z",
+        "state": "Running",
+        "succeeded": null,
+        "summary": null
+      }
+    },
+    {
+      "ID": "dev/virtlens-storage-4e5f6a7b8c",
+      "Cells": {
+        "checkup": "Storage",
+        "completed": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/configmaps/virtlens-storage-4e5f6a7b8c",
+        "failureReason": null,
+        "image": "registry.redhat.io/container-native-virtualization/kubevirt-storage-checkup-rhel9:v4.19",
+        "madeBy": "VirtLens",
+        "name": "virtlens-storage-4e5f6a7b8c",
+        "namespace": "dev",
+        "reason": "The Job has not reported that the checkup started after 3m0s. Look at the Job's pod for an image that cannot be pulled or a pod that cannot be scheduled, and at the namespace's events for a quota or a missing service account.",
+        "runId": "4e5f6a7b8c",
+        "started": null,
+        "state": "Not started",
+        "succeeded": null,
+        "summary": null
+      }
+    },
+    {
+      "ID": "edge/storage-checkup-config",
+      "Cells": {
+        "checkup": "Storage",
+        "completed": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/configmaps/storage-checkup-config",
+        "failureReason": null,
+        "image": null,
+        "madeBy": "Not VirtLens",
+        "name": "storage-checkup-config",
+        "namespace": "edge",
+        "reason": "The checkup has not written a result and its Job is not there (cleaned up, or it was never made), so VirtLens cannot tell what happened.",
+        "runId": null,
+        "started": "2026-11-17T09:00:08Z",
+        "state": "Not known",
+        "succeeded": null,
+        "summary": null
+      }
+    },
+    {
+      "ID": "prod/virtlens-latency-0a1b2c3d4e",
+      "Cells": {
+        "checkup": "Network latency",
+        "completed": "2026-11-19T06:00:19Z",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/configmaps/virtlens-latency-0a1b2c3d4e",
+        "failureReason": null,
+        "image": "registry.redhat.io/container-native-virtualization/vm-network-latency-checkup-rhel9:v4.21.0",
+        "madeBy": "VirtLens",
+        "name": "virtlens-latency-0a1b2c3d4e",
+        "namespace": "prod",
+        "reason": null,
+        "runId": "0a1b2c3d4e",
+        "started": "2026-11-19T06:00:07Z",
+        "state": "Succeeded",
+        "succeeded": "true",
+        "summary": "min 0.135 ms, avg 0.177 ms, max 0.244 ms over 5 s, node-1 to node-2"
+      }
+    },
+    {
+      "ID": "prod/virtlens-latency-1b2c3d4e5f",
+      "Cells": {
+        "checkup": "Network latency",
+        "completed": "2026-11-19T07:00:40Z",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/configmaps/virtlens-latency-1b2c3d4e5f",
+        "failureReason": "run: failed to run check: failed due to connectivity issue: 5 packets transmitted, 0 packets received",
+        "image": "registry.redhat.io/container-native-virtualization/vm-network-latency-checkup-rhel9:v4.21.0",
+        "madeBy": "VirtLens",
+        "name": "virtlens-latency-1b2c3d4e5f",
+        "namespace": "prod",
+        "reason": null,
+        "runId": "1b2c3d4e5f",
+        "started": "2026-11-19T07:00:06Z",
+        "state": "Failed",
+        "succeeded": "false",
+        "summary": null
+      }
+    },
+    {
+      "ID": "prod/virtlens-storage-2c3d4e5f6a",
+      "Cells": {
+        "checkup": "Storage",
+        "completed": "2026-11-19T07:42:09Z",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/configmaps/virtlens-storage-2c3d4e5f6a",
+        "failureReason": null,
+        "image": "registry.redhat.io/container-native-virtualization/kubevirt-storage-checkup-rhel9:v4.19",
+        "madeBy": "VirtLens",
+        "name": "virtlens-storage-2c3d4e5f6a",
+        "namespace": "prod",
+        "reason": null,
+        "runId": "2c3d4e5f6a",
+        "started": "2026-11-19T07:30:09Z",
+        "state": "Succeeded",
+        "succeeded": "true",
+        "summary": "defaultStorageClass: ocs-storagecluster-ceph-rbd-virtualization; pvcBound: true; vmBootFromGoldenImage: VMI \"vmi-under-test-dhkb8\" successfully booted; vmLiveMigration: VMI \"vmi-under-test-dhkb8\" migration completed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+# Start here
+index
+getting-started
+
+# Tutorials
+tutorial-install
+tutorial-first-sign-in
+tutorial-find-a-vm
+tutorial-health-findings
+tutorial-reports
+tutorial-export-workbook
+tutorial-schedule-export
+tutorial-compare-workbooks
+
+# Concepts
+read-only
+not-known
+
+# User guide
+search-tokens
+saved-views
+browse-fleet
+topology-views
+migration-check
+diagnostics-bundle
+
+# Administrator guide
+install-with-helm
+chart-permissions
+sign-in-methods
+scheduled-export
+run-checkups
+site-rules
+connect-ai-assistant
+console-plugin
+metrics-history
+optional-sources
+limits-and-sizing
+
+# Troubleshooting
+troubleshooting
+troubleshoot-not-known
+
+# Licences
+notices

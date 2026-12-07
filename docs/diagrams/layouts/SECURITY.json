@@ -1,0 +1,74 @@
+{
+ "title": "Report a security problem in VirtLens",
+ "frames": [
+  {
+   "id": "br",
+   "type": "public",
+   "label": "You",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "gh",
+   "type": "cloud",
+   "label": "GitHub",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "rp",
+   "icon": "User",
+   "label": "Reporter",
+   "x": 0,
+   "y": 0,
+   "in": "br",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "pvr",
+   "icon": "Code",
+   "label": "Private vulnerability\nreport",
+   "x": 259,
+   "y": 0,
+   "in": "gh",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "mt",
+   "icon": "User",
+   "label": "Maintainers",
+   "x": 518,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  }
+ ],
+ "edges": [
+  {
+   "from": "rp",
+   "to": "pvr",
+   "label": "opens"
+  },
+  {
+   "from": "pvr",
+   "to": "mt",
+   "label": "visible to"
+  }
+ ],
+ "legend": [
+  "Bold: how to report",
+  "1  You open a private report on GitHub",
+  "2  GitHub keeps the report private",
+  "3  Only the maintainers see it and answer in the report"
+ ]
+}

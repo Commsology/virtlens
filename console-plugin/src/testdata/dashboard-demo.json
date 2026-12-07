@@ -1,0 +1,49 @@
+{
+ "cards": [
+  {
+   "id": "totalVMs",
+   "label": "Total VMs",
+   "value": 44,
+   "href": "/vms"
+  },
+  {
+   "id": "runningVMs",
+   "label": "Running",
+   "value": 44,
+   "href": "/vms?filter=status:eq:Running"
+  },
+  {
+   "id": "stoppedVMs",
+   "label": "Stopped",
+   "value": 0,
+   "href": "/vms?filter=status:eq:Stopped"
+  },
+  {
+   "id": "vcpusAllocated",
+   "label": "vCPUs allocated",
+   "value": 47,
+   "note": "Of VMs that have a running instance.",
+   "href": "/vms?filter=status:in:Running,Migrating,Paused&sort=vcpus:desc"
+  },
+  {
+   "id": "nodesReady",
+   "label": "Nodes ready",
+   "value": 3,
+   "total": 3,
+   "href": "/nodes?filter=status:eq:Ready"
+  },
+  {
+   "id": "oldSnapshots",
+   "label": "Old snapshots",
+   "value": 1,
+   "note": "Older than 30 days. VirtLens's own threshold, not a standard.",
+   "href": "/snapshots?filter=age:gte:2592001"
+  },
+  {
+   "id": "findings",
+   "label": "Findings",
+   "value": 71,
+   "href": "/health"
+  }
+ ]
+}

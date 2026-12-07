@@ -1,0 +1,171 @@
+{{- if .Values.scheduledExport.enabled }}
+{{- $e := .Values.scheduledExport }}
+{{- $pvc := $e.pvc.claimName }}
+{{- $s3 := $e.s3.url }}
+{{- if and $pvc $s3 }}{{ fail "scheduledExport takes only one target: set either scheduledExport.pvc.claimName or scheduledExport.s3.url, not both" }}{{ end }}
+{{- if not (or $pvc $s3) }}{{ fail "scheduledExport needs a target: set scheduledExport.pvc.claimName or scheduledExport.s3.url" }}{{ end }}
+{{- if $s3 }}
+{{- if not $e.s3.endpoint }}{{ fail "scheduledExport.s3.endpoint is required with scheduledExport.s3.url, for example https://s3.eu-de.cloud-object-storage.appdomain.cloud" }}{{ end }}
+{{- if not $e.s3.existingSecret }}{{ fail "scheduledExport.s3.existingSecret is required with scheduledExport.s3.url: the name of a Secret holding access_key_id and secret_access_key" }}{{ end }}
+{{- if and $e.s3.caConfigMap (not $e.s3.caKey) }}{{ fail "scheduledExport.s3.caKey is empty: name the key of the ConfigMap that holds the CA bundle (default ca.crt)" }}{{ end }}
+{{- end }}
+{{- if and $pvc $e.s3.caConfigMap }}{{ fail "scheduledExport.s3.caConfigMap is for an S3 target: with scheduledExport.pvc.claimName there is no S3 address to verify" }}{{ end }}
+{{- if not (has $e.layout (list "native" "rvtools")) }}{{ fail "scheduledExport.layout must be native or rvtools" }}{{ end }}
+{{- if lt (int $e.keep) 1 }}{{ fail "scheduledExport.keep must be at least 1" }}{{ end }}
+# The report's own service account, named for the release so two releases do not share one. It holds no right to read anything until a
+# role is bound to it: see scheduledExport.createReadRole in values.yaml.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ include "virtlens.exportName" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "virtlens.labels" . | nindent 4 }}
+# The export reads the cluster with this account's token, so the token is mounted.
+automountServiceAccountToken: true
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "virtlens.exportName" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "virtlens.labels" . | nindent 4 }}
+spec:
+  schedule: {{ $e.schedule | quote }}
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 900
+      template:
+        metadata:
+          labels:
+            # Not the labels the Service selects on: an export pod is never a backend.
+            app.kubernetes.io/name: virtlens-export
+            app.kubernetes.io/instance: {{ .Release.Name }}
+        spec:
+          serviceAccountName: {{ include "virtlens.exportName" . }}
+          automountServiceAccountToken: true
+          restartPolicy: Never
+          {{- with .Values.imagePullSecrets }}
+          imagePullSecrets:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          securityContext:
+            runAsNonRoot: true
+            seccompProfile:
+              type: RuntimeDefault
+            {{- with $e.fsGroup }}
+            fsGroup: {{ int . }}
+            {{- end }}
+          containers:
+            - name: export
+              image: {{ include "virtlens.image" . | quote }}
+              imagePullPolicy: {{ .Values.image.pullPolicy }}
+              args:
+                - export
+                - --in-cluster
+                - {{ printf "--layout=%s" $e.layout | quote }}
+                - {{ printf "--keep=%d" (int $e.keep) | quote }}
+                - --timeout=10m
+                - {{ printf "--api-timeout=%v" .Values.apiTimeout | quote }}
+                - {{ printf "--concurrency=%v" .Values.concurrency | quote }}
+                - {{ printf "--qps=%v" .Values.qps | quote }}
+                - {{ printf "--burst=%v" .Values.burst | quote }}
+                {{- if $pvc }}
+                - --pvc-dir=/export
+                {{- else }}
+                - {{ printf "--s3-url=%s" $e.s3.url | quote }}
+                - {{ printf "--s3-endpoint=%s" $e.s3.endpoint | quote }}
+                {{- with $e.s3.region }}
+                - {{ printf "--s3-region=%s" . | quote }}
+                {{- end }}
+                - --s3-credentials-dir=/etc/virtlens/s3
+                {{- if $e.s3.caConfigMap }}
+                - --s3-ca-file=/etc/virtlens/s3-ca/ca.crt
+                {{- end }}
+                {{- end }}
+              env:
+                - name: GOMEMLIMIT
+                  value: {{ $e.goMemLimit | quote }}
+              resources:
+                {{- toYaml $e.resources | nindent 16 }}
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                runAsNonRoot: true
+                capabilities:
+                  drop: [ALL]
+              volumeMounts:
+                {{- if $pvc }}
+                - {name: export, mountPath: /export}
+                {{- else }}
+                - {name: s3-credentials, mountPath: /etc/virtlens/s3, readOnly: true}
+                {{- if $e.s3.caConfigMap }}
+                - {name: s3-ca, mountPath: /etc/virtlens/s3-ca, readOnly: true}
+                {{- end }}
+                {{- end }}
+          volumes:
+            {{- if $pvc }}
+            - name: export
+              persistentVolumeClaim:
+                claimName: {{ $pvc | quote }}
+            {{- else }}
+            - name: s3-credentials
+              secret:
+                secretName: {{ $e.s3.existingSecret | quote }}
+                defaultMode: 0400
+            {{- with $e.s3.caConfigMap }}
+            - name: s3-ca
+              configMap:
+                name: {{ . | quote }}
+                items:
+                  - {key: {{ $e.s3.caKey | quote }}, path: ca.crt}
+            {{- end }}
+            {{- end }}
+          {{- with .Values.nodeSelector }}
+          nodeSelector:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.tolerations }}
+          tolerations:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+{{- if $e.createReadRole }}
+---
+# Generated by `virtlens rbac --rules-only` from the kinds VirtLens reads; a test
+# fails if files/report-role-rules.yaml falls out of step with them. ConfigMaps and Jobs, which only the
+# checkups read, are in files/checkups-role-rules.yaml and are added only when checkups are on or
+# scheduledExport.includeCheckups is true.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ include "virtlens.reportRoleName" . }}
+  labels:
+    {{- include "virtlens.labels" . | nindent 4 }}
+rules:
+  {{- .Files.Get "files/report-role-rules.yaml" | nindent 2 }}
+  {{- if or .Values.checkups.enabled .Values.scheduledExport.includeCheckups }}
+  {{- .Files.Get "files/checkups-role-rules.yaml" | nindent 2 }}
+  {{- end }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ include "virtlens.reportRoleName" . }}
+  labels:
+    {{- include "virtlens.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ include "virtlens.reportRoleName" . }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "virtlens.exportName" . }}
+    namespace: {{ .Release.Namespace }}
+{{- end }}
+{{- end }}

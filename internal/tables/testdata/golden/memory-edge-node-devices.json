@@ -1,0 +1,158 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "hw/cd-empty",
+      "Cells": {
+        "console": null,
+        "guest": null,
+        "guestConfigured": null,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "hw",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "cd-empty"
+      }
+    },
+    {
+      "ID": "hw/cd-iso",
+      "Cells": {
+        "console": null,
+        "guest": null,
+        "guestConfigured": null,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "hw",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "cd-iso"
+      }
+    },
+    {
+      "ID": "hw/cd-pvc",
+      "Cells": {
+        "console": null,
+        "guest": null,
+        "guestConfigured": null,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "hw",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "cd-pvc"
+      }
+    },
+    {
+      "ID": "hw/cd-tmpl",
+      "Cells": {
+        "console": null,
+        "guest": null,
+        "guestConfigured": null,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "hw",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "cd-tmpl"
+      }
+    },
+    {
+      "ID": "hw/gpu-vm",
+      "Cells": {
+        "console": null,
+        "guest": null,
+        "guestConfigured": null,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "hw",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "gpu-vm"
+      }
+    },
+    {
+      "ID": "hw/hsm-vm",
+      "Cells": {
+        "console": null,
+        "guest": null,
+        "guestConfigured": null,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "hw",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "hsm-vm"
+      }
+    },
+    {
+      "ID": "hw/sriov-vm",
+      "Cells": {
+        "console": null,
+        "guest": null,
+        "guestConfigured": null,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "hw",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "sriov-vm"
+      }
+    },
+    {
+      "ID": "hw/usb-vm",
+      "Cells": {
+        "console": null,
+        "guest": null,
+        "guestConfigured": null,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "hw",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "usb-vm"
+      }
+    }
+  ]
+}

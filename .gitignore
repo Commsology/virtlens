@@ -1,0 +1,14 @@
+/virtlens
+/dist/
+/web/node_modules/
+/web/dist/*
+!/web/dist/.gitkeep
+*.test
+coverage.out
+.env
+.env.*
+/.scratch/
+fixtures/raw/
+/web/test-results/
+/web/playwright-report/
+/.tools/

@@ -1,0 +1,63 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "net/s1",
+      "Cells": {
+        "console": null,
+        "guest": 1073741824,
+        "guestConfigured": 1073741824,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "net",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "s1"
+      }
+    },
+    {
+      "ID": "net/s2",
+      "Cells": {
+        "console": null,
+        "guest": 1073741824,
+        "guestConfigured": 1073741824,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "net",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "s2"
+      }
+    },
+    {
+      "ID": "net/s3",
+      "Cells": {
+        "console": null,
+        "guest": 1073741824,
+        "guestConfigured": 1073741824,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "net",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "s3"
+      }
+    }
+  ]
+}

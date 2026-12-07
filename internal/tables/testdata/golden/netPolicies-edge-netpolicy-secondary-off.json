@@ -1,0 +1,74 @@
+{
+  "State": "ok",
+  "Message": "VirtLens reads NetworkPolicy and MultiNetworkPolicy objects and whether MultiNetworkPolicy is switched on. It does not read AdminNetworkPolicy, BaselineAdminNetworkPolicy, EgressFirewall, firewalls or security groups outside the cluster, so an interface shown as having no policy VirtLens can see may still be restricted by one of them.",
+  "Rows": [
+    {
+      "ID": "net/s1/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress and egress",
+        "egress": "Selected by a policy",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "net",
+        "network": "Pod network",
+        "policies": "deny-all",
+        "reason": null,
+        "status": "Running",
+        "vm": "s1"
+      }
+    },
+    {
+      "ID": "net/s1/vlan",
+      "Cells": {
+        "coverage": "Not enforceable here",
+        "denyAll": null,
+        "egress": null,
+        "ingress": null,
+        "interface": "vlan",
+        "nad": "net/vlan-205",
+        "namespace": "net",
+        "network": "Secondary network",
+        "policies": null,
+        "reason": "MultiNetworkPolicy is switched off in the cluster network configuration (useMultiNetworkPolicy), so nothing here can enforce a policy on this network. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+        "status": "Running",
+        "vm": "s1"
+      }
+    },
+    {
+      "ID": "net/s2/vlan",
+      "Cells": {
+        "coverage": "Not enforceable here",
+        "denyAll": null,
+        "egress": null,
+        "ingress": null,
+        "interface": "vlan",
+        "nad": "net/vlan-205",
+        "namespace": "net",
+        "network": "Secondary network",
+        "policies": null,
+        "reason": "MultiNetworkPolicy is switched off in the cluster network configuration (useMultiNetworkPolicy), so nothing here can enforce a policy on this network. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+        "status": "Running",
+        "vm": "s2"
+      }
+    },
+    {
+      "ID": "net/s3/legacy",
+      "Cells": {
+        "coverage": "Not enforceable here",
+        "denyAll": null,
+        "egress": null,
+        "ingress": null,
+        "interface": "legacy",
+        "nad": "net/legacy-bridge",
+        "namespace": "net",
+        "network": "Secondary network",
+        "policies": null,
+        "reason": "MultiNetworkPolicy is switched off in the cluster network configuration (useMultiNetworkPolicy), so nothing here can enforce a policy on this network. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+        "status": "Running",
+        "vm": "s3"
+      }
+    }
+  ]
+}

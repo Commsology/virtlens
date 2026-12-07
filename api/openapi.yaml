@@ -1,0 +1,3362 @@
+openapi: 3.0.3
+info:
+  title: VirtLens API
+  version: 0.0.0
+  description: >-
+    The HTTP contract between the VirtLens back end and its front ends. Read-only, except the three checkup routes,
+    which exist only on a server started with --enable-checkups (decision D11), and not with several clusters. A server
+    started with several clusters (--clusters-file, or --kubeconfig with several contexts)
+    needs cluster=<name> on every route that reads a cluster (400 without it, 404 for a name
+    that is not configured); a request can only name a cluster, never an address. The tables,
+    their CSV and the workbook also take cluster=all: the clusters the caller is signed in to
+    are read together, each with the caller's own rights on that cluster, and the clusters
+    that are not in the answer are listed with their state. The sign-in and session routes
+    take no cluster. A server of one cluster ignores the parameter.
+paths:
+  /api/v1/session:
+    get:
+      operationId: getSession
+      summary: Who is signed in and which cluster they are looking at
+      description: >-
+        A server of several clusters always answers 200 with every cluster listed (multiCluster
+        true), whether or not anyone is signed in to any, so the sign-in page can offer them.
+        Demo mode answers without sign-in. Otherwise a live session is needed: 401 means the
+        person is not signed in or the session has ended, and the front end shows the login page.
+      responses:
+        '200':
+          description: The session
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /api/v1/login:
+    get:
+      operationId: getLoginForm
+      summary: Start a sign-in. Gives the login page its CSRF token
+      description: >-
+        Only when VirtLens asks people to sign in (--login); in demo and single-user mode this is
+        404. The token is also set in an HttpOnly cookie, and POST login must send the same value
+        in X-CSRF-Token.
+      responses:
+        '200':
+          description: The CSRF token for the next login request
+          headers:
+            Set-Cookie:
+              description: virtlens_login, HttpOnly, SameSite=Strict
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginForm'
+    post:
+      operationId: login
+      summary: Sign in with an API address and token, or with a pasted kubeconfig
+      description: >-
+        Give apiUrl and token (and caCertificate when the cluster's certificate is not signed by a
+        public authority), or kubeconfig and context. The cluster tells VirtLens who the user is
+        (SelfSubjectReview); every later call to the cluster uses the user's own token. A
+        kubeconfig with an exec or auth-provider plugin, a file path on the server, or
+        insecure-skip-tls-verify is refused with a plain message. The token is never returned or
+        logged.
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Signed in. The session cookie is set and the body is the session.
+          headers:
+            Set-Cookie:
+              description: >-
+                virtlens_session: a random ID, HttpOnly, SameSite=Strict, Secure (except over plain
+                HTTP to a loopback address)
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '400':
+          description: The details were refused, with the reason in plain words
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          $ref: '#/components/responses/CsrfRefused'
+        '429':
+          description: >-
+            Too many sign-in attempts from this address in a minute (--login-rate, default 10), or
+            too many live sessions (--max-sessions, default 100). On a server of several clusters also:
+            the snapshots held for the cluster the sign-in names would pass its memory limit
+            (--max-snapshot-memory, default 256 MiB); the answer names the cluster and the limit.
+            Retry-After is in seconds.
+          headers:
+            Retry-After:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/login/contexts:
+    post:
+      operationId: listKubeconfigContexts
+      summary: List the contexts of a pasted kubeconfig, marking any that VirtLens refuses
+      description: Parsed in memory and not stored. Nothing is sent to any cluster.
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [kubeconfig]
+              properties:
+                kubeconfig: { type: string }
+      responses:
+        '200':
+          description: The contexts
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KubeconfigContexts'
+        '400':
+          description: The text is not a kubeconfig VirtLens can read
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          $ref: '#/components/responses/CsrfRefused'
+  /api/v1/logout:
+    post:
+      operationId: logout
+      summary: Sign out and drop the user's token from memory
+      description: >-
+        On a server of several clusters, cluster=<name> signs out of that cluster only and
+        needs that cluster's CSRF token; cluster=all signs out of every cluster this browser is
+        signed in to.
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+        - $ref: '#/components/parameters/Cluster'
+      responses:
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '204':
+          description: Signed out, or there was no session to end. The session cookie is cleared.
+        '403':
+          $ref: '#/components/responses/CsrfRefused'
+  /api/v1/status:
+    get:
+      operationId: getStatus
+      summary: How fresh the user's data is, what it covers, what could not be read, and what VirtLens costs
+      description: >-
+        About the snapshot this user reads: the one shared with other full-read users, or their own.
+        refusals lists every read the cluster refused them, each with the narrowest role that
+        would allow it, and missing the kinds the cluster does not serve. Both feed the banners. A
+        limited user's answer holds only their own namespaces. footprint counts the whole
+        server's work, not one user's.
+      responses:
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '200':
+          description: The status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Status'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /api/v1/checkups/preflight:
+    post:
+      operationId: checkupPreflight
+      summary: Check a checkup before it runs, and get the confirmation that lets it run
+      description: >-
+        Exists only when the server was started with --enable-checkups (spec D11); otherwise nothing answers here.
+        Creates nothing. The body is a CheckupRequest and no other field is accepted. It is checked against the
+        namespaces, nodes, storage classes and network attachment definitions the caller can read. The answer says what a
+        run would make, the image it would run, whether the service account, roles and role bindings are in the
+        namespace (with the YAML to apply when they are not: VirtLens never makes them), and a confirmation that belongs
+        to this caller and this request, lasts five minutes and works once.
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckupRequest'
+      responses:
+        '200':
+          description: The request can run
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckupPreflight'
+        '400':
+          description: The body is not a JSON object with only the fields of a CheckupRequest
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/CsrfRefused'
+        '413':
+          description: The body is over 8 KiB
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: The request cannot run as it stands; each problem names its field
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckupProblems'
+        '429':
+          description: Too many checks in a minute
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: The cluster could not be reached
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckupRefusal'
+  /api/v1/checkups/run:
+    post:
+      operationId: checkupRun
+      summary: Run a checkup, with the caller's own token, after the caller confirmed it
+      description: >-
+        Exists only when the server was started with --enable-checkups. The only route that creates anything in a cluster.
+        Makes one ConfigMap and one Job in the namespace, labelled app.kubernetes.io/managed-by=virtlens-checkup and with
+        a run id. The body is a CheckupRequest plus confirmNamespace (the namespace typed again, exactly) and
+        confirmToken (from the preflight of the same request). Nothing is made when any check fails.
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckupRun'
+      responses:
+        '202':
+          description: The ConfigMap and the Job were made; the checkup is starting
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckupStarted'
+        '400':
+          description: The body is not understood, or the typed namespace is not the namespace
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: The CSRF token or the confirmation is missing, used, expired or for another request, or the cluster refused the caller
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckupRefusalOrError'
+        '409':
+          description: A checkup of VirtLens's is already running in the namespace
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckupRefusal'
+        '412':
+          description: The service account, a role or a role binding is not in the namespace; the YAML to apply is in the answer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckupRefusal'
+        '413':
+          description: The body is over 8 KiB
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: The request cannot run as it stands
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckupProblems'
+        '429':
+          description: The caller or the server is at its limit for checkups
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckupRefusal'
+        '502':
+          description: The cluster could not do it; nothing was left behind
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckupRefusal'
+  /api/v1/checkups/delete:
+    post:
+      operationId: checkupDelete
+      summary: Delete a run VirtLens started
+      description: >-
+        Exists only when the server was started with --enable-checkups. Deletes the ConfigMap and the Job of one run, and
+        only objects that carry the managed-by label and the run id, each with its uid as a precondition. A run that is
+        still going is refused (409). A checkup VirtLens did not start cannot be deleted here.
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckupDelete'
+      responses:
+        '200':
+          description: The run's objects were deleted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckupDeleted'
+        '400':
+          description: The body is not understood, the namespace is a platform namespace or the run id is not one
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckupRefusalOrError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: The CSRF token is missing or wrong, or the cluster refused the caller
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckupRefusalOrError'
+        '404':
+          description: VirtLens started no run with that id in the namespace
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckupRefusal'
+        '409':
+          description: The run is still going
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckupRefusal'
+        '502':
+          description: The cluster could not do it
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckupRefusal'
+  /api/v1/refresh:
+    post:
+      operationId: refresh
+      summary: Read the cluster again now, or join a read already running, and answer when the new data is ready
+      description: >-
+        A new state-changing route, protected like logout: the session's csrfToken goes in
+        X-CSRF-Token. Only on a server that reads a cluster; demo mode answers 405. A session may
+        press it a few times a minute (--refresh-rate). A failed read leaves the last data in place.
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '200':
+          description: The data is new; this is the status after the read
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Status'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/CsrfRefused'
+        '429':
+          description: Too many refreshes from this session in a minute. Retry-After is in seconds.
+          headers:
+            Retry-After:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          $ref: '#/components/responses/CouldNotRead'
+  /api/v1/migration-check:
+    get:
+      operationId: getMigrationCheck
+      summary: The RVTools file this session uploaded, matched to the VMs on the cluster now
+      description: >-
+        loaded is false until a file is uploaded. The matching is done again on every read, against
+        the snapshot the caller may read, so a limited user is matched only against their own
+        namespaces. csrfToken is the value to send in X-CSRF-Token on the two POST routes; in
+        demo mode, which has no session, it is a value for the whole process. The report is made
+        once for the file and the snapshot, and each of its lists is sent one page at a time; the
+        summary counts the whole.
+      parameters:
+        - { name: pageSize, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 200, default: 50 }, description: Rows per page of each list. }
+        - { name: matchedPage, in: query, required: false, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: ambiguousPage, in: query, required: false, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: unmatchedPage, in: query, required: false, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: openshiftUnmatchedPage, in: query, required: false, schema: { type: integer, minimum: 1, default: 1 } }
+      responses:
+        '200':
+          description: The check
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MigrationCheck'
+        '400':
+          description: A page parameter is not a whole number in range
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '413':
+          description: The check for the file has grown too large to keep (the cluster grew); the file is dropped
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: After a refresh the held checks together would pass the server's cap; this file is dropped. Retry-After is in seconds.
+          headers:
+            Retry-After:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      operationId: uploadMigrationCheck
+      summary: Upload an RVTools workbook (.xlsx) to match against the cluster
+      description: >-
+        Multipart form with the workbook in a part named file, at most 50 MB. The file is read in
+        memory, never written to disk, and only the parsed rows are kept, on the session, until it
+        ends, the file is cleared or another is uploaded. Needs X-CSRF-Token.
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: { type: string, format: binary }
+      responses:
+        '200':
+          description: The check for the new file
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MigrationCheck'
+        '400':
+          description: Not a multipart form, no file part, not an RVTools workbook, over 10 000 VMs or 256 MiB expanded; error says which
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/CsrfRefused'
+        '413':
+          description: The file is larger than 50 MB, its check is too large to keep, or it could not be read within the memory and time limits (This file could not be read within the memory and time limits)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Another file is being read and this one waited 30 seconds for its turn, all places to receive an upload are taken, this session already has an upload on its way, or all sessions together already hold as much as the server allows. Retry-After is in seconds.
+          headers:
+            Retry-After:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: The server could not start the process that reads the file (the system is out of processes or memory for a moment); nothing was read, so try again. Retry-After is in seconds.
+          headers:
+            Retry-After:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/migration-check/clear:
+    post:
+      operationId: clearMigrationCheck
+      summary: Forget the uploaded file
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '204':
+          description: Nothing is held now
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/CsrfRefused'
+  /api/v1/workbook-diff:
+    get:
+      operationId: getWorkbookDiffToken
+      summary: The value to send in X-CSRF-Token with a workbook comparison
+      description: >-
+        A session's own CSRF token; in demo mode, which has no session, a value for the whole
+        process. Nothing is held for the caller.
+      responses:
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '200':
+          description: The token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbookDiffToken'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      operationId: compareWorkbooks
+      summary: Compare two VirtLens workbooks (.xlsx) and list the VMs added, removed and changed
+      description: >-
+        Multipart form with the older workbook in a part named old and the newer in a part named
+        new, each at most 50 MB. VMs are matched by UID on the Virtual machines sheet. A column is
+        compared only when both workbooks have it; a column in only one is listed under onlyOld or
+        onlyNew and is never a change. An empty cell is not known, never 0. Live readings (CPU
+        used, memory used, network, IOPS, CPU ready, uptime) are not compared and are named in
+        notCompared. Each workbook is read in memory, never written to disk and not kept after the
+        answer. Each list holds at most listLimit VMs, and truncated says which lists were cut;
+        the summary counts the whole. The answer is at most 24 MiB of JSON: a list that would pass
+        it loses its last VMs (the last changed VMs first) and truncated says so. Needs X-CSRF-Token.
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [old, new]
+              properties:
+                old: { type: string, format: binary }
+                new: { type: string, format: binary }
+      responses:
+        '200':
+          description: The differences
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbookDiff'
+        '400':
+          description: Not a multipart form, a part missing or sent twice, or a workbook that is not a VirtLens workbook, lists more than 10 000 VMs, holds more than one cluster or is over 256 MiB expanded; error says which file and why
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/CsrfRefused'
+        '413':
+          description: A workbook is larger than 50 MB, or it could not be read within the memory and time limits (error says which file)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Another file is being read and this one waited 30 seconds for its turn, all places to receive an upload are taken, or this session already has an upload on its way. Retry-After is in seconds.
+          headers:
+            Retry-After:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: The server could not start the process that reads the file (the system is out of processes or memory for a moment); nothing was read, so try again. Retry-After is in seconds.
+          headers:
+            Retry-After:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /mcp:
+    post:
+      operationId: mcpMessage
+      summary: 'The read-only MCP server (streamable HTTP), one JSON-RPC message per request'
+      description: >-
+        For an AI assistant that speaks the Model Context Protocol (revisions 2026-07-28 and
+        2025-11-25). The body is one JSON-RPC request or notification; a batch is refused. Methods:
+        initialize, server/discover, ping, tools/list and tools/call. There are five tools
+        (list_tables, query_table, get_vm, list_findings, get_report), each of which only reads one
+        GET route of this API with the caller's own token, so a tool returns what that user may
+        read and nothing more. No tool writes. The answer is always one JSON object (no stream, no
+        session). A tool's failure is a result with isError true, so the model can read the reason.
+        Values that came from the cluster are inside the result's data and are data, not
+        instructions. A request with a revision 2026-07-28 _meta must carry MCP-Protocol-Version
+        and Mcp-Method (and Mcp-Name for tools/call) matching the body, or it is 400 with error
+        -32020. A notification is 202 with no body. GET and DELETE are 405.
+        Where it is offered: demo mode; single-user mode (--kubeconfig, loopback only); in a pod
+        with Authorization: Bearer only (the proxy's header is refused with 403). With a sign-in
+        page (--login) it is refused with 403. An Origin header that is not this server's own is 403.
+        Each caller may make 60 tool calls a minute, at most 4 run at once, and an answer larger
+        than 128 KiB is refused whole.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JsonRpcMessage'
+      responses:
+        '200':
+          description: The JSON-RPC answer (a result, or an error such as -32601 or -32602)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JsonRpcAnswer'
+        '202':
+          description: A notification was accepted. No body.
+        '400':
+          description: >-
+            Not JSON (-32700), a batch or not a JSON-RPC message (-32600), missing or wrong _meta
+            (-32602), unsupported protocol version (-32022, with the supported list) or headers
+            that differ from the body (-32020)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JsonRpcAnswer'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: >-
+            An Origin that is not this server's, the proxy's token header instead of a bearer
+            token, or the endpoint is not offered with --login
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/JsonRpcAnswer'
+                  - $ref: '#/components/schemas/Error'
+        '405':
+          description: Only POST is answered; Allow says POST
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JsonRpcAnswer'
+        '413':
+          description: The message is larger than 1 MiB
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JsonRpcAnswer'
+        '415':
+          description: The message was not sent as application/json
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JsonRpcAnswer'
+  /api/v1/tables:
+    get:
+      operationId: listTables
+      summary: Every table in the table registry, with its columns
+      responses:
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '200':
+          description: The tables
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableList'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /api/v1/export.xlsx:
+    get:
+      operationId: getWorkbook
+      summary: Every table the caller may read as one XLSX workbook
+      description: >-
+        Sheets in order: Summary, Cluster, one per table in the table registry's order, and
+        Issues, which lists what could not be read (refused reads, kinds the cluster does not
+        serve, tables shown in part). Every table sheet holds every column, the ones shown by
+        default first, and ends with Cluster and Cluster UID on each row. Numbers are numbers;
+        bytes stay bytes, as in the CSV; times are Excel dates in UTC; a value that is not known
+        is an empty cell, never 0. A text cell that starts with = + - @, a tab or a carriage
+        return is prefixed with an apostrophe. The file is named
+        virtlens-CLUSTER-YYYYMMDD-HHMM.xlsx (UTC). A session that has ended answers a JSON 401,
+        never a file. It is built whole in memory, takes a place from the same set as /export (at most
+        two at once, otherwise a 429 with Retry-After) and is refused with a 413 when larger than the
+        export cap (64 MiB by default), never cut.
+      parameters:
+        - name: layout
+          in: query
+          required: false
+          description: >-
+            native (the default) or rvtools. rvtools writes RVTools' sheet names and column
+            headings, only the columns that have a KubeVirt value, sizes in MiB, and a README
+            sheet that lists what was left out. Any other value is a 400.
+          schema: { type: string, default: native }
+        - $ref: '#/components/parameters/Cluster'
+      responses:
+        '200':
+          description: The workbook, as an attachment. With cluster=all it holds every cluster the caller is signed in to, each row labelled with its cluster, a Summary line for every cluster and an Issues row for each one that is missing; X-Clusters-Missing then lists name:state pairs.
+          headers:
+            Content-Disposition:
+              schema: { type: string }
+            X-Clusters-Missing:
+              required: false
+              schema: { type: string }
+          content:
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema: { type: string, format: binary }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '413':
+          description: The workbook is larger than the server allows (64 MiB by default); use the standalone page or the scheduled export
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Other exports are being built (the workbook and the report export share at most two places by default); Retry-After is in seconds
+          headers:
+            Retry-After:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          $ref: '#/components/responses/CouldNotRead'
+        '503':
+          $ref: '#/components/responses/InventoryNotLoaded'
+  /api/v1/export:
+    get:
+      operationId: getExport
+      summary: A chosen set of tables and virtual machines as one HTML, JSON, Ansible or PDF file
+      description: >-
+        Built from the caller's own snapshot, so a limited user exports only what they can read.
+        Every format holds the same rows for the same selection. section picks tables (every table
+        when absent) and namespace, node and label pick virtual machines (every VM when absent):
+        a VM is chosen when its namespace is one of those named, its node one of those named, and
+        it has every label named. A table that has a VM column and a namespace column keeps only
+        the rows of the chosen VMs; the others are not narrowed. Each parameter may be repeated or
+        hold comma-separated values, at most 100 values each. Every format carries an Issues
+        section that names what could not be read, and the cluster name and UID on every row. A
+        value that is not known is null in JSON, a dash with the words "not known" in HTML, and
+        never 0. html is one file with no script, image or link to anywhere else. json holds one
+        entry per table, with rows and rowCount null for a table that could not be read, and
+        notKnown naming why a column has unknown cells. ansible is a YAML inventory of the chosen
+        VMs grouped by namespace, label and OS, with only the VM's own facts as variables, never
+        a credential, user name or annotation; a VM with no address has no ansible_host and is in
+        the group virtlens_address_not_known. pdf is a one-page summary. The file is named
+        virtlens-CLUSTER-YYYYMMDD-HHMM with .html, .json, -inventory.yml or -summary.pdf (UTC).
+        A file larger than the server's limit (64 MiB by default) is a 413, never a cut file. At most two exports are built at once; another is a 429 with Retry-After. A selection that matches no VM says so (a note, vmsMatched 0), and a table the selection does not narrow says it is the whole cluster (wholeCluster).
+      parameters:
+        - name: format
+          in: query
+          required: false
+          description: html (the default), json, ansible or pdf. Any other value is a 400.
+          schema: { type: string, default: html }
+        - name: section
+          in: query
+          required: false
+          description: A table id from the table list. Repeat it or separate ids with commas. An unknown id is a 400.
+          schema: { type: array, items: { type: string } }
+          style: form
+          explode: true
+        - name: namespace
+          in: query
+          required: false
+          description: A namespace name. Only VMs in these namespaces are chosen.
+          schema: { type: array, items: { type: string } }
+          style: form
+          explode: true
+        - name: node
+          in: query
+          required: false
+          description: A node name. Only VMs running on these nodes are chosen.
+          schema: { type: array, items: { type: string } }
+          style: form
+          explode: true
+        - name: label
+          in: query
+          required: false
+          description: A label, key or key=value. Only VMs that have every label named are chosen.
+          schema: { type: array, items: { type: string } }
+          style: form
+          explode: true
+      responses:
+        '200':
+          description: The file, as an attachment
+          headers:
+            Content-Disposition:
+              schema: { type: string }
+          content:
+            text/html:
+              schema: { type: string }
+            application/json:
+              schema: { type: object }
+            application/yaml:
+              schema: { type: string }
+            application/pdf:
+              schema: { type: string, format: binary }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '413':
+          description: The export is larger than the server allows; choose fewer sections or narrow the VMs
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Other exports are being built (at most two at once by default); Retry-After is in seconds
+          headers:
+            Retry-After:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          $ref: '#/components/responses/CouldNotRead'
+        '503':
+          $ref: '#/components/responses/InventoryNotLoaded'
+  /api/v1/tables/{id}.csv:
+    get:
+      operationId: getTableCsv
+      summary: The same rows as CSV, every page, for the same search, filters and sort
+      description: >-
+        A text cell that starts with = + - @, a tab or a carriage return is prefixed with an
+        apostrophe so a spreadsheet does not read it as a formula. A value that is not known is
+        an empty field, never 0. Bytes are written as bytes. Every row ends with two more columns,
+        Cluster and Cluster UID, so files from several clusters stay separable. With cluster=all
+        the rows of every cluster the caller is signed in to are in one file, and the header
+        X-Clusters-Missing lists the clusters that are not in it as name:state pairs.
+      parameters:
+        - $ref: '#/components/parameters/TableId'
+        - $ref: '#/components/parameters/Cluster'
+        - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/Filter'
+        - $ref: '#/components/parameters/Sort'
+        - $ref: '#/components/parameters/Columns'
+      responses:
+        '200':
+          description: The CSV, as an attachment
+          headers:
+            Content-Disposition:
+              schema: { type: string }
+          content:
+            text/csv; charset=utf-8:
+              schema: { type: string }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '502':
+          $ref: '#/components/responses/CouldNotRead'
+        '503':
+          $ref: '#/components/responses/InventoryNotLoaded'
+  /api/v1/tables/{id}:
+    get:
+      operationId: getTable
+      summary: One page of a table's rows, with the counts and facets a view needs
+      description: >-
+        A request is refused with 400 when its query string is longer than 8 KiB, has more than
+        20 filters, has a filter value over 256 characters, lists a column twice in columns (the
+        CSV), or has a search text over 512 characters or with more than 20 parts. At most 50
+        filters and 100 columns are examined.
+      parameters:
+        - $ref: '#/components/parameters/TableId'
+        - $ref: '#/components/parameters/Cluster'
+        - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/Filter'
+        - $ref: '#/components/parameters/Sort'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: The rows
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableRows'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '502':
+          $ref: '#/components/responses/CouldNotRead'
+        '503':
+          $ref: '#/components/responses/InventoryNotLoaded'
+  /api/v1/views/check:
+    get:
+      operationId: checkView
+      summary: Whether a saved view or a shared address still fits the tables of this version
+      description: >-
+        Takes the parts of a view as the table endpoint does (q, filter, sort, columns,
+        pageSize; a page is ignored) and the table's id, and lists every problem: an unknown
+        table, column, operator, sort direction or search key, a value or search text that is
+        too long, more than 20 filters, a column listed twice, a page size outside 1 to 500. It
+        reads the table definitions only, never the cluster, so its answer does not depend on
+        what the caller may read. A query string over 8 KiB is a 400. At most 50 filters and 100
+        columns are examined and at most 50 problems are listed, the last saying how many more there
+        were. A problem never leaves a part out silently: the page that
+        applies a view shows the problems instead of applying it.
+      parameters:
+        - name: table
+          in: query
+          required: true
+          schema: { type: string, maxLength: 64 }
+        - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/Filter'
+        - $ref: '#/components/parameters/Sort'
+        - name: columns
+          in: query
+          description: Visible columns, comma-separated, in order.
+          schema: { type: string }
+        - name: pageSize
+          in: query
+          description: Checked, not required to be valid here; a value outside 1 to 500 is a problem in the answer.
+          schema: { type: string }
+      responses:
+        '200':
+          description: The result of the check
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ViewCheck'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /api/v1/dashboard:
+    get:
+      operationId: getDashboard
+      summary: The cards and chart series of the dashboard, computed from the caller's own snapshot
+      description: >-
+        Every number is a count of rows of a table, and every card and bar carries the address of
+        that table with the filter that selects those rows. A figure that is not known has a null
+        value (a card) or state "unknown" and no points (a chart), with the reason; it is never 0.
+      responses:
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '200':
+          description: The dashboard
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dashboard'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '502':
+          $ref: '#/components/responses/CouldNotRead'
+        '503':
+          $ref: '#/components/responses/InventoryNotLoaded'
+  /api/v1/reports:
+    get:
+      operationId: listReports
+      summary: Every report there is, in the order to show them
+      description: >-
+        The ids and titles of the reports that /api/v1/reports/{id} answers. A client that cannot
+        name the reports (the console plugin) reads this to offer each one. It holds no cluster
+        data, so it is the same for every signed-in user and does not wait for the inventory.
+        A report's rows are the table with the same id.
+      responses:
+        '200':
+          description: The reports
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportList'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /api/v1/reports/{id}:
+    get:
+      operationId: getReport
+      summary: The summary of a report, shown with its report table, computed from the caller's own snapshot
+      description: >-
+        The report's rows are its table, read through /api/v1/tables/{id} (the ids rightsize,
+        licence, showback, capacity, drain, backups, netPolicies, drStatus and access), so filters, CSV and the workbook work on them. The
+        drain report also names a second table, drainVMs, in related. The backups report
+        counts a VM nothing was found for as having no recent backup VirtLens can see, never as not backed up, and
+        its notes name the tools VirtLens reads and does not read. The netPolicies report counts a VM interface
+        no policy was found for as having no policy VirtLens can see, never as unprotected or open, says that a
+        NetworkPolicy does not police a secondary network, and names the policy kinds VirtLens reads and does not
+        read; an interface whose policies could not be read is counted as not known. The drStatus report does the same for
+        Regional DR, Kasten and IBM Cloud Backup and Recovery: a VM nothing was found for reads no DR or backup VirtLens can see,
+        a kind the cluster does not serve is not installed, one that could not be read is not known, and a replication
+        object is never presented as proof that a VM can be recovered.        The access report says which subjects
+        (users, groups and service accounts) the role bindings and roles the caller may read give which rights
+        over VMs; a role or binding the caller may not read makes the rights, and any count resting on them, not
+        known (null with a reason), never none, and its note names what the answer does not look at. A limited user's
+        report covers only their namespaces and says so in scope. A usage figure over days is read
+        in the background: until it arrives the report says it is being read. Showback rates are given in the
+        X-VirtLens-Rates header; amounts are an estimate, not a bill.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+          description: One of rightsize, licence, showback, capacity, drain, backups, netPolicies, drStatus and access.
+        - name: X-VirtLens-Rates
+          in: header
+          required: false
+          schema: { type: string, maxLength: 512 }
+          description: >-
+            Showback rates: a JSON object with any of currency, vcpu, memory and storage, each
+            a string given once, escaped as a URL path segment. The currency is a label of letters
+            or a currency symbol, at most 8 characters; the others are rates per month, per vCPU,
+            per GiB of memory and per GiB of provisioned storage. Rates in the address (currency,
+            vcpu, memory, storage) are refused with 400, because an address reaches logs and history.
+      responses:
+        '200':
+          description: The report
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '502':
+          $ref: '#/components/responses/CouldNotRead'
+        '503':
+          $ref: '#/components/responses/InventoryNotLoaded'
+  /api/v1/search:
+    get:
+      operationId: search
+      summary: Search every table's name, address, MAC, node, namespace and label columns
+      description: >-
+        The columns searched are the ones the table registry flags searchable. A name or label
+        matches anywhere in the value, case-insensitively; an IP address from its start (or as
+        the same address written another way, such as IPv6 in expanded form); a MAC address by its
+        hex digits whatever separates them, from four digits. Results are grouped by table, best
+        match first, at most 5 per table and 40 in all; `total` counts every hit found and
+        `truncated` says some were left out. Each hit's `href` is the table filtered to the rows
+        that share it, written with the filter escape rule; `vm` ("namespace/name") is set when
+        the hit is about one VM. Only what the caller may read is searched. A session may search
+        120 times a minute. The answer does not repeat the query.
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: 2 to 128 characters
+          schema: { type: string }
+      responses:
+        '200':
+          description: The hits, possibly none
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResult'
+        '400':
+          description: The query is missing, too short or too long
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          description: Too many searches from this session in a minute. Retry-After is in seconds.
+          headers:
+            Retry-After:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/health:
+    get:
+      operationId: getHealth
+      summary: The health findings the caller may see, worst first, with counts and what could not be checked
+      description: >-
+        Findings are computed from the caller's own snapshot, so a limited user gets only findings
+        about objects they can read, and a finding about a set of VMs (Windows without Hyper-V
+        enlightenments) counts only their VMs. An empty list is not "healthy" unless notices is
+        empty too: each notice says a check could not tell, and why. severity, kind and ns may
+        repeat; a finding passes a filter when it matches any value given for it. ns matches the
+        namespace of the finding's object or of any object it relates to.
+      parameters:
+        - name: severity
+          in: query
+          style: form
+          explode: true
+          schema:
+            type: array
+            items: { type: string, enum: [error, warning, info] }
+        - name: kind
+          in: query
+          style: form
+          explode: true
+          schema:
+            type: array
+            items: { type: string, enum: [vm, node, storage, network, snapshot, platform] }
+        - name: ns
+          in: query
+          style: form
+          explode: true
+          schema:
+            type: array
+            items: { type: string }
+      responses:
+        '200':
+          description: The findings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '502':
+          $ref: '#/components/responses/CouldNotRead'
+        '503':
+          $ref: '#/components/responses/InventoryNotLoaded'
+  /api/v1/help:
+    get:
+      operationId: getHelp
+      summary: The manual page of every page of the web interface and the console plugin
+      description: >-
+        Where each Help link goes. Each entry is the address of a manual page, relative to this
+        program's own address (a client reaching the program through a proxy puts the proxy's prefix
+        before it), and the page's title. A page the manual does not explain yet is given the
+        manual's contents, so that no link goes nowhere. It holds no cluster data, is the same for
+        everyone and needs no sign-in: the sign-in page has a Help link. It answers 404 when the
+        program carries no manual.
+      responses:
+        '200':
+          description: The help map
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Help'
+        '404':
+          description: The program carries no manual
+  /api/v1/clusters/health:
+    get:
+      operationId: getHealthAcrossClusters
+      summary: The health findings of every cluster the caller is signed in to, side by side
+      description: >-
+        Only on a server of several clusters. Each cluster's findings are computed from the caller's own session on
+        that cluster, so they are the findings about objects the caller may read there, and they are listed under
+        the cluster's name, never merged into one list. A cluster the caller is not signed in to, or that did not
+        answer in time, or could not be reached, has a state and a reason and health null: it is not an empty list
+        and not a healthy cluster. counts and findings add up only the clusters that answered, and are null when
+        none did; covers says in a sentence how many clusters that is of how many and names each one left out. A
+        cluster is read with the caller's token for that cluster only. The filters severity, kind and ns are those of
+        /api/v1/health and apply to each cluster. 401 when the caller is signed in to no cluster; 400 when a
+        cluster is named. For the findings as rows with a Cluster column, and their CSV and workbook, read
+        /api/v1/tables/findings with cluster=all.
+      parameters:
+        - name: severity
+          in: query
+          style: form
+          explode: true
+          schema:
+            type: array
+            items: { type: string, enum: [error, warning, info] }
+        - name: kind
+          in: query
+          style: form
+          explode: true
+          schema:
+            type: array
+            items: { type: string, enum: [vm, node, storage, network, snapshot, platform] }
+        - name: ns
+          in: query
+          style: form
+          explode: true
+          schema:
+            type: array
+            items: { type: string }
+      responses:
+        '200':
+          description: The findings of each cluster
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthAcross'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '503':
+          $ref: '#/components/responses/InventoryNotLoaded'
+  /api/v1/clusters/reports/{id}:
+    get:
+      operationId: getReportAcrossClusters
+      summary: One report of every cluster the caller is signed in to, side by side
+      description: >-
+        Only on a server of several clusters. Each cluster's report is built from the caller's own session on that
+        cluster, with the same showback rates (X-VirtLens-Rates), and listed under the cluster's name. A cluster
+        that did not answer has a state, a reason and report null. There is no sum across clusters: the cards of a
+        report are not all counts (a largest, a share, a time), so adding them would make numbers that mean nothing.
+        covers says how many clusters answered and names each one left out. The report's rows are its table, read
+        through /api/v1/tables/{id} with cluster=all. 401 when the caller is signed in to no cluster; 400 when a
+        cluster is named.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+          description: A report id, as for /api/v1/reports/{id}.
+        - name: X-VirtLens-Rates
+          in: header
+          required: false
+          schema: { type: string, maxLength: 512 }
+          description: Showback rates, as for /api/v1/reports/{id}.
+      responses:
+        '200':
+          description: The report of each cluster
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportAcross'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/InventoryNotLoaded'
+  /api/v1/vms/{ns}/{name}:
+    get:
+      operationId: getVM
+      summary: One VM for the side drawer, with every column of its row, its disks, its NICs and notes
+      description: >-
+        A VM the caller may not read answers 404, exactly as a VM that does not exist does, and the
+        answer names nothing.
+      parameters:
+        - name: ns
+          in: path
+          required: true
+          schema: { type: string }
+        - name: name
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '200':
+          description: The VM
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VMDetail'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '502':
+          $ref: '#/components/responses/CouldNotRead'
+        '503':
+          $ref: '#/components/responses/InventoryNotLoaded'
+  /api/v1/vms/{ns}/{name}/metrics:
+    get:
+      operationId: getVMMetrics
+      summary: The dials and short series of one VM's page, and its availability
+      description: >-
+        Dials are the figures of the snapshot's metrics sample, the same as the tables'. The series and
+        the availability are read from Prometheus in the background with the caller's own token and kept
+        five minutes per user, VM and range, so the first answer says loading and the page asks again.
+        A figure that was not read is null with a reason, never 0. A VM the caller may not read answers
+        404, exactly as a VM that does not exist does.
+      parameters:
+        - name: ns
+          in: path
+          required: true
+          schema: { type: string }
+        - name: name
+          in: path
+          required: true
+          schema: { type: string }
+        - name: range
+          in: query
+          required: false
+          schema: { type: string, enum: ['1h', '24h', '7d'], default: '1h' }
+      responses:
+        '200':
+          description: The dials, series and availability
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VMMetrics'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '502':
+          $ref: '#/components/responses/CouldNotRead'
+        '503':
+          $ref: '#/components/responses/InventoryNotLoaded'
+  /api/v1/vms/{ns}/{name}/activity:
+    get:
+      operationId: getVMActivity
+      summary: What happened to one VM, newest first
+      description: >-
+        Rows of the activity table for this VM, with the table's own columns, built from the VM and
+        its instance, live migrations, VM snapshots and restores, events and the Migration Toolkit's
+        labels. Times are RFC 3339 in UTC; the page shows them in the browser's time zone. A cell that
+        is not known is null: a null time is a thing the object records no time for, a null who is a
+        person or tool the cluster's objects do not name (the basis cell says why), a null took is a
+        duration that does not apply. The cluster keeps an event for about an hour, so earlier
+        starts, stops and refusals appear only where an object records them; coverage says how far
+        back events go. Normal events about the VM's launcher pod (volume mounts, image pulls, container
+        starts; a Warning is never hidden) have "Pod event" in the Read from column and are left out unless podEvents is true;
+        hiddenPodEvents says how many were left out. A VM the caller may not read answers 404, exactly
+        as a VM that does not exist does.
+      parameters:
+        - name: ns
+          in: path
+          required: true
+          schema: { type: string }
+        - name: name
+          in: path
+          required: true
+          schema: { type: string }
+        - name: podEvents
+          in: query
+          required: false
+          description: 'true includes the launcher pod events; anything else leaves them out.'
+          schema: { type: boolean }
+      responses:
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '200':
+          description: The activity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VMActivity'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '502':
+          $ref: '#/components/responses/CouldNotRead'
+        '503':
+          $ref: '#/components/responses/InventoryNotLoaded'
+  /api/v1/vms/{ns}/{name}/findings:
+    get:
+      operationId: getVMFindings
+      summary: The health findings that concern one VM, and those of its node
+      description: >-
+        The findings the health checks give for this VM: those about the VM itself and those that
+        list it among the VMs of one line (for example the VMs that use a named CPU model), in the
+        Health view's order and form. nodeFindings are the findings about the node the VM runs on,
+        kept apart because they are the node's and not the VM's; each links to the node's row of the
+        Nodes table. Both lists are always present, and an empty one means the checks that could run
+        found nothing, not that all could run: notices say what could not be checked. A VM the caller
+        may not read answers 404, exactly as a VM that does not exist does.
+      parameters:
+        - name: ns
+          in: path
+          required: true
+          schema: { type: string }
+        - name: name
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '200':
+          description: The findings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VMFindings'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '502':
+          $ref: '#/components/responses/CouldNotRead'
+        '503':
+          $ref: '#/components/responses/InventoryNotLoaded'
+  /api/v1/vms/{ns}/{name}/diagnostics:
+    get:
+      operationId: getVMDiagnostics
+      summary: A diagnostics bundle (tar.gz) for one VM
+      description: >-
+        The VM, its instance, launcher pods, claims, data volumes and live migrations as the cluster
+        holds them, their conditions, the events about them, the health findings about the VM and
+        its node, and the last 1 000 lines of each launcher pod's log when the caller's own token
+        may read it. Built from the snapshot the caller may read, with the caller's own token, one
+        file at a time and streamed. It holds no Secret, no ConfigMap data, no cloud-init or
+        sysprep content, no container environment, no guest user name and no token. A part that
+        cannot be given has no file; manifest.json, the last file, lists it with the reason, and
+        README.txt says so in words. Every file is under one directory, with a clean name; the file
+        count, one file's size and the total size are capped, and a cut part says so. A VM the
+        caller may not read, and a name that is not a Kubernetes name, answer 404 exactly as a VM
+        that does not exist does. The file is named
+        virtlens-diagnostics-vm-NAMESPACE-NAME-CLUSTER-YYYYMMDD-HHMM.tar.gz (UTC).
+      parameters:
+        - name: ns
+          in: path
+          required: true
+          schema: { type: string }
+        - name: name
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '200':
+          description: The bundle, as an attachment
+          headers:
+            Content-Disposition:
+              schema: { type: string }
+          content:
+            application/gzip:
+              schema: { type: string, format: binary }
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '502':
+          $ref: '#/components/responses/CouldNotRead'
+        '503':
+          $ref: '#/components/responses/InventoryNotLoaded'
+  /api/v1/nodes/{name}/findings:
+    get:
+      operationId: getNodeFindings
+      summary: The health findings that concern one node
+      description: >-
+        The findings the nodes table counts for this node: those about the node and those that list it
+        among their related objects (for example VM006, which is about a VM and names the node it has
+        more vCPUs than). Findings are in the Health view's order and form. The list is always present,
+        and an empty one means the checks that could run found nothing, not that all could run: notices
+        say what could not be checked. A node the caller cannot list answers 404, exactly as a node that
+        does not exist does, and the answer names nothing.
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: The findings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NodeFindings'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '502':
+          $ref: '#/components/responses/CouldNotRead'
+        '503':
+          $ref: '#/components/responses/InventoryNotLoaded'
+  /api/v1/storageclasses/{name}/findings:
+    get:
+      operationId: getStorageClassFindings
+      summary: The health findings that concern one storage class
+      description: >-
+        The findings about this class and those that list it among their related objects (for example
+        ST008 for a Ceph pool shared by several classes). Findings are in the Health view's order and
+        form. The list is always present, and an empty one means the checks that could run found
+        nothing, not that all could run: notices say what could not be checked. A class the caller
+        cannot list answers 404, exactly as a class that does not exist does, and the answer names
+        nothing.
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: The findings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StorageClassFindings'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '502':
+          $ref: '#/components/responses/CouldNotRead'
+        '503':
+          $ref: '#/components/responses/InventoryNotLoaded'
+  /api/v1/nodes/{name}/diagnostics:
+    get:
+      operationId: getNodeDiagnostics
+      summary: A diagnostics bundle (tar.gz) for one node
+      description: >-
+        The node (without its list of cached images), the virt-handler pods and every pod on it,
+        the instances running on it, the live migrations that name it, its conditions, the events
+        the node raised or that are about a launcher pod on it, the health findings about it, and
+        the last 1 000 lines of the virt-handler log when the caller's own token may read it. The
+        events part is always partial: VirtLens reads only events about VMs, instances, migrations,
+        data volumes, claims and launcher pods, so events about the node itself are not known. The
+        rules of the VM bundle apply: the caller's own snapshot and token, no secrets, a manifest
+        that lists every part that is missing and why, clean names and capped sizes. A node the
+        caller may not list answers 404 exactly as a node that does not exist does.
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '200':
+          description: The bundle, as an attachment
+          headers:
+            Content-Disposition:
+              schema: { type: string }
+          content:
+            application/gzip:
+              schema: { type: string, format: binary }
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '502':
+          $ref: '#/components/responses/CouldNotRead'
+        '503':
+          $ref: '#/components/responses/InventoryNotLoaded'
+  /api/v1/topology/{view}:
+    get:
+      operationId: getTopology
+      summary: One topology view, grouped so that it never holds more than 300 nodes
+      description: >-
+        The graph of one view, built from the rows of the caller's own snapshot, so a limited user's
+        graph holds only what their rights let a table show. Views are overview (namespaces, nodes,
+        storage classes and networks, with a line from a namespace to what its VMs and claims use),
+        node (nodes and the VMs on them), storage (storage classes, their claims and the VMs that
+        use them), namespace (namespaces and their VMs, grouped by status), network (networks and
+        their VMs) and vm (what one VM depends on; focus is required and is namespace/name).
+        focus names one hub of the view (a node, storage class, namespace or network). group opens
+        one group inside a focus: the namespace under a node, storage class or network, the status
+        under a namespace; it needs a focus. No view returns more than 300 nodes: when a view has more, the
+        objects under a hub become one node per group, and what still does not fit becomes one
+        "more" node that says how many it stands for and links to the table that lists them.
+        An object the caller cannot read, or that does not exist, answers 404. A view whose table
+        cannot be read answers 200 with state refused or not_installed, no nodes and the reason,
+        so it is never mistaken for an empty cluster.
+      parameters:
+        - name: view
+          in: path
+          required: true
+          schema: { type: string, enum: [overview, node, storage, namespace, network, vm] }
+        - name: focus
+          in: query
+          required: false
+          schema: { type: string }
+        - name: group
+          in: query
+          required: false
+          schema: { type: string }
+        - name: showEmpty
+          in: query
+          required: false
+          description: >-
+            Only the overview uses it. true draws the storage classes that have no claims, which the
+            overview leaves out otherwise (the graph's hiddenEmpty says how many). Any other value answers 400.
+          schema: { type: string, enum: ['true'] }
+      responses:
+        '200':
+          description: The graph
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Topology'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '502':
+          $ref: '#/components/responses/CouldNotRead'
+        '503':
+          $ref: '#/components/responses/InventoryNotLoaded'
+  /api/v1/vms/{ns}/{name}/guest:
+    get:
+      operationId: getVMGuest
+      summary: What the VM's guest agent reports about file systems, logged-in users and the operating system
+      description: >-
+        The guest agent is asked with the caller's own token, only for a VM the caller may read that is
+        running with a connected agent; any other VM answers 404 exactly as one that does not exist does.
+        A VM that is not running, or whose agent is not connected, answers 200 with state not_running or
+        not_connected, a reason, and every part not_read: the agent was not asked. For a running VM each
+        part says its own state: ok, refused (the caller's rights do not allow that subresource), not_connected,
+        failed or not_read, with a reason. A refused or failed file system list falls back to the metrics when
+        Prometheus holds figures for the VM (source metrics); otherwise the list is empty and the reason says
+        why. A size that was not reported is null, never 0.
+      parameters:
+        - name: ns
+          in: path
+          required: true
+          schema: { type: string }
+        - name: name
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '200':
+          description: The guest data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VMGuest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '502':
+          $ref: '#/components/responses/CouldNotRead'
+        '503':
+          $ref: '#/components/responses/InventoryNotLoaded'
+  /healthz:
+    get:
+      operationId: healthz
+      summary: Liveness probe
+      responses:
+        '200': { description: ok }
+  /readyz:
+    get:
+      operationId: readyz
+      summary: Readiness probe
+      responses:
+        '200': { description: ok }
+components:
+  parameters:
+    TableId:
+      name: id
+      in: path
+      required: true
+      description: A table id from the table list, such as vms.
+      schema: { type: string }
+    Search:
+      name: q
+      in: query
+      description: >-
+        Keep rows where any cell contains this text, ignoring case. Every column is searched,
+        including ones the user has hidden with the column chooser. Words are one phrase; a
+        quoted phrase ("RHEL 9") is a term of its own; a word with a minus in front (-web) keeps
+        only rows with no cell containing it. A word key:value, with a key that is a filterable
+        column (ns is short for namespace), filters that column instead: text columns by
+        contains, enum columns by one of the comma-separated values (ignoring case), number
+        columns by equality, or >=number or <=number; a minus in front keeps the rows that
+        fail it, and a row whose cell is not known never matches either form. A word with
+        more than one colon is an address, not a token. A key that is not a column, a column
+        that cannot be filtered or a value that cannot be read is left out or searched as
+        text, and the answer says so in hints. At most 512 characters and 20 parts.
+      schema: { type: string, maxLength: 512 }
+    Filter:
+      name: filter
+      in: query
+      description: >-
+        column:operator:value, repeatable, all must hold. Operators are eq, in (comma-separated
+        values), contains, gte and lte; which a column takes is in the table list. In the value, a
+        backslash escapes the next character: `\,` is a literal comma and `\\` a literal backslash,
+        for every operator. An unescaped comma separates the values of `in` and is itself literal
+        for the other operators. A backslash before any other character, or at the end, is refused
+        with 400. Colons need no escape. So `status:in:Ready\, cordoned,Running` is the two values
+        "Ready, cordoned" and "Running". A value with no comma and no backslash is written as it is. On a
+        column that holds a list of addresses or labels (All IPs, Labels), eq and in match any one whole
+        element of the list. A row whose value is not known never matches. Byte columns accept quantities such as 16Gi. Filters apply
+        to any column, including ones the user has hidden with the column chooser.
+      style: form
+      explode: true
+      schema:
+        type: array
+        items: { type: string }
+      example: [status:eq:Running, vcpus:gte:4]
+    Sort:
+      name: sort
+      in: query
+      description: column or column:asc or column:desc. Rows whose value is not known come last.
+      schema: { type: string }
+      example: memory:desc
+    Cluster:
+      name: cluster
+      in: query
+      required: false
+      description: >-
+        The cluster to read, by the name in the clusters file; on the tables, their CSV and the
+        workbook also all, for every cluster the caller is signed in to. Required on a server of
+        several clusters; ignored on a server of one.
+      schema: { type: string }
+    Page:
+      name: page
+      in: query
+      description: Page number, from 1. A page past the end is empty, not an error.
+      schema: { type: integer, minimum: 1, default: 1 }
+    PageSize:
+      name: pageSize
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 500, default: 25 }
+    Columns:
+      name: columns
+      in: query
+      description: Column keys to write, in order. All columns when absent.
+      schema: { type: string }
+      example: name,status,memory
+    CsrfToken:
+      name: X-CSRF-Token
+      in: header
+      required: false
+      description: >-
+        Not declared required so that the 403 for a missing token can be described. Login and contexts send the value from GET /api/v1/login; logout sends the
+        csrfToken from the session. A missing or wrong value is 403.
+      schema: { type: string }
+  responses:
+    Unauthorized:
+      description: >-
+        Not signed in, or the session ended (1 hour idle, 8 hours in all). Always JSON, never a
+        page or a file, so an export cannot save a login page as data.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: Your session has ended. Sign in again.
+    InventoryNotLoaded:
+      description: Signed in, but the cluster has not been read yet
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: The inventory is not loaded yet.
+    CouldNotRead:
+      description: >-
+        The cluster could not be read and there is no earlier data to show. The cluster's own error
+        text stays in the server log.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    CsrfRefused:
+      description: The CSRF token is missing or wrong
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    BadRequest:
+      description: The query names a column, operator or value the table does not have
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: 'unknown filter column "colour"; columns are name, namespace, status'
+    NotFound:
+      description: No table has that id
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    JsonRpcMessage:
+      type: object
+      required: [jsonrpc, method]
+      properties:
+        jsonrpc: { type: string, enum: ['2.0'] }
+        id:
+          description: A string or an integer; absent for a notification
+        method: { type: string }
+        params: { type: object }
+    JsonRpcAnswer:
+      type: object
+      required: [jsonrpc]
+      properties:
+        jsonrpc: { type: string, enum: ['2.0'] }
+        id:
+          nullable: true
+          description: The request's id, or null when it could not be read
+        result:
+          type: object
+          description: >-
+            For tools/call: content (one text item holding the same JSON as structuredContent),
+            structuredContent (notice, tool, untrusted, status, refused, error, data) and isError
+          additionalProperties: true
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: integer }
+            message: { type: string }
+            data: {}
+    WorkbookDiffToken:
+      type: object
+      required: [csrfToken]
+      properties:
+        csrfToken: { type: string }
+    WorkbookDiffVM:
+      type: object
+      required: [uid, name, namespace]
+      properties:
+        uid: { type: string }
+        name: { type: string }
+        namespace: { type: string }
+    WorkbookDiffSide:
+      type: object
+      required: [fileName, cluster, clusterUID, vms, noUID, issues, issueCount]
+      properties:
+        fileName: { type: string, description: "The uploaded file's name, without directories." }
+        cluster: { type: string, description: "The cluster the workbook names; empty when it does not say. Cut to 100 characters, and says how long it was." }
+        clusterUID: { type: string, description: "The cluster ID the workbook names; cut to 100 characters like the name." }
+        vms: { type: integer, description: "VMs with a UID, which are the ones compared." }
+        noUID: { type: integer, description: "Rows with no UID, which cannot be matched and are not compared." }
+        issueCount: { type: integer, description: "Rows on the workbook's own Issues sheet." }
+        issues:
+          type: array
+          description: The first rows of that sheet. A workbook with issues may not list every VM.
+          items:
+            type: object
+            required: [where, problem, detail]
+            properties:
+              where: { type: string }
+              problem: { type: string }
+              detail: { type: string }
+    WorkbookDiff:
+      type: object
+      required: [old, new, summary, added, removed, changed, listLimit, truncated, compared, onlyOld, onlyNew, notCompared, ambiguous, warnings]
+      properties:
+        old: { $ref: '#/components/schemas/WorkbookDiffSide' }
+        new: { $ref: '#/components/schemas/WorkbookDiffSide' }
+        summary:
+          type: object
+          required: [added, removed, changed, unchanged]
+          properties:
+            added: { type: integer }
+            removed: { type: integer }
+            changed: { type: integer }
+            unchanged: { type: integer }
+        added:
+          type: array
+          items: { $ref: '#/components/schemas/WorkbookDiffVM' }
+        removed:
+          type: array
+          items: { $ref: '#/components/schemas/WorkbookDiffVM' }
+        changed:
+          type: array
+          items:
+            type: object
+            required: [uid, name, namespace, changes]
+            properties:
+              uid: { type: string }
+              name: { type: string }
+              namespace: { type: string }
+              changes:
+                type: array
+                description: At most 50 changes of the VM, and none for a VM past the first listLimit (those are only counted in the summary).
+                items:
+                  type: object
+                  required: [column, old, new]
+                  properties:
+                    column: { type: string, description: "A column name over 100 characters is cut and says how long it was." }
+                    old: { type: string, description: "Empty means not known. A value over 200 characters is cut and says how long it was." }
+                    new: { type: string }
+              more: { type: integer, description: "How many more changes the VM has than changes lists. Absent when none." }
+        listLimit: { type: integer, description: "The most VMs each of added, removed and changed carries." }
+        moreChanges: { type: integer, description: "The changes of the listed VMs that are not listed (the sum of their more). Absent when none." }
+        moreAmbiguous: { type: integer, description: "The ambiguous UIDs that are not listed: at most 500 are. Absent when none." }
+        truncated:
+          type: object
+          required: [added, removed, changed]
+          properties:
+            added: { type: boolean }
+            removed: { type: boolean }
+            changed: { type: boolean }
+        compared:
+          type: array
+          items: { type: string }
+          description: The column headings both workbooks have and that were compared.
+        onlyOld:
+          type: array
+          items: { type: string }
+          description: Columns only the older workbook has. Not in the newer workbook; never a change.
+        onlyNew:
+          type: array
+          items: { type: string }
+          description: Columns only the newer workbook has. Not in the older workbook; never a change.
+        notCompared:
+          type: array
+          items:
+            type: object
+            required: [column, reason]
+            properties:
+              column: { type: string }
+              reason: { type: string }
+        ambiguous:
+          type: array
+          description: UIDs more than one row of a workbook holds. They are not compared, because VirtLens does not guess which row is the VM.
+          items:
+            type: object
+            required: [uid, side, count]
+            properties:
+              uid: { type: string }
+              side: { type: string, enum: [old, new] }
+              count: { type: integer }
+        warnings:
+          type: array
+          items: { type: string }
+    MigrationCheck:
+      type: object
+      required: [loaded, csrfToken]
+      properties:
+        loaded: { type: boolean }
+        csrfToken: { type: string }
+        fileName: { type: string, description: "The uploaded file's name, without directories." }
+        uploadedAt: { type: string, format: date-time }
+        pageSize: { type: integer, description: Rows per page of each list in the report. }
+        page:
+          type: object
+          additionalProperties: { type: integer }
+          description: The page of each list (matched, ambiguous, unmatched, openshiftUnmatched) that the report holds.
+        sheets:
+          type: array
+          items: { type: string }
+          description: The sheets of the file that were read.
+        scope:
+          type: object
+          required: [fullRead, namespaces]
+          description: What the caller may read. A limited user's VMware VMs can only match VMs in their own namespaces.
+          properties:
+            fullRead: { type: boolean }
+            namespaces: { type: integer }
+        report:
+          $ref: '#/components/schemas/MigrationReport'
+    MigrationReport:
+      type: object
+      required: [summary, matched, ambiguous, unmatched, openshiftUnmatched, rules, notChecked]
+      properties:
+        summary:
+          type: object
+          required: [vmwareVMs, templatesLeftOut, matched, withDifferences, ambiguous, unmatched, openshiftUnmatched, byMethod]
+          properties:
+            vmwareVMs: { type: integer }
+            templatesLeftOut: { type: integer }
+            matched: { type: integer }
+            withDifferences: { type: integer }
+            ambiguous: { type: integer }
+            unmatched: { type: integer }
+            openshiftUnmatched: { type: integer }
+            byMethod:
+              type: object
+              additionalProperties: { type: integer }
+        matched:
+          type: array
+          items:
+            type: object
+            required: [vmware, openshift, method, via, differences, notCompared]
+            properties:
+              vmware: { type: string }
+              openshift: { $ref: '#/components/schemas/MigrationVMRef' }
+              method: { type: string, enum: [BIOS UUID, MAC address, name] }
+              via: { type: string, description: "What was equal, in words." }
+              differences:
+                type: array
+                items:
+                  type: object
+                  required: [field, vmware, openshift]
+                  properties:
+                    field: { type: string }
+                    vmware: { type: string }
+                    openshift: { type: string }
+              notCompared:
+                type: array
+                items: { type: string }
+                description: Facts one side does not know, so they were not compared.
+        ambiguous:
+          type: array
+          items:
+            type: object
+            required: [vmware, method, candidates, reason]
+            properties:
+              vmware: { type: string }
+              method: { type: string }
+              candidates:
+                type: array
+                items: { $ref: '#/components/schemas/MigrationVMRef' }
+              reason: { type: string }
+        unmatched:
+          type: array
+          items:
+            type: object
+            required: [vmware, os, vcpus, memoryMiB, instanceType, diskBus, nicModel, findings]
+            properties:
+              vmware: { type: string }
+              os: { type: string }
+              vcpus: { type: integer, format: int64, nullable: true }
+              memoryMiB: { type: integer, format: int64, nullable: true }
+              instanceType: { type: string }
+              diskBus: { type: string }
+              nicModel: { type: string }
+              findings:
+                type: array
+                items:
+                  type: object
+                  required: [id, category, label, detail]
+                  properties:
+                    id: { type: string }
+                    category: { type: string, enum: [Critical, Warning, Information] }
+                    label: { type: string }
+                    detail: { type: string }
+        openshiftUnmatched:
+          type: array
+          items:
+            type: object
+            required: [namespace, name, status, source]
+            properties:
+              namespace: { type: string }
+              name: { type: string }
+              status: { type: string }
+              source: { type: string }
+        rules:
+          type: array
+          description: Every rule applied to the unmatched VMs, each with the Forklift policy it comes from.
+          items:
+            type: object
+            required: [id, category, label, source, reading]
+            properties:
+              id: { type: string }
+              category: { type: string }
+              label: { type: string }
+              source: { type: string, description: "The policy file in kubev2v/forklift at a pinned commit." }
+              reading: { type: string, description: "Which RVTools cell stands in for the value the policy reads." }
+        notChecked:
+          type: array
+          items: { type: string }
+          description: Rules of the same policies that an RVTools file holds no data for.
+    MigrationVMRef:
+      type: object
+      required: [namespace, name]
+      properties:
+        namespace: { type: string }
+        name: { type: string }
+    CheckupRequest:
+      type: object
+      additionalProperties: false
+      required: [kind, namespace]
+      description: >-
+        What a caller may say about a run. There is no image, command, service account or environment: those are fixed by
+        the server. Every name is checked as a Kubernetes name and against what the caller can read.
+      properties:
+        kind: { type: string, enum: [network-latency, storage] }
+        namespace: { type: string, description: 'A namespace the caller can read. Never kube-*, openshift, openshift-* or default.' }
+        timeoutMinutes: { type: integer, minimum: 0, maximum: 60, description: 'How long the checkup may run. 0 or absent: 5 for network latency (at most 30), 10 for storage (at most 60).' }
+        networkAttachmentDefinition: { type: string, description: 'Network latency: the network the two VMs are attached to, in the same namespace.' }
+        sampleDurationSeconds: { type: integer, minimum: 0, maximum: 300, description: 'Network latency: how long to measure. 0 or absent: the checkup default of 5.' }
+        maxDesiredLatencyMilliseconds: { type: integer, minimum: 0, maximum: 60000, description: 'Network latency: the run fails when the greatest latency is above this. 0 or absent: no limit.' }
+        sourceNode: { type: string, description: 'Network latency: a node, with targetNode. Both or neither.' }
+        targetNode: { type: string }
+        storageClass: { type: string, description: 'Storage: a storage class the caller can read. Absent: the default class.' }
+    CheckupRun:
+      type: object
+      additionalProperties: false
+      required: [kind, namespace, confirmNamespace, confirmToken]
+      description: >-
+        A CheckupRequest, with the confirmation. What a caller may say about a run. There is no image, command, service account or environment: those are fixed by
+        the server. Every name is checked as a Kubernetes name and against what the caller can read.
+      properties:
+        kind: { type: string, enum: [network-latency, storage] }
+        namespace: { type: string, description: 'A namespace the caller can read. Never kube-*, openshift, openshift-* or default.' }
+        timeoutMinutes: { type: integer, minimum: 0, maximum: 60, description: 'How long the checkup may run. 0 or absent: 5 for network latency (at most 30), 10 for storage (at most 60).' }
+        networkAttachmentDefinition: { type: string, description: 'Network latency: the network the two VMs are attached to, in the same namespace.' }
+        sampleDurationSeconds: { type: integer, minimum: 0, maximum: 300, description: 'Network latency: how long to measure. 0 or absent: the checkup default of 5.' }
+        maxDesiredLatencyMilliseconds: { type: integer, minimum: 0, maximum: 60000, description: 'Network latency: the run fails when the greatest latency is above this. 0 or absent: no limit.' }
+        sourceNode: { type: string, description: 'Network latency: a node, with targetNode. Both or neither.' }
+        targetNode: { type: string }
+        storageClass: { type: string, description: 'Storage: a storage class the caller can read. Absent: the default class.' }
+        confirmNamespace: { type: string, description: 'The namespace typed again, exactly.' }
+        confirmToken: { type: string, description: 'From the preflight of this same request.' }
+    CheckupPreflight:
+      type: object
+      required: [plan, permissions, confirmNamespace, confirmToken]
+      properties:
+        plan:
+          type: object
+          required: [kind, title, namespace, image, timeoutMinutes, serviceAccount, objects, notes]
+          properties:
+            kind: { type: string }
+            title: { type: string }
+            namespace: { type: string }
+            image: { type: string, description: 'The image the Job runs: fixed by the server, never from the request.' }
+            timeoutMinutes: { type: integer }
+            serviceAccount: { type: string }
+            objects:
+              type: array
+              items:
+                type: object
+                required: [kind, name, purpose]
+                properties:
+                  kind: { type: string }
+                  name: { type: string, description: 'The name the object will have; <run id> is chosen when the run starts.' }
+                  purpose: { type: string }
+            notes:
+              type: array
+              items: { type: string }
+              description: What running it does, in plain words, for the confirmation a person reads.
+        permissions:
+          type: object
+          required: [namespace, objects, allPresent, anyMissing, yaml]
+          properties:
+            namespace: { type: string }
+            objects:
+              type: array
+              items:
+                type: object
+                required: [kind, name, state]
+                properties:
+                  kind: { type: string }
+                  name: { type: string }
+                  state: { type: string, enum: [present, missing, not known] }
+                  detail: { type: string }
+            allPresent: { type: boolean }
+            anyMissing: { type: boolean }
+            yaml: { type: string, description: 'The ServiceAccount, Roles and RoleBindings to apply when any is missing. VirtLens never makes them.' }
+        confirmNamespace: { type: string, description: 'The namespace the person types to confirm.' }
+        confirmToken: { type: string }
+    CheckupStarted:
+      type: object
+      required: [runId, namespace, configMap, job, image]
+      properties:
+        runId: { type: string }
+        namespace: { type: string }
+        configMap: { type: string }
+        job: { type: string }
+        image: { type: string }
+    CheckupDelete:
+      type: object
+      additionalProperties: false
+      required: [namespace, runId]
+      properties:
+        namespace: { type: string }
+        runId: { type: string, description: 'Ten lower-case hexadecimal digits: the virtlens.io/checkup-run label, shown in the Checkups table.' }
+    CheckupDeleted:
+      type: object
+      required: [deleted]
+      properties:
+        deleted:
+          type: array
+          items: { type: string }
+          description: 'Kind/name of each object deleted.'
+    CheckupProblems:
+      type: object
+      required: [error, problems]
+      properties:
+        error: { type: string }
+        problems:
+          type: array
+          items:
+            type: object
+            required: [field, message]
+            properties:
+              field: { type: string }
+              message: { type: string }
+    CheckupRefusal:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+        code: { type: string, enum: [permissions-missing, busy, limit, forbidden, not-found, running, failed, invalid] }
+        yaml: { type: string, description: 'With permissions-missing: what to apply.' }
+    CheckupRefusalOrError:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+        code: { type: string, enum: [permissions-missing, busy, limit, forbidden, not-found, running, failed, invalid] }
+        yaml: { type: string }
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+        cluster:
+          type: string
+          description: On a 401 from a server of several clusters, the cluster the caller is not signed in to.
+        signIn:
+          type: string
+          enum: [cluster]
+          description: Present on a 401 from a server running in a pod, where the cluster signs people in and there is no VirtLens sign-in form.
+    Session:
+      type: object
+      required: [cluster, demo]
+      properties:
+        cluster:
+          type: object
+          required: [name]
+          properties:
+            name:
+              type: string
+              description: >-
+                What tells this cluster from another: the name the operator gave it, or the name the
+                cluster's own objects give once they have been read. Empty when none is known; never an
+                API address.
+            address:
+              type: string
+              description: >-
+                The API address the server reads, given only when the cluster has no usable name of its
+                own or the name came from its objects. The page shows it as secondary text, never as the
+                heading. Absent on a server of several clusters.
+        demo: { type: boolean }
+        user:
+          type: object
+          description: Who the cluster says is signed in. Absent in demo mode.
+          required: [name, groups]
+          properties:
+            name: { type: string, description: 'As the cluster reports it, for example alice@example.com or kube:admin.' }
+            groups:
+              type: array
+              items: { type: string }
+        singleUser:
+          type: boolean
+          description: Started with --kubeconfig; there is no sign-out.
+        inventoryLoaded:
+          type: boolean
+          description: False until the cluster has been read; table data is 503 until then.
+        csrfToken:
+          type: string
+          description: Send as X-CSRF-Token on logout and refresh.
+        clusterSignIn:
+          type: boolean
+          description: Running in a pod; the cluster signs people in and the page must never show a VirtLens sign-in form.
+        checkupsEnabled:
+          type: boolean
+          description: Present and true only when the server was started with --enable-checkups. The page offers Run checkup only then.
+        multiCluster:
+          type: boolean
+          description: The server reads several clusters. cluster.name is then the first cluster signed in to, or empty, and user and csrfToken are per cluster, in clusters.
+        clusters:
+          type: array
+          description: Every configured cluster, in the order of the clusters file, with this browser's sign-in state for each. The names are the operator's labels and are shown to anyone who can reach the sign-in page; no address, CA or credential is ever here.
+          items:
+            type: object
+            required: [name, signedIn]
+            properties:
+              name: { type: string }
+              signedIn: { type: boolean }
+              user:
+                type: object
+                required: [name, groups]
+                properties:
+                  name: { type: string }
+                  groups: { type: array, items: { type: string } }
+              csrfToken: { type: string, description: 'Send as X-CSRF-Token on this cluster''s logout and refresh.' }
+              singleUser: { type: boolean, description: 'Signed in with the kubeconfig VirtLens was started with; there is no sign-out.' }
+              state:
+                type: string
+                enum: [loading, idle, refreshing, failed]
+                description: The state of this cluster's snapshot for this user; absent when not signed in.
+              vms: { type: integer, description: 'VMs this user may read in the cluster, from the snapshot held now; absent when not known, never 0 for that.' }
+              vmsNote: { type: string, description: 'Why vms is absent for a cluster signed in to: not read yet, could not be read, this user may not list VMs there, or the VMs could not be read.' }
+        summary:
+          type: object
+          description: What is known across the clusters. A sum covers only the clusters whose count is known.
+          required: [vms]
+          properties:
+            vms:
+              type: object
+              required: [known, clustersCounted, clustersTotal]
+              properties:
+                known: { type: integer, nullable: true, description: 'VMs the signed-in user may read, summed over the clusters that have been read; null when no cluster has been, never 0 for that.' }
+                clustersCounted: { type: integer }
+                clustersTotal: { type: integer }
+      example:
+        cluster: { name: demo-cluster }
+        demo: true
+    LoginForm:
+      type: object
+      required: [csrfToken]
+      properties:
+        csrfToken: { type: string }
+    LoginRequest:
+      type: object
+      description: >-
+        Either apiUrl and token, or kubeconfig and context; not both. On a server of several
+        clusters, give cluster (a configured name) with a token, or with a kubeconfig and
+        context; apiUrl and caCertificate are refused there, because the address and CA of each
+        cluster are the administrator's.
+      properties:
+        cluster: { type: string, description: 'On a server of several clusters: the cluster to sign in to.' }
+        apiUrl: { type: string, description: 'https:// address of the cluster API, for example https://api.example.com:6443' }
+        token: { type: string, description: 'From oc whoami -t' }
+        caCertificate: { type: string, description: 'The cluster CA certificate in PEM, when it is not publicly signed.' }
+        kubeconfig: { type: string }
+        context: { type: string, description: Defaults to the kubeconfig's current context. }
+    KubeconfigContexts:
+      type: object
+      required: [current, contexts]
+      properties:
+        current: { type: string }
+        contexts:
+          type: array
+          items:
+            type: object
+            required: [name, cluster, user]
+            properties:
+              name: { type: string }
+              cluster: { type: string }
+              user: { type: string }
+              refused: { type: string, description: 'Why VirtLens will not use this context. Absent when it can be used.' }
+    Column:
+      type: object
+      required: [key, label, type, default, filter, sort]
+      properties:
+        key: { type: string }
+        label: { type: string }
+        type:
+          type: string
+          enum: [string, int, bytes, badge, cores, ratio, link, url, time, duration]
+          description: >-
+            cores is a whole number of millicores (95500 is 95.5 cores) and ratio a whole number
+            of hundredths (320 is 3.2); both are shown as decimals and filtered with decimals.
+            link is a string that names an object of the table in linkTable.
+            url is an http or https address shown as a link. time is an RFC 3339 time in UTC. duration is
+            a whole number of seconds.
+        linkTable: { type: string, description: 'For a link column: the table the value opens.' }
+        linkColumn: { type: string, description: 'For a link column: the column of linkTable the value is filtered on, with eq.' }
+        lowerBoundColumn:
+          type: string
+          description: >-
+            The key of another column whose cell, when not null, says this column's value is only a
+            lower bound. The view shows N+ and that column's help as the reason.
+        linkKindColumn:
+          type: string
+          description: >-
+            For a link column whose rows are about different kinds of object: the key of the cell of
+            the same row that holds the Kubernetes kind. linkKinds says which table that kind opens.
+        linkKinds:
+          type: object
+          description: >-
+            With linkKindColumn: the table each kind opens, matched on its name column and, when
+            namespaced, its namespace column. A kind that is not listed opens nothing.
+          additionalProperties:
+            type: object
+            required: [table, namespaced]
+            properties:
+              table: { type: string }
+              namespaced: { type: boolean }
+        unit: { type: string, description: 'For example bytes. Shown in CSV headers.' }
+        default: { type: boolean, description: Visible unless the user chooses columns. }
+        filter:
+          type: string
+          enum: [none, enum, text, range]
+          description: >-
+            enum takes eq and in and has facet counts; text takes eq, in and contains; range
+            takes eq, gte and lte; none cannot be filtered.
+        sort: { type: boolean }
+        help: { type: string, description: Plain-English tooltip. }
+    Table:
+      type: object
+      required: [id, title, columns]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        group: { type: string, description: 'The heading the table is listed under: one of the list''s groups.' }
+        columns:
+          type: array
+          items:
+            $ref: '#/components/schemas/Column'
+    TableList:
+      type: object
+      required: [tables]
+      properties:
+        groups:
+          type: array
+          description: The headings the tables are listed under (Inventory, Storage, Network, Platform, Reports), in the order to list them.
+          items: { type: string }
+        tables:
+          type: array
+          items:
+            $ref: '#/components/schemas/Table'
+    Cell:
+      description: A string or a whole number. null means not known, which is not zero.
+      nullable: true
+      oneOf:
+        - type: string
+        - type: integer
+          format: int64
+    Row:
+      type: object
+      required: [id, cells]
+      properties:
+        id: { type: string, description: 'Stable between refreshes, for example prod/web-01.' }
+        cells:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/Cell'
+    ClusterState:
+      type: string
+      enum: [ok, not_signed_in, slow, unreachable]
+      description: >-
+        ok: the cluster answered. not_signed_in: the caller is not signed in to it. slow: it did not answer within the
+        cluster timeout. unreachable: it could not be read.
+    HealthAcross:
+      type: object
+      required: [clusters, answered, clustersTotal, notAnswered, counts, findings, noticeCount, covers]
+      properties:
+        clusters:
+          type: array
+          description: Every configured cluster, in the configured order.
+          items:
+            type: object
+            required: [name, state, health]
+            properties:
+              name: { type: string }
+              state: { $ref: '#/components/schemas/ClusterState' }
+              message: { type: string, description: 'A plain sentence saying why the cluster is not in the answer.' }
+              health:
+                nullable: true
+                description: That cluster's findings alone. Null when the cluster did not answer.
+                allOf:
+                  - $ref: '#/components/schemas/Health'
+        answered: { type: integer, description: 'How many clusters answered.' }
+        clustersTotal: { type: integer }
+        notAnswered: { type: integer }
+        counts:
+          type: object
+          nullable: true
+          additionalProperties: { type: integer }
+          description: Findings by severity, added up over the clusters that answered. Null when none did.
+        findings:
+          type: integer
+          nullable: true
+          description: Findings in all, over the clusters that answered. Null when none did.
+        noticeCount:
+          type: integer
+          nullable: true
+          description: >-
+            How many things the checks could not tell on the clusters that answered (the notices of each
+            cluster's health, which say what and why). The findings are from the checks that could run. Null when none answered.
+        covers: { type: string, description: 'Which clusters the sums cover, and each one left out with the reason.' }
+    ReportAcross:
+      type: object
+      required: [id, title, clusters, answered, clustersTotal, notAnswered, covers]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        clusters:
+          type: array
+          items:
+            type: object
+            required: [name, state, report]
+            properties:
+              name: { type: string }
+              state: { $ref: '#/components/schemas/ClusterState' }
+              message: { type: string }
+              report:
+                nullable: true
+                description: That cluster's report alone. Null when the cluster did not answer.
+                allOf:
+                  - $ref: '#/components/schemas/Report'
+        answered: { type: integer }
+        clustersTotal: { type: integer }
+        notAnswered: { type: integer }
+        covers: { type: string }
+    Health:
+      type: object
+      required: [counts, total, findings, notices, kinds, namespaces]
+      properties:
+        counts:
+          type: object
+          description: >-
+            Findings per severity among those that pass the kind and namespace filters, whatever
+            their severity.
+          required: [error, warning, info]
+          properties:
+            error: { type: integer }
+            warning: { type: integer }
+            info: { type: integer }
+        total: { type: integer, description: Findings after every filter. }
+        findings:
+          type: array
+          items:
+            $ref: '#/components/schemas/Finding'
+        notices:
+          type: array
+          description: >-
+            One sentence for each check, or part of one, that could not tell because an input was
+            missing or the user may not read it. Never empty by being omitted.
+          items: { type: string }
+        kinds:
+          type: array
+          description: The kinds present in the unfiltered findings.
+          items: { type: string }
+        namespaces:
+          type: array
+          description: The namespaces present in the unfiltered findings.
+          items: { type: string }
+    Finding:
+      type: object
+      required: [id, check, severity, kind, namespace, object, objectKind, related, message, impact, fix, docUrl, link]
+      properties:
+        id: { type: string, description: 'Stable between refreshes: check, variant and object.' }
+        check: { type: string, example: VM004 }
+        severity: { type: string, enum: [error, warning, info] }
+        kind: { type: string, example: vm }
+        namespace: { type: string, nullable: true, description: Null for a finding about a set of objects. }
+        object: { type: string, nullable: true, description: 'Null for a finding about a set of objects, which lists them in related.' }
+        objectKind: { type: string }
+        related:
+          type: array
+          items:
+            type: object
+            required: [kind, namespace, name]
+            properties:
+              kind: { type: string }
+              namespace: { type: string }
+              name: { type: string }
+        message: { type: string, description: What is the matter. }
+        impact: { type: string, description: What it costs. }
+        fix: { type: string, description: What to do. }
+        docUrl: { type: string, description: "A page that explains the finding: a KubeVirt alert runbook or user guide page, a Ceph health checks page, or, for CT001, the Kubernetes page on certificate rotation." }
+        link:
+          type: object
+          nullable: true
+          description: The row of the object in its table, as filters in the table endpoint's syntax.
+          required: [table, filters]
+          properties:
+            table: { type: string }
+            filters:
+              type: array
+              items: { type: string }
+    ViewCheck:
+      type: object
+      required: [table, valid, problems]
+      properties:
+        table: { type: string }
+        valid: { type: boolean }
+        problems:
+          type: array
+          items:
+            type: object
+            required: [field, message]
+            properties:
+              field: { type: string, enum: [table, filter, sort, columns, pageSize, q] }
+              message: { type: string }
+    TableRows:
+      type: object
+      required: [table, total, unfilteredTotal, page, pageSize, rows, facets]
+      properties:
+        table: { type: string }
+        state:
+          type: string
+          enum: [ok, not_installed, refused, partial]
+          description: >-
+            ok, or why the table is empty without the cluster having no objects: the cluster does
+            not serve the kind (not_installed), or this user may not list it (refused), or the rows are there but a kind that fills some cells was refused (partial). Absent
+            means ok.
+        stateMessage:
+          type: string
+          description: >-
+            A sentence to show above the empty table. Present when state is not ok. Also present
+            with state ok on a table that reads several kinds when some could not be read: the
+            rows of the others are shown and the sentence names the ones that are not.
+        total: { type: integer, description: Rows matching the search and filters. }
+        unfilteredTotal:
+          type: integer
+          description: Rows in the table before search and filters. 0 means the cluster has none.
+        page: { type: integer }
+        pageSize: { type: integer }
+        rows:
+          type: array
+          items:
+            $ref: '#/components/schemas/Row'
+        facets:
+          type: object
+          description: >-
+            For each enum column, how many rows have each value, counted with the search and every
+            other column's filters applied but not this column's own.
+          additionalProperties:
+            type: object
+            additionalProperties: { type: integer }
+        clusters:
+          type: array
+          description: >-
+            With cluster=all: every configured cluster and whether its rows are in this answer.
+            A cluster that is not in it says why; rows is null, never 0, when its rows are not known.
+          items:
+            type: object
+            required: [name, state, rows]
+            properties:
+              name: { type: string }
+              state:
+                type: string
+                enum: [ok, not_signed_in, slow, unreachable, not_installed, refused]
+              message: { type: string }
+              rows: { type: integer, nullable: true, description: Rows this cluster contributes before any filter. }
+        hints:
+          type: array
+          description: >-
+            Present when part of the search text could not be used: an unknown key, a column
+            that cannot be filtered, a value that is not a number, a missing closing quote.
+            Each is a sentence. They come from the search text and the table's columns, never
+            from the data, so they cannot tell a user an object exists.
+          maxItems: 5
+          items: { type: string }
+        totals:
+          type: array
+          description: >-
+            Only on a table that has grouped totals (the orphaned snapshot contents). One entry per
+            grouping, each with one group per value of its column. Counted over every row that
+            matches the search and filters, not just this page, except that a table can leave some
+            rows out (the orphaned contents count only those whose status is Orphan).
+          items:
+            type: object
+            required: [key, label, groups]
+            properties:
+              key: { type: string, description: 'The column the rows are grouped by.' }
+              label: { type: string }
+              groups:
+                type: array
+                items:
+                  type: object
+                  required: [value, rows, bytes, unknownSize, freesBytes]
+                  properties:
+                    value: { type: string, nullable: true, description: Null for the rows where the column is not known. }
+                    rows: { type: integer }
+                    bytes:
+                      type: integer
+                      format: int64
+                      nullable: true
+                      description: The sum of the sizes that are known. Null when none is, never 0.
+                    unknownSize: { type: integer, description: 'Rows in the group whose size is not known, so left out of bytes.' }
+                    freesBytes:
+                      type: integer
+                      format: int64
+                      nullable: true
+                      description: 'At most the bytes that deleting would free: the known sizes of the rows that free space, and a size is the volume''s, so the space really freed can be smaller. 0 when every row is known to free nothing; null when a row''s policy is not known or a row that frees space has no size, and no known part frees any.'
+    SearchResult:
+      type: object
+      required: [total, truncated, groups]
+      properties:
+        total: { type: integer }
+        truncated: { type: boolean }
+        groups:
+          type: array
+          items:
+            type: object
+            required: [table, title, total, hits]
+            properties:
+              table: { type: string, description: 'A table id from GET /api/v1/tables' }
+              title: { type: string }
+              total: { type: integer, description: 'Hits in this table before the per-table limit' }
+              hits:
+                type: array
+                items:
+                  type: object
+                  required: [column, label, value, rows, href]
+                  properties:
+                    column: { type: string }
+                    label: { type: string }
+                    value: { type: string, description: 'The text that matched: one address of a list, one label of several' }
+                    rows: { type: integer, description: 'Rows of the table that share this hit' }
+                    href: { type: string, description: 'The table filtered to those rows' }
+                    vm: { type: string, description: 'namespace/name of the one VM the hit is about' }
+    Dashboard:
+      type: object
+      required: [cards, charts, notices]
+      properties:
+        notices:
+          type: array
+          description: 'Sentences about what the whole page leaves out, for example that Prometheus keeps less history than availability and right-sizing need'
+          items: { type: string }
+        metricsLoading: { type: boolean, description: 'True while the first metrics reading is still running; the page says so once' }
+        cards:
+          type: array
+          items:
+            type: object
+            required: [id, label, value]
+            properties:
+              id: { type: string }
+              label: { type: string }
+              value: { type: integer, nullable: true, description: 'null when not known' }
+              total: { type: integer, description: 'The whole a ready count is out of' }
+              reason: { type: string, description: 'Why the value is not known' }
+              note: { type: string }
+              href: { type: string, description: 'The table, with the filter, the number counts' }
+        charts:
+          type: array
+          items:
+            type: object
+            required: [id, title, state, points]
+            properties:
+              id: { type: string }
+              title: { type: string }
+              unit: { type: string }
+              state: { type: string, enum: [ok, unknown] }
+              reason: { type: string }
+              loading: { type: boolean, description: 'On an unknown chart: its figures wait only for the first metrics reading' }
+              note: { type: string }
+              points:
+                type: array
+                items:
+                  type: object
+                  required: [label, value]
+                  properties:
+                    label: { type: string }
+                    group: { type: string }
+                    value: { type: number }
+                    href: { type: string, description: 'Absent when no table filter selects the bar''s rows' }
+                    opens: { type: string, description: 'What the link opens, when that is not just the rows the bar counts' }
+    HelpEntry:
+      type: object
+      required: [path, title]
+      properties:
+        path: { type: string, description: 'The address of a manual page, such as /docs/table-vms' }
+        title: { type: string }
+    Help:
+      type: object
+      required: [contents, tables, reports, pages, pluginPages]
+      properties:
+        contents: { $ref: '#/components/schemas/HelpEntry' }
+        tables:
+          type: object
+          description: By table id
+          additionalProperties: { $ref: '#/components/schemas/HelpEntry' }
+        reports:
+          type: object
+          description: By report id
+          additionalProperties: { $ref: '#/components/schemas/HelpEntry' }
+        pages:
+          type: object
+          description: By id of a page of the web interface
+          additionalProperties: { $ref: '#/components/schemas/HelpEntry' }
+        pluginPages:
+          type: object
+          description: By id of a page of the console plugin
+          additionalProperties: { $ref: '#/components/schemas/HelpEntry' }
+    ReportList:
+      type: object
+      required: [reports]
+      properties:
+        reports:
+          type: array
+          items:
+            type: object
+            required: [id, title]
+            properties:
+              id: { type: string }
+              title: { type: string }
+    Report:
+      type: object
+      required: [id, title, notes, thresholds, summary]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        scope: { type: string, description: 'Set for a limited user: the counts cover only their namespaces.' }
+        notes: { type: array, items: { type: string } }
+        thresholds:
+          type: array
+          items:
+            type: object
+            required: [key, label, value, unit, flag]
+            properties:
+              key: { type: string }
+              label: { type: string }
+              value: { type: string }
+              unit: { type: string }
+              flag: { type: string, description: 'The flag that sets this threshold' }
+        thresholdsNote: { type: string }
+        sentences:
+          type: array
+          items: { type: string }
+          description: 'A short plain-English summary of the report (the capacity, drain, backups, netPolicies, drStatus and access reports).'
+        related:
+          type: array
+          description: 'Other tables of the report, shown under its own, each read through /api/v1/tables/{id}.'
+          items:
+            type: object
+            required: [id, title]
+            properties:
+              id: { type: string }
+              title: { type: string }
+        summary:
+          type: object
+          required: [cards, lists]
+          properties:
+            cards:
+              type: array
+              items:
+                type: object
+                required: [id, label, value]
+                properties:
+                  id: { type: string }
+                  label: { type: string }
+                  value: { type: integer, format: int64, nullable: true, description: 'null when not known' }
+                  unit: { type: string }
+                  reason: { type: string, description: 'Why the value is not known' }
+                  note: { type: string }
+            lists:
+              type: array
+              items:
+                type: object
+                required: [id, title, rows]
+                properties:
+                  id: { type: string }
+                  title: { type: string }
+                  reason: { type: string, description: 'Why the list could not be made. Set with no rows; an empty list would read as none.' }
+                  rows:
+                    type: array
+                    items:
+                      type: object
+                      required: [label, value]
+                      properties:
+                        label: { type: string }
+                        value: { type: integer, format: int64 }
+        rates:
+          type: object
+          required: [currency, vcpuMonth, memoryGiBMonth, storageGiBMonth, currencyRule]
+          properties:
+            currency: { type: string }
+            vcpuMonth: { type: number, nullable: true }
+            memoryGiBMonth: { type: number, nullable: true }
+            storageGiBMonth: { type: number, nullable: true }
+            currencyRule:
+              type: object
+              description: 'The rule the server refuses a currency label by. A front end checks a label with this and has no rule of its own; the server stays the authority and refuses a label that breaks it with a 400.'
+              required: [pattern, maxLength, message]
+              properties:
+                pattern: { type: string, description: 'A regular expression the whole label must match, written for Go and for a browser RegExp with the u flag.' }
+                maxLength: { type: integer, description: 'The most characters (code points) a label may have.' }
+                message: { type: string, description: 'The sentence to show beside a label that breaks the rule.' }
+        amounts:
+          type: object
+          required: [currency, rows, total, note]
+          properties:
+            currency: { type: string }
+            total: { type: number, nullable: true }
+            note: { type: string }
+            rows:
+              type: array
+              items:
+                type: object
+                required: [namespace, vcpu, memory, storage, total]
+                properties:
+                  namespace: { type: string }
+                  vcpu: { type: number, nullable: true }
+                  memory: { type: number, nullable: true }
+                  storage: { type: number, nullable: true }
+                  total: { type: number, nullable: true, description: 'null when a part that has a rate is not known' }
+    VMDetail:
+      type: object
+      required: [id, cells, disks, nics, notes, topology, lastMigration, snapshots]
+      properties:
+        id: { type: string, description: 'For example prod/web-01.' }
+        topology:
+          type: object
+          nullable: true
+          description: The VM's CPU as sockets, cores and threads; the CPU table's cells. Null when neither the VM nor its instance sets it.
+          required: [sockets, cores, threads]
+          properties:
+            sockets: { type: integer, format: int64 }
+            cores: { type: integer, format: int64 }
+            threads: { type: integer, format: int64 }
+        lastMigration:
+          type: object
+          nullable: true
+          description: The cells of the newest row of the migrations table about this VM, by column key. Null when it never migrated.
+          additionalProperties:
+            $ref: '#/components/schemas/Cell'
+        snapshots:
+          type: array
+          description: The snapshots table's cells, by column key, for each snapshot of this VM.
+          items:
+            type: object
+            additionalProperties:
+              $ref: '#/components/schemas/Cell'
+        cells:
+          type: object
+          description: Every column of the VMs table, hidden ones too, by column key.
+          additionalProperties:
+            $ref: '#/components/schemas/Cell'
+        disks:
+          type: array
+          items:
+            type: object
+            required: [name, bus, type, source, capacityBytes]
+            properties:
+              name: { type: string }
+              bus: { type: string, nullable: true }
+              type: { type: string, description: 'The volume kind: dataVolume, persistentVolumeClaim, containerDisk, cloudInitNoCloud ...' }
+              source: { type: string, nullable: true, description: 'The data volume, claim or image the disk comes from.' }
+              capacityBytes: { type: integer, format: int64, nullable: true, description: Null when the size is not known. }
+        nics:
+          type: array
+          items:
+            type: object
+            required: [name, model, binding, network, mac, ips]
+            properties:
+              name: { type: string }
+              model: { type: string, nullable: true }
+              binding: { type: string, nullable: true }
+              network: { type: string, nullable: true }
+              mac: { type: string, nullable: true }
+              ips:
+                type: array
+                items: { type: string }
+        notes:
+          type: array
+          description: Sentences that explain a cell, such as a CPU change that is waiting or cannot be applied.
+          items:
+            type: object
+            required: [title, text]
+            properties:
+              title: { type: string }
+              text: { type: string }
+    VMFindings:
+      type: object
+      required: [vm, node, findings, nodeFindings, notices]
+      properties:
+        vm: { type: string, description: 'For example prod/web-01.' }
+        node: { type: string, nullable: true, description: The node the VM runs on. Null when it does not run. }
+        findings:
+          type: array
+          items:
+            $ref: '#/components/schemas/Finding'
+        nodeFindings:
+          type: array
+          items:
+            $ref: '#/components/schemas/Finding'
+        notices:
+          type: array
+          description: What the checks could not tell, as in the Health view.
+          items: { type: string }
+    NodeFindings:
+      type: object
+      required: [node, findings, notices]
+      properties:
+        node: { type: string }
+        findings:
+          type: array
+          items:
+            $ref: '#/components/schemas/Finding'
+        notices:
+          type: array
+          description: What the checks could not tell, as in the Health view.
+          items: { type: string }
+    StorageClassFindings:
+      type: object
+      required: [storageClass, findings, notices]
+      properties:
+        storageClass: { type: string }
+        findings:
+          type: array
+          items:
+            $ref: '#/components/schemas/Finding'
+        notices:
+          type: array
+          description: What the checks could not tell, as in the Health view.
+          items: { type: string }
+    Topology:
+      type: object
+      required: [view, focus, group, title, state, message, notes, totalObjects, hiddenEmpty, grouped, nodes, edges]
+      properties:
+        view: { type: string }
+        focus: { type: string }
+        group: { type: string }
+        title: { type: string }
+        state:
+          type: string
+          enum: [ok, refused, not_installed]
+          description: refused and not_installed draw nothing; message says why.
+        message: { type: string }
+        notes:
+          type: array
+          description: What the graph leaves out or could not read.
+          items: { type: string }
+        totalObjects: { type: integer, description: How many nodes the view would need with no grouping. }
+        hiddenEmpty:
+          type: integer
+          description: >-
+            How many storage classes with no claims the overview left out; they are not in totalObjects.
+            Always 0 for the other views and when the claims could not be read.
+        grouped: { type: boolean, description: True when a node stands for several objects. }
+        nodes:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopologyNode'
+        edges:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopologyEdge'
+        objectGraph:
+          type: object
+          nullable: true
+          description: >-
+            Only the VM view has it (null elsewhere). Says whether the cluster's own object graph of the VM
+            (KubeVirt's objectgraph subresource, served only when its ObjectGraph feature gate is on) was used.
+            Any state but ok leaves the view built from the VM's spec, and what the graph would have added is not known.
+          required: [state, reason, added]
+          properties:
+            state:
+              type: string
+              enum: [ok, off, absent, refused, failed, not_read]
+              description: >-
+                ok: read and used. off: the cluster's feature gate is not enabled. absent: the cluster does not serve it.
+                refused: this user may not read it. failed: any other failure. not_read: not asked for (a fixture bundle with no recorded answer).
+            reason: { type: string, description: "The cluster's own words, or VirtLens's when the cluster gave none. Empty when ok." }
+            added: { type: integer, description: How many boxes the graph added to what the spec view draws. }
+    TopologyNode:
+      type: object
+      required: [id, kind, label, detail, status, count, link, drill]
+      properties:
+        id: { type: string }
+        kind:
+          type: string
+          description: >-
+            node, vm, pvc, storageClass, namespace, network, dataVolume, instanceType, secret,
+            configMap, serviceAccount, containerDisk, object (an object only the cluster's object graph names;
+            detail is its Kubernetes kind), or group and more, which stand for several objects.
+        label: { type: string }
+        detail: { type: string, description: 'For example the VM''s status, or how many VMs a hub holds.' }
+        status:
+          type: string
+          enum: [ok, warning, error, off, neutral, unknown]
+          description: Sets the colour. unknown is never drawn as healthy.
+        count: { type: integer, description: How many objects a group or more node stands for; 0 otherwise. }
+        link:
+          nullable: true
+          description: The table that lists what the node stands for, filtered to it. Null for an object no table lists.
+          allOf:
+            - $ref: '#/components/schemas/TopologyLink'
+        drill:
+          nullable: true
+          description: The view that shows what is inside the node. Null when there is none.
+          allOf:
+            - $ref: '#/components/schemas/TopologyDrill'
+    TopologyLink:
+      type: object
+      required: [table, filters]
+      properties:
+        table: { type: string }
+        filters:
+          type: array
+          description: Filters in the form column:op:value, as for a table.
+          items: { type: string }
+    TopologyDrill:
+      type: object
+      required: [view, focus]
+      properties:
+        view: { type: string }
+        focus: { type: string }
+        group: { type: string }
+    TopologyEdge:
+      type: object
+      required: [id, source, target, label]
+      properties:
+        id: { type: string }
+        source: { type: string }
+        target: { type: string }
+        label: { type: string }
+    VMActivity:
+      type: object
+      required: [vm, state, columns, rows, coverage, hiddenPodEvents, audit]
+      properties:
+        vm: { type: string, description: 'For example prod/web-01.' }
+        audit:
+          type: object
+          required: [state]
+          description: >-
+            Whether the cluster's audit log (LokiStack) was read for this answer, read with the signed-in
+            user's own token. Names of who did it come only from here.
+          properties:
+            state: { type: string, enum: [read, not_known, not_read], description: 'read; not_known (it could not be read for this user, with the reason); or not_read (this server reads none: demo mode, recorded data or several clusters).' }
+            reason: { type: string, description: 'Why the audit log could not be read, when state is not read, in one plain sentence.' }
+            detail: { type: string, description: 'The raw wording behind the reason (a status number, an error text, when VirtLens will ask again), for a person who asks for details. Absent when the reason says it all.' }
+            truncated: { type: boolean, description: 'The newest 200 requests of the last 30 days were returned and older ones may be missing.' }
+        hiddenPodEvents: { type: integer, description: 'How many launcher pod events the rows leave out; 0 when podEvents=true or the VM has none.' }
+        state:
+          type: string
+          enum: [ok, not_installed, refused, partial]
+          description: The state of the activity table for this user, as for any table.
+        stateMessage:
+          type: string
+          description: >-
+            What is left out for this user (kinds that are not installed or that the user may not list),
+            that who did it is not known without the audit log, and how far back events go. Present when
+            the table has something to say, which it always has.
+        columns:
+          type: array
+          description: The activity table's columns, in order.
+          items:
+            $ref: '#/components/schemas/Column'
+        rows:
+          type: array
+          description: Newest first; rows with no time last.
+          items:
+            $ref: '#/components/schemas/Row'
+        coverage:
+          type: object
+          required: [events, eventsSince]
+          properties:
+            events: { type: integer, description: 'How many events about VMs, instances, migrations and launcher pods the snapshot holds, of any VM.' }
+            eventsSince:
+              type: string
+              format: date-time
+              nullable: true
+              description: The time of the oldest of those events; null when there are none. An event-only row cannot be older.
+    GuestPartState:
+      type: string
+      enum: [ok, not_read, not_connected, refused, failed]
+    VMGuest:
+      type: object
+      required: [state, info, users, fileSystems]
+      properties:
+        state: { type: string, enum: [ok, not_running, not_connected] }
+        reason: { type: string, description: 'Why the guest agent was not asked, when state is not ok.' }
+        info:
+          type: object
+          required: [state, os]
+          properties:
+            state: { $ref: '#/components/schemas/GuestPartState' }
+            reason: { type: string }
+            agentVersion: { type: string }
+            hostname: { type: string }
+            timezone: { type: string }
+            os:
+              type: object
+              properties:
+                name: { type: string }
+                prettyName: { type: string }
+                version: { type: string }
+                versionId: { type: string }
+                kernelRelease: { type: string }
+                kernelVersion: { type: string }
+                machine: { type: string }
+                id: { type: string }
+        users:
+          type: object
+          required: [state, items]
+          properties:
+            state: { $ref: '#/components/schemas/GuestPartState' }
+            reason: { type: string }
+            items:
+              type: array
+              items:
+                type: object
+                required: [name, loginTime]
+                properties:
+                  name: { type: string }
+                  domain: { type: string }
+                  loginTime: { type: string, format: date-time, nullable: true }
+        fileSystems:
+          type: object
+          required: [state, source, items]
+          properties:
+            state: { $ref: '#/components/schemas/GuestPartState' }
+            reason: { type: string, description: 'The note of the Guest file systems table for this VM: why the list is from the metrics, or empty.' }
+            source: { type: string, enum: [guest agent, metrics], nullable: true }
+            items:
+              type: array
+              items:
+                type: object
+                required: [mountPoint, fsType, diskName, capacityBytes, usedBytes, freeBytes, freePercent, sizeNote]
+                properties:
+                  mountPoint: { type: string, nullable: true }
+                  fsType: { type: string, nullable: true }
+                  diskName: { type: string, nullable: true }
+                  capacityBytes: { type: integer, format: int64, nullable: true }
+                  usedBytes: { type: integer, format: int64, nullable: true }
+                  freeBytes: { type: integer, format: int64, nullable: true }
+                  freePercent: { type: number, nullable: true }
+                  sizeNote: { type: string, nullable: true, description: 'Why the capacity is not known: the guest agent reports 0 when it cannot read a size. Null when the capacity is known.' }
+    VMMetrics:
+      type: object
+      required: [range, running, dials, series, availability]
+      properties:
+        range: { type: string, enum: ['1h', '24h', '7d'] }
+        running: { type: boolean }
+        loading: { type: boolean, description: "True while the snapshot's metrics sample has not arrived, so the dials say so." }
+        dials:
+          type: object
+          description: >-
+            cpu (cores against vCPUs), cpuReady (percent), memory (bytes against the guest's memory), storage (bytes
+            used against provisioned), netRx and netTx (bytes a second), iopsRead and iopsWrite (operations a second),
+            latencyRead and latencyWrite (milliseconds).
+          additionalProperties:
+            $ref: '#/components/schemas/Dial'
+        series:
+          type: object
+          required: [state, stepSeconds, data]
+          properties:
+            state: { type: string, enum: [ready, loading, unavailable] }
+            reason: { type: string }
+            stepSeconds: { type: integer }
+            data:
+              type: object
+              description: 'Points as [Unix seconds, value] by series: cpu, cpu-ready, mem-used, net-rx, net-tx, iops-read, iops-write, latency-read, latency-write. A series with no points is absent.'
+              additionalProperties:
+                type: array
+                items:
+                  type: array
+                  minItems: 2
+                  maxItems: 2
+                  items: { type: number }
+        availability:
+          type: object
+          required: [state, percent]
+          description: The share of 5-minute samples with a running instance. Not known, never a share, when Prometheus keeps less history than the window.
+          properties:
+            state: { type: string, enum: [known, not_known, loading] }
+            percent: { type: number, nullable: true }
+            windowSeconds: { type: integer }
+            sinceCreated: { type: boolean, description: "True when the window is the VM's life because it is younger than 30 days." }
+            reason: { type: string }
+    Dial:
+      type: object
+      required: [value, max, unit]
+      properties:
+        value: { type: number, nullable: true, description: 'Null when no figure was read, with the reason.' }
+        max: { type: number, nullable: true, description: 'What the value is read against, when it has a capacity.' }
+        unit: { type: string }
+        reason: { type: string }
+        note: { type: string, description: 'What the figure leaves out, for example the disks that are not claims.' }
+    Refusal:
+      type: object
+      required: [resource, verb, role]
+      properties:
+        resource: { type: string, description: 'The one resource refused, as plural.group, for example virtualmachines.kubevirt.io.' }
+        namespace: { type: string, description: Absent when the cluster-wide list was refused. }
+        verb: { type: string }
+        role: { type: string, description: 'A role that would allow this one read and nothing more, with a command to create it.' }
+    Status:
+      type: object
+      required: [state, refreshIntervalSeconds, refreshable, shared, stale, scope, refusals, missing, footprint, update]
+      properties:
+        state:
+          type: string
+          enum: [loading, idle, refreshing, failed]
+          description: >-
+            loading: nothing read yet. idle: data held. refreshing: data held and newer data being
+            read. failed: nothing read and the last attempt failed.
+        takenAt: { type: string, format: date-time, description: 'When the data was read. Absent while loading.' }
+        cluster:
+          type: object
+          required: [name]
+          description: The name the snapshot's objects give the cluster, for a page whose session could name it only by address. Absent when the snapshot gives none, while loading, and on a server of several clusters.
+          properties:
+            name: { type: string }
+        ageSeconds: { type: integer, description: 'Seconds since takenAt. Absent while loading.' }
+        refreshIntervalSeconds: { type: integer, description: 'How often the page reads again. In demo mode the data does not change but the page still reads every 60 seconds.' }
+        refreshable: { type: boolean, description: 'Whether POST /api/v1/refresh works. False in demo mode.' }
+        shared: { type: boolean, description: 'True when the snapshot is shared with other full-read users.' }
+        stale: { type: boolean, description: 'The last refresh failed, so the data is older than it should be.' }
+        error: { type: string, description: 'A plain sentence when the last refresh failed.' }
+        scope:
+          type: object
+          required: [fullRead, namespaces]
+          properties:
+            fullRead: { type: boolean }
+            namespaces:
+              type: array
+              items: { type: string }
+              description: A limited user's namespaces. Empty for a full-read user.
+        refusals:
+          type: array
+          items:
+            $ref: '#/components/schemas/Refusal'
+        missing:
+          type: array
+          items: { type: string }
+          description: Resources the cluster does not serve, as plural.group.
+        kubevirtInstalled:
+          type: boolean
+          description: False when the cluster does not serve virtual machines. Absent while loading.
+        metrics:
+          type: object
+          required: [state]
+          description: >-
+            The three-state indicator for Prometheus. Absent when VirtLens reads no metrics (demo mode)
+            or has read none yet. connected: Prometheus answered and holds virtual machine and node
+            series. no_data: it answered but those series are missing, shown only when the previous
+            reading said so too. unreachable: it could not be asked, or refused the user's token.
+            Metric columns show a dash, never zero, in the last two states.
+          properties:
+            state: { type: string, enum: [connected, no_data, unreachable] }
+            reason: { type: string, description: 'A plain sentence saying why the state is not connected.' }
+        footprint:
+          type: object
+          required: [apiCallsPerMinute, cacheHits, cacheMisses, memoryBytes, snapshots]
+          properties:
+            apiCallsPerMinute: { type: integer }
+            cacheHits: { type: integer, format: int64 }
+            cacheMisses: { type: integer, format: int64 }
+            memoryBytes: { type: integer, format: int64 }
+            snapshots: { type: integer }
+        update:
+          type: object
+          required: [enabled, state]
+          description: >-
+            The opt-in update check (spec D8). off: the administrator did not start VirtLens with
+            --update-check, so nothing is asked of any other place. current: no newer release exists.
+            available: latest is newer than current, and url is the release page. not_known: the check is
+            on and has no answer yet or could not get one, and reason says why; it is never shown as current.
+            The check reads the project's public releases once a day and sends nothing about the user or
+            the cluster.
+          properties:
+            enabled: { type: boolean }
+            state: { type: string, enum: [off, current, available, not_known] }
+            current: { type: string, description: 'This build''s version.' }
+            latest: { type: string, description: 'The newest published release tag. Present for current and available.' }
+            url: { type: string, description: 'The release page of latest. Present for available.' }
+            checkedAt: { type: string, format: date-time, description: 'When the project was last asked.' }
+            reason: { type: string, description: 'A plain sentence saying why the state is not_known.' }
+        snapshotMemory:
+          type: object
+          required: [estimatedBytes, limitBytes, snapshots, errorPercent]
+          description: >-
+            What the snapshots held for this cluster take of memory, as an estimate (never exact).
+            estimatedBytes is within errorPercent of the Go heap for the shapes tested, in either
+            direction; it counts snapshots only, not a read in flight, per-member metrics samples,
+            VM history or the rest of the process. It is null, never 0, when a snapshot held cannot
+            be sized, and reason says so. limitBytes is the limit a new sign-in to this cluster is
+            held to (null where none applies: only a server of several clusters refuses sign-ins for
+            memory). People already signed in are never affected by it.
+          properties:
+            estimatedBytes: { type: integer, format: int64, nullable: true }
+            limitBytes: { type: integer, format: int64, nullable: true }
+            snapshots: { type: integer }
+            errorPercent: { type: integer }
+            reason: { type: string, description: 'Why estimatedBytes is null.' }

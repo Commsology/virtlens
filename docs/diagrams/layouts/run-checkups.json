@@ -1,0 +1,67 @@
+{
+ "title": "Turn on checkups, the one thing VirtLens writes",
+ "frames": [
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sw",
+   "icon": "Code",
+   "label": "--enable-\ncheckups",
+   "x": 0,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "ck",
+   "icon": "Auditing",
+   "label": "Checkup",
+   "x": 298,
+   "y": 0,
+   "in": "oc",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "res",
+   "icon": "KubernetesConfigMap",
+   "label": "Checkup result",
+   "x": 558,
+   "y": 0,
+   "in": "oc",
+   "new": true,
+   "callout": 3
+  }
+ ],
+ "edges": [
+  {
+   "from": "sw",
+   "to": "ck",
+   "label": "starts"
+  },
+  {
+   "from": "ck",
+   "to": "res",
+   "label": "writes"
+  }
+ ],
+ "legend": [
+  "Bold: what checkups write",
+  "1  The flag turns checkups on",
+  "2  A checkup runs in the cluster",
+  "3  The result is the only object VirtLens writes"
+ ]
+}

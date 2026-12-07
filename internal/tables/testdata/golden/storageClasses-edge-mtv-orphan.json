@@ -1,0 +1,26 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "ocs-storagecluster-ceph-rbd-virtualization",
+      "Cells": {
+        "allowExpansion": "Yes",
+        "capacity": null,
+        "console": null,
+        "default": "No",
+        "free": null,
+        "name": "ocs-storagecluster-ceph-rbd-virtualization",
+        "pool": "openshift-storage/ocs-storagecluster-cephblockpool",
+        "provisioner": "openshift-storage.rbd.csi.ceph.com",
+        "pvcCount": 7,
+        "reclaimPolicy": "Delete",
+        "requested": 263066746880,
+        "sharedPoolWith": "none",
+        "used": null,
+        "virtDefault": "No",
+        "volumeBindingMode": "Immediate"
+      }
+    }
+  ]
+}

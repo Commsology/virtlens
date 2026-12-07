@@ -1,0 +1,40 @@
+{
+  "State": "ok",
+  "Message": "VirtLens reads NetworkPolicy and MultiNetworkPolicy objects and whether MultiNetworkPolicy is switched on. It does not read AdminNetworkPolicy, BaselineAdminNetworkPolicy, EgressFirewall, firewalls or security groups outside the cluster, so an interface shown as having no policy VirtLens can see may still be restricted by one of them.",
+  "Rows": [
+    {
+      "ID": "team/pay-1/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": "team/payroll",
+        "namespace": "team",
+        "network": "Primary UDN",
+        "policies": "allow-pay",
+        "reason": null,
+        "status": "Running",
+        "vm": "pay-1"
+      }
+    },
+    {
+      "ID": "team/pay-2/default",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "default",
+        "nad": "team/payroll",
+        "namespace": "team",
+        "network": "Primary UDN",
+        "policies": null,
+        "reason": null,
+        "status": "Running",
+        "vm": "pay-2"
+      }
+    }
+  ]
+}

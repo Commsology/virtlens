@@ -1,0 +1,34 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "migrated/vm-ok/root",
+      "Cells": {
+        "accessModes": "ReadWriteMany",
+        "bootOrder": null,
+        "bus": null,
+        "cache": null,
+        "capacity": 32212254720,
+        "dedicatedIOThread": null,
+        "device": null,
+        "disk": "root",
+        "hotplug": "No",
+        "io": null,
+        "iopsRead": null,
+        "iopsWrite": null,
+        "latencyRead": null,
+        "latencyWrite": null,
+        "namespace": "migrated",
+        "node": null,
+        "pvc": "in-use-disk",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization",
+        "throughputRead": null,
+        "throughputWrite": null,
+        "vm": "vm-ok",
+        "volumeMode": "Block",
+        "volumeType": "persistentVolumeClaim"
+      }
+    }
+  ]
+}

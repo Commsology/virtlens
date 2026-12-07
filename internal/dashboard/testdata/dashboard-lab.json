@@ -1,0 +1,279 @@
+{
+  "cards": [
+    {
+      "id": "totalVMs",
+      "label": "Total VMs",
+      "value": 44,
+      "href": "/vms"
+    },
+    {
+      "id": "runningVMs",
+      "label": "Running",
+      "value": 44,
+      "href": "/vms?filter=status:eq:Running"
+    },
+    {
+      "id": "stoppedVMs",
+      "label": "Stopped",
+      "value": 0,
+      "href": "/vms?filter=status:eq:Stopped"
+    },
+    {
+      "id": "vcpusAllocated",
+      "label": "vCPUs allocated",
+      "value": 47,
+      "note": "Of VMs that have a running instance.",
+      "href": "/vms?filter=status:in:Running,Migrating,Paused\u0026sort=vcpus:desc"
+    },
+    {
+      "id": "nodesReady",
+      "label": "Nodes ready",
+      "value": 3,
+      "total": 3,
+      "href": "/nodes?filter=status:eq:Ready"
+    },
+    {
+      "id": "oldSnapshots",
+      "label": "Old snapshots",
+      "value": 1,
+      "note": "Older than 30 days. VirtLens's own threshold, not a standard.",
+      "href": "/snapshots?filter=age:gte:2592001"
+    },
+    {
+      "id": "findings",
+      "label": "Findings",
+      "value": 71,
+      "href": "/health"
+    }
+  ],
+  "charts": [
+    {
+      "id": "vmsByStatus",
+      "title": "VMs by status",
+      "unit": "vms",
+      "state": "ok",
+      "points": [
+        {
+          "label": "Running",
+          "value": 44,
+          "href": "/vms?filter=status:eq:Running"
+        }
+      ]
+    },
+    {
+      "id": "vmsPerNode",
+      "title": "VMs per node",
+      "unit": "VMs",
+      "state": "ok",
+      "points": [
+        {
+          "label": "ibm-worker-001",
+          "value": 35,
+          "href": "/vms?filter=node:eq:ibm-worker-001",
+          "opens": "The VMs running on ibm-worker-001."
+        },
+        {
+          "label": "ibm-worker-002",
+          "value": 9,
+          "href": "/vms?filter=node:eq:ibm-worker-002",
+          "opens": "The VMs running on ibm-worker-002."
+        },
+        {
+          "label": "ibm-worker-003",
+          "value": 0,
+          "href": "/vms?filter=node:eq:ibm-worker-003",
+          "opens": "The VMs running on ibm-worker-003."
+        }
+      ]
+    },
+    {
+      "id": "vcpuPerNode",
+      "title": "vCPUs allocated per node",
+      "unit": "vCPUs",
+      "state": "ok",
+      "points": [
+        {
+          "label": "ibm-worker-001",
+          "value": 38,
+          "href": "/vms?filter=node:eq:ibm-worker-001",
+          "opens": "The VMs running on ibm-worker-001; their vCPUs add up to this bar."
+        },
+        {
+          "label": "ibm-worker-002",
+          "value": 9,
+          "href": "/vms?filter=node:eq:ibm-worker-002",
+          "opens": "The VMs running on ibm-worker-002; their vCPUs add up to this bar."
+        },
+        {
+          "label": "ibm-worker-003",
+          "value": 0,
+          "href": "/vms?filter=node:eq:ibm-worker-003",
+          "opens": "The VMs running on ibm-worker-003; their vCPUs add up to this bar."
+        }
+      ]
+    },
+    {
+      "id": "memoryPerNode",
+      "title": "Memory allocated per node",
+      "unit": "bytes",
+      "state": "ok",
+      "points": [
+        {
+          "label": "ibm-worker-002",
+          "value": 34493956096,
+          "href": "/vms?filter=node:eq:ibm-worker-002",
+          "opens": "The VMs running on ibm-worker-002; their memory adds up to this bar."
+        },
+        {
+          "label": "ibm-worker-001",
+          "value": 30064771072,
+          "href": "/vms?filter=node:eq:ibm-worker-001",
+          "opens": "The VMs running on ibm-worker-001; their memory adds up to this bar."
+        },
+        {
+          "label": "ibm-worker-003",
+          "value": 0,
+          "href": "/vms?filter=node:eq:ibm-worker-003",
+          "opens": "The VMs running on ibm-worker-003; their memory adds up to this bar."
+        }
+      ]
+    },
+    {
+      "id": "snapshotsByAge",
+      "title": "Snapshots by age",
+      "unit": "snapshots",
+      "state": "ok",
+      "note": "Bands of 1, 7 and 30 days. VirtLens's own threshold, not a standard.",
+      "points": [
+        {
+          "label": "\u003c 1 day",
+          "value": 2,
+          "href": "/snapshots?filter=age:lte:86399"
+        },
+        {
+          "label": "1–7 days",
+          "value": 0,
+          "href": "/snapshots?filter=age:gte:86400\u0026filter=age:lte:604800"
+        },
+        {
+          "label": "7–30 days",
+          "value": 10,
+          "href": "/snapshots?filter=age:gte:604801\u0026filter=age:lte:2592000"
+        },
+        {
+          "label": "\u003e 30 days",
+          "value": 1,
+          "href": "/snapshots?filter=age:gte:2592001"
+        }
+      ]
+    },
+    {
+      "id": "findingsBySeverity",
+      "title": "Findings by severity",
+      "unit": "findings",
+      "state": "ok",
+      "points": [
+        {
+          "label": "Error",
+          "value": 1,
+          "href": "/health?severity=error"
+        },
+        {
+          "label": "Warning",
+          "value": 45,
+          "href": "/health?severity=warning"
+        },
+        {
+          "label": "Info",
+          "value": 25,
+          "href": "/health?severity=info"
+        }
+      ]
+    },
+    {
+      "id": "nodesByLoad",
+      "title": "Nodes by real CPU load",
+      "unit": "nodes",
+      "state": "ok",
+      "note": "Bands: under 25 %, 25 to 50 %, 50 to 75 %, 75 % and over of real CPU use. VirtLens's own threshold, not a standard.",
+      "points": [
+        {
+          "label": "\u003c 25 %",
+          "value": 3,
+          "href": "/nodes?filter=cpuUsage:lte:24.99"
+        },
+        {
+          "label": "25–50 %",
+          "value": 0,
+          "href": "/nodes?filter=cpuUsage:gte:25\u0026filter=cpuUsage:lte:49.99"
+        },
+        {
+          "label": "50–75 %",
+          "value": 0,
+          "href": "/nodes?filter=cpuUsage:gte:50\u0026filter=cpuUsage:lte:74.99"
+        },
+        {
+          "label": "≥ 75 %",
+          "value": 0,
+          "href": "/nodes?filter=cpuUsage:gte:75"
+        }
+      ]
+    },
+    {
+      "id": "nodesNeedingAttention",
+      "title": "Nodes needing attention",
+      "unit": "%",
+      "state": "ok",
+      "note": "A node is listed at 80 % real CPU use or 90 % of its allocatable memory committed. VirtLens's own threshold, not a standard.",
+      "points": []
+    },
+    {
+      "id": "pvcsPerClass",
+      "title": "PVCs per storage class",
+      "unit": "pvcs",
+      "state": "ok",
+      "points": [
+        {
+          "label": "ocs-storagecluster-ceph-rbd-virtualization",
+          "value": 82,
+          "href": "/pvcs?filter=storageClass:eq:ocs-storagecluster-ceph-rbd-virtualization"
+        },
+        {
+          "label": "sc-02",
+          "value": 12,
+          "href": "/pvcs?filter=storageClass:eq:sc-02"
+        },
+        {
+          "label": "ocs-storagecluster-ceph-rbd",
+          "value": 11,
+          "href": "/pvcs?filter=storageClass:eq:ocs-storagecluster-ceph-rbd"
+        },
+        {
+          "label": "No storage class",
+          "value": 41
+        }
+      ]
+    },
+    {
+      "id": "pvcStatus",
+      "title": "PVC status",
+      "unit": "pvcs",
+      "state": "ok",
+      "points": [
+        {
+          "label": "Bound",
+          "value": 145,
+          "href": "/pvcs?filter=status:eq:Bound"
+        },
+        {
+          "label": "Pending",
+          "value": 1,
+          "href": "/pvcs?filter=status:eq:Pending"
+        }
+      ]
+    }
+  ],
+  "notices": [
+    "Prometheus keeps 3.2 days of data, fewer than the 30 needed for availability and the 7 needed for right-sizing. The monitoring configuration has no volumeClaimTemplate for prometheusK8s, so Prometheus loses its history each time it restarts. Red Hat describes how to add persistent storage: https://docs.redhat.com/en/documentation/monitoring_stack_for_red_hat_openshift/5.0/html/configuring_core_platform_monitoring/storing-and-recording-data#configuring-a-persistent-volume-claim_storing-and-recording-data"
+  ]
+}

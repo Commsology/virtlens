@@ -1,0 +1,80 @@
+{
+ "title": "Set memory, session and rate limits for VirtLens",
+ "frames": [
+  {
+   "id": "br",
+   "type": "public",
+   "label": "People",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "pp",
+   "icon": "User",
+   "label": "People",
+   "x": 0,
+   "y": 0,
+   "in": "br"
+  },
+  {
+   "id": "ss",
+   "icon": "Key",
+   "label": "Sessions",
+   "x": 259,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "sn",
+   "icon": "ibm2/analytics/data_repositories",
+   "label": "Snapshots",
+   "x": 439,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "pd",
+   "icon": "KubernetesPod",
+   "label": "Pod memory",
+   "x": 619,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  }
+ ],
+ "edges": [
+  {
+   "from": "pp",
+   "to": "ss",
+   "label": "hold"
+  },
+  {
+   "from": "ss",
+   "to": "sn",
+   "label": "hold"
+  },
+  {
+   "from": "sn",
+   "to": "pd",
+   "label": "use"
+  }
+ ],
+ "legend": [
+  "Bold: what the limits bound",
+  "1  People hold sessions",
+  "2  Sessions hold snapshots",
+  "3  Snapshots and uploads use the pod's memory"
+ ]
+}

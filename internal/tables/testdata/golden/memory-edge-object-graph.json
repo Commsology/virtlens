@@ -1,0 +1,44 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "graph/graph-vm",
+      "Cells": {
+        "console": null,
+        "guest": 4294967296,
+        "guestConfigured": 4294967296,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "graph",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "graph-vm"
+      }
+    },
+    {
+      "ID": "graph/no-record",
+      "Cells": {
+        "console": null,
+        "guest": 1073741824,
+        "guestConfigured": 1073741824,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "graph",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "no-record"
+      }
+    }
+  ]
+}

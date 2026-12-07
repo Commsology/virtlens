@@ -1,0 +1,19 @@
+{{- if .Values.route.enabled }}
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: virtlens
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "virtlens.labels" . | nindent 4 }}
+spec:
+  host: {{ required "route.enabled needs route.host" (include "virtlens.routeHost" .) }}
+  to:
+    kind: Service
+    name: virtlens
+  port:
+    targetPort: https
+  tls:
+    termination: reencrypt
+    insecureEdgeTerminationPolicy: Redirect
+{{- end }}

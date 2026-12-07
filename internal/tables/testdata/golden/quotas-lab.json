@@ -1,0 +1,71 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "openshift-host-network/host-obj-1040-namespace-quotas/count/daemonsets.apps",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift-host-network/resourcequotas/host-obj-1040-namespace-quotas",
+        "hard": "0",
+        "name": "host-obj-1040-namespace-quotas",
+        "namespace": "openshift-host-network",
+        "percent": null,
+        "resource": "count/daemonsets.apps",
+        "scopes": null,
+        "used": "0"
+      }
+    },
+    {
+      "ID": "openshift-host-network/host-obj-1040-namespace-quotas/count/deployments.apps",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift-host-network/resourcequotas/host-obj-1040-namespace-quotas",
+        "hard": "0",
+        "name": "host-obj-1040-namespace-quotas",
+        "namespace": "openshift-host-network",
+        "percent": null,
+        "resource": "count/deployments.apps",
+        "scopes": null,
+        "used": "0"
+      }
+    },
+    {
+      "ID": "openshift-host-network/host-obj-1040-namespace-quotas/limits.cpu",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift-host-network/resourcequotas/host-obj-1040-namespace-quotas",
+        "hard": "0",
+        "name": "host-obj-1040-namespace-quotas",
+        "namespace": "openshift-host-network",
+        "percent": null,
+        "resource": "limits.cpu",
+        "scopes": null,
+        "used": "0"
+      }
+    },
+    {
+      "ID": "openshift-host-network/host-obj-1040-namespace-quotas/limits.memory",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift-host-network/resourcequotas/host-obj-1040-namespace-quotas",
+        "hard": "0",
+        "name": "host-obj-1040-namespace-quotas",
+        "namespace": "openshift-host-network",
+        "percent": null,
+        "resource": "limits.memory",
+        "scopes": null,
+        "used": "0"
+      }
+    },
+    {
+      "ID": "openshift-host-network/host-obj-1040-namespace-quotas/pods",
+      "Cells": {
+        "console": "https://host-060.example.test/k8s/ns/openshift-host-network/resourcequotas/host-obj-1040-namespace-quotas",
+        "hard": "0",
+        "name": "host-obj-1040-namespace-quotas",
+        "namespace": "openshift-host-network",
+        "percent": null,
+        "resource": "pods",
+        "scopes": null,
+        "used": "0"
+      }
+    }
+  ]
+}

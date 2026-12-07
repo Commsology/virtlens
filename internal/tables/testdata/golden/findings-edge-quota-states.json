@@ -1,0 +1,5 @@
+{
+  "State": "ok",
+  "Message": "CT001 (certificate expiry) did not read the API server serving certificate, the ingress default certificate and KubeVirt's own certificates: their expiry is held in Secrets, which VirtLens does not read, so it cannot tell whether any is close to expiry. CT001 (certificate expiry) could not tell for 1 certificate: no metrics were read for this snapshot (Client certificates shown to the API server). ND006 (CPU contention on nodes) was not checked: no metrics were read for this snapshot. PL002 (HyperConverged health) could not tell: no metrics were read for this snapshot. PL003 (firing alerts) could not tell: no metrics were read for this snapshot. PL005 (Prometheus persistent storage) was not checked: The monitoring configuration (the ConfigMap cluster-monitoring-config in openshift-monitoring) is not recorded in this bundle. VM008 (CPU ready) was not checked: no metrics were read for this snapshot. VM012 (IOThreads on busy disks) was not checked: no metrics were read for this snapshot.",
+  "Rows": []
+}

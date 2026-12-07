@@ -1,0 +1,28 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "VolumeSnapshot/team/alive",
+      "Cells": {
+        "age": 115200,
+        "console": null,
+        "content": "live",
+        "created": "2026-11-18T01:00:00Z",
+        "deletionPolicy": "Delete",
+        "error": null,
+        "indications": null,
+        "kind": "VolumeSnapshot",
+        "name": "alive",
+        "namespace": "team",
+        "phase": null,
+        "ready": "Ready",
+        "size": 10737418240,
+        "snapshotClass": "rbd",
+        "sourcePVC": "data",
+        "vm": null,
+        "vmSnapshot": null
+      }
+    }
+  ]
+}

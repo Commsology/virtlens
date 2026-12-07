@@ -1,0 +1,50 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "VolumeSnapshot/team/alive",
+      "Cells": {
+        "age": 115200,
+        "console": null,
+        "content": "bound",
+        "created": "2026-11-18T01:00:00Z",
+        "deletionPolicy": "Delete",
+        "error": null,
+        "indications": null,
+        "kind": "VolumeSnapshot",
+        "name": "alive",
+        "namespace": "team",
+        "phase": null,
+        "ready": "Ready",
+        "size": 10737418240,
+        "snapshotClass": "rbd",
+        "sourcePVC": "data",
+        "vm": null,
+        "vmSnapshot": null
+      }
+    },
+    {
+      "ID": "VolumeSnapshot/team/moved",
+      "Cells": {
+        "age": 115200,
+        "console": null,
+        "content": "moved-to",
+        "created": "2026-11-18T01:00:00Z",
+        "deletionPolicy": "Retain",
+        "error": null,
+        "indications": null,
+        "kind": "VolumeSnapshot",
+        "name": "moved",
+        "namespace": "team",
+        "phase": null,
+        "ready": "Ready",
+        "size": 10737418240,
+        "snapshotClass": "rbd-retain",
+        "sourcePVC": "data",
+        "vm": null,
+        "vmSnapshot": null
+      }
+    }
+  ]
+}

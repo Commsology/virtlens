@@ -1,0 +1,74 @@
+{
+  "State": "ok",
+  "Message": "CT001 (certificate expiry) did not read the API server serving certificate, the ingress default certificate and KubeVirt's own certificates: their expiry is held in Secrets, which VirtLens does not read, so it cannot tell whether any is close to expiry. CT001 (certificate expiry) could not tell for 1 certificate: no metrics were read for this snapshot (Client certificates shown to the API server). NW001 (VM interface with no network policy VirtLens can see) could not tell for 4 VM interfaces: NetworkPolicy objects were not captured in this bundle, so they are not known. ND006 (CPU contention on nodes) was not checked: no metrics were read for this snapshot. NR003 (disks) could not tell for 6 disks of running VMs: the storage class of the claim is not known or was not read. PL002 (HyperConverged health) could not tell: no metrics were read for this snapshot. PL003 (firing alerts) could not tell: no metrics were read for this snapshot. PL005 (Prometheus persistent storage) was not checked: The monitoring configuration (the ConfigMap cluster-monitoring-config in openshift-monitoring) is not recorded in this bundle. ST001 (claims) could not tell for 1 claim that are Pending: the claim has no creation time, or the binding mode of its storage class could not be read. VM006 could not tell for 2 running VMs: the number of vCPUs or the node's cores is not known. VM008 (CPU ready) was not checked: no metrics were read for this snapshot. VM005 could not tell for 4 VMs that set no eviction strategy of their own: the cluster's default (the KubeVirt object) could not be read, so none is reported. VM013 could not tell for 2 running VMs: the cluster gave no time since when the agent has been missing. VM011 could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), so it cannot say whether they run Windows. VM012 (IOThreads on busy disks) was not checked: no metrics were read for this snapshot. VM012 (CPU model) could not tell for 2 VMs that set no CPU model: the cluster's default (the KubeVirt object) or the VM's preference could not be read. VM012 (virtio-rng) could not tell for 4 VMs whose guest OS is not known (no guest agent and no OS set on the VM), because only Linux guests are checked.",
+  "Rows": [
+    {
+      "ID": "NR003/local",
+      "Cells": {
+        "check": "NR003",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/storage/disks_and_volumes/",
+        "fix": "Put the disks on storage every node can reach (a replicated class such as ODF), or keep backups (see BK001) and plan the restore.",
+        "impact": "The VM stays down until its node returns, or its data is restored from a backup or snapshot kept elsewhere. Remediation cannot move a disk that is on the failed node.",
+        "kind": "vm",
+        "message": "1 running VM has a disk on storage that exists only on one node: vol/vol-types (a host disk). If that node fails the VM cannot start on another node, because its disk is on the failed one. 6 more disks of running VMs could not be checked, so this may not be all of them.",
+        "namespace": null,
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "vol/vol-types",
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "BK001",
+      "Cells": {
+        "check": "BK001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Schedule snapshots or backups of these VMs, or confirm that your backup tool covers them. VirtLens sees KubeVirt snapshots and OADP/Velero backups; backups made by other tools (Veeam, Cohesity, Kasten, IBM Cloud Backup and Recovery) are not seen. A backup that selects a VM may not hold its disks: Velero and its KubeVirt plug-in decide, volume by volume, which disks are copied, and VirtLens does not read that.",
+        "impact": "If nothing else backs them up, a failure now loses the changes of more than 48 hours.",
+        "kind": "snapshot",
+        "message": "2 running VMs have no ready KubeVirt snapshot and no completed Velero backup in the last 48 hours: vol/vol-hotplug and vol/vol-types. A backup tool VirtLens does not read may protect them.",
+        "namespace": null,
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "vol/vol-hotplug, vol/vol-types",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "VM012/disk-bus",
+      "Cells": {
+        "check": "VM012",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/compute/virtual_hardware/",
+        "fix": "Move the disk to bus virtio (the guest needs the virtio storage driver; Windows needs it installed first).",
+        "impact": "Disks on sata, scsi or usb are slower than virtio and cost more host CPU.",
+        "kind": "vm",
+        "message": "1 VM use a disk bus that is not virtio: vol/vol-hotplug.",
+        "namespace": null,
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "vol/vol-hotplug",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "VM017/vol",
+      "Cells": {
+        "check": "VM017",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/compute/resources_requests_and_limits/",
+        "fix": "Set a limit on each VM, or give the namespace a LimitRange with default limits.",
+        "impact": "A VM without a limit can take more than it asked for and slow its neighbours.",
+        "kind": "vm",
+        "message": "4 VMs in namespace vol set no CPU or memory limit, and the namespace has no LimitRange that sets a default: vol/vol-binding, vol/vol-dv, vol/vol-hotplug and vol/vol-types.",
+        "namespace": "vol",
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "vol/vol-binding, vol/vol-dv, vol/vol-hotplug, vol/vol-types",
+        "severity": "info"
+      }
+    }
+  ]
+}

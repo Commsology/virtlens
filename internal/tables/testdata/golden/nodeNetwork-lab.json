@@ -1,0 +1,102 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "ibm-worker-001.obj-123",
+      "Cells": {
+        "bridgeMappings": null,
+        "console": "https://host-060.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/ibm-worker-001.obj-123",
+        "interfaces": "obj-123 (ovs-bridge)",
+        "lastChange": "2026-11-16T17:30:27Z",
+        "message": "successfully reconciled",
+        "node": "node-1",
+        "nodeSelector": "ibm-cloud.kubernetes.io/server-type=physical",
+        "policy": "obj-123",
+        "policyStatus": "Available",
+        "reason": "SuccessfullyConfigured",
+        "status": "Available"
+      }
+    },
+    {
+      "ID": "ibm-worker-001.obj-2096",
+      "Cells": {
+        "bridgeMappings": "obj-2096: obj-123",
+        "console": "https://host-060.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/ibm-worker-001.obj-2096",
+        "interfaces": null,
+        "lastChange": "2026-11-16T17:30:32Z",
+        "message": "successfully reconciled",
+        "node": "node-1",
+        "nodeSelector": null,
+        "policy": "obj-2096",
+        "policyStatus": "Available",
+        "reason": "SuccessfullyConfigured",
+        "status": "Available"
+      }
+    },
+    {
+      "ID": "ibm-worker-002.obj-123",
+      "Cells": {
+        "bridgeMappings": null,
+        "console": "https://host-060.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/ibm-worker-002.obj-123",
+        "interfaces": "obj-123 (ovs-bridge)",
+        "lastChange": "2026-11-16T17:30:27Z",
+        "message": "successfully reconciled",
+        "node": "node-2",
+        "nodeSelector": "ibm-cloud.kubernetes.io/server-type=physical",
+        "policy": "obj-123",
+        "policyStatus": "Available",
+        "reason": "SuccessfullyConfigured",
+        "status": "Available"
+      }
+    },
+    {
+      "ID": "ibm-worker-002.obj-2096",
+      "Cells": {
+        "bridgeMappings": "obj-2096: obj-123",
+        "console": "https://host-060.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/ibm-worker-002.obj-2096",
+        "interfaces": null,
+        "lastChange": "2026-11-16T17:30:38Z",
+        "message": "successfully reconciled",
+        "node": "node-2",
+        "nodeSelector": null,
+        "policy": "obj-2096",
+        "policyStatus": "Available",
+        "reason": "SuccessfullyConfigured",
+        "status": "Available"
+      }
+    },
+    {
+      "ID": "ibm-worker-003.obj-123",
+      "Cells": {
+        "bridgeMappings": null,
+        "console": "https://host-060.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/ibm-worker-003.obj-123",
+        "interfaces": "obj-123 (ovs-bridge)",
+        "lastChange": "2026-11-07T12:49:23Z",
+        "message": "successfully reconciled",
+        "node": "node-3",
+        "nodeSelector": "ibm-cloud.kubernetes.io/server-type=physical",
+        "policy": "obj-123",
+        "policyStatus": "Available",
+        "reason": "SuccessfullyConfigured",
+        "status": "Available"
+      }
+    },
+    {
+      "ID": "ibm-worker-003.obj-2096",
+      "Cells": {
+        "bridgeMappings": "obj-2096: obj-123",
+        "console": "https://host-060.example.test/k8s/cluster/nmstate.io~v1beta1~NodeNetworkConfigurationEnactment/ibm-worker-003.obj-2096",
+        "interfaces": null,
+        "lastChange": "2026-11-07T12:49:25Z",
+        "message": "successfully reconciled",
+        "node": "node-3",
+        "nodeSelector": null,
+        "policy": "obj-2096",
+        "policyStatus": "Available",
+        "reason": "SuccessfullyConfigured",
+        "status": "Available"
+      }
+    }
+  ]
+}

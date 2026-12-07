@@ -1,0 +1,129 @@
+@use '@carbon/styles/scss/breakpoint' as *;
+@use '@carbon/styles/scss/spacing' as *;
+@use '@carbon/styles/scss/theme' as *;
+
+// A table that is wider than the page scrolls sideways inside its own area. The frame draws an edge on a
+// side where more is hidden; the cells have their own background, so the edge sits over the area.
+.vl-table-frame {
+  position: relative;
+
+  &::before,
+  &::after {
+    block-size: 100%;
+    content: '';
+    inline-size: 0.75rem;
+    inset-block-start: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    transition: opacity 110ms;
+    z-index: 1;
+  }
+
+  &::before {
+    background: linear-gradient(to right, $border-strong-01, transparent);
+    inset-inline-start: 0;
+  }
+
+  &::after {
+    background: linear-gradient(to left, $border-strong-01, transparent);
+    inset-inline-end: 0;
+  }
+
+  &[data-more-before='true']::before,
+  &[data-more-after='true']::after {
+    opacity: 1;
+  }
+}
+
+.vl-table-scroll {
+  max-inline-size: 100%;
+  overflow-x: auto;
+
+  &:focus-visible {
+    outline: 2px solid $focus;
+    outline-offset: -2px;
+  }
+
+  // Carbon wraps the table in its own box that clips; the scroll area above does the scrolling.
+  .cds--data-table-content {
+    overflow: visible;
+  }
+
+  table {
+    inline-size: max-content;
+    min-inline-size: 100%;
+  }
+
+  th,
+  td {
+    white-space: nowrap;
+  }
+
+  // Rows stay one height when any value in the table is cut to two lines.
+  .vl-rows-two-lines td {
+    block-size: 3.5rem;
+    padding-block: $spacing-02;
+    vertical-align: middle;
+  }
+}
+
+.vl-cell-text,
+.vl-cell-name {
+  display: inline-block;
+  max-inline-size: 48ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.vl-cell-name {
+  max-inline-size: 32ch;
+}
+
+.vl-cell-long {
+  align-items: center;
+  display: flex;
+  gap: $spacing-02;
+  inline-size: 40ch;
+  white-space: normal;
+}
+
+.vl-cell-clamp {
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+// A grid item is as wide as its widest content unless it may shrink; without this a wide table
+// would widen the whole page instead of scrolling inside its own area.
+.vl-report > *,
+.vl-report-block,
+.vl-table {
+  min-inline-size: 0;
+}
+
+// Below the large breakpoint the search field has a row to itself, the full width of the toolbar, and the
+// Views and Export CSV buttons share the row under it. In one row the field was left about 40px wide.
+@include breakpoint-down(lg) {
+  // Carbon's own rules for these come later in the stylesheet, so each selector is doubled to win.
+  .cds--table-toolbar.cds--table-toolbar {
+    block-size: auto;
+  }
+
+  .cds--table-toolbar .cds--toolbar-content.cds--toolbar-content {
+    block-size: auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+
+    .cds--toolbar-search-container-persistent {
+      flex: 1 1 100%;
+      inline-size: 100%;
+      min-inline-size: 100%;
+    }
+  }
+}

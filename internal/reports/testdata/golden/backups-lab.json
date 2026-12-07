@@ -1,0 +1,852 @@
+{
+  "report": {
+    "id": "backups",
+    "title": "Backup coverage",
+    "notes": [
+      "VirtLens reads KubeVirt snapshots and OADP/Velero backups and schedules. It does not read Veeam, Cohesity, Kasten, IBM Cloud Backup and Recovery or Regional DR, so a VM shown as having no recent backup VirtLens can see may still be protected by one of them. A backup that selects a VM may not hold its disks: Velero and its KubeVirt plug-in decide, volume by volume, which disks are copied, and VirtLens does not read that. A snapshot or a completed backup covers a VM when it is at most 48 hours old. OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read."
+    ],
+    "thresholds": [],
+    "summary": {
+      "cards": [
+        {
+          "id": "vms",
+          "label": "VMs",
+          "value": 44
+        },
+        {
+          "id": "both",
+          "label": "VMs with a snapshot and a backup",
+          "value": null,
+          "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+          "note": "A backup that selects a VM may not hold its disks: Velero and its KubeVirt plug-in decide, volume by volume, which disks are copied, and VirtLens does not read that."
+        },
+        {
+          "id": "snapshot",
+          "label": "VMs with a snapshot only",
+          "value": 0,
+          "note": "Counted from the KubeVirt snapshots that were read. A VM counted here may also have a backup: OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read."
+        },
+        {
+          "id": "backup",
+          "label": "VMs with a backup only",
+          "value": null,
+          "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+          "note": "A backup that selects a VM may not hold its disks: Velero and its KubeVirt plug-in decide, volume by volume, which disks are copied, and VirtLens does not read that."
+        },
+        {
+          "id": "none",
+          "label": "VMs with no recent backup VirtLens can see",
+          "value": null,
+          "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read."
+        },
+        {
+          "id": "notknown",
+          "label": "VMs whose coverage is not known",
+          "value": 44
+        }
+      ],
+      "lists": []
+    },
+    "sentences": [
+      "No VM could be checked for a recent backup: OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read."
+    ]
+  },
+  "rows": [
+    {
+      "id": "ns-23/vm-034",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-23/kubevirt.io~v1~VirtualMachine/vm-034",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-23",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-034"
+      }
+    },
+    {
+      "id": "ns-23/vm-035",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-23/kubevirt.io~v1~VirtualMachine/vm-035",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-23",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-035"
+      }
+    },
+    {
+      "id": "ns-23/vm-036",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-23/kubevirt.io~v1~VirtualMachine/vm-036",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-23",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-036"
+      }
+    },
+    {
+      "id": "ns-23/vm-044",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-23/kubevirt.io~v1~VirtualMachine/vm-044",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-23",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-044"
+      }
+    },
+    {
+      "id": "ns-24/vm-001",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-001",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-001"
+      }
+    },
+    {
+      "id": "ns-24/vm-002",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-002",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-002"
+      }
+    },
+    {
+      "id": "ns-24/vm-003",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-003",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-003"
+      }
+    },
+    {
+      "id": "ns-24/vm-004",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-004",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-004"
+      }
+    },
+    {
+      "id": "ns-24/vm-005",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-005",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-005"
+      }
+    },
+    {
+      "id": "ns-24/vm-006",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-006",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-006"
+      }
+    },
+    {
+      "id": "ns-24/vm-007",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-007",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-007"
+      }
+    },
+    {
+      "id": "ns-24/vm-008",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-008",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-008"
+      }
+    },
+    {
+      "id": "ns-24/vm-009",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-009",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-009"
+      }
+    },
+    {
+      "id": "ns-24/vm-010",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-010",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-010"
+      }
+    },
+    {
+      "id": "ns-24/vm-011",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-011",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-011"
+      }
+    },
+    {
+      "id": "ns-24/vm-012",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-012",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-012"
+      }
+    },
+    {
+      "id": "ns-24/vm-013",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-013",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-013"
+      }
+    },
+    {
+      "id": "ns-24/vm-014",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-014",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-014"
+      }
+    },
+    {
+      "id": "ns-24/vm-015",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-015",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-015"
+      }
+    },
+    {
+      "id": "ns-24/vm-016",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-016",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-016"
+      }
+    },
+    {
+      "id": "ns-24/vm-017",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-017",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-017"
+      }
+    },
+    {
+      "id": "ns-24/vm-018",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-018",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-018"
+      }
+    },
+    {
+      "id": "ns-24/vm-019",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-019",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-019"
+      }
+    },
+    {
+      "id": "ns-24/vm-020",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-020",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-020"
+      }
+    },
+    {
+      "id": "ns-24/vm-021",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-021",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-021"
+      }
+    },
+    {
+      "id": "ns-24/vm-022",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-022",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-022"
+      }
+    },
+    {
+      "id": "ns-24/vm-023",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-023",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-023"
+      }
+    },
+    {
+      "id": "ns-24/vm-024",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-024",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-024"
+      }
+    },
+    {
+      "id": "ns-24/vm-025",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-025",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-025"
+      }
+    },
+    {
+      "id": "ns-24/vm-026",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-026",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-026"
+      }
+    },
+    {
+      "id": "ns-24/vm-027",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-027",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-027"
+      }
+    },
+    {
+      "id": "ns-24/vm-028",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-028",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-028"
+      }
+    },
+    {
+      "id": "ns-24/vm-029",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-029",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-029"
+      }
+    },
+    {
+      "id": "ns-24/vm-030",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-030",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-030"
+      }
+    },
+    {
+      "id": "ns-24/vm-031",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-031",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-031"
+      }
+    },
+    {
+      "id": "ns-24/vm-032",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-032",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-032"
+      }
+    },
+    {
+      "id": "ns-24/vm-033",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-033",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-24",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-033"
+      }
+    },
+    {
+      "id": "ns-25/vm-037",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-25/kubevirt.io~v1~VirtualMachine/vm-037",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-25",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-037"
+      }
+    },
+    {
+      "id": "ns-26/vm-038",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-26/kubevirt.io~v1~VirtualMachine/vm-038",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-26",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-038"
+      }
+    },
+    {
+      "id": "ns-26/vm-039",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-26/kubevirt.io~v1~VirtualMachine/vm-039",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-26",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-039"
+      }
+    },
+    {
+      "id": "ns-26/vm-040",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-26/kubevirt.io~v1~VirtualMachine/vm-040",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-26",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-040"
+      }
+    },
+    {
+      "id": "ns-26/vm-041",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-26/kubevirt.io~v1~VirtualMachine/vm-041",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-26",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-041"
+      }
+    },
+    {
+      "id": "ns-26/vm-042",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-26/kubevirt.io~v1~VirtualMachine/vm-042",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-26",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-042"
+      }
+    },
+    {
+      "id": "ns-27/vm-043",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://host-060.example.test/k8s/ns/ns-27/kubevirt.io~v1~VirtualMachine/vm-043",
+        "coverage": "Not known",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "ns-27",
+        "reason": "OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read.",
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "vm-043"
+      }
+    }
+  ],
+  "state": {
+    "Kind": "ok",
+    "Message": "VirtLens reads KubeVirt snapshots and OADP/Velero backups and schedules. It does not read Veeam, Cohesity, Kasten, IBM Cloud Backup and Recovery or Regional DR, so a VM shown as having no recent backup VirtLens can see may still be protected by one of them. A backup that selects a VM may not hold its disks: Velero and its KubeVirt plug-in decide, volume by volume, which disks are copied, and VirtLens does not read that. A snapshot or a completed backup covers a VM when it is at most 48 hours old. OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read."
+  }
+}

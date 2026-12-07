@@ -1,0 +1,21 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "win/win-01/sysprep",
+      "Cells": {
+        "bus": "sata",
+        "disk": "sysprep",
+        "hotplug": "No",
+        "image": null,
+        "namespace": "win",
+        "node": "node-4",
+        "tray": "closed",
+        "vm": "win-01",
+        "volume": null,
+        "volumeType": "sysprep"
+      }
+    }
+  ]
+}

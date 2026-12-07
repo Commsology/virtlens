@@ -1,0 +1,62 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "team/db-01/rootdisk",
+      "Cells": {
+        "accessModes": null,
+        "bootOrder": null,
+        "bus": null,
+        "cache": null,
+        "capacity": null,
+        "dedicatedIOThread": null,
+        "device": null,
+        "disk": "rootdisk",
+        "hotplug": "No",
+        "io": null,
+        "iopsRead": null,
+        "iopsWrite": null,
+        "latencyRead": null,
+        "latencyWrite": null,
+        "namespace": "team",
+        "node": null,
+        "pvc": "db-root",
+        "storageClass": null,
+        "throughputRead": null,
+        "throughputWrite": null,
+        "vm": "db-01",
+        "volumeMode": null,
+        "volumeType": "persistentVolumeClaim"
+      }
+    },
+    {
+      "ID": "team/db-01/data",
+      "Cells": {
+        "accessModes": null,
+        "bootOrder": null,
+        "bus": null,
+        "cache": null,
+        "capacity": null,
+        "dedicatedIOThread": null,
+        "device": null,
+        "disk": "data",
+        "hotplug": "No",
+        "io": null,
+        "iopsRead": null,
+        "iopsWrite": null,
+        "latencyRead": null,
+        "latencyWrite": null,
+        "namespace": "team",
+        "node": null,
+        "pvc": "db-data",
+        "storageClass": null,
+        "throughputRead": null,
+        "throughputWrite": null,
+        "vm": "db-01",
+        "volumeMode": null,
+        "volumeType": "dataVolume"
+      }
+    }
+  ]
+}

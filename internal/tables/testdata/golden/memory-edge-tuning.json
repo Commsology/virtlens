@@ -1,0 +1,82 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "tune/pinned",
+      "Cells": {
+        "console": null,
+        "guest": 8589934592,
+        "guestConfigured": 8589934592,
+        "guestRequested": 8589934592,
+        "hostResident": null,
+        "hugepages": "1Gi",
+        "limits": 8589934592,
+        "maxGuest": 17179869184,
+        "namespace": "tune",
+        "overcommitPercent": 200,
+        "requests": 8589934592,
+        "used": null,
+        "usedReason": null,
+        "vm": "pinned"
+      }
+    },
+    {
+      "ID": "tune/small-request",
+      "Cells": {
+        "console": null,
+        "guest": 536870912,
+        "guestConfigured": 536870912,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "tune",
+        "overcommitPercent": 200,
+        "requests": 536870912,
+        "used": null,
+        "usedReason": null,
+        "vm": "small-request"
+      }
+    },
+    {
+      "ID": "tune/typed-pinned",
+      "Cells": {
+        "console": null,
+        "guest": 8589934592,
+        "guestConfigured": 8589934592,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "2Mi",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "tune",
+        "overcommitPercent": 200,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "typed-pinned"
+      }
+    },
+    {
+      "ID": "tune/unreadable-type",
+      "Cells": {
+        "console": null,
+        "guest": null,
+        "guestConfigured": null,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": null,
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "tune",
+        "overcommitPercent": 200,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "unreadable-type"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "State": "ok",
+  "Message": "CT001 (certificate expiry) did not read the API server serving certificate, the ingress default certificate and KubeVirt's own certificates: their expiry is held in Secrets, which VirtLens does not read, so it cannot tell whether any is close to expiry. CT001 (certificate expiry) could not tell for 1 certificate: no metrics were read for this snapshot (Client certificates shown to the API server). ND006 (CPU contention on nodes) was not checked: no metrics were read for this snapshot. PL002 (HyperConverged health) could not tell: no metrics were read for this snapshot. PL003 (firing alerts) could not tell: no metrics were read for this snapshot. PL005 (Prometheus persistent storage) was not checked: The monitoring configuration (the ConfigMap cluster-monitoring-config in openshift-monitoring) is not recorded in this bundle. VM008 (CPU ready) was not checked: no metrics were read for this snapshot. VM012 (IOThreads on busy disks) was not checked: no metrics were read for this snapshot.",
+  "Rows": [
+    {
+      "ID": "ST004//orphan-delete",
+      "Cells": {
+        "check": "ST004",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Check the content in the table of orphaned snapshot contents; delete it when nothing needs it. The snapshot driver may have failed to clean up.",
+        "impact": "It holds storage that no snapshot refers to.",
+        "kind": "snapshot",
+        "message": "Snapshot content orphan-delete of 20 GiB is an orphan. The VolumeSnapshot team/gone-b does not exist. The controller would normally have deleted it already: check the driver. Deleting it frees space on the storage.",
+        "namespace": null,
+        "object": "orphan-delete",
+        "objectKind": "VolumeSnapshotContent",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST004//orphan-retain",
+      "Cells": {
+        "check": "ST004",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Check the content in the table of orphaned snapshot contents; delete it when nothing needs it. The snapshot driver may have failed to clean up.",
+        "impact": "It holds storage that no snapshot refers to.",
+        "kind": "snapshot",
+        "message": "Snapshot content orphan-retain of 30 GiB is an orphan. The VolumeSnapshot team/gone-c does not exist. Deleting it does not free space: its deletion policy is Retain, so the data stays on the storage.",
+        "namespace": null,
+        "object": "orphan-retain",
+        "objectKind": "VolumeSnapshotContent",
+        "related": null,
+        "severity": "warning"
+      }
+    }
+  ]
+}

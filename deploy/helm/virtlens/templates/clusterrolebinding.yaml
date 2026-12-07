@@ -1,0 +1,19 @@
+{{- if .Values.route.enabled }}
+# The proxy checks tokens with the cluster. Without the proxy there is no binding at all. This is the only right the service
+# account holds, and it is a built-in role. VirtLens itself never reads with the
+# service account's token.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: virtlens-{{ .Release.Namespace }}-auth-delegator
+  labels:
+    {{- include "virtlens.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:auth-delegator
+subjects:
+  - kind: ServiceAccount
+    name: virtlens
+    namespace: {{ .Release.Namespace }}
+{{- end }}

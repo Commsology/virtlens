@@ -1,0 +1,101 @@
+{
+ "title": "What VirtLens shows about your cluster",
+ "frames": [
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "api",
+   "icon": "KubernetesAPIServer",
+   "label": "API server",
+   "x": 0,
+   "y": 165,
+   "in": "oc"
+  },
+  {
+   "id": "inv",
+   "icon": "ibm2/analytics/analytics",
+   "label": "Inventory\ntables",
+   "x": 360,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "hl",
+   "icon": "Auditing",
+   "label": "Health\nfindings",
+   "x": 360,
+   "y": 110,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "rp",
+   "icon": "ibm2/applications/visualization",
+   "label": "Reports",
+   "x": 360,
+   "y": 221,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  },
+  {
+   "id": "ex",
+   "icon": "Backup",
+   "label": "Exports",
+   "x": 360,
+   "y": 331,
+   "in": "vl",
+   "new": true,
+   "callout": 4
+  }
+ ],
+ "edges": [
+  {
+   "from": "api",
+   "to": "inv",
+   "label": "reads only",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "api",
+   "to": "hl",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "api",
+   "to": "rp",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "api",
+   "to": "ex",
+   "exit": "right",
+   "entry": "left"
+  }
+ ],
+ "legend": [
+  "Bold: what VirtLens shows",
+  "1  Inventory tables: VMs, nodes, disks, networks",
+  "2  Health findings: what is wrong",
+  "3  Reports: capacity, right-sizing, showback",
+  "4  Exports: workbook and CSV files"
+ ]
+}

@@ -1,0 +1,1213 @@
+{
+  "State": "ok",
+  "Message": "CT001 (certificate expiry) did not read the API server serving certificate, the ingress default certificate and KubeVirt's own certificates: their expiry is held in Secrets, which VirtLens does not read, so it cannot tell whether any is close to expiry. PL003 (firing alerts) could not tell: the alerts were not read (they are read from Alertmanager, only with the right to read cluster-wide metrics and the right to read Alertmanager). BK001 (VM with no recent snapshot) could not tell for 44 running VMs: OADP is installed (a DataProtectionApplication exists) but the cluster does not serve backups.velero.io, so its backups cannot be read. VM011 could not tell for 33 VMs whose guest OS is not known (no guest agent and no OS set on the VM), so it cannot say whether they run Windows. VM012 (virtio-rng) could not tell for 33 VMs whose guest OS is not known (no guest agent and no OS set on the VM), because only Linux guests are checked.",
+  "Rows": [
+    {
+      "ID": "ST001/kube-system/obj-1703",
+      "Cells": {
+        "check": "ST001",
+        "console": "https://host-060.example.test/k8s/ns/kube-system/persistentvolumeclaims/obj-1703",
+        "docUrl": "https://kubevirt.io/user-guide/storage/disks_and_volumes/",
+        "fix": "Read the claim's events: the storage class may not exist, may have no capacity, or its driver may be failing.",
+        "impact": "A VM that uses this claim cannot start, or cannot be created.",
+        "kind": "storage",
+        "message": "Claim kube-system/obj-1703 has been Pending for 14 days: it asks for no storage class, so only a volume made by hand can bind it.",
+        "namespace": "kube-system",
+        "object": "obj-1703",
+        "objectKind": "PersistentVolumeClaim",
+        "related": null,
+        "severity": "error"
+      }
+    },
+    {
+      "ID": "NR001/uncovered//ibm-worker-001",
+      "Cells": {
+        "check": "NR001",
+        "console": "https://host-060.example.test/k8s/cluster/nodes/ibm-worker-001",
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/unresponsive_nodes/",
+        "fix": "Create a NodeHealthCheck whose selector matches this worker and whose remediationTemplate names a Self Node Remediation or Fence Agents Remediation template. If the cluster does not serve NodeHealthCheck, install the Node Health Check operator and a remediation operator from the software catalog first. VirtLens checks the configuration only: it cannot tell that a remediation will work, for example that a watchdog or fence agent can reach the machine or that the node's volumes can be released. It reads a check's phase only: its minHealthy limit, an active storm (StormActive) and a check that is enabled but throttled are not modelled.",
+        "impact": "VirtLens found nothing configured that would remove this worker's VMs from it if the worker failed. A VM with runStrategy Always is restarted on another node only after the failed node is remediated or its Node object is deleted.",
+        "kind": "node",
+        "message": "Worker ibm-worker-001 runs 35 VMs (ns-23/vm-034, ns-23/vm-036, ns-23/vm-044, ns-24/vm-002, ns-24/vm-003 and 30 more) and is not covered by a node health check: NodeHealthCheck is not served by this cluster and neither is MachineHealthCheck. VirtLens reads only NodeHealthChecks and MachineHealthChecks; a tool it does not read may do this instead.",
+        "namespace": null,
+        "object": "ibm-worker-001",
+        "objectKind": "Node",
+        "related": "ns-23/vm-034, ns-23/vm-036, ns-23/vm-044, ns-24/vm-002, ns-24/vm-003, ns-24/vm-004, ns-24/vm-005, ns-24/vm-006, ns-24/vm-007, ns-24/vm-008, ns-24/vm-009, ns-24/vm-010, ns-24/vm-011, ns-24/vm-012, ns-24/vm-013, ns-24/vm-014, ns-24/vm-015, ns-24/vm-016, ns-24/vm-017, ns-24/vm-018, ns-24/vm-019, ns-24/vm-020, ns-24/vm-021, ns-24/vm-022, ns-24/vm-023, ns-24/vm-024, ns-24/vm-025, ns-24/vm-026, ns-24/vm-027, ns-24/vm-028, ns-24/vm-029, ns-24/vm-030, ns-24/vm-031, ns-24/vm-032, ns-24/vm-033",
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "NR001/uncovered//ibm-worker-002",
+      "Cells": {
+        "check": "NR001",
+        "console": "https://host-060.example.test/k8s/cluster/nodes/ibm-worker-002",
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/unresponsive_nodes/",
+        "fix": "Create a NodeHealthCheck whose selector matches this worker and whose remediationTemplate names a Self Node Remediation or Fence Agents Remediation template. If the cluster does not serve NodeHealthCheck, install the Node Health Check operator and a remediation operator from the software catalog first. VirtLens checks the configuration only: it cannot tell that a remediation will work, for example that a watchdog or fence agent can reach the machine or that the node's volumes can be released. It reads a check's phase only: its minHealthy limit, an active storm (StormActive) and a check that is enabled but throttled are not modelled.",
+        "impact": "VirtLens found nothing configured that would remove this worker's VMs from it if the worker failed. A VM with runStrategy Always is restarted on another node only after the failed node is remediated or its Node object is deleted.",
+        "kind": "node",
+        "message": "Worker ibm-worker-002 runs 9 VMs (ns-23/vm-035, ns-24/vm-001, ns-25/vm-037, ns-26/vm-038, ns-26/vm-039 and 4 more) and is not covered by a node health check: NodeHealthCheck is not served by this cluster and neither is MachineHealthCheck. VirtLens reads only NodeHealthChecks and MachineHealthChecks; a tool it does not read may do this instead.",
+        "namespace": null,
+        "object": "ibm-worker-002",
+        "objectKind": "Node",
+        "related": "ns-23/vm-035, ns-24/vm-001, ns-25/vm-037, ns-26/vm-038, ns-26/vm-039, ns-26/vm-040, ns-26/vm-041, ns-26/vm-042, ns-27/vm-043",
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "NW001/none",
+      "Cells": {
+        "check": "NW001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/network/networkpolicy/",
+        "fix": "Add a NetworkPolicy (a default deny for the namespace, then rules for what each VM needs); for a secondary network, a MultiNetworkPolicy that names the network. Or confirm that a firewall or security group outside VirtLens's view restricts them.",
+        "impact": "If nothing VirtLens does not read restricts them, any pod or VM that can reach these networks can reach these VMs, and they can reach it.",
+        "kind": "vm",
+        "message": "44 VMs have an interface that no network policy VirtLens can see selects: ns-23/vm-034, ns-23/vm-035, ns-23/vm-036, ns-23/vm-044, ns-24/vm-001 and 39 more. VirtLens reads NetworkPolicy and MultiNetworkPolicy objects and whether MultiNetworkPolicy is switched on. It does not read AdminNetworkPolicy, BaselineAdminNetworkPolicy, EgressFirewall, firewalls or security groups outside the cluster, so an interface shown as having no policy VirtLens can see may still be restricted by one of them.",
+        "namespace": null,
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "ns-23/vm-034, ns-23/vm-035, ns-23/vm-036, ns-23/vm-044, ns-24/vm-001, ns-24/vm-002, ns-24/vm-003, ns-24/vm-004, ns-24/vm-005, ns-24/vm-006, ns-24/vm-007, ns-24/vm-008, ns-24/vm-009, ns-24/vm-010, ns-24/vm-011, ns-24/vm-012, ns-24/vm-013, ns-24/vm-014, ns-24/vm-015, ns-24/vm-016, ns-24/vm-017, ns-24/vm-018, ns-24/vm-019, ns-24/vm-020, ns-24/vm-021, ns-24/vm-022, ns-24/vm-023, ns-24/vm-024, ns-24/vm-025, ns-24/vm-026, ns-24/vm-027, ns-24/vm-028, ns-24/vm-029, ns-24/vm-030, ns-24/vm-031, ns-24/vm-032, ns-24/vm-033, ns-25/vm-037, ns-26/vm-038, ns-26/vm-039, ns-26/vm-040, ns-26/vm-041, ns-26/vm-042, ns-27/vm-043",
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST004//snapcontent-00000000-0000-4000-8000-00000000022f",
+      "Cells": {
+        "check": "ST004",
+        "console": "https://host-060.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-00000000-0000-4000-8000-00000000022f",
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Check the content in the table of orphaned snapshot contents; delete it when nothing needs it. The snapshot driver may have failed to clean up.",
+        "impact": "It holds storage that no snapshot refers to.",
+        "kind": "snapshot",
+        "message": "Snapshot content snapcontent-00000000-0000-4000-8000-00000000022f is an orphan. The VolumeSnapshot openshift-virtualization-os-images/obj-174 does not exist. The controller would normally have deleted it already: check the driver. Deleting it frees space on the storage.",
+        "namespace": null,
+        "object": "snapcontent-00000000-0000-4000-8000-00000000022f",
+        "objectKind": "VolumeSnapshotContent",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST004//snapcontent-00000000-0000-4000-8000-000000000232",
+      "Cells": {
+        "check": "ST004",
+        "console": "https://host-060.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-00000000-0000-4000-8000-000000000232",
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Check the content in the table of orphaned snapshot contents; delete it when nothing needs it. The snapshot driver may have failed to clean up.",
+        "impact": "It holds storage that no snapshot refers to.",
+        "kind": "snapshot",
+        "message": "Snapshot content snapcontent-00000000-0000-4000-8000-000000000232 is an orphan. The VolumeSnapshot openshift-virtualization-os-images/obj-171 does not exist. The controller would normally have deleted it already: check the driver. Deleting it frees space on the storage.",
+        "namespace": null,
+        "object": "snapcontent-00000000-0000-4000-8000-000000000232",
+        "objectKind": "VolumeSnapshotContent",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST004//snapcontent-00000000-0000-4000-8000-000000000236",
+      "Cells": {
+        "check": "ST004",
+        "console": "https://host-060.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-00000000-0000-4000-8000-000000000236",
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Check the content in the table of orphaned snapshot contents; delete it when nothing needs it. The snapshot driver may have failed to clean up.",
+        "impact": "It holds storage that no snapshot refers to.",
+        "kind": "snapshot",
+        "message": "Snapshot content snapcontent-00000000-0000-4000-8000-000000000236 is an orphan. The VolumeSnapshot openshift-virtualization-os-images/obj-1590 is bound to snapcontent-00000000-0000-4000-8000-00000000022c, not to this content. The controller would normally have deleted it already: check the driver. Deleting it frees space on the storage.",
+        "namespace": null,
+        "object": "snapcontent-00000000-0000-4000-8000-000000000236",
+        "objectKind": "VolumeSnapshotContent",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST004//snapcontent-00000000-0000-4000-8000-00000000023a",
+      "Cells": {
+        "check": "ST004",
+        "console": "https://host-060.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-00000000-0000-4000-8000-00000000023a",
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Check the content in the table of orphaned snapshot contents; delete it when nothing needs it. The snapshot driver may have failed to clean up.",
+        "impact": "It holds storage that no snapshot refers to.",
+        "kind": "snapshot",
+        "message": "Snapshot content snapcontent-00000000-0000-4000-8000-00000000023a is an orphan. The VolumeSnapshot openshift-virtualization-os-images/obj-1585 is bound to snapcontent-00000000-0000-4000-8000-00000000022e, not to this content. The controller would normally have deleted it already: check the driver. Deleting it frees space on the storage.",
+        "namespace": null,
+        "object": "snapcontent-00000000-0000-4000-8000-00000000023a",
+        "objectKind": "VolumeSnapshotContent",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST004//snapcontent-00000000-0000-4000-8000-00000000023c",
+      "Cells": {
+        "check": "ST004",
+        "console": "https://host-060.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-00000000-0000-4000-8000-00000000023c",
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Check the content in the table of orphaned snapshot contents; delete it when nothing needs it. The snapshot driver may have failed to clean up.",
+        "impact": "It holds storage that no snapshot refers to.",
+        "kind": "snapshot",
+        "message": "Snapshot content snapcontent-00000000-0000-4000-8000-00000000023c is an orphan. The VolumeSnapshot openshift-virtualization-os-images/fedora-1217dcc8c58d is bound to snapcontent-00000000-0000-4000-8000-00000000023e, not to this content. The controller would normally have deleted it already: check the driver. Deleting it frees space on the storage.",
+        "namespace": null,
+        "object": "snapcontent-00000000-0000-4000-8000-00000000023c",
+        "objectKind": "VolumeSnapshotContent",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST004//snapcontent-00000000-0000-4000-8000-00000000023f",
+      "Cells": {
+        "check": "ST004",
+        "console": "https://host-060.example.test/k8s/cluster/snapshot.storage.k8s.io~v1~VolumeSnapshotContent/snapcontent-00000000-0000-4000-8000-00000000023f",
+        "docUrl": "https://kubevirt.io/user-guide/storage/snapshot_restore_api/",
+        "fix": "Check the content in the table of orphaned snapshot contents; delete it when nothing needs it. The snapshot driver may have failed to clean up.",
+        "impact": "It holds storage that no snapshot refers to.",
+        "kind": "snapshot",
+        "message": "Snapshot content snapcontent-00000000-0000-4000-8000-00000000023f is an orphan. The VolumeSnapshot openshift-virtualization-os-images/obj-1587 is bound to snapcontent-00000000-0000-4000-8000-000000000234, not to this content. The controller would normally have deleted it already: check the driver. Deleting it frees space on the storage.",
+        "namespace": null,
+        "object": "snapcontent-00000000-0000-4000-8000-00000000023f",
+        "objectKind": "VolumeSnapshotContent",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST007/AUTH_INSECURE_CLIENT_KEY_TYPE",
+      "Cells": {
+        "check": "ST007",
+        "console": null,
+        "docUrl": "https://docs.ceph.com/en/latest/rados/operations/health-checks/",
+        "fix": "Look the check up in the Ceph health checks page (the link), and read its detail with `ceph health detail`.",
+        "impact": "The cluster's storage is degraded in the way this check names.",
+        "kind": "storage",
+        "message": "Ceph health check AUTH_INSECURE_CLIENT_KEY_TYPE is raised (HEALTH_WARN).",
+        "namespace": null,
+        "object": null,
+        "objectKind": "CephCluster",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST007/AUTH_INSECURE_KEYS_ALLOWED",
+      "Cells": {
+        "check": "ST007",
+        "console": null,
+        "docUrl": "https://docs.ceph.com/en/latest/rados/operations/health-checks/",
+        "fix": "Look the check up in the Ceph health checks page (the link), and read its detail with `ceph health detail`.",
+        "impact": "The cluster's storage is degraded in the way this check names.",
+        "kind": "storage",
+        "message": "Ceph health check AUTH_INSECURE_KEYS_ALLOWED is raised (HEALTH_WARN).",
+        "namespace": null,
+        "object": null,
+        "objectKind": "CephCluster",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "ST007/AUTH_INSECURE_KEYS_CREATABLE",
+      "Cells": {
+        "check": "ST007",
+        "console": null,
+        "docUrl": "https://docs.ceph.com/en/latest/rados/operations/health-checks/",
+        "fix": "Look the check up in the Ceph health checks page (the link), and read its detail with `ceph health detail`.",
+        "impact": "The cluster's storage is degraded in the way this check names.",
+        "kind": "storage",
+        "message": "Ceph health check AUTH_INSECURE_KEYS_CREATABLE is raised (HEALTH_WARN).",
+        "namespace": null,
+        "object": null,
+        "objectKind": "CephCluster",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-001",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-001",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-001 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-001",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-002",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-002",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-002 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-002",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-003",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-003",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-003 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-003",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-004",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-004",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-004 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-004",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-005",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-005",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-005 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-005",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-006",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-006",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-006 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-006",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-007",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-007",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-007 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-007",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-008",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-008",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-008 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-008",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-009",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-009",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-009 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-009",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-010",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-010",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-010 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-010",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-011",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-011",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-011 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-011",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-012",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-012",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-012 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-012",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-013",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-013",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-013 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-013",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-014",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-014",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-014 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-014",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-015",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-015",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-015 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-015",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-016",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-016",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-016 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-016",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-017",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-017",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-017 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-017",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-018",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-018",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-018 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-018",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-019",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-019",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-019 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-019",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-020",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-020",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-020 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-020",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-021",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-021",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-021 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-021",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-022",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-022",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-022 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-022",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-023",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-023",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-023 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-023",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-024",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-024",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-024 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-024",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-025",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-025",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-025 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-025",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-026",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-026",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-026 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-026",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-027",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-027",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-027 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-027",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-028",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-028",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-028 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-028",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-029",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-029",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-029 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-029",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-030",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-030",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-030 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-030",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-031",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-031",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-031 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-031",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-032",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-032",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-032 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-032",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "VM013/ns-24/vm-033",
+      "Cells": {
+        "check": "VM013",
+        "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-033",
+        "docUrl": "https://kubevirt.io/user-guide/user_workloads/guest_agent_information/",
+        "fix": "Install and start qemu-guest-agent in the guest, and make sure the VM has the guest-agent channel.",
+        "impact": "KubeVirt cannot show the guest's IP addresses, file systems or operating system, which it reads through the agent.",
+        "kind": "vm",
+        "message": "VM ns-24/vm-033 is running and its guest agent is not connected (it is not installed, not running, or cannot reach the host).",
+        "namespace": "ns-24",
+        "object": "vm-033",
+        "objectKind": "VirtualMachine",
+        "related": null,
+        "severity": "warning"
+      }
+    },
+    {
+      "ID": "AC001/serviceaccount/ns-20/ns-20",
+      "Cells": {
+        "check": "AC001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/authorization/",
+        "fix": "Check that the access is meant. If it is not, bind the role in the namespaces that need it with a RoleBinding, and remove the cluster-wide binding.",
+        "impact": "The subject can reach every VM in the cluster, including those of other teams.",
+        "kind": "platform",
+        "message": "ServiceAccount ns-20 of ns-20 can delete VMs in every namespace, through ns-20. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one.",
+        "namespace": "ns-20",
+        "object": "ns-20",
+        "objectKind": "ServiceAccount",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "AC001/serviceaccount/ns-29/ns-29",
+      "Cells": {
+        "check": "AC001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/authorization/",
+        "fix": "Check that the access is meant. If it is not, bind the role in the namespaces that need it with a RoleBinding, and remove the cluster-wide binding.",
+        "impact": "The subject can reach every VM in the cluster, including those of other teams.",
+        "kind": "platform",
+        "message": "ServiceAccount ns-29 of ns-29 can delete VMs and open a console, and holds a wildcard rule covering kubevirt.io in every namespace, through obj-2035. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one.",
+        "namespace": "ns-29",
+        "object": "ns-29",
+        "objectKind": "ServiceAccount",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "AC001/user//user-01",
+      "Cells": {
+        "check": "AC001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/authorization/",
+        "fix": "Check that the access is meant. If it is not, bind the role in the namespaces that need it with a RoleBinding, and remove the cluster-wide binding.",
+        "impact": "The subject can reach every VM in the cluster, including those of other teams.",
+        "kind": "platform",
+        "message": "User user-01 can delete VMs and open a console, and holds a wildcard rule covering kubevirt.io in every namespace, through obj-331-obj-060. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one.",
+        "namespace": null,
+        "object": "user-01",
+        "objectKind": "User",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "AC001/user//user-02",
+      "Cells": {
+        "check": "AC001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/authorization/",
+        "fix": "Check that the access is meant. If it is not, bind the role in the namespaces that need it with a RoleBinding, and remove the cluster-wide binding.",
+        "impact": "The subject can reach every VM in the cluster, including those of other teams.",
+        "kind": "platform",
+        "message": "User user-02 can delete VMs and open a console, and holds a wildcard rule covering kubevirt.io in every namespace, through edit, obj-331-obj-060. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one.",
+        "namespace": null,
+        "object": "user-02",
+        "objectKind": "User",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "AC001/user//user-03",
+      "Cells": {
+        "check": "AC001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/authorization/",
+        "fix": "Check that the access is meant. If it is not, bind the role in the namespaces that need it with a RoleBinding, and remove the cluster-wide binding.",
+        "impact": "The subject can reach every VM in the cluster, including those of other teams.",
+        "kind": "platform",
+        "message": "User user-03 can delete VMs and open a console, and holds a wildcard rule covering kubevirt.io in every namespace, through edit, obj-331-obj-060. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one.",
+        "namespace": null,
+        "object": "user-03",
+        "objectKind": "User",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "AC001/user//user-04",
+      "Cells": {
+        "check": "AC001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/authorization/",
+        "fix": "Check that the access is meant. If it is not, bind the role in the namespaces that need it with a RoleBinding, and remove the cluster-wide binding.",
+        "impact": "The subject can reach every VM in the cluster, including those of other teams.",
+        "kind": "platform",
+        "message": "User user-04 can delete VMs and open a console, and holds a wildcard rule covering kubevirt.io in every namespace, through edit, obj-331-obj-060. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one.",
+        "namespace": null,
+        "object": "user-04",
+        "objectKind": "User",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "AC001/user//user-05",
+      "Cells": {
+        "check": "AC001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/authorization/",
+        "fix": "Check that the access is meant. If it is not, bind the role in the namespaces that need it with a RoleBinding, and remove the cluster-wide binding.",
+        "impact": "The subject can reach every VM in the cluster, including those of other teams.",
+        "kind": "platform",
+        "message": "User user-05 can delete VMs and open a console, and holds a wildcard rule covering kubevirt.io in every namespace, through edit, obj-331-obj-060. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one.",
+        "namespace": null,
+        "object": "user-05",
+        "objectKind": "User",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "AC001/user//user-06",
+      "Cells": {
+        "check": "AC001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/authorization/",
+        "fix": "Check that the access is meant. If it is not, bind the role in the namespaces that need it with a RoleBinding, and remove the cluster-wide binding.",
+        "impact": "The subject can reach every VM in the cluster, including those of other teams.",
+        "kind": "platform",
+        "message": "User user-06 can delete VMs and open a console, and holds a wildcard rule covering kubevirt.io in every namespace, through edit, obj-331-obj-060. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one.",
+        "namespace": null,
+        "object": "user-06",
+        "objectKind": "User",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "AC001/user//user-07",
+      "Cells": {
+        "check": "AC001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/authorization/",
+        "fix": "Check that the access is meant. If it is not, bind the role in the namespaces that need it with a RoleBinding, and remove the cluster-wide binding.",
+        "impact": "The subject can reach every VM in the cluster, including those of other teams.",
+        "kind": "platform",
+        "message": "User user-07 can delete VMs and open a console, and holds a wildcard rule covering kubevirt.io in every namespace, through edit. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one.",
+        "namespace": null,
+        "object": "user-07",
+        "objectKind": "User",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "AC001/user//user-08",
+      "Cells": {
+        "check": "AC001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/authorization/",
+        "fix": "Check that the access is meant. If it is not, bind the role in the namespaces that need it with a RoleBinding, and remove the cluster-wide binding.",
+        "impact": "The subject can reach every VM in the cluster, including those of other teams.",
+        "kind": "platform",
+        "message": "User user-08 can delete VMs and open a console, and holds a wildcard rule covering kubevirt.io in every namespace, through edit, obj-331-obj-060. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one.",
+        "namespace": null,
+        "object": "user-08",
+        "objectKind": "User",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "AC001/user//user-09",
+      "Cells": {
+        "check": "AC001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/authorization/",
+        "fix": "Check that the access is meant. If it is not, bind the role in the namespaces that need it with a RoleBinding, and remove the cluster-wide binding.",
+        "impact": "The subject can reach every VM in the cluster, including those of other teams.",
+        "kind": "platform",
+        "message": "User user-09 can delete VMs and open a console, and holds a wildcard rule covering kubevirt.io in every namespace, through obj-331-obj-060. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one.",
+        "namespace": null,
+        "object": "user-09",
+        "objectKind": "User",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "AC001/user//user-10",
+      "Cells": {
+        "check": "AC001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/authorization/",
+        "fix": "Check that the access is meant. If it is not, bind the role in the namespaces that need it with a RoleBinding, and remove the cluster-wide binding.",
+        "impact": "The subject can reach every VM in the cluster, including those of other teams.",
+        "kind": "platform",
+        "message": "User user-10 can delete VMs and open a console, and holds a wildcard rule covering kubevirt.io in every namespace, through obj-331-obj-060. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one.",
+        "namespace": null,
+        "object": "user-10",
+        "objectKind": "User",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "AC001/user//user-11",
+      "Cells": {
+        "check": "AC001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/authorization/",
+        "fix": "Check that the access is meant. If it is not, bind the role in the namespaces that need it with a RoleBinding, and remove the cluster-wide binding.",
+        "impact": "The subject can reach every VM in the cluster, including those of other teams.",
+        "kind": "platform",
+        "message": "User user-11 can delete VMs and open a console, and holds a wildcard rule covering kubevirt.io in every namespace, through obj-331-obj-060. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one.",
+        "namespace": null,
+        "object": "user-11",
+        "objectKind": "User",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "AC001/user//user-12",
+      "Cells": {
+        "check": "AC001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/authorization/",
+        "fix": "Check that the access is meant. If it is not, bind the role in the namespaces that need it with a RoleBinding, and remove the cluster-wide binding.",
+        "impact": "The subject can reach every VM in the cluster, including those of other teams.",
+        "kind": "platform",
+        "message": "User user-12 can delete VMs and open a console, and holds a wildcard rule covering kubevirt.io in every namespace, through obj-331-obj-060. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one.",
+        "namespace": null,
+        "object": "user-12",
+        "objectKind": "User",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "AC001/user//user-13",
+      "Cells": {
+        "check": "AC001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/authorization/",
+        "fix": "Check that the access is meant. If it is not, bind the role in the namespaces that need it with a RoleBinding, and remove the cluster-wide binding.",
+        "impact": "The subject can reach every VM in the cluster, including those of other teams.",
+        "kind": "platform",
+        "message": "User user-13 can delete VMs and open a console, and holds a wildcard rule covering kubevirt.io in every namespace, through obj-331-obj-060. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one.",
+        "namespace": null,
+        "object": "user-13",
+        "objectKind": "User",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "AC001/user//user-14",
+      "Cells": {
+        "check": "AC001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/authorization/",
+        "fix": "Check that the access is meant. If it is not, bind the role in the namespaces that need it with a RoleBinding, and remove the cluster-wide binding.",
+        "impact": "The subject can reach every VM in the cluster, including those of other teams.",
+        "kind": "platform",
+        "message": "User user-14 can delete VMs and open a console, and holds a wildcard rule covering kubevirt.io in every namespace, through obj-331-obj-060. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one.",
+        "namespace": null,
+        "object": "user-14",
+        "objectKind": "User",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "AC001/user//user-15",
+      "Cells": {
+        "check": "AC001",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/authorization/",
+        "fix": "Check that the access is meant. If it is not, bind the role in the namespaces that need it with a RoleBinding, and remove the cluster-wide binding.",
+        "impact": "The subject can reach every VM in the cluster, including those of other teams.",
+        "kind": "platform",
+        "message": "User user-15 can delete VMs and open a console, and holds a wildcard rule covering kubevirt.io in every namespace, through obj-331-obj-060. This is what the cluster-wide role bindings VirtLens could read allow. system:masters and other superusers are authorised without a binding, so no row does not mean no one.",
+        "namespace": null,
+        "object": "user-15",
+        "objectKind": "User",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "PL004",
+      "Cells": {
+        "check": "PL004",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/cluster_admin/scheduler/",
+        "fix": "Install the Kube Descheduler operator and a KubeDescheduler with a profile for virtualization.",
+        "impact": "Nothing moves VMs off a node that becomes heavily used: the nodes become uneven over time.",
+        "kind": "platform",
+        "message": "The cluster has 3 workers and no KubeDescheduler is configured. VirtLens does not read which profiles a descheduler runs.",
+        "namespace": null,
+        "object": null,
+        "objectKind": "KubeDescheduler",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "PL005/openshift-monitoring/cluster-monitoring-config",
+      "Cells": {
+        "check": "PL005",
+        "console": "https://host-060.example.test/k8s/ns/openshift-monitoring/configmaps/cluster-monitoring-config",
+        "docUrl": "https://docs.redhat.com/en/documentation/monitoring_stack_for_red_hat_openshift/5.0/html/configuring_core_platform_monitoring/storing-and-recording-data#configuring-a-persistent-volume-claim_storing-and-recording-data",
+        "fix": "Add a volumeClaimTemplate under prometheusK8s in the cluster-monitoring-config ConfigMap of openshift-monitoring, with a storage class and a size.",
+        "impact": "Prometheus loses its history each time its pod restarts, so availability over 30 days and right-sizing over 7 days read \"not known\" until enough history builds up again.",
+        "kind": "platform",
+        "message": "The monitoring configuration has no volumeClaimTemplate for prometheusK8s, so Prometheus does not keep its data on persistent storage.",
+        "namespace": "openshift-monitoring",
+        "object": "cluster-monitoring-config",
+        "objectKind": "ConfigMap",
+        "related": null,
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "ST003/review",
+      "Cells": {
+        "check": "ST003",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/storage/disks_and_volumes/",
+        "fix": "Open the PVCs table, filter the Orphan column to Review, and read each claim's reason before deleting any.",
+        "impact": "They may hold storage that nothing uses.",
+        "kind": "storage",
+        "message": "35 claims may be orphans and are for review (kube-system/obj-1663, kube-system/obj-1664, kube-system/obj-1665, kube-system/obj-1669, kube-system/obj-1670 and 30 more; 35 GiB in all): nothing that VirtLens can see uses them now, but a migration still running, a workload scaled to zero or a restore may need them.",
+        "namespace": null,
+        "object": null,
+        "objectKind": "PersistentVolumeClaims",
+        "related": "kube-system/obj-1663, kube-system/obj-1664, kube-system/obj-1665, kube-system/obj-1669, kube-system/obj-1670, kube-system/obj-1671, kube-system/obj-1672, kube-system/obj-1673, kube-system/obj-1674, kube-system/obj-1675, kube-system/obj-1676, kube-system/obj-1677, kube-system/obj-1679, kube-system/obj-1681, kube-system/obj-1682, kube-system/obj-1683, kube-system/obj-1684, kube-system/obj-1685, kube-system/obj-1686, kube-system/obj-1687, kube-system/obj-1688, kube-system/obj-1689, kube-system/obj-1690, kube-system/obj-1691, kube-system/obj-1692, kube-system/obj-1693, kube-system/obj-1695, kube-system/obj-1696, kube-system/obj-1697, kube-system/obj-1699, kube-system/obj-1701, kube-system/obj-1702, kube-system/obj-1704, kube-system/obj-1705, kube-system/obj-1706",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "VM017/ns-23",
+      "Cells": {
+        "check": "VM017",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/compute/resources_requests_and_limits/",
+        "fix": "Set a limit on each VM, or give the namespace a LimitRange with default limits.",
+        "impact": "A VM without a limit can take more than it asked for and slow its neighbours.",
+        "kind": "vm",
+        "message": "4 VMs in namespace ns-23 set no CPU or memory limit, and the namespace has no LimitRange that sets a default: ns-23/vm-034, ns-23/vm-035, ns-23/vm-036 and ns-23/vm-044.",
+        "namespace": "ns-23",
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "ns-23/vm-034, ns-23/vm-035, ns-23/vm-036, ns-23/vm-044",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "VM017/ns-24",
+      "Cells": {
+        "check": "VM017",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/compute/resources_requests_and_limits/",
+        "fix": "Set a limit on each VM, or give the namespace a LimitRange with default limits.",
+        "impact": "A VM without a limit can take more than it asked for and slow its neighbours.",
+        "kind": "vm",
+        "message": "33 VMs in namespace ns-24 set no CPU or memory limit, and the namespace has no LimitRange that sets a default: ns-24/vm-001, ns-24/vm-002, ns-24/vm-003, ns-24/vm-004, ns-24/vm-005 and 28 more.",
+        "namespace": "ns-24",
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "ns-24/vm-001, ns-24/vm-002, ns-24/vm-003, ns-24/vm-004, ns-24/vm-005, ns-24/vm-006, ns-24/vm-007, ns-24/vm-008, ns-24/vm-009, ns-24/vm-010, ns-24/vm-011, ns-24/vm-012, ns-24/vm-013, ns-24/vm-014, ns-24/vm-015, ns-24/vm-016, ns-24/vm-017, ns-24/vm-018, ns-24/vm-019, ns-24/vm-020, ns-24/vm-021, ns-24/vm-022, ns-24/vm-023, ns-24/vm-024, ns-24/vm-025, ns-24/vm-026, ns-24/vm-027, ns-24/vm-028, ns-24/vm-029, ns-24/vm-030, ns-24/vm-031, ns-24/vm-032, ns-24/vm-033",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "VM017/ns-25",
+      "Cells": {
+        "check": "VM017",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/compute/resources_requests_and_limits/",
+        "fix": "Set a limit on each VM, or give the namespace a LimitRange with default limits.",
+        "impact": "A VM without a limit can take more than it asked for and slow its neighbours.",
+        "kind": "vm",
+        "message": "1 VM in namespace ns-25 set no CPU or memory limit, and the namespace has no LimitRange that sets a default: ns-25/vm-037.",
+        "namespace": "ns-25",
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "ns-25/vm-037",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "VM017/ns-26",
+      "Cells": {
+        "check": "VM017",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/compute/resources_requests_and_limits/",
+        "fix": "Set a limit on each VM, or give the namespace a LimitRange with default limits.",
+        "impact": "A VM without a limit can take more than it asked for and slow its neighbours.",
+        "kind": "vm",
+        "message": "5 VMs in namespace ns-26 set no CPU or memory limit, and the namespace has no LimitRange that sets a default: ns-26/vm-038, ns-26/vm-039, ns-26/vm-040, ns-26/vm-041 and ns-26/vm-042.",
+        "namespace": "ns-26",
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "ns-26/vm-038, ns-26/vm-039, ns-26/vm-040, ns-26/vm-041, ns-26/vm-042",
+        "severity": "info"
+      }
+    },
+    {
+      "ID": "VM017/ns-27",
+      "Cells": {
+        "check": "VM017",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/compute/resources_requests_and_limits/",
+        "fix": "Set a limit on each VM, or give the namespace a LimitRange with default limits.",
+        "impact": "A VM without a limit can take more than it asked for and slow its neighbours.",
+        "kind": "vm",
+        "message": "1 VM in namespace ns-27 set no CPU or memory limit, and the namespace has no LimitRange that sets a default: ns-27/vm-043.",
+        "namespace": "ns-27",
+        "object": null,
+        "objectKind": "VirtualMachines",
+        "related": "ns-27/vm-043",
+        "severity": "info"
+      }
+    }
+  ]
+}

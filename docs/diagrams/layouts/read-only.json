@@ -1,0 +1,84 @@
+{
+ "title": "How VirtLens reads your cluster with your token",
+ "frames": [
+  {
+   "id": "br",
+   "type": "public",
+   "label": "Your browser",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "u",
+   "icon": "User",
+   "label": "You",
+   "x": 0,
+   "y": 0,
+   "in": "br"
+  },
+  {
+   "id": "tk",
+   "icon": "Key",
+   "label": "Your token",
+   "x": 259,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "rd",
+   "icon": "Code",
+   "label": "Read-only calls",
+   "x": 478,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "api",
+   "icon": "KubernetesAPIServer",
+   "label": "API server",
+   "x": 737,
+   "y": 0,
+   "in": "oc"
+  }
+ ],
+ "edges": [
+  {
+   "from": "u",
+   "to": "tk",
+   "label": "presents"
+  },
+  {
+   "from": "tk",
+   "to": "rd"
+  },
+  {
+   "from": "rd",
+   "to": "api",
+   "label": "GET only"
+  }
+ ],
+ "legend": [
+  "Bold: how a read works",
+  "1  You present your own token",
+  "2  VirtLens makes only read calls with it",
+  "The API server answers with what your token may read"
+ ]
+}

@@ -1,0 +1,116 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "VMSnapshot/team/broken",
+      "Cells": {
+        "age": 111600,
+        "console": null,
+        "content": null,
+        "created": "2026-11-18T02:00:00Z",
+        "deletionPolicy": null,
+        "error": "failed to take snapshot: volume snapshot class not found",
+        "indications": null,
+        "kind": "VMSnapshot",
+        "name": "broken",
+        "namespace": "team",
+        "phase": "Failed",
+        "ready": "Not ready",
+        "size": null,
+        "snapshotClass": null,
+        "sourcePVC": null,
+        "vm": "db-01",
+        "vmSnapshot": null
+      }
+    },
+    {
+      "ID": "VMSnapshot/team/nightly",
+      "Cells": {
+        "age": 115200,
+        "console": null,
+        "content": null,
+        "created": "2026-11-18T01:00:00Z",
+        "deletionPolicy": "Retain",
+        "error": null,
+        "indications": "Online, NoGuestAgent",
+        "kind": "VMSnapshot",
+        "name": "nightly",
+        "namespace": "team",
+        "phase": "Succeeded",
+        "ready": "Ready",
+        "size": 85899345920,
+        "snapshotClass": "rbd",
+        "sourcePVC": "db-data, db-root",
+        "vm": "db-01",
+        "vmSnapshot": null
+      }
+    },
+    {
+      "ID": "VolumeSnapshot/team/by-hand",
+      "Cells": {
+        "age": 108000,
+        "console": null,
+        "content": null,
+        "created": "2026-11-18T03:00:00Z",
+        "deletionPolicy": "Delete",
+        "error": null,
+        "indications": null,
+        "kind": "VolumeSnapshot",
+        "name": "by-hand",
+        "namespace": "team",
+        "phase": null,
+        "ready": "Ready",
+        "size": 32212254720,
+        "snapshotClass": "rbd",
+        "sourcePVC": "db-data",
+        "vm": "db-01",
+        "vmSnapshot": null
+      }
+    },
+    {
+      "ID": "VolumeSnapshot/team/vmsnapshot-1-volume-data",
+      "Cells": {
+        "age": 115195,
+        "console": null,
+        "content": "snapcontent-d",
+        "created": "2026-11-18T01:00:05Z",
+        "deletionPolicy": "Delete",
+        "error": null,
+        "indications": null,
+        "kind": "VolumeSnapshot",
+        "name": "vmsnapshot-1-volume-data",
+        "namespace": "team",
+        "phase": null,
+        "ready": "Ready",
+        "size": 32212254720,
+        "snapshotClass": "rbd",
+        "sourcePVC": "db-data",
+        "vm": "db-01",
+        "vmSnapshot": "nightly"
+      }
+    },
+    {
+      "ID": "VolumeSnapshot/team/vmsnapshot-1-volume-rootdisk",
+      "Cells": {
+        "age": 115195,
+        "console": null,
+        "content": "snapcontent-r",
+        "created": "2026-11-18T01:00:05Z",
+        "deletionPolicy": "Delete",
+        "error": null,
+        "indications": null,
+        "kind": "VolumeSnapshot",
+        "name": "vmsnapshot-1-volume-rootdisk",
+        "namespace": "team",
+        "phase": null,
+        "ready": "Ready",
+        "size": 53687091200,
+        "snapshotClass": "rbd",
+        "sourcePVC": "db-root",
+        "vm": "db-01",
+        "vmSnapshot": "nightly"
+      }
+    }
+  ]
+}

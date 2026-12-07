@@ -1,0 +1,80 @@
+{
+ "title": "Install VirtLens on an OpenShift cluster",
+ "frames": [
+  {
+   "id": "br",
+   "type": "public",
+   "label": "Your workstation",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ws",
+   "icon": "User",
+   "label": "You",
+   "x": 0,
+   "y": 0,
+   "in": "br"
+  },
+  {
+   "id": "reg",
+   "icon": "ObjectStorage",
+   "label": "Image registry",
+   "x": 298,
+   "y": 0,
+   "in": "oc",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "rel",
+   "icon": "KubernetesDeployment",
+   "label": "Helm release\nvirtlens",
+   "x": 558,
+   "y": 0,
+   "in": "oc",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "rt",
+   "icon": "OpenShiftRoute",
+   "label": "Route and\nsign-in proxy",
+   "x": 817,
+   "y": 0,
+   "in": "oc",
+   "new": true,
+   "callout": 3
+  }
+ ],
+ "edges": [
+  {
+   "from": "ws",
+   "to": "reg",
+   "label": "install"
+  },
+  {
+   "from": "reg",
+   "to": "rel",
+   "label": "image"
+  },
+  {
+   "from": "rel",
+   "to": "rt",
+   "label": "exposed by"
+  }
+ ],
+ "legend": [
+  "Bold: what you create in the cluster",
+  "1  Image registry holds the VirtLens image",
+  "2  Helm release starts the pod",
+  "3  Route lets people reach the sign-in proxy"
+ ]
+}

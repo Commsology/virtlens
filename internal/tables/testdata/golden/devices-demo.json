@@ -1,0 +1,58 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "data/etl-01/gpu/gpu1",
+      "Cells": {
+        "kind": "GPU",
+        "name": "gpu1",
+        "namespace": "data",
+        "network": null,
+        "node": "node-3",
+        "permitted": "Yes",
+        "resource": "nvidia.com/GRID_T4-2Q",
+        "vm": "etl-01"
+      }
+    },
+    {
+      "ID": "data/etl-02/gpu/gpu1",
+      "Cells": {
+        "kind": "GPU",
+        "name": "gpu1",
+        "namespace": "data",
+        "network": null,
+        "node": "node-4",
+        "permitted": "Yes",
+        "resource": "nvidia.com/TU104GL_Tesla_T4",
+        "vm": "etl-02"
+      }
+    },
+    {
+      "ID": "dev/dev-02/usb",
+      "Cells": {
+        "kind": "USB client passthrough",
+        "name": "clientPassthrough",
+        "namespace": "dev",
+        "network": null,
+        "node": "node-5",
+        "permitted": "Not required",
+        "resource": null,
+        "vm": "dev-02"
+      }
+    },
+    {
+      "ID": "prod/legacy-app/hostDevice/hsm0",
+      "Cells": {
+        "kind": "Host device",
+        "name": "hsm0",
+        "namespace": "prod",
+        "network": null,
+        "node": "node-3",
+        "permitted": "No",
+        "resource": "vendor.example/hsm",
+        "vm": "legacy-app"
+      }
+    }
+  ]
+}

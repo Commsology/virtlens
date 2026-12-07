@@ -1,0 +1,98 @@
+{{- if .Values.consolePlugin.enabled }}
+{{- $port := .Values.consolePlugin.port }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: virtlens-console-plugin
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "virtlens.pluginLabels" . | nindent 4 }}
+data:
+  nginx.conf: |
+    error_log /dev/stderr;
+    pid /tmp/nginx.pid;
+
+    events {
+        worker_connections 1024;
+    }
+
+    http {
+        # The path only: a search text is in the query string.
+        log_format plugin '$remote_addr "$request_method $uri" $status $body_bytes_sent';
+        access_log /dev/stdout plugin;
+        include /etc/nginx/mime.types;
+        default_type application/octet-stream;
+
+        client_body_temp_path /tmp/client_body;
+        proxy_temp_path /tmp/proxy;
+        fastcgi_temp_path /tmp/fastcgi;
+        uwsgi_temp_path /tmp/uwsgi;
+        scgi_temp_path /tmp/scgi;
+
+        server {
+            listen {{ $port }} ssl;
+            ssl_certificate /var/cert/tls.crt;
+            ssl_certificate_key /var/cert/tls.key;
+            ssl_protocols TLSv1.2 TLSv1.3;
+
+            root /opt/app-root/src;
+            add_header X-Content-Type-Options nosniff always;
+
+            location / {
+                try_files $uri $uri/ =404;
+                add_header Cache-Control "no-cache, no-store, must-revalidate";
+                add_header X-Content-Type-Options nosniff always;
+            }
+
+            location /health {
+                access_log off;
+                default_type text/plain;
+                return 200 "OK";
+            }
+
+            # Reads of the routes the plugin needs only (the list is one helper, virtlens.pluginRoutes),
+            # for the caller's own token, which arrives in the Authorization header and is passed on
+            # unchanged. Nothing else the caller sends reaches the back end: the sidecar's token header,
+            # cookies and forwarded addresses are cleared.
+            location ~ ^/api/v1/(?:{{ include "virtlens.pluginRoutes" . }})$ {
+                limit_except GET {
+                    deny all;
+                }
+                proxy_pass http://virtlens-console-api.{{ .Release.Namespace }}.svc:8080;
+                proxy_http_version 1.1;
+                proxy_set_header Connection "";
+                proxy_set_header X-Forwarded-Access-Token "";
+                proxy_set_header Cookie "";
+                proxy_set_header X-Forwarded-For "";
+                proxy_hide_header Set-Cookie;
+                proxy_read_timeout 120s;
+                add_header Cache-Control "no-store";
+                add_header X-Content-Type-Options nosniff always;
+            }
+
+            # The manual (the Help links of the plugin open it). It holds no cluster data and needs no sign-in, and
+            # it reaches the browser through the console's proxy, so its own pages use addresses relative to the
+            # page. Reads only, every credential header cleared (the manual needs none, so the user's token stops here); proxy_pass has no path, so the address is not rewritten.
+            location ^~ /docs/ {
+                limit_except GET {
+                    deny all;
+                }
+                proxy_pass http://virtlens-console-api.{{ .Release.Namespace }}.svc:8080;
+                proxy_http_version 1.1;
+                proxy_set_header Connection "";
+                proxy_set_header X-Forwarded-Access-Token "";
+                proxy_set_header Authorization "";
+                proxy_set_header Cookie "";
+                proxy_set_header X-Forwarded-For "";
+                proxy_hide_header Set-Cookie;
+                add_header Cache-Control "no-cache";
+                add_header X-Content-Type-Options nosniff always;
+            }
+
+            # Every other path of the API is not forwarded.
+            location /api/ {
+                return 404;
+            }
+        }
+    }
+{{- end }}

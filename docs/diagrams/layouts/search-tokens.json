@@ -1,0 +1,79 @@
+{
+ "title": "Filter a VirtLens table with key-value tokens",
+ "frames": [
+  {
+   "id": "br",
+   "type": "public",
+   "label": "Your browser",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "u",
+   "icon": "User",
+   "label": "You",
+   "x": 0,
+   "y": 0,
+   "in": "br"
+  },
+  {
+   "id": "sb",
+   "icon": "Browser",
+   "label": "Search box",
+   "x": 180,
+   "y": 0,
+   "in": "br",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "tk",
+   "icon": "Code",
+   "label": "Tokens such as\nns:data",
+   "x": 439,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "tb",
+   "icon": "ibm2/analytics/analytics",
+   "label": "Table rows kept",
+   "x": 698,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  }
+ ],
+ "edges": [
+  {
+   "from": "u",
+   "to": "sb",
+   "label": "types"
+  },
+  {
+   "from": "sb",
+   "to": "tk"
+  },
+  {
+   "from": "tk",
+   "to": "tb",
+   "label": "keeps matches"
+  }
+ ],
+ "legend": [
+  "Bold: how a search works",
+  "1  You type text and tokens",
+  "2  VirtLens reads each key and value",
+  "3  The table keeps the matching rows"
+ ]
+}

@@ -1,0 +1,76 @@
+# VirtLens on plain Kubernetes: no OpenShift console, no login proxy.
+# People sign in on VirtLens's own page with a token or a kubeconfig, and every
+# read uses their token. The service account has no rights and no mounted token.
+# Apply with: kubectl create namespace virtlens && kubectl apply -n virtlens -f virtlens.yaml
+# Before applying, set --allowed-api-hosts below to your API server's host:port, and
+# image to the release you install (the release publishes tags such as v1.0.0).
+# --allowed-api-hosts limits where the sign-in page may connect; also limit the pod's
+# egress to your API server with a NetworkPolicy.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: virtlens
+  labels: {app.kubernetes.io/name: virtlens}
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: virtlens
+  labels: {app.kubernetes.io/name: virtlens}
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app.kubernetes.io/name: virtlens}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/name: virtlens}
+    spec:
+      serviceAccountName: virtlens
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: virtlens
+          image: ghcr.io/neil1taylor/virtlens:v1.0.0
+          args:
+            - serve
+            - --login
+            - --bind=0.0.0.0
+            - --port=8080
+            # Edit before applying: the API address people may sign in to, as host:port. VirtLens refuses to start
+            # on the pod network without it. Separate several addresses with commas.
+            - --allowed-api-hosts=api.example.com:6443
+          env:
+            - name: GOMEMLIMIT
+              value: 1100MiB
+          ports:
+            - {name: http, containerPort: 8080}
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            initialDelaySeconds: 10
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: "1", memory: 2048Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop: [ALL]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: virtlens
+  labels: {app.kubernetes.io/name: virtlens}
+spec:
+  selector: {app.kubernetes.io/name: virtlens}
+  ports:
+    - {name: http, port: 8080, targetPort: http}

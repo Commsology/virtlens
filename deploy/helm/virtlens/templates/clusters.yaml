@@ -1,0 +1,19 @@
+{{- if .Values.clusters }}
+{{- $known := list "name" "apiUrl" "ca" "caFile" "prometheusUrl" "prometheusTenancyUrl" "prometheusCaFile" }}
+{{- range .Values.clusters }}
+{{- range $key, $_ := . }}
+{{- if not (has $key $known) }}{{ fail (printf "clusters: %q is not a field of a cluster. The list holds no credentials: each user signs in to each cluster with their own token. Allowed fields: %s" $key (join ", " $known)) }}{{ end }}
+{{- end }}
+{{- end }}
+# The clusters this VirtLens serves: name, API address and the CA that signs it. No credentials.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: virtlens-clusters
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "virtlens.labels" . | nindent 4 }}
+data:
+  clusters.yaml: |
+    {{- dict "clusters" .Values.clusters | toYaml | nindent 4 }}
+{{- end }}

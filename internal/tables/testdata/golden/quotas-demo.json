@@ -1,0 +1,162 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "data/compute/count/virtualmachines.kubevirt.io",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/resourcequotas/compute",
+        "hard": "40",
+        "name": "compute",
+        "namespace": "data",
+        "percent": 1750,
+        "resource": "count/virtualmachines.kubevirt.io",
+        "scopes": null,
+        "used": "7"
+      }
+    },
+    {
+      "ID": "data/compute/pods",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/resourcequotas/compute",
+        "hard": "100",
+        "name": "compute",
+        "namespace": "data",
+        "percent": 300,
+        "resource": "pods",
+        "scopes": null,
+        "used": "3"
+      }
+    },
+    {
+      "ID": "data/compute/requests.cpu",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/resourcequotas/compute",
+        "hard": "118",
+        "name": "compute",
+        "namespace": "data",
+        "percent": 10169,
+        "resource": "requests.cpu",
+        "scopes": null,
+        "used": "120"
+      }
+    },
+    {
+      "ID": "data/compute/requests.memory",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/resourcequotas/compute",
+        "hard": "208Gi",
+        "name": "compute",
+        "namespace": "data",
+        "percent": 10769,
+        "resource": "requests.memory",
+        "scopes": null,
+        "used": "224Gi"
+      }
+    },
+    {
+      "ID": "dev/compute/count/virtualmachines.kubevirt.io",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/resourcequotas/compute",
+        "hard": "40",
+        "name": "compute",
+        "namespace": "dev",
+        "percent": 4000,
+        "resource": "count/virtualmachines.kubevirt.io",
+        "scopes": null,
+        "used": "16"
+      }
+    },
+    {
+      "ID": "dev/compute/pods",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/resourcequotas/compute",
+        "hard": "100",
+        "name": "compute",
+        "namespace": "dev",
+        "percent": 1000,
+        "resource": "pods",
+        "scopes": null,
+        "used": "10"
+      }
+    },
+    {
+      "ID": "dev/compute/requests.cpu",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/resourcequotas/compute",
+        "hard": "40",
+        "name": "compute",
+        "namespace": "dev",
+        "percent": 9750,
+        "resource": "requests.cpu",
+        "scopes": null,
+        "used": "39"
+      }
+    },
+    {
+      "ID": "dev/compute/requests.memory",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/resourcequotas/compute",
+        "hard": "200Gi",
+        "name": "compute",
+        "namespace": "dev",
+        "percent": 9600,
+        "resource": "requests.memory",
+        "scopes": null,
+        "used": "192Gi"
+      }
+    },
+    {
+      "ID": "prod/compute/count/virtualmachines.kubevirt.io",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/resourcequotas/compute",
+        "hard": "40",
+        "name": "compute",
+        "namespace": "prod",
+        "percent": 4000,
+        "resource": "count/virtualmachines.kubevirt.io",
+        "scopes": null,
+        "used": "16"
+      }
+    },
+    {
+      "ID": "prod/compute/pods",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/resourcequotas/compute",
+        "hard": "100",
+        "name": "compute",
+        "namespace": "prod",
+        "percent": 1500,
+        "resource": "pods",
+        "scopes": null,
+        "used": "15"
+      }
+    },
+    {
+      "ID": "prod/compute/requests.cpu",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/resourcequotas/compute",
+        "hard": "90",
+        "name": "compute",
+        "namespace": "prod",
+        "percent": 6667,
+        "resource": "requests.cpu",
+        "scopes": null,
+        "used": "60"
+      }
+    },
+    {
+      "ID": "prod/compute/requests.memory",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/resourcequotas/compute",
+        "hard": "384Gi",
+        "name": "compute",
+        "namespace": "prod",
+        "percent": 6667,
+        "resource": "requests.memory",
+        "scopes": null,
+        "used": "256Gi"
+      }
+    }
+  ]
+}

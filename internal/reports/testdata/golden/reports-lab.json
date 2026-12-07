@@ -1,0 +1,1292 @@
+{
+  "licence": {
+    "report": {
+      "id": "licence",
+      "title": "Licence counts",
+      "notes": [
+        "This is a count. It makes no statement about how many licences are needed: that depends on the terms of your agreement."
+      ],
+      "thresholds": [],
+      "summary": {
+        "cards": [
+          {
+            "id": "nodes",
+            "label": "Nodes",
+            "value": 3
+          },
+          {
+            "id": "cores",
+            "label": "Physical cores",
+            "value": null,
+            "reason": "Not known for 3 of 3 nodes, so no total is given. The Nodes table says when a node's cores can be worked out."
+          },
+          {
+            "id": "sockets",
+            "label": "Physical sockets",
+            "value": null,
+            "reason": "There is no source VirtLens may use for a socket count, on any node."
+          },
+          {
+            "id": "windows-vms",
+            "label": "Windows VMs",
+            "value": 1,
+            "note": "33 VMs could not be checked and are not counted. 33 VMs have no known guest OS and 33 are in neither count. Every state, including stopped ones that are on no node."
+          },
+          {
+            "id": "windows-vcpus",
+            "label": "vCPUs of Windows VMs placed on nodes",
+            "value": 4,
+            "note": "Only VMs with a running instance."
+          },
+          {
+            "id": "rhel-vms",
+            "label": "RHEL guests",
+            "value": 0,
+            "note": "33 VMs could not be checked and are not counted. 33 VMs have no known guest OS and 33 are in neither count."
+          }
+        ],
+        "lists": [
+          {
+            "id": "guest-os",
+            "title": "Guest operating systems",
+            "rows": [
+              {
+                "label": "Not known",
+                "value": 33
+              },
+              {
+                "label": "Fedora Linux 45 (Cloud Edition)",
+                "value": 10
+              },
+              {
+                "label": "Windows Server 2022 Datacenter Evaluation",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "rows": [
+      {
+        "id": "ibm-worker-001",
+        "cells": {
+          "console": "https://host-060.example.test/k8s/cluster/nodes/ibm-worker-001",
+          "cores": null,
+          "hyperthreading": null,
+          "node": "ibm-worker-001",
+          "osUnknownVMs": 32,
+          "rhelVMs": 0,
+          "sockets": null,
+          "vcpus": 38,
+          "vcpusUnknownVMs": 0,
+          "vms": 35,
+          "windowsVCPUs": 4,
+          "windowsVMs": 1
+        }
+      },
+      {
+        "id": "ibm-worker-002",
+        "cells": {
+          "console": "https://host-060.example.test/k8s/cluster/nodes/ibm-worker-002",
+          "cores": null,
+          "hyperthreading": null,
+          "node": "ibm-worker-002",
+          "osUnknownVMs": 1,
+          "rhelVMs": 0,
+          "sockets": null,
+          "vcpus": 9,
+          "vcpusUnknownVMs": 0,
+          "vms": 9,
+          "windowsVCPUs": 0,
+          "windowsVMs": 0
+        }
+      },
+      {
+        "id": "ibm-worker-003",
+        "cells": {
+          "console": "https://host-060.example.test/k8s/cluster/nodes/ibm-worker-003",
+          "cores": null,
+          "hyperthreading": null,
+          "node": "ibm-worker-003",
+          "osUnknownVMs": 0,
+          "rhelVMs": 0,
+          "sockets": null,
+          "vcpus": 0,
+          "vcpusUnknownVMs": 0,
+          "vms": 0,
+          "windowsVCPUs": 0,
+          "windowsVMs": 0
+        }
+      }
+    ]
+  },
+  "rightsize": {
+    "report": {
+      "id": "rightsize",
+      "title": "Right-sizing",
+      "notes": [],
+      "thresholds": [
+        {
+          "key": "cpu-percent",
+          "label": "Suggest fewer vCPUs when the 95th-percentile CPU use is less than",
+          "value": "20",
+          "unit": "% of the VM's vCPUs",
+          "flag": "--rightsize-cpu-percent"
+        },
+        {
+          "key": "memory-percent",
+          "label": "Suggest less memory when the average guest memory in use is less than",
+          "value": "40",
+          "unit": "% of the guest's memory",
+          "flag": "--rightsize-memory-percent"
+        },
+        {
+          "key": "stopped-days",
+          "label": "Flag a VM stopped for more than",
+          "value": "30",
+          "unit": "days",
+          "flag": "--rightsize-stopped-days"
+        },
+        {
+          "key": "window-days",
+          "label": "Read usage over the last",
+          "value": "7",
+          "unit": "days",
+          "flag": "--rightsize-window-days"
+        },
+        {
+          "key": "min-days",
+          "label": "Make a usage suggestion only for a VM with at least",
+          "value": "7",
+          "unit": "days of data",
+          "flag": "--rightsize-min-days"
+        }
+      ],
+      "thresholdsNote": "These are VirtLens's own thresholds, not a standard. Each is set by the flag beside it.",
+      "summary": {
+        "cards": [
+          {
+            "id": "fewer-vcpus",
+            "label": "VMs that could have fewer vCPUs",
+            "value": 0,
+            "note": "4 VMs could not be checked and are not counted. 2 days of data, fewer than the 7 needed."
+          },
+          {
+            "id": "less-memory",
+            "label": "VMs that could have less memory",
+            "value": 23,
+            "note": "4 VMs could not be checked and are not counted. 2 days of data, fewer than the 7 needed."
+          },
+          {
+            "id": "stopped-long",
+            "label": "VMs stopped past the threshold",
+            "value": 0
+          },
+          {
+            "id": "never-started",
+            "label": "VMs never started",
+            "value": 0
+          },
+          {
+            "id": "not-assessed",
+            "label": "Running VMs with no CPU figure",
+            "value": 4
+          }
+        ],
+        "lists": []
+      }
+    },
+    "rows": [
+      {
+        "id": "ns-23/vm-034",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-23/kubevirt.io~v1~VirtualMachine/vm-034",
+          "cpuP95": 50,
+          "cpuP95Percent": 500,
+          "lifecycle": "Not stopped",
+          "memUsed": 429496729,
+          "memUsedPercent": 1000,
+          "memory": 4294967296,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-23",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-034"
+        }
+      },
+      {
+        "id": "ns-23/vm-035",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-23/kubevirt.io~v1~VirtualMachine/vm-035",
+          "cpuP95": 100,
+          "cpuP95Percent": 1000,
+          "lifecycle": "Not stopped",
+          "memUsed": 858993458,
+          "memUsedPercent": 2000,
+          "memory": 4294967296,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-23",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-035"
+        }
+      },
+      {
+        "id": "ns-23/vm-036",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-23/kubevirt.io~v1~VirtualMachine/vm-036",
+          "cpuP95": 150,
+          "cpuP95Percent": 1500,
+          "lifecycle": "Not stopped",
+          "memUsed": 1288490187,
+          "memUsedPercent": 3000,
+          "memory": 4294967296,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-23",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-036"
+        }
+      },
+      {
+        "id": "ns-23/vm-044",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-23/kubevirt.io~v1~VirtualMachine/vm-044",
+          "cpuP95": 800,
+          "cpuP95Percent": 2000,
+          "lifecycle": "Not stopped",
+          "memUsed": 6871947672,
+          "memUsedPercent": 4000,
+          "memory": 17179869184,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-23",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 4,
+          "vm": "vm-044"
+        }
+      },
+      {
+        "id": "ns-24/vm-001",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-001",
+          "cpuP95": 250,
+          "cpuP95Percent": 2500,
+          "lifecycle": "Not stopped",
+          "memUsed": 67108860,
+          "memUsedPercent": 5000,
+          "memory": 134217728,
+          "memorySuggestion": "Within threshold",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-001"
+        }
+      },
+      {
+        "id": "ns-24/vm-002",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-002",
+          "cpuP95": 300,
+          "cpuP95Percent": 3000,
+          "lifecycle": "Not stopped",
+          "memUsed": 80530632,
+          "memUsedPercent": 6000,
+          "memory": 134217728,
+          "memorySuggestion": "Within threshold",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-002"
+        }
+      },
+      {
+        "id": "ns-24/vm-003",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-003",
+          "cpuP95": 50,
+          "cpuP95Percent": 500,
+          "lifecycle": "Not stopped",
+          "memUsed": 93952404,
+          "memUsedPercent": 7000,
+          "memory": 134217728,
+          "memorySuggestion": "Within threshold",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-003"
+        }
+      },
+      {
+        "id": "ns-24/vm-004",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-004",
+          "cpuP95": 100,
+          "cpuP95Percent": 1000,
+          "lifecycle": "Not stopped",
+          "memUsed": 13421772,
+          "memUsedPercent": 1000,
+          "memory": 134217728,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-004"
+        }
+      },
+      {
+        "id": "ns-24/vm-005",
+        "cells": {
+          "basis": "2 days of data, fewer than the 7 needed.",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-005",
+          "cpuP95": null,
+          "cpuP95Percent": null,
+          "lifecycle": "Not stopped",
+          "memUsed": null,
+          "memUsedPercent": null,
+          "memory": 134217728,
+          "memorySuggestion": null,
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": null,
+          "vcpuSuggestion": null,
+          "vcpus": 1,
+          "vm": "vm-005"
+        }
+      },
+      {
+        "id": "ns-24/vm-006",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-006",
+          "cpuP95": 200,
+          "cpuP95Percent": 2000,
+          "lifecycle": "Not stopped",
+          "memUsed": 40265316,
+          "memUsedPercent": 3000,
+          "memory": 134217728,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-006"
+        }
+      },
+      {
+        "id": "ns-24/vm-007",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-007",
+          "cpuP95": 250,
+          "cpuP95Percent": 2500,
+          "lifecycle": "Not stopped",
+          "memUsed": 53687088,
+          "memUsedPercent": 4000,
+          "memory": 134217728,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-007"
+        }
+      },
+      {
+        "id": "ns-24/vm-008",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-008",
+          "cpuP95": 300,
+          "cpuP95Percent": 3000,
+          "lifecycle": "Not stopped",
+          "memUsed": 67108860,
+          "memUsedPercent": 5000,
+          "memory": 134217728,
+          "memorySuggestion": "Within threshold",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-008"
+        }
+      },
+      {
+        "id": "ns-24/vm-009",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-009",
+          "cpuP95": 50,
+          "cpuP95Percent": 500,
+          "lifecycle": "Not stopped",
+          "memUsed": 80530632,
+          "memUsedPercent": 6000,
+          "memory": 134217728,
+          "memorySuggestion": "Within threshold",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-009"
+        }
+      },
+      {
+        "id": "ns-24/vm-010",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-010",
+          "cpuP95": 100,
+          "cpuP95Percent": 1000,
+          "lifecycle": "Not stopped",
+          "memUsed": 93952404,
+          "memUsedPercent": 7000,
+          "memory": 134217728,
+          "memorySuggestion": "Within threshold",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-010"
+        }
+      },
+      {
+        "id": "ns-24/vm-011",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-011",
+          "cpuP95": 150,
+          "cpuP95Percent": 1500,
+          "lifecycle": "Not stopped",
+          "memUsed": 13421772,
+          "memUsedPercent": 1000,
+          "memory": 134217728,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-011"
+        }
+      },
+      {
+        "id": "ns-24/vm-012",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-012",
+          "cpuP95": 200,
+          "cpuP95Percent": 2000,
+          "lifecycle": "Not stopped",
+          "memUsed": 26843544,
+          "memUsedPercent": 2000,
+          "memory": 134217728,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-012"
+        }
+      },
+      {
+        "id": "ns-24/vm-013",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-013",
+          "cpuP95": 250,
+          "cpuP95Percent": 2500,
+          "lifecycle": "Not stopped",
+          "memUsed": 40265316,
+          "memUsedPercent": 3000,
+          "memory": 134217728,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-013"
+        }
+      },
+      {
+        "id": "ns-24/vm-014",
+        "cells": {
+          "basis": "2 days of data, fewer than the 7 needed.",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-014",
+          "cpuP95": null,
+          "cpuP95Percent": null,
+          "lifecycle": "Not stopped",
+          "memUsed": null,
+          "memUsedPercent": null,
+          "memory": 134217728,
+          "memorySuggestion": null,
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": null,
+          "vcpuSuggestion": null,
+          "vcpus": 1,
+          "vm": "vm-014"
+        }
+      },
+      {
+        "id": "ns-24/vm-015",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-015",
+          "cpuP95": 50,
+          "cpuP95Percent": 500,
+          "lifecycle": "Not stopped",
+          "memUsed": 67108860,
+          "memUsedPercent": 5000,
+          "memory": 134217728,
+          "memorySuggestion": "Within threshold",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-015"
+        }
+      },
+      {
+        "id": "ns-24/vm-016",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-016",
+          "cpuP95": 100,
+          "cpuP95Percent": 1000,
+          "lifecycle": "Not stopped",
+          "memUsed": 80530632,
+          "memUsedPercent": 6000,
+          "memory": 134217728,
+          "memorySuggestion": "Within threshold",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-016"
+        }
+      },
+      {
+        "id": "ns-24/vm-017",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-017",
+          "cpuP95": 150,
+          "cpuP95Percent": 1500,
+          "lifecycle": "Not stopped",
+          "memUsed": 93952404,
+          "memUsedPercent": 7000,
+          "memory": 134217728,
+          "memorySuggestion": "Within threshold",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-017"
+        }
+      },
+      {
+        "id": "ns-24/vm-018",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-018",
+          "cpuP95": 200,
+          "cpuP95Percent": 2000,
+          "lifecycle": "Not stopped",
+          "memUsed": 13421772,
+          "memUsedPercent": 1000,
+          "memory": 134217728,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-018"
+        }
+      },
+      {
+        "id": "ns-24/vm-019",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-019",
+          "cpuP95": 250,
+          "cpuP95Percent": 2500,
+          "lifecycle": "Not stopped",
+          "memUsed": 26843544,
+          "memUsedPercent": 2000,
+          "memory": 134217728,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-019"
+        }
+      },
+      {
+        "id": "ns-24/vm-020",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-020",
+          "cpuP95": 300,
+          "cpuP95Percent": 3000,
+          "lifecycle": "Not stopped",
+          "memUsed": 40265316,
+          "memUsedPercent": 3000,
+          "memory": 134217728,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-020"
+        }
+      },
+      {
+        "id": "ns-24/vm-021",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-021",
+          "cpuP95": 50,
+          "cpuP95Percent": 500,
+          "lifecycle": "Not stopped",
+          "memUsed": 53687088,
+          "memUsedPercent": 4000,
+          "memory": 134217728,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-021"
+        }
+      },
+      {
+        "id": "ns-24/vm-022",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-022",
+          "cpuP95": 100,
+          "cpuP95Percent": 1000,
+          "lifecycle": "Not stopped",
+          "memUsed": 67108860,
+          "memUsedPercent": 5000,
+          "memory": 134217728,
+          "memorySuggestion": "Within threshold",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-022"
+        }
+      },
+      {
+        "id": "ns-24/vm-023",
+        "cells": {
+          "basis": "2 days of data, fewer than the 7 needed.",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-023",
+          "cpuP95": null,
+          "cpuP95Percent": null,
+          "lifecycle": "Not stopped",
+          "memUsed": null,
+          "memUsedPercent": null,
+          "memory": 134217728,
+          "memorySuggestion": null,
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": null,
+          "vcpuSuggestion": null,
+          "vcpus": 1,
+          "vm": "vm-023"
+        }
+      },
+      {
+        "id": "ns-24/vm-024",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-024",
+          "cpuP95": 200,
+          "cpuP95Percent": 2000,
+          "lifecycle": "Not stopped",
+          "memUsed": 93952404,
+          "memUsedPercent": 7000,
+          "memory": 134217728,
+          "memorySuggestion": "Within threshold",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-024"
+        }
+      },
+      {
+        "id": "ns-24/vm-025",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-025",
+          "cpuP95": 250,
+          "cpuP95Percent": 2500,
+          "lifecycle": "Not stopped",
+          "memUsed": 13421772,
+          "memUsedPercent": 1000,
+          "memory": 134217728,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-025"
+        }
+      },
+      {
+        "id": "ns-24/vm-026",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-026",
+          "cpuP95": 300,
+          "cpuP95Percent": 3000,
+          "lifecycle": "Not stopped",
+          "memUsed": 26843544,
+          "memUsedPercent": 2000,
+          "memory": 134217728,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-026"
+        }
+      },
+      {
+        "id": "ns-24/vm-027",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-027",
+          "cpuP95": 50,
+          "cpuP95Percent": 500,
+          "lifecycle": "Not stopped",
+          "memUsed": 40265316,
+          "memUsedPercent": 3000,
+          "memory": 134217728,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-027"
+        }
+      },
+      {
+        "id": "ns-24/vm-028",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-028",
+          "cpuP95": 100,
+          "cpuP95Percent": 1000,
+          "lifecycle": "Not stopped",
+          "memUsed": 53687088,
+          "memUsedPercent": 4000,
+          "memory": 134217728,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-028"
+        }
+      },
+      {
+        "id": "ns-24/vm-029",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-029",
+          "cpuP95": 150,
+          "cpuP95Percent": 1500,
+          "lifecycle": "Not stopped",
+          "memUsed": 67108860,
+          "memUsedPercent": 5000,
+          "memory": 134217728,
+          "memorySuggestion": "Within threshold",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-029"
+        }
+      },
+      {
+        "id": "ns-24/vm-030",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-030",
+          "cpuP95": 200,
+          "cpuP95Percent": 2000,
+          "lifecycle": "Not stopped",
+          "memUsed": 80530632,
+          "memUsedPercent": 6000,
+          "memory": 134217728,
+          "memorySuggestion": "Within threshold",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-030"
+        }
+      },
+      {
+        "id": "ns-24/vm-031",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-031",
+          "cpuP95": 250,
+          "cpuP95Percent": 2500,
+          "lifecycle": "Not stopped",
+          "memUsed": 93952404,
+          "memUsedPercent": 7000,
+          "memory": 134217728,
+          "memorySuggestion": "Within threshold",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-031"
+        }
+      },
+      {
+        "id": "ns-24/vm-032",
+        "cells": {
+          "basis": "2 days of data, fewer than the 7 needed.",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-032",
+          "cpuP95": null,
+          "cpuP95Percent": null,
+          "lifecycle": "Not stopped",
+          "memUsed": null,
+          "memUsedPercent": null,
+          "memory": 134217728,
+          "memorySuggestion": null,
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": null,
+          "vcpuSuggestion": null,
+          "vcpus": 1,
+          "vm": "vm-032"
+        }
+      },
+      {
+        "id": "ns-24/vm-033",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-24/kubevirt.io~v1~VirtualMachine/vm-033",
+          "cpuP95": 50,
+          "cpuP95Percent": 500,
+          "lifecycle": "Not stopped",
+          "memUsed": 26843544,
+          "memUsedPercent": 2000,
+          "memory": 134217728,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-24",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-033"
+        }
+      },
+      {
+        "id": "ns-25/vm-037",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-25/kubevirt.io~v1~VirtualMachine/vm-037",
+          "cpuP95": 100,
+          "cpuP95Percent": 1000,
+          "lifecycle": "Not stopped",
+          "memUsed": 1288490187,
+          "memUsedPercent": 3000,
+          "memory": 4294967296,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-25",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-037"
+        }
+      },
+      {
+        "id": "ns-26/vm-038",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-26/kubevirt.io~v1~VirtualMachine/vm-038",
+          "cpuP95": 150,
+          "cpuP95Percent": 1500,
+          "lifecycle": "Not stopped",
+          "memUsed": 1717986916,
+          "memUsedPercent": 4000,
+          "memory": 4294967296,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-26",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-038"
+        }
+      },
+      {
+        "id": "ns-26/vm-039",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-26/kubevirt.io~v1~VirtualMachine/vm-039",
+          "cpuP95": 200,
+          "cpuP95Percent": 2000,
+          "lifecycle": "Not stopped",
+          "memUsed": 2147483645,
+          "memUsedPercent": 5000,
+          "memory": 4294967296,
+          "memorySuggestion": "Within threshold",
+          "namespace": "ns-26",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-039"
+        }
+      },
+      {
+        "id": "ns-26/vm-040",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-26/kubevirt.io~v1~VirtualMachine/vm-040",
+          "cpuP95": 250,
+          "cpuP95Percent": 2500,
+          "lifecycle": "Not stopped",
+          "memUsed": 2576980374,
+          "memUsedPercent": 6000,
+          "memory": 4294967296,
+          "memorySuggestion": "Within threshold",
+          "namespace": "ns-26",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-040"
+        }
+      },
+      {
+        "id": "ns-26/vm-041",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-26/kubevirt.io~v1~VirtualMachine/vm-041",
+          "cpuP95": 300,
+          "cpuP95Percent": 3000,
+          "lifecycle": "Not stopped",
+          "memUsed": 3006477103,
+          "memUsedPercent": 7000,
+          "memory": 4294967296,
+          "memorySuggestion": "Within threshold",
+          "namespace": "ns-26",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "None",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-041"
+        }
+      },
+      {
+        "id": "ns-26/vm-042",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-26/kubevirt.io~v1~VirtualMachine/vm-042",
+          "cpuP95": 50,
+          "cpuP95Percent": 500,
+          "lifecycle": "Not stopped",
+          "memUsed": 429496729,
+          "memUsedPercent": 1000,
+          "memory": 4294967296,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-26",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-042"
+        }
+      },
+      {
+        "id": "ns-27/vm-043",
+        "cells": {
+          "basis": "Samples cover 100 % of the 7-day window",
+          "console": "https://host-060.example.test/k8s/ns/ns-27/kubevirt.io~v1~VirtualMachine/vm-043",
+          "cpuP95": 100,
+          "cpuP95Percent": 1000,
+          "lifecycle": "Not stopped",
+          "memUsed": 858993458,
+          "memUsedPercent": 2000,
+          "memory": 4294967296,
+          "memorySuggestion": "Less memory",
+          "namespace": "ns-27",
+          "status": "Running",
+          "stoppedFor": null,
+          "suggestions": "Less memory",
+          "vcpuSuggestion": "Within threshold",
+          "vcpus": 1,
+          "vm": "vm-043"
+        }
+      }
+    ]
+  },
+  "showback": {
+    "report": {
+      "id": "showback",
+      "title": "Showback",
+      "notes": [],
+      "thresholds": [],
+      "summary": {
+        "cards": [
+          {
+            "id": "namespaces",
+            "label": "Namespaces with VMs",
+            "value": 5
+          },
+          {
+            "id": "vms",
+            "label": "VMs",
+            "value": 44
+          },
+          {
+            "id": "vcpus",
+            "label": "vCPUs of running VMs",
+            "value": 47
+          },
+          {
+            "id": "memory",
+            "label": "Memory of running VMs",
+            "value": 64558727168,
+            "unit": "bytes"
+          },
+          {
+            "id": "storage",
+            "label": "Provisioned storage",
+            "value": 750545534976,
+            "unit": "bytes"
+          }
+        ],
+        "lists": []
+      },
+      "rates": {
+        "currency": "USD",
+        "vcpuMonth": 10,
+        "memoryGiBMonth": 2,
+        "storageGiBMonth": 0.5,
+        "currencyRule": {
+          "pattern": "^[\\p{L}\\p{Sc}]*$",
+          "maxLength": 8,
+          "message": "The currency label is at most 8 letters or currency symbols."
+        }
+      },
+      "amounts": {
+        "currency": "USD",
+        "rows": [
+          {
+            "namespace": "ns-23",
+            "vcpu": 70,
+            "memory": 56,
+            "storage": 75,
+            "total": 201
+          },
+          {
+            "namespace": "ns-24",
+            "vcpu": 330,
+            "memory": 8.25,
+            "storage": 169.5,
+            "total": 507.75
+          },
+          {
+            "namespace": "ns-25",
+            "vcpu": 10,
+            "memory": 8,
+            "storage": 15,
+            "total": 33
+          },
+          {
+            "namespace": "ns-26",
+            "vcpu": 50,
+            "memory": 40,
+            "storage": 75,
+            "total": 165
+          },
+          {
+            "namespace": "ns-27",
+            "vcpu": 10,
+            "memory": 8,
+            "storage": 15,
+            "total": 33
+          }
+        ],
+        "total": 939.75,
+        "note": "An estimate for one month at the allocation shown now, from the unit rates entered. It is not a bill: nothing here knows what was used or when."
+      }
+    },
+    "rows": [
+      {
+        "id": "ns-23",
+        "cells": {
+          "console": "https://host-060.example.test/k8s/cluster/namespaces/ns-23",
+          "memory": 30064771072,
+          "namespace": "ns-23",
+          "storage": 161061273600,
+          "storageUnknownVMs": 0,
+          "vcpus": 7,
+          "vcpusUnknownVMs": 0,
+          "vms": 4,
+          "vmsRunning": 4
+        }
+      },
+      {
+        "id": "ns-24",
+        "cells": {
+          "console": "https://host-060.example.test/k8s/cluster/namespaces/ns-24",
+          "memory": 4429185024,
+          "namespace": "ns-24",
+          "storage": 363998478336,
+          "storageUnknownVMs": 0,
+          "vcpus": 33,
+          "vcpusUnknownVMs": 0,
+          "vms": 33,
+          "vmsRunning": 33
+        }
+      },
+      {
+        "id": "ns-25",
+        "cells": {
+          "console": "https://host-060.example.test/k8s/cluster/namespaces/ns-25",
+          "memory": 4294967296,
+          "namespace": "ns-25",
+          "storage": 32212254720,
+          "storageUnknownVMs": 0,
+          "vcpus": 1,
+          "vcpusUnknownVMs": 0,
+          "vms": 1,
+          "vmsRunning": 1
+        }
+      },
+      {
+        "id": "ns-26",
+        "cells": {
+          "console": "https://host-060.example.test/k8s/cluster/namespaces/ns-26",
+          "memory": 21474836480,
+          "namespace": "ns-26",
+          "storage": 161061273600,
+          "storageUnknownVMs": 0,
+          "vcpus": 5,
+          "vcpusUnknownVMs": 0,
+          "vms": 5,
+          "vmsRunning": 5
+        }
+      },
+      {
+        "id": "ns-27",
+        "cells": {
+          "console": "https://host-060.example.test/k8s/cluster/namespaces/ns-27",
+          "memory": 4294967296,
+          "namespace": "ns-27",
+          "storage": 32212254720,
+          "storageUnknownVMs": 0,
+          "vcpus": 1,
+          "vcpusUnknownVMs": 0,
+          "vms": 1,
+          "vmsRunning": 1
+        }
+      }
+    ]
+  }
+}

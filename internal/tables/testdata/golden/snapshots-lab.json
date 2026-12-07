@@ -1,0 +1,292 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "VolumeSnapshot/openshift-virtualization-os-images/fedora-1217dcc8c58d",
+      "Cells": {
+        "age": 4975708,
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/snapshot.storage.k8s.io~v1~VolumeSnapshot/fedora-1217dcc8c58d",
+        "content": "snapcontent-00000000-0000-4000-8000-00000000023e",
+        "created": "2026-09-24T22:54:00Z",
+        "deletionPolicy": "Delete",
+        "error": null,
+        "indications": null,
+        "kind": "VolumeSnapshot",
+        "name": "fedora-1217dcc8c58d",
+        "namespace": "openshift-virtualization-os-images",
+        "phase": null,
+        "ready": "Ready",
+        "size": 32212254720,
+        "snapshotClass": "ocs-storagecluster-rbdplugin-snapclass",
+        "sourcePVC": "fedora-1217dcc8c58d",
+        "vm": null,
+        "vmSnapshot": null
+      }
+    },
+    {
+      "ID": "VolumeSnapshot/openshift-virtualization-os-images/fedora-3c9d3f5c2fac",
+      "Cells": {
+        "age": 1314485,
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/snapshot.storage.k8s.io~v1~VolumeSnapshot/fedora-3c9d3f5c2fac",
+        "content": "snapcontent-00000000-0000-4000-8000-000000000229",
+        "created": "2026-11-06T07:54:23Z",
+        "deletionPolicy": "Delete",
+        "error": null,
+        "indications": null,
+        "kind": "VolumeSnapshot",
+        "name": "fedora-3c9d3f5c2fac",
+        "namespace": "openshift-virtualization-os-images",
+        "phase": null,
+        "ready": "Ready",
+        "size": 32212254720,
+        "snapshotClass": "ocs-storagecluster-rbdplugin-snapclass",
+        "sourcePVC": "fedora-3c9d3f5c2fac",
+        "vm": null,
+        "vmSnapshot": null
+      }
+    },
+    {
+      "ID": "VolumeSnapshot/openshift-virtualization-os-images/obj-1584",
+      "Cells": {
+        "age": 874593,
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/snapshot.storage.k8s.io~v1~VolumeSnapshot/obj-1584",
+        "content": "snapcontent-00000000-0000-4000-8000-00000000022b",
+        "created": "2026-11-11T10:05:55Z",
+        "deletionPolicy": "Delete",
+        "error": null,
+        "indications": null,
+        "kind": "VolumeSnapshot",
+        "name": "obj-1584",
+        "namespace": "openshift-virtualization-os-images",
+        "phase": null,
+        "ready": "Ready",
+        "size": 32212254720,
+        "snapshotClass": "ocs-storagecluster-rbdplugin-snapclass",
+        "sourcePVC": "obj-1584",
+        "vm": null,
+        "vmSnapshot": null
+      }
+    },
+    {
+      "ID": "VolumeSnapshot/openshift-virtualization-os-images/obj-1585",
+      "Cells": {
+        "age": 1314481,
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/snapshot.storage.k8s.io~v1~VolumeSnapshot/obj-1585",
+        "content": "snapcontent-00000000-0000-4000-8000-00000000022e",
+        "created": "2026-11-06T07:54:27Z",
+        "deletionPolicy": "Delete",
+        "error": null,
+        "indications": null,
+        "kind": "VolumeSnapshot",
+        "name": "obj-1585",
+        "namespace": "openshift-virtualization-os-images",
+        "phase": null,
+        "ready": "Ready",
+        "size": 32212254720,
+        "snapshotClass": "ocs-storagecluster-rbdplugin-snapclass",
+        "sourcePVC": "obj-1585",
+        "vm": null,
+        "vmSnapshot": null
+      }
+    },
+    {
+      "ID": "VolumeSnapshot/openshift-virtualization-os-images/obj-1587",
+      "Cells": {
+        "age": 1314459,
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/snapshot.storage.k8s.io~v1~VolumeSnapshot/obj-1587",
+        "content": "snapcontent-00000000-0000-4000-8000-000000000234",
+        "created": "2026-11-06T07:54:49Z",
+        "deletionPolicy": "Delete",
+        "error": null,
+        "indications": null,
+        "kind": "VolumeSnapshot",
+        "name": "obj-1587",
+        "namespace": "openshift-virtualization-os-images",
+        "phase": null,
+        "ready": "Ready",
+        "size": 32212254720,
+        "snapshotClass": "ocs-storagecluster-rbdplugin-snapclass",
+        "sourcePVC": "obj-1587",
+        "vm": null,
+        "vmSnapshot": null
+      }
+    },
+    {
+      "ID": "VolumeSnapshot/openshift-virtualization-os-images/obj-1589",
+      "Cells": {
+        "age": 874593,
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/snapshot.storage.k8s.io~v1~VolumeSnapshot/obj-1589",
+        "content": "snapcontent-00000000-0000-4000-8000-000000000235",
+        "created": "2026-11-11T10:05:55Z",
+        "deletionPolicy": "Delete",
+        "error": null,
+        "indications": null,
+        "kind": "VolumeSnapshot",
+        "name": "obj-1589",
+        "namespace": "openshift-virtualization-os-images",
+        "phase": null,
+        "ready": "Ready",
+        "size": 32212254720,
+        "snapshotClass": "ocs-storagecluster-rbdplugin-snapclass",
+        "sourcePVC": "obj-1589",
+        "vm": null,
+        "vmSnapshot": null
+      }
+    },
+    {
+      "ID": "VolumeSnapshot/openshift-virtualization-os-images/obj-1590",
+      "Cells": {
+        "age": 1314429,
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/snapshot.storage.k8s.io~v1~VolumeSnapshot/obj-1590",
+        "content": "snapcontent-00000000-0000-4000-8000-00000000022c",
+        "created": "2026-11-06T07:55:19Z",
+        "deletionPolicy": "Delete",
+        "error": null,
+        "indications": null,
+        "kind": "VolumeSnapshot",
+        "name": "obj-1590",
+        "namespace": "openshift-virtualization-os-images",
+        "phase": null,
+        "ready": "Ready",
+        "size": 32212254720,
+        "snapshotClass": "ocs-storagecluster-rbdplugin-snapclass",
+        "sourcePVC": "obj-1590",
+        "vm": null,
+        "vmSnapshot": null
+      }
+    },
+    {
+      "ID": "VolumeSnapshot/openshift-virtualization-os-images/obj-170",
+      "Cells": {
+        "age": 1314479,
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/snapshot.storage.k8s.io~v1~VolumeSnapshot/obj-170",
+        "content": "snapcontent-00000000-0000-4000-8000-000000000239",
+        "created": "2026-11-06T07:54:29Z",
+        "deletionPolicy": "Delete",
+        "error": null,
+        "indications": null,
+        "kind": "VolumeSnapshot",
+        "name": "obj-170",
+        "namespace": "openshift-virtualization-os-images",
+        "phase": null,
+        "ready": "Ready",
+        "size": 32212254720,
+        "snapshotClass": "ocs-storagecluster-rbdplugin-snapclass",
+        "sourcePVC": "obj-170",
+        "vm": null,
+        "vmSnapshot": null
+      }
+    },
+    {
+      "ID": "VolumeSnapshot/openshift-virtualization-os-images/obj-172",
+      "Cells": {
+        "age": 53806,
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/snapshot.storage.k8s.io~v1~VolumeSnapshot/obj-172",
+        "content": "snapcontent-00000000-0000-4000-8000-000000000238",
+        "created": "2026-11-20T22:05:42Z",
+        "deletionPolicy": "Delete",
+        "error": null,
+        "indications": null,
+        "kind": "VolumeSnapshot",
+        "name": "obj-172",
+        "namespace": "openshift-virtualization-os-images",
+        "phase": null,
+        "ready": "Ready",
+        "size": 32212254720,
+        "snapshotClass": "ocs-storagecluster-rbdplugin-snapclass",
+        "sourcePVC": "obj-172",
+        "vm": null,
+        "vmSnapshot": null
+      }
+    },
+    {
+      "ID": "VolumeSnapshot/openshift-virtualization-os-images/obj-173",
+      "Cells": {
+        "age": 960963,
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/snapshot.storage.k8s.io~v1~VolumeSnapshot/obj-173",
+        "content": "snapcontent-00000000-0000-4000-8000-000000000241",
+        "created": "2026-11-10T10:06:25Z",
+        "deletionPolicy": "Delete",
+        "error": null,
+        "indications": null,
+        "kind": "VolumeSnapshot",
+        "name": "obj-173",
+        "namespace": "openshift-virtualization-os-images",
+        "phase": null,
+        "ready": "Ready",
+        "size": 32212254720,
+        "snapshotClass": "ocs-storagecluster-rbdplugin-snapclass",
+        "sourcePVC": "obj-173",
+        "vm": null,
+        "vmSnapshot": null
+      }
+    },
+    {
+      "ID": "VolumeSnapshot/openshift-virtualization-os-images/obj-175",
+      "Cells": {
+        "age": 53777,
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/snapshot.storage.k8s.io~v1~VolumeSnapshot/obj-175",
+        "content": "snapcontent-00000000-0000-4000-8000-00000000022d",
+        "created": "2026-11-20T22:06:11Z",
+        "deletionPolicy": "Delete",
+        "error": null,
+        "indications": null,
+        "kind": "VolumeSnapshot",
+        "name": "obj-175",
+        "namespace": "openshift-virtualization-os-images",
+        "phase": null,
+        "ready": "Ready",
+        "size": 32212254720,
+        "snapshotClass": "ocs-storagecluster-rbdplugin-snapclass",
+        "sourcePVC": "obj-175",
+        "vm": null,
+        "vmSnapshot": null
+      }
+    },
+    {
+      "ID": "VolumeSnapshot/openshift-virtualization-os-images/obj-176",
+      "Cells": {
+        "age": 874596,
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/snapshot.storage.k8s.io~v1~VolumeSnapshot/obj-176",
+        "content": "snapcontent-00000000-0000-4000-8000-000000000231",
+        "created": "2026-11-11T10:05:52Z",
+        "deletionPolicy": "Delete",
+        "error": null,
+        "indications": null,
+        "kind": "VolumeSnapshot",
+        "name": "obj-176",
+        "namespace": "openshift-virtualization-os-images",
+        "phase": null,
+        "ready": "Ready",
+        "size": 32212254720,
+        "snapshotClass": "ocs-storagecluster-rbdplugin-snapclass",
+        "sourcePVC": "obj-176",
+        "vm": null,
+        "vmSnapshot": null
+      }
+    },
+    {
+      "ID": "VolumeSnapshot/openshift-virtualization-os-images/obj-177",
+      "Cells": {
+        "age": 1314477,
+        "console": "https://host-060.example.test/k8s/ns/openshift-virtualization-os-images/snapshot.storage.k8s.io~v1~VolumeSnapshot/obj-177",
+        "content": "snapcontent-00000000-0000-4000-8000-00000000022a",
+        "created": "2026-11-06T07:54:31Z",
+        "deletionPolicy": "Delete",
+        "error": null,
+        "indications": null,
+        "kind": "VolumeSnapshot",
+        "name": "obj-177",
+        "namespace": "openshift-virtualization-os-images",
+        "phase": null,
+        "ready": "Ready",
+        "size": 32212254720,
+        "snapshotClass": "ocs-storagecluster-rbdplugin-snapclass",
+        "sourcePVC": "obj-177",
+        "vm": null,
+        "vmSnapshot": null
+      }
+    }
+  ]
+}

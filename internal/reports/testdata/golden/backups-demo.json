@@ -1,0 +1,958 @@
+{
+  "report": {
+    "id": "backups",
+    "title": "Backup coverage",
+    "notes": [
+      "VirtLens reads KubeVirt snapshots and OADP/Velero backups and schedules. It does not read Veeam, Cohesity, Kasten, IBM Cloud Backup and Recovery or Regional DR, so a VM shown as having no recent backup VirtLens can see may still be protected by one of them. A backup that selects a VM may not hold its disks: Velero and its KubeVirt plug-in decide, volume by volume, which disks are copied, and VirtLens does not read that. A snapshot or a completed backup covers a VM when it is at most 48 hours old."
+    ],
+    "thresholds": [],
+    "summary": {
+      "cards": [
+        {
+          "id": "vms",
+          "label": "VMs",
+          "value": 50
+        },
+        {
+          "id": "both",
+          "label": "VMs with a snapshot and a backup",
+          "value": 1,
+          "note": "A backup that selects a VM may not hold its disks: Velero and its KubeVirt plug-in decide, volume by volume, which disks are copied, and VirtLens does not read that."
+        },
+        {
+          "id": "snapshot",
+          "label": "VMs with a snapshot only",
+          "value": 1
+        },
+        {
+          "id": "backup",
+          "label": "VMs with a backup only",
+          "value": 15,
+          "note": "A backup that selects a VM may not hold its disks: Velero and its KubeVirt plug-in decide, volume by volume, which disks are copied, and VirtLens does not read that."
+        },
+        {
+          "id": "none",
+          "label": "VMs with no recent backup VirtLens can see",
+          "value": 33
+        },
+        {
+          "id": "notknown",
+          "label": "VMs whose coverage is not known",
+          "value": 0
+        }
+      ],
+      "lists": []
+    },
+    "sentences": [
+      "33 of 50 VMs have no recent backup VirtLens can see (none in the last 48 hours). That does not mean no tool protects them. VirtLens does not read Veeam, Cohesity, Kasten, IBM Cloud Backup and Recovery or Regional DR.",
+      "They include data/archive-01, data/etl-01, data/etl-02 and 30 more.",
+      "A backup that selects a VM may not hold its disks: Velero and its KubeVirt plug-in decide, volume by volume, which disks are copied, and VirtLens does not read that."
+    ]
+  },
+  "rows": [
+    {
+      "id": "data/archive-01",
+      "cells": {
+        "backup": "weekly-data-20261119050000",
+        "backupPhase": "Failed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/archive-01",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": "2026-11-15T05:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "data",
+        "reason": null,
+        "schedule": "weekly-data",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Stopped",
+        "vm": "archive-01"
+      }
+    },
+    {
+      "id": "data/etl-01",
+      "cells": {
+        "backup": "weekly-data-20261119050000",
+        "backupPhase": "Failed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-01",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": "2026-11-15T05:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "data",
+        "reason": null,
+        "schedule": "weekly-data",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "etl-01"
+      }
+    },
+    {
+      "id": "data/etl-02",
+      "cells": {
+        "backup": "weekly-data-20261119050000",
+        "backupPhase": "Failed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-02",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": "2026-11-15T05:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "data",
+        "reason": null,
+        "schedule": "weekly-data",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "etl-02"
+      }
+    },
+    {
+      "id": "data/etl-03",
+      "cells": {
+        "backup": "weekly-data-20261119050000",
+        "backupPhase": "Failed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/etl-03",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": "2026-11-15T05:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "data",
+        "reason": null,
+        "schedule": "weekly-data",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "ErrorUnschedulable",
+        "vm": "etl-03"
+      }
+    },
+    {
+      "id": "data/import-01",
+      "cells": {
+        "backup": "weekly-data-20261119050000",
+        "backupPhase": "Failed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/import-01",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": "2026-11-15T05:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "data",
+        "reason": null,
+        "schedule": "weekly-data",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "DataVolumeError",
+        "vm": "import-01"
+      }
+    },
+    {
+      "id": "data/svc-08",
+      "cells": {
+        "backup": "weekly-data-20261119050000",
+        "backupPhase": "Failed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/svc-08",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": "2026-11-15T05:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "data",
+        "reason": null,
+        "schedule": "weekly-data",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Stopped",
+        "vm": "svc-08"
+      }
+    },
+    {
+      "id": "data/warehouse-01",
+      "cells": {
+        "backup": "weekly-data-20261119050000",
+        "backupPhase": "Failed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/data/kubevirt.io~v1~VirtualMachine/warehouse-01",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": "2026-11-15T05:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "data",
+        "reason": null,
+        "schedule": "weekly-data",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "warehouse-01"
+      }
+    },
+    {
+      "id": "dev/api-03",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/api-03",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "dev",
+        "reason": null,
+        "schedule": "dev-adhoc (paused)",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "api-03"
+      }
+    },
+    {
+      "id": "dev/build-01",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/build-01",
+        "coverage": "Snapshot",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "dev",
+        "reason": null,
+        "schedule": "dev-adhoc (paused)",
+        "snapshot": "2026-11-19T06:00:00Z",
+        "snapshotAge": 10800,
+        "status": "Running",
+        "vm": "build-01"
+      }
+    },
+    {
+      "id": "dev/build-02",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/build-02",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "dev",
+        "reason": null,
+        "schedule": "dev-adhoc (paused)",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Paused",
+        "vm": "build-02"
+      }
+    },
+    {
+      "id": "dev/custom-it-01",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/custom-it-01",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "dev",
+        "reason": null,
+        "schedule": "dev-adhoc (paused)",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Stopped",
+        "vm": "custom-it-01"
+      }
+    },
+    {
+      "id": "dev/dev-01",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/dev-01",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "dev",
+        "reason": null,
+        "schedule": "dev-adhoc (paused)",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "dev-01"
+      }
+    },
+    {
+      "id": "dev/dev-02",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/dev-02",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "dev",
+        "reason": null,
+        "schedule": "dev-adhoc (paused)",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "dev-02"
+      }
+    },
+    {
+      "id": "dev/dev-03",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/dev-03",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "dev",
+        "reason": null,
+        "schedule": "dev-adhoc (paused)",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Stopped",
+        "vm": "dev-03"
+      }
+    },
+    {
+      "id": "dev/dev-04",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/dev-04",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "dev",
+        "reason": null,
+        "schedule": "dev-adhoc (paused)",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Stopped",
+        "vm": "dev-04"
+      }
+    },
+    {
+      "id": "dev/ingest-06",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/ingest-06",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "dev",
+        "reason": null,
+        "schedule": "dev-adhoc (paused)",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "ingest-06"
+      }
+    },
+    {
+      "id": "dev/ingest-08",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/ingest-08",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "dev",
+        "reason": null,
+        "schedule": "dev-adhoc (paused)",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "ingest-08"
+      }
+    },
+    {
+      "id": "dev/legacy-it-01",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/legacy-it-01",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "dev",
+        "reason": null,
+        "schedule": "dev-adhoc (paused)",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Stopped",
+        "vm": "legacy-it-01"
+      }
+    },
+    {
+      "id": "dev/mq-01",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/mq-01",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "dev",
+        "reason": null,
+        "schedule": "dev-adhoc (paused)",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "mq-01"
+      }
+    },
+    {
+      "id": "dev/pending-01",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/pending-01",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "dev",
+        "reason": null,
+        "schedule": "dev-adhoc (paused)",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "WaitingForVolumeBinding",
+        "vm": "pending-01"
+      }
+    },
+    {
+      "id": "dev/sandbox-01",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/sandbox-01",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "dev",
+        "reason": null,
+        "schedule": "dev-adhoc (paused)",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Stopped",
+        "vm": "sandbox-01"
+      }
+    },
+    {
+      "id": "dev/test-win-01",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/test-win-01",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "dev",
+        "reason": null,
+        "schedule": "dev-adhoc (paused)",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "test-win-01"
+      }
+    },
+    {
+      "id": "dev/test-win-02",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/dev/kubevirt.io~v1~VirtualMachine/test-win-02",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "dev",
+        "reason": null,
+        "schedule": "dev-adhoc (paused)",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "test-win-02"
+      }
+    },
+    {
+      "id": "edge/app-06",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/app-06",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "edge",
+        "reason": null,
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "app-06"
+      }
+    },
+    {
+      "id": "edge/app-08",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/app-08",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "edge",
+        "reason": null,
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "app-08"
+      }
+    },
+    {
+      "id": "edge/gateway-01",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/gateway-01",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "edge",
+        "reason": null,
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "gateway-01"
+      }
+    },
+    {
+      "id": "edge/gateway-02",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/gateway-02",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "edge",
+        "reason": null,
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "gateway-02"
+      }
+    },
+    {
+      "id": "edge/ingest-09",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/ingest-09",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "edge",
+        "reason": null,
+        "schedule": null,
+        "snapshot": "2026-11-09T10:52:35Z",
+        "snapshotAge": 857245,
+        "status": "Running",
+        "vm": "ingest-09"
+      }
+    },
+    {
+      "id": "edge/monitor-01",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/monitor-01",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "edge",
+        "reason": null,
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Stopped",
+        "vm": "monitor-01"
+      }
+    },
+    {
+      "id": "edge/mq-01",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/mq-01",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "edge",
+        "reason": null,
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "mq-01"
+      }
+    },
+    {
+      "id": "edge/proxy-01",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/proxy-01",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "edge",
+        "reason": null,
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "proxy-01"
+      }
+    },
+    {
+      "id": "edge/proxy-02",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/proxy-02",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "edge",
+        "reason": null,
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Stopped",
+        "vm": "proxy-02"
+      }
+    },
+    {
+      "id": "edge/report-04",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/report-04",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "edge",
+        "reason": null,
+        "schedule": null,
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "report-04"
+      }
+    },
+    {
+      "id": "edge/report-08",
+      "cells": {
+        "backup": null,
+        "backupPhase": null,
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/edge/kubevirt.io~v1~VirtualMachine/report-08",
+        "coverage": "No recent backup VirtLens can see",
+        "lastCompleted": null,
+        "location": null,
+        "namespace": "edge",
+        "reason": null,
+        "schedule": null,
+        "snapshot": "2026-09-22T05:22:16Z",
+        "snapshotAge": 5024264,
+        "status": "Running",
+        "vm": "report-08"
+      }
+    },
+    {
+      "id": "prod/api-07",
+      "cells": {
+        "backup": "nightly-prod-20261119010000",
+        "backupPhase": "Completed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/api-07",
+        "coverage": "Backup",
+        "lastCompleted": "2026-11-19T01:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "prod",
+        "reason": null,
+        "schedule": "nightly-prod",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "api-07"
+      }
+    },
+    {
+      "id": "prod/app-03",
+      "cells": {
+        "backup": "nightly-prod-20261119010000",
+        "backupPhase": "Completed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/app-03",
+        "coverage": "Backup",
+        "lastCompleted": "2026-11-19T01:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "prod",
+        "reason": null,
+        "schedule": "nightly-prod",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "app-03"
+      }
+    },
+    {
+      "id": "prod/batch-01",
+      "cells": {
+        "backup": "nightly-prod-20261119010000",
+        "backupPhase": "Completed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/batch-01",
+        "coverage": "Backup",
+        "lastCompleted": "2026-11-19T01:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "prod",
+        "reason": null,
+        "schedule": "nightly-prod",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "batch-01"
+      }
+    },
+    {
+      "id": "prod/cache-01",
+      "cells": {
+        "backup": "nightly-prod-20261119010000",
+        "backupPhase": "Completed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/cache-01",
+        "coverage": "Backup",
+        "lastCompleted": "2026-11-19T01:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "prod",
+        "reason": null,
+        "schedule": "nightly-prod",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "cache-01"
+      }
+    },
+    {
+      "id": "prod/db-01",
+      "cells": {
+        "backup": "nightly-prod-20261119010000",
+        "backupPhase": "Completed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/db-01",
+        "coverage": "Backup",
+        "lastCompleted": "2026-11-19T01:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "prod",
+        "reason": null,
+        "schedule": "nightly-prod",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "db-01"
+      }
+    },
+    {
+      "id": "prod/db-02",
+      "cells": {
+        "backup": "nightly-prod-20261119010000",
+        "backupPhase": "Completed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/db-02",
+        "coverage": "Backup",
+        "lastCompleted": "2026-11-19T01:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "prod",
+        "reason": null,
+        "schedule": "nightly-prod",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "db-02"
+      }
+    },
+    {
+      "id": "prod/jump-06",
+      "cells": {
+        "backup": "nightly-prod-20261119010000",
+        "backupPhase": "Completed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/jump-06",
+        "coverage": "Backup",
+        "lastCompleted": "2026-11-19T01:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "prod",
+        "reason": null,
+        "schedule": "nightly-prod",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "jump-06"
+      }
+    },
+    {
+      "id": "prod/legacy-app",
+      "cells": {
+        "backup": "nightly-prod-20261119010000",
+        "backupPhase": "Completed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/legacy-app",
+        "coverage": "Backup",
+        "lastCompleted": "2026-11-19T01:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "prod",
+        "reason": null,
+        "schedule": "nightly-prod",
+        "snapshot": "2026-10-03T04:55:23Z",
+        "snapshotAge": 4075477,
+        "status": "Running",
+        "vm": "legacy-app"
+      }
+    },
+    {
+      "id": "prod/mig-01",
+      "cells": {
+        "backup": "nightly-prod-20261119010000",
+        "backupPhase": "Completed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/mig-01",
+        "coverage": "Backup",
+        "lastCompleted": "2026-11-19T01:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "prod",
+        "reason": null,
+        "schedule": "nightly-prod",
+        "snapshot": "2026-10-01T14:24:12Z",
+        "snapshotAge": 4214148,
+        "status": "Migrating",
+        "vm": "mig-01"
+      }
+    },
+    {
+      "id": "prod/queue-01",
+      "cells": {
+        "backup": "nightly-prod-20261119010000",
+        "backupPhase": "Completed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/queue-01",
+        "coverage": "Backup",
+        "lastCompleted": "2026-11-19T01:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "prod",
+        "reason": null,
+        "schedule": "nightly-prod",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "queue-01"
+      }
+    },
+    {
+      "id": "prod/report-01",
+      "cells": {
+        "backup": "nightly-prod-20261119010000",
+        "backupPhase": "Completed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/report-01",
+        "coverage": "Backup",
+        "lastCompleted": "2026-11-19T01:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "prod",
+        "reason": null,
+        "schedule": "nightly-prod",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Stopped",
+        "vm": "report-01"
+      }
+    },
+    {
+      "id": "prod/svc-06",
+      "cells": {
+        "backup": "nightly-prod-20261119010000",
+        "backupPhase": "Completed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/svc-06",
+        "coverage": "Backup",
+        "lastCompleted": "2026-11-19T01:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "prod",
+        "reason": null,
+        "schedule": "nightly-prod",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "svc-06"
+      }
+    },
+    {
+      "id": "prod/web-01",
+      "cells": {
+        "backup": "nightly-prod-20261119010000",
+        "backupPhase": "Completed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/web-01",
+        "coverage": "Backup",
+        "lastCompleted": "2026-11-19T01:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "prod",
+        "reason": null,
+        "schedule": "nightly-prod",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "web-01"
+      }
+    },
+    {
+      "id": "prod/web-02",
+      "cells": {
+        "backup": "nightly-prod-20261119010000",
+        "backupPhase": "Completed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/web-02",
+        "coverage": "Snapshot and backup",
+        "lastCompleted": "2026-11-19T01:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "prod",
+        "reason": null,
+        "schedule": "nightly-prod",
+        "snapshot": "2026-11-19T04:00:00Z",
+        "snapshotAge": 18000,
+        "status": "Running",
+        "vm": "web-02"
+      }
+    },
+    {
+      "id": "prod/web-03",
+      "cells": {
+        "backup": "nightly-prod-20261119010000",
+        "backupPhase": "Completed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/web-03",
+        "coverage": "Backup",
+        "lastCompleted": "2026-11-19T01:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "prod",
+        "reason": null,
+        "schedule": "nightly-prod",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "web-03"
+      }
+    },
+    {
+      "id": "prod/worker-08",
+      "cells": {
+        "backup": "nightly-prod-20261119010000",
+        "backupPhase": "Completed",
+        "console": "https://console-openshift-console.apps.demo.example.test/k8s/ns/prod/kubevirt.io~v1~VirtualMachine/worker-08",
+        "coverage": "Backup",
+        "lastCompleted": "2026-11-19T01:00:00Z",
+        "location": "ibm-cos-eu-de",
+        "namespace": "prod",
+        "reason": null,
+        "schedule": "nightly-prod",
+        "snapshot": null,
+        "snapshotAge": null,
+        "status": "Running",
+        "vm": "worker-08"
+      }
+    }
+  ],
+  "state": {
+    "Kind": "ok",
+    "Message": "VirtLens reads KubeVirt snapshots and OADP/Velero backups and schedules. It does not read Veeam, Cohesity, Kasten, IBM Cloud Backup and Recovery or Regional DR, so a VM shown as having no recent backup VirtLens can see may still be protected by one of them. A backup that selects a VM may not hold its disks: Velero and its KubeVirt plug-in decide, volume by volume, which disks are copied, and VirtLens does not read that. A snapshot or a completed backup covers a VM when it is at most 48 hours old."
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "images": {
+    "compare-workbooks-changed.png": {
+      "source": "demo",
+      "version": "built in",
+      "page": "tutorial-compare-workbooks",
+      "step": "Step 4",
+      "viewport": "1280x800",
+      "theme": "light",
+      "shows": [
+        "archive-01-renamed"
+      ]
+    },
+    "compare-workbooks-chosen.png": {
+      "source": "demo",
+      "version": "built in",
+      "page": "tutorial-compare-workbooks",
+      "step": "Step 2",
+      "viewport": "1280x800",
+      "theme": "light",
+      "shows": [
+        "last-week.xlsx",
+        "this-week.xlsx"
+      ]
+    },
+    "compare-workbooks-empty.png": {
+      "source": "demo",
+      "version": "built in",
+      "page": "tutorial-compare-workbooks",
+      "step": "Step 1",
+      "viewport": "1280x800",
+      "theme": "light",
+      "shows": [
+        "Older workbook",
+        "Newer workbook"
+      ]
+    },
+    "compare-workbooks-summary.png": {
+      "source": "demo",
+      "version": "built in",
+      "page": "tutorial-compare-workbooks",
+      "step": "Step 3",
+      "viewport": "1280x800",
+      "theme": "light",
+      "shows": [
+        "Added 1",
+        "Removed 0",
+        "Changed 1",
+        "Unchanged 49",
+        "cluster not named, 51 VMs"
+      ]
+    },
+    "export-menu.png": {
+      "source": "demo",
+      "version": "built in",
+      "page": "tutorial-export-workbook",
+      "step": "Step 1",
+      "viewport": "1280x800",
+      "theme": "light",
+      "shows": [
+        "Workbook (all tables)",
+        "This table as CSV"
+      ]
+    },
+    "find-vm-hardware.png": {
+      "source": "demo",
+      "version": "built in",
+      "page": "tutorial-find-a-vm",
+      "step": "Step 4",
+      "viewport": "1280x800",
+      "theme": "light",
+      "shows": [
+        "32 (4 sockets × 8 cores × 1 thread)",
+        "Provisioned storage 30 GiB"
+      ]
+    },
+    "find-vm-quick-view.png": {
+      "source": "demo",
+      "version": "built in",
+      "page": "tutorial-find-a-vm",
+      "step": "Step 3",
+      "viewport": "1280x800",
+      "theme": "light",
+      "shows": [
+        "ErrorUnschedulable",
+        "512 GiB",
+        "Open the full page of etl-03"
+      ]
+    },
+    "find-vm-search.png": {
+      "source": "demo",
+      "version": "built in",
+      "page": "tutorial-find-a-vm",
+      "step": "Step 2",
+      "viewport": "1280x800",
+      "theme": "light",
+      "shows": [
+        "1–3 of 3 items"
+      ]
+    },
+    "find-vm-table.png": {
+      "source": "demo",
+      "version": "built in",
+      "page": "tutorial-find-a-vm",
+      "step": "Step 1",
+      "viewport": "1280x800",
+      "theme": "light",
+      "shows": [
+        "archive-01",
+        "etl-03"
+      ]
+    },
+    "first-sign-in-dashboard.png": {
+      "source": "lab-bundle",
+      "version": "2026-11-21",
+      "page": "tutorial-first-sign-in",
+      "step": "Step 4",
+      "viewport": "1280x800",
+      "theme": "light",
+      "shows": [
+        "Total VMs 44",
+        "Findings 112",
+        "Nodes ready 3 of 3"
+      ]
+    },
+    "first-sign-in-page.png": {
+      "source": "demo",
+      "version": "built in",
+      "page": "tutorial-first-sign-in",
+      "step": "Step 1",
+      "viewport": "1280x800",
+      "theme": "light",
+      "shows": [
+        "Sign in to VirtLens",
+        "API address"
+      ]
+    },
+    "first-sign-in-token-form.png": {
+      "source": "demo",
+      "version": "built in",
+      "page": "tutorial-first-sign-in",
+      "step": "Step 2",
+      "viewport": "1280x800",
+      "theme": "light",
+      "shows": [
+        "Cluster CA certificate (optional)"
+      ]
+    },
+    "health-finding-open.png": {
+      "source": "lab-bundle",
+      "version": "2026-11-21",
+      "page": "tutorial-health-findings",
+      "step": "Step 2",
+      "viewport": "1280x800",
+      "theme": "light",
+      "shows": [
+        "has been Pending for 14 days",
+        "Impact",
+        "Fix"
+      ]
+    },
+    "health-view.png": {
+      "source": "lab-bundle",
+      "version": "2026-11-21",
+      "page": "tutorial-health-findings",
+      "step": "Step 1",
+      "viewport": "1280x800",
+      "theme": "light",
+      "shows": [
+        "All (112)",
+        "Error (1)",
+        "Warning (45)",
+        "Info (66)"
+      ]
+    },
+    "health-warnings.png": {
+      "source": "lab-bundle",
+      "version": "2026-11-21",
+      "page": "tutorial-health-findings",
+      "step": "Step 3",
+      "viewport": "1280x800",
+      "theme": "light",
+      "shows": [
+        "Warning (45)"
+      ]
+    },
+    "reports-capacity.png": {
+      "source": "lab-bundle",
+      "version": "2026-11-21",
+      "page": "tutorial-reports",
+      "step": "Step 2",
+      "viewport": "1280x800",
+      "theme": "light",
+      "shows": [
+        "Small VMs (2 vCPUs, 4 GiB) that fit 70",
+        "Medium VMs (4 vCPUs, 16 GiB) that fit 34",
+        "Large VMs (8 vCPUs, 32 GiB) that fit 16"
+      ]
+    },
+    "reports-rightsize.png": {
+      "source": "lab-bundle",
+      "version": "2026-11-21",
+      "page": "tutorial-reports",
+      "step": "Step 3",
+      "viewport": "1280x800",
+      "theme": "light",
+      "shows": [
+        "Usage over the last 7 days was not read",
+        "VMs stopped past the threshold 0"
+      ]
+    },
+    "reports-showback.png": {
+      "source": "lab-bundle",
+      "version": "2026-11-21",
+      "page": "tutorial-reports",
+      "step": "Step 4",
+      "viewport": "1280x800",
+      "theme": "light",
+      "shows": [
+        "Namespaces with VMs 5",
+        "VMs 44"
+      ]
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+ "title": "Read a VirtLens report page: cards, lists and thresholds",
+ "frames": [
+  {
+   "id": "br",
+   "type": "public",
+   "label": "Your browser",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "lft",
+   "icon": "Browser",
+   "label": "Report page",
+   "x": 0,
+   "y": 117,
+   "in": "br"
+  },
+  {
+   "id": "m0",
+   "icon": "ibm2/management/monitoring_metrics",
+   "label": "Card",
+   "x": 360,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "m1",
+   "icon": "ibm2/analytics/analytics",
+   "label": "List",
+   "x": 360,
+   "y": 117,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "m2",
+   "icon": "ibm2/data/data_sources",
+   "label": "Table",
+   "x": 360,
+   "y": 234,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  }
+ ],
+ "edges": [
+  {
+   "from": "lft",
+   "to": "m0",
+   "label": "shows",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "lft",
+   "to": "m1",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "lft",
+   "to": "m2",
+   "exit": "right",
+   "entry": "left"
+  }
+ ],
+ "legend": [
+  "Bold: what a report page describes",
+  "1  A card is one number",
+  "2  A list is a short list of counts",
+  "3  The rows are in a table with its own page"
+ ]
+}

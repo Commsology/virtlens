@@ -1,0 +1,74 @@
+{
+  "State": "ok",
+  "Message": "VirtLens reads NetworkPolicy and MultiNetworkPolicy objects and whether MultiNetworkPolicy is switched on. It does not read AdminNetworkPolicy, BaselineAdminNetworkPolicy, EgressFirewall, firewalls or security groups outside the cluster, so an interface shown as having no policy VirtLens can see may still be restricted by one of them.",
+  "Rows": [
+    {
+      "ID": "net/s1/default",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress and egress",
+        "egress": "Selected by a policy",
+        "ingress": "Selected by a policy",
+        "interface": "default",
+        "nad": null,
+        "namespace": "net",
+        "network": "Pod network",
+        "policies": "deny-all",
+        "reason": null,
+        "status": "Running",
+        "vm": "s1"
+      }
+    },
+    {
+      "ID": "net/s1/vlan",
+      "Cells": {
+        "coverage": "Policy selects it",
+        "denyAll": "Ingress",
+        "egress": "No policy VirtLens can see",
+        "ingress": "Selected by a policy",
+        "interface": "vlan",
+        "nad": "net/vlan-205",
+        "namespace": "net",
+        "network": "Secondary network",
+        "policies": "vlan-in",
+        "reason": "OVN-Kubernetes is documented to enforce MultiNetworkPolicy on a localnet network, but that has not been seen on a cluster. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+        "status": "Running",
+        "vm": "s1"
+      }
+    },
+    {
+      "ID": "net/s2/vlan",
+      "Cells": {
+        "coverage": "No policy VirtLens can see",
+        "denyAll": "None",
+        "egress": "No policy VirtLens can see",
+        "ingress": "No policy VirtLens can see",
+        "interface": "vlan",
+        "nad": "net/vlan-205",
+        "namespace": "net",
+        "network": "Secondary network",
+        "policies": null,
+        "reason": "OVN-Kubernetes is documented to enforce MultiNetworkPolicy on a localnet network, but that has not been seen on a cluster. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+        "status": "Running",
+        "vm": "s2"
+      }
+    },
+    {
+      "ID": "net/s3/legacy",
+      "Cells": {
+        "coverage": "Not known",
+        "denyAll": null,
+        "egress": null,
+        "ingress": null,
+        "interface": "legacy",
+        "nad": "net/legacy-bridge",
+        "namespace": "net",
+        "network": "Secondary network",
+        "policies": null,
+        "reason": "This network uses the \"cnv-bridge\" plugin. OVN-Kubernetes enforces MultiNetworkPolicy on its own networks; on others a separate component does, and VirtLens has not seen it enforced for a VM, so whether a policy applies is not known. A NetworkPolicy does not police a secondary network (measured on a ROVS cluster), and neither does an admin network policy; only a MultiNetworkPolicy can.",
+        "status": "Running",
+        "vm": "s3"
+      }
+    }
+  ]
+}

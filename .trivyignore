@@ -1,0 +1,9 @@
+# Findings the owner has accepted in the release images. The release fails on every other HIGH or CRITICAL finding.
+#
+# An entry is two lines: the reason, then the id and the date the acceptance ends (at most six months ahead):
+#
+#   # reason: <why the finding does not matter for this image, at least 20 characters>
+#   CVE-2026-12345 exp:2027-03-01
+#
+# internal/repocheck/trivyignore_test.go fails on an entry with no reason or no date and on one that has expired.
+# Nothing is accepted yet.

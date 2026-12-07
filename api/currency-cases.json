@@ -1,0 +1,61 @@
+{
+  "rule": {
+    "pattern": "^[\\p{L}\\p{Sc}]*$",
+    "maxLength": 8,
+    "message": "The currency label is at most 8 letters or currency symbols."
+  },
+  "cases": [
+    {
+      "value": "",
+      "valid": true
+    },
+    {
+      "value": "USD",
+      "valid": true
+    },
+    {
+      "value": "£",
+      "valid": true
+    },
+    {
+      "value": "€",
+      "valid": true
+    },
+    {
+      "value": "¥$",
+      "valid": true
+    },
+    {
+      "value": "ß",
+      "valid": true
+    },
+    {
+      "value": "ABCDEFGH",
+      "valid": true
+    },
+    {
+      "value": "ABCDEFGHI",
+      "valid": false
+    },
+    {
+      "value": "U\"SD",
+      "valid": false
+    },
+    {
+      "value": "<script>",
+      "valid": false
+    },
+    {
+      "value": "US D",
+      "valid": false
+    },
+    {
+      "value": "US1",
+      "valid": false
+    },
+    {
+      "value": "😀",
+      "valid": false
+    }
+  ]
+}

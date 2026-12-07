@@ -1,0 +1,421 @@
+// The stylesheet of the manual the Go server serves at /docs (internal/manual/assets/manual.css).
+// It is built from this file, so every colour, space and type size is a Carbon token. The manual
+// follows the reader's operating system theme, and prints on white.
+@use '@carbon/styles/scss/themes';
+@use '@carbon/styles/scss/theme';
+@use '@carbon/styles/scss/spacing' as *;
+@use '@carbon/styles/scss/type' as *;
+
+// The fonts of the web interface, served by the program at /docs/fonts so the manual needs no network. A
+// computer without them gets the next font of Carbon's stack while they load.
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-display: swap;
+  font-weight: 400;
+  src: url('fonts/IBMPlexSans-Regular-Latin1.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-display: swap;
+  font-weight: 600;
+  src: url('fonts/IBMPlexSans-SemiBold-Latin1.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-display: swap;
+  font-weight: 400;
+  src: url('fonts/IBMPlexMono-Regular-Latin1.woff2') format('woff2');
+}
+
+:root {
+  @include theme.theme(themes.$white);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    @include theme.theme(themes.$g100);
+
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  @include type-style('body-02');
+  @include font-family('sans');
+  background: theme.$background;
+  color: theme.$text-primary;
+  margin: 0;
+}
+
+a {
+  color: theme.$link-primary;
+
+  &:hover {
+    color: theme.$link-primary-hover;
+  }
+
+  &:visited {
+    color: theme.$link-visited;
+  }
+}
+
+a:focus-visible,
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid theme.$focus;
+  outline-offset: 2px;
+}
+
+.skip {
+  background: theme.$background-inverse;
+  color: theme.$text-inverse;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  padding: $spacing-03 $spacing-05;
+  position: absolute;
+  transform: translateY(-100%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+.bar {
+  align-items: center;
+  background: theme.$layer-01;
+  border-block-end: 1px solid theme.$border-subtle-01;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-05;
+  padding: $spacing-04 $spacing-05;
+}
+
+.bar-name {
+  @include type-style('heading-02');
+  color: theme.$text-primary;
+  text-decoration: none;
+
+  &:visited {
+    color: theme.$text-primary;
+  }
+}
+
+.bar-app {
+  margin-inline-start: auto;
+}
+
+.search {
+  align-items: center;
+  display: flex;
+  gap: $spacing-03;
+
+  label {
+    @include type-style('label-01');
+    color: theme.$text-secondary;
+  }
+
+  input {
+    @include type-style('body-compact-01');
+    @include font-family('sans');
+    background: theme.$field-01;
+    block-size: 2.5rem;
+    border: 0;
+    border-block-end: 1px solid theme.$border-strong-01;
+    color: theme.$text-primary;
+    inline-size: 14rem;
+    max-inline-size: 100%;
+    padding-inline: $spacing-05;
+  }
+
+  button {
+    @include type-style('body-compact-01');
+    @include font-family('sans');
+    background: theme.$background-brand;
+    block-size: 2.5rem;
+    border: 0;
+    color: theme.$text-on-color;
+    cursor: pointer;
+    padding-inline: $spacing-05;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-07;
+  margin-inline: auto;
+  max-inline-size: 80rem;
+  padding: $spacing-06 $spacing-05;
+}
+
+.contents {
+  align-self: flex-start;
+  flex: 0 0 16rem;
+  inset-block-start: $spacing-05;
+  max-block-size: calc(100vh - #{$spacing-07});
+  overflow-y: auto;
+  position: sticky;
+
+  h2 {
+    @include type-style('label-01');
+    color: theme.$text-secondary;
+    margin-block: $spacing-06 $spacing-02;
+
+    &:first-child {
+      margin-block-start: 0;
+    }
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    @include type-style('body-compact-01');
+  }
+
+  a {
+    border-inline-start: 3px solid transparent;
+    display: block;
+    padding: $spacing-02 $spacing-03 $spacing-02 $spacing-04;
+
+    &:hover {
+      background: theme.$background-hover;
+    }
+
+    &:visited {
+      color: theme.$link-primary;
+    }
+  }
+
+  a[aria-current='page'] {
+    border-inline-start-color: theme.$border-interactive;
+    color: theme.$text-primary;
+    font-weight: 600;
+    text-decoration: none;
+  }
+}
+
+main {
+  flex: 1 1 24rem;
+  max-inline-size: 48rem;
+  min-inline-size: 0;
+}
+
+.onpage {
+  background: theme.$layer-01;
+  margin-block-end: $spacing-06;
+  padding: $spacing-04 $spacing-05;
+
+  h2 {
+    @include type-style('heading-01');
+    margin: 0 0 $spacing-03;
+  }
+
+  ul {
+    margin: 0;
+    padding-inline-start: $spacing-05;
+  }
+}
+
+article {
+  h1 {
+    @include type-style('heading-05');
+    margin-block: 0 $spacing-06;
+  }
+
+  h2 {
+    @include type-style('heading-04');
+    margin-block: $spacing-07 $spacing-04;
+  }
+
+  h3 {
+    @include type-style('heading-03');
+    margin-block: $spacing-06 $spacing-03;
+  }
+
+  p,
+  li {
+    max-inline-size: 40rem;
+  }
+
+  ul,
+  ol {
+    margin-block: 0 $spacing-05;
+    padding-inline-start: $spacing-06;
+  }
+
+  li {
+    margin-block-end: $spacing-02;
+  }
+
+  p {
+    margin-block: 0 $spacing-05;
+  }
+
+  code {
+    @include type-style('code-01');
+    @include font-family('mono');
+    background: theme.$layer-01;
+    padding-inline: $spacing-02;
+  }
+
+  pre {
+    background: theme.$layer-01;
+    margin-block: 0 $spacing-05;
+    overflow-x: auto;
+    padding: $spacing-04 $spacing-05;
+
+    code {
+      @include type-style('code-02');
+      @include font-family('mono');
+      background: none;
+      padding: 0;
+    }
+  }
+
+  img {
+    border: 1px solid theme.$border-subtle-01;
+    block-size: auto;
+    display: block;
+    inline-size: auto;
+    margin-block: 0 $spacing-05;
+    max-inline-size: 100%;
+  }
+
+  table {
+    border-collapse: collapse;
+    display: block;
+    margin-block-end: $spacing-05;
+    overflow-x: auto;
+  }
+
+  th,
+  td {
+    @include type-style('body-compact-01');
+    border-block-end: 1px solid theme.$border-subtle-01;
+    padding: $spacing-03 $spacing-05;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  th {
+    background: theme.$layer-01;
+  }
+
+  blockquote {
+    border-inline-start: 3px solid theme.$border-strong-01;
+    margin-inline: 0;
+    padding-inline: $spacing-05;
+  }
+}
+
+.results {
+  list-style: none;
+  padding: 0;
+
+  p {
+    color: theme.$text-secondary;
+    margin-block: $spacing-02 $spacing-05;
+  }
+}
+
+footer {
+  @include type-style('helper-text-01');
+  border-block-start: 1px solid theme.$border-subtle-01;
+  color: theme.$text-secondary;
+  margin-inline: auto;
+  max-inline-size: 80rem;
+  padding: $spacing-05;
+}
+
+// On a narrow screen the page comes first and the long contents list follows it.
+@media (max-width: 66rem) {
+  .contents {
+    flex-basis: 100%;
+    max-block-size: none;
+    order: 2;
+    overflow-y: visible;
+    position: static;
+  }
+
+  main {
+    order: 1;
+  }
+
+  .search {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+  }
+
+  .bar-app {
+    margin-inline-start: 0;
+  }
+}
+
+@media print {
+  :root {
+    @include theme.theme(themes.$white);
+
+    color-scheme: light;
+  }
+
+  .skip,
+  .bar,
+  .contents,
+  .onpage,
+  footer {
+    display: none;
+  }
+
+  body {
+    background: theme.$background;
+    color: theme.$text-primary;
+  }
+
+  .layout {
+    display: block;
+    max-inline-size: none;
+    padding: 0;
+  }
+
+  main {
+    max-inline-size: none;
+  }
+
+  article {
+    h1,
+    h2,
+    h3 {
+      break-after: avoid;
+    }
+
+    pre,
+    table,
+    blockquote {
+      break-inside: avoid;
+    }
+
+    a {
+      color: theme.$text-primary;
+    }
+  }
+
+  article a[href^='http']::after {
+    content: ' (' attr(href) ')';
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "hot/hp-impossible",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.edge.example.test/k8s/ns/hot/kubevirt.io~v1~VirtualMachine/hp-impossible",
+        "guest": 4294967296,
+        "guestConfigured": 4294967296,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "hot",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "hp-impossible"
+      }
+    },
+    {
+      "ID": "hot/hp-memory",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.edge.example.test/k8s/ns/hot/kubevirt.io~v1~VirtualMachine/hp-memory",
+        "guest": 4294967296,
+        "guestConfigured": 8589934592,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": 17179869184,
+        "namespace": "hot",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "hp-memory"
+      }
+    },
+    {
+      "ID": "hot/hp-pending",
+      "Cells": {
+        "console": "https://console-openshift-console.apps.edge.example.test/k8s/ns/hot/kubevirt.io~v1~VirtualMachine/hp-pending",
+        "guest": 4294967296,
+        "guestConfigured": 4294967296,
+        "guestRequested": null,
+        "hostResident": null,
+        "hugepages": "none",
+        "limits": null,
+        "maxGuest": null,
+        "namespace": "hot",
+        "overcommitPercent": null,
+        "requests": null,
+        "used": null,
+        "usedReason": null,
+        "vm": "hp-pending"
+      }
+    }
+  ]
+}

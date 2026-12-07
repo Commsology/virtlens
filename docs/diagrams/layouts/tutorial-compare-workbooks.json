@@ -1,0 +1,85 @@
+{
+ "title": "Compare two VirtLens workbooks to see what changed",
+ "frames": [
+  {
+   "id": "fl",
+   "type": "public",
+   "label": "Your computer",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "w1",
+   "icon": "Backup",
+   "label": "Workbook A",
+   "x": 0,
+   "y": 0,
+   "in": "fl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "w2",
+   "icon": "Backup",
+   "label": "Workbook B",
+   "x": 0,
+   "y": 123,
+   "in": "fl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "cmp",
+   "icon": "ibm2/analytics/analytics",
+   "label": "Compare page",
+   "x": 360,
+   "y": 58,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  },
+  {
+   "id": "sm",
+   "icon": "Auditing",
+   "label": "Summary and\nlists",
+   "x": 619,
+   "y": 58,
+   "in": "vl",
+   "new": true,
+   "callout": 4
+  }
+ ],
+ "edges": [
+  {
+   "from": "w1",
+   "to": "cmp",
+   "label": "choose",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "w2",
+   "to": "cmp",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "cmp",
+   "to": "sm"
+  }
+ ],
+ "legend": [
+  "Bold: what you use",
+  "1  Workbook A is the older export",
+  "2  Workbook B is the newer export",
+  "3  Compare page reads both",
+  "4  Summary counts Added, Removed and Changed"
+ ]
+}

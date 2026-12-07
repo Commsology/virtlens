@@ -1,0 +1,309 @@
+{
+  "ns-23/vm-044": {
+    "detail": {
+      "cells": {
+        "agent": "Connected",
+        "annotations": "domain-011.example.test/transaction-timestamp=2026-11-16T22:46:01.060863072Z, kubevirt.io/latest-observed-api-version=v1, kubevirt.io/storage-observed-api-version=v1",
+        "console": "https://host-060.example.test/k8s/ns/ns-23/kubevirt.io~v1~VirtualMachine/vm-044",
+        "cpuReady": 1,
+        "cpuUsage": 24,
+        "created": "2026-11-16T22:46:00Z",
+        "disks": 1,
+        "evictionStrategy": "LiveMigrateIfPossible (cluster default)",
+        "firmware": "efi",
+        "hostname": "vm-044",
+        "instancetype": "u1.xlarge",
+        "iopsRead": 0,
+        "iopsWrite": 71,
+        "ip": "198.18.0.34",
+        "ips": "198.18.0.34",
+        "labels": null,
+        "liveMigratable": "Yes",
+        "machineType": "pc-q35-rhel9.6.0",
+        "memUsage": 1175394304,
+        "memory": 17179869184,
+        "memoryConfigured": 17179869184,
+        "name": "vm-044",
+        "namespace": "ns-23",
+        "netRx": 2,
+        "netTx": 1,
+        "nics": 1,
+        "node": "ibm-worker-001",
+        "os": "Windows Server 2022 Datacenter Evaluation",
+        "osConfigured": "windows.2k22.virtio",
+        "preference": "windows.2k22.virtio",
+        "restartRequired": "No",
+        "runStrategy": "Always",
+        "source": "Cloned from ns-02/obj-2114",
+        "started": "2026-11-16T22:46:19Z",
+        "status": "Running",
+        "storage": 21474836480,
+        "storageLiveMigratable": "Yes",
+        "storageUncounted": null,
+        "tpm": "No",
+        "uid": "00000000-0000-4000-8000-000000000160",
+        "uptime": 396969,
+        "vcpus": 4,
+        "vcpusConfigured": 4
+      },
+      "disks": [
+        {
+          "bus": "virtio",
+          "capacityBytes": 21474836480,
+          "name": "root",
+          "source": "obj-1971",
+          "type": "dataVolume"
+        }
+      ],
+      "id": "ns-23/vm-044",
+      "lastMigration": null,
+      "nics": [
+        {
+          "binding": "masquerade",
+          "ips": [
+            "198.18.0.34"
+          ],
+          "mac": "02:00:00:00:00:14",
+          "model": "virtio",
+          "name": "default",
+          "network": null
+        }
+      ],
+      "notes": [],
+      "snapshots": [],
+      "topology": {
+        "cores": 1,
+        "sockets": 4,
+        "threads": 1
+      }
+    },
+    "metrics": {
+      "availability": {
+        "percent": null,
+        "reason": "This server shows recorded data, which holds no history.",
+        "state": "not_known"
+      },
+      "dials": {
+        "cpu": {
+          "max": 4,
+          "unit": "cores",
+          "value": 0.024
+        },
+        "cpuReady": {
+          "max": null,
+          "unit": "percent",
+          "value": 0.01
+        },
+        "iopsRead": {
+          "max": null,
+          "unit": "ops/s",
+          "value": 0
+        },
+        "iopsWrite": {
+          "max": null,
+          "unit": "ops/s",
+          "value": 0.71
+        },
+        "latencyRead": {
+          "max": null,
+          "reason": "No drive did one operation a second, so there is no latency to average.",
+          "unit": "ms",
+          "value": null
+        },
+        "latencyWrite": {
+          "max": null,
+          "reason": "No drive did one operation a second, so there is no latency to average.",
+          "unit": "ms",
+          "value": null
+        },
+        "memory": {
+          "max": 17179869184,
+          "unit": "bytes",
+          "value": 1175394304
+        },
+        "netRx": {
+          "max": null,
+          "unit": "bytes/s",
+          "value": 2
+        },
+        "netTx": {
+          "max": null,
+          "unit": "bytes/s",
+          "value": 1
+        },
+        "storage": {
+          "max": null,
+          "reason": "The claim obj-1971 is a block volume: the driver cannot see what the guest wrote.",
+          "unit": "bytes",
+          "value": null
+        }
+      },
+      "loading": false,
+      "range": "1h",
+      "running": true,
+      "series": {
+        "data": {},
+        "reason": "This server shows recorded data, which holds no history.",
+        "state": "unavailable",
+        "stepSeconds": 60
+      }
+    }
+  },
+  "ns-26/vm-038": {
+    "detail": {
+      "cells": {
+        "agent": "Connected",
+        "annotations": "domain-011.example.test/transaction-timestamp=2026-11-19T11:34:06.115139247Z, kubevirt.io/latest-observed-api-version=v1, kubevirt.io/storage-observed-api-version=v1",
+        "console": "https://host-060.example.test/k8s/ns/ns-26/kubevirt.io~v1~VirtualMachine/vm-038",
+        "cpuReady": 0,
+        "cpuUsage": 2,
+        "created": "2026-11-19T11:34:06Z",
+        "disks": 2,
+        "evictionStrategy": "LiveMigrateIfPossible (cluster default)",
+        "firmware": "efi",
+        "hostname": "vm-038",
+        "instancetype": "u1.medium",
+        "iopsRead": 0,
+        "iopsWrite": 0,
+        "ip": "198.18.0.70",
+        "ips": "198.18.0.70",
+        "labels": null,
+        "liveMigratable": "Yes",
+        "machineType": "pc-q35-rhel9.6.0",
+        "memUsage": 542601216,
+        "memory": 4294967296,
+        "memoryConfigured": 4294967296,
+        "name": "vm-038",
+        "namespace": "ns-26",
+        "netRx": 2,
+        "netTx": 2,
+        "nics": 1,
+        "node": "ibm-worker-002",
+        "os": "Fedora Linux 45 (Cloud Edition)",
+        "osConfigured": "fedora",
+        "preference": "fedora",
+        "restartRequired": "No",
+        "runStrategy": "Always",
+        "source": "Created: from fedora",
+        "started": "2026-11-19T11:34:16Z",
+        "status": "Running",
+        "storage": 32212254720,
+        "storageLiveMigratable": "Yes",
+        "storageUncounted": null,
+        "tpm": "No",
+        "uid": "00000000-0000-4000-8000-000000000213",
+        "uptime": 178092,
+        "vcpus": 1,
+        "vcpusConfigured": 1
+      },
+      "disks": [
+        {
+          "bus": "virtio",
+          "capacityBytes": 32212254720,
+          "name": "root",
+          "source": "obj-1964",
+          "type": "dataVolume"
+        },
+        {
+          "bus": "virtio",
+          "capacityBytes": null,
+          "name": "cloudinit",
+          "source": null,
+          "type": "cloudInitNoCloud"
+        }
+      ],
+      "id": "ns-26/vm-038",
+      "lastMigration": null,
+      "nics": [
+        {
+          "binding": "masquerade",
+          "ips": [
+            "198.18.0.70"
+          ],
+          "mac": "02:00:00:00:00:37",
+          "model": "virtio",
+          "name": "net0",
+          "network": "Pod network"
+        }
+      ],
+      "notes": [],
+      "snapshots": [],
+      "topology": {
+        "cores": 1,
+        "sockets": 1,
+        "threads": 1
+      }
+    },
+    "metrics": {
+      "availability": {
+        "percent": null,
+        "reason": "This server shows recorded data, which holds no history.",
+        "state": "not_known"
+      },
+      "dials": {
+        "cpu": {
+          "max": 1,
+          "unit": "cores",
+          "value": 0.002
+        },
+        "cpuReady": {
+          "max": null,
+          "unit": "percent",
+          "value": 0
+        },
+        "iopsRead": {
+          "max": null,
+          "unit": "ops/s",
+          "value": 0
+        },
+        "iopsWrite": {
+          "max": null,
+          "unit": "ops/s",
+          "value": 0
+        },
+        "latencyRead": {
+          "max": null,
+          "reason": "No drive did one operation a second, so there is no latency to average.",
+          "unit": "ms",
+          "value": null
+        },
+        "latencyWrite": {
+          "max": null,
+          "reason": "No drive did one operation a second, so there is no latency to average.",
+          "unit": "ms",
+          "value": null
+        },
+        "memory": {
+          "max": 4294967296,
+          "unit": "bytes",
+          "value": 542601216
+        },
+        "netRx": {
+          "max": null,
+          "unit": "bytes/s",
+          "value": 2
+        },
+        "netTx": {
+          "max": null,
+          "unit": "bytes/s",
+          "value": 2
+        },
+        "storage": {
+          "max": null,
+          "reason": "The claim obj-1964 is a block volume: the driver cannot see what the guest wrote.",
+          "unit": "bytes",
+          "value": null
+        }
+      },
+      "loading": false,
+      "range": "1h",
+      "running": true,
+      "series": {
+        "data": {},
+        "reason": "This server shows recorded data, which holds no history.",
+        "state": "unavailable",
+        "stepSeconds": 60
+      }
+    }
+  }
+}

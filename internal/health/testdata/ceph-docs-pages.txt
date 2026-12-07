@@ -1,0 +1,2 @@
+rados/operations/health-checks.rst
+rbd/rbd-mirroring.rst

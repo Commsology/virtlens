@@ -1,0 +1,131 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "dying",
+      "Cells": {
+        "age": 806400,
+        "class": null,
+        "console": null,
+        "created": "2026-11-10T01:00:00Z",
+        "deletionPolicy": "Delete",
+        "driver": "rbd.csi",
+        "error": null,
+        "freesSpace": null,
+        "name": "dying",
+        "ready": "Ready",
+        "reason": "Deletion started at 2026-11-18T00:00:00Z.",
+        "size": 10737418240,
+        "snapshot": "team/gone-a",
+        "snapshotHandle": "handle-dying",
+        "sourceNamespace": "team",
+        "status": "Being deleted"
+      }
+    },
+    {
+      "ID": "orphan-delete",
+      "Cells": {
+        "age": 806400,
+        "class": "rbd",
+        "console": null,
+        "created": "2026-11-10T01:00:00Z",
+        "deletionPolicy": "Delete",
+        "driver": "rbd.csi",
+        "error": null,
+        "freesSpace": "Yes",
+        "name": "orphan-delete",
+        "ready": "Ready",
+        "reason": "The VolumeSnapshot team/gone-b does not exist. The controller would normally have deleted it already: check the driver.",
+        "size": 21474836480,
+        "snapshot": "team/gone-b",
+        "snapshotHandle": "handle-orphan-delete",
+        "sourceNamespace": "team",
+        "status": "Orphan"
+      }
+    },
+    {
+      "ID": "orphan-retain",
+      "Cells": {
+        "age": 806400,
+        "class": "rbd",
+        "console": null,
+        "created": "2026-11-10T01:00:00Z",
+        "deletionPolicy": "Retain",
+        "driver": "rbd.csi",
+        "error": null,
+        "freesSpace": "No",
+        "name": "orphan-retain",
+        "ready": "Ready",
+        "reason": "The VolumeSnapshot team/gone-c does not exist.",
+        "size": 32212254720,
+        "snapshot": "team/gone-c",
+        "snapshotHandle": "handle-orphan-retain",
+        "sourceNamespace": "team",
+        "status": "Orphan"
+      }
+    },
+    {
+      "ID": "pre",
+      "Cells": {
+        "age": 806400,
+        "class": null,
+        "console": null,
+        "created": "2026-11-10T01:00:00Z",
+        "deletionPolicy": "Retain",
+        "driver": "rbd.csi",
+        "error": null,
+        "freesSpace": null,
+        "name": "pre",
+        "ready": "Ready",
+        "reason": "Pre-provisioned: the VolumeSnapshot team/not-yet has not been created yet.",
+        "size": 40000000000,
+        "snapshot": "team/not-yet",
+        "snapshotHandle": "handle-pre",
+        "sourceNamespace": "team",
+        "status": "Waiting to be bound"
+      }
+    }
+  ],
+  "Totals": [
+    {
+      "Key": "class",
+      "Label": "Snapshot class",
+      "Groups": [
+        {
+          "Value": "rbd",
+          "Rows": 2,
+          "Bytes": 53687091200,
+          "UnknownSize": 0,
+          "FreesBytes": 21474836480
+        }
+      ]
+    },
+    {
+      "Key": "driver",
+      "Label": "Driver",
+      "Groups": [
+        {
+          "Value": "rbd.csi",
+          "Rows": 2,
+          "Bytes": 53687091200,
+          "UnknownSize": 0,
+          "FreesBytes": 21474836480
+        }
+      ]
+    },
+    {
+      "Key": "sourceNamespace",
+      "Label": "Source namespace",
+      "Groups": [
+        {
+          "Value": "team",
+          "Rows": 2,
+          "Bytes": 53687091200,
+          "UnknownSize": 0,
+          "FreesBytes": 21474836480
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{{- if .Values.route.enabled }}
+{{- $host := include "virtlens.routeHost" . }}
+{{- if not $host }}{{ fail "route.enabled needs route.host: the OAuth client's redirect address is pinned to the route, and the cluster's ingress domain could not be read" }}{{ end }}
+{{- $secret := include "virtlens.generated" (dict "ctx" . "secret" "virtlens-oauth-client" "key" "client_secret") }}
+# A service account can be an OAuth client only for a few narrow scopes, which
+# cannot list resources. VirtLens reads with the user's own token, so the proxy
+# signs people in through this client instead. The user is asked to consent.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: virtlens-oauth-client
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "virtlens.labels" . | nindent 4 }}
+type: Opaque
+stringData:
+  client_secret: {{ $secret | quote }}
+---
+apiVersion: oauth.openshift.io/v1
+kind: OAuthClient
+metadata:
+  name: {{ include "virtlens.oauthClientName" . }}
+  labels:
+    {{- include "virtlens.labels" . | nindent 4 }}
+secret: {{ $secret | quote }}
+grantMethod: prompt
+redirectURIs:
+  - {{ printf "https://%s/oauth/callback" $host | quote }}
+{{- end }}

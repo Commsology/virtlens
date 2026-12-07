@@ -1,0 +1,110 @@
+{
+  "items": [
+    {
+      "metadata": {
+        "name": "cap-a",
+        "labels": {
+          "kubevirt.io/schedulable": "true",
+          "node-role.kubernetes.io/worker": ""
+        }
+      },
+      "spec": {},
+      "status": {
+        "capacity": {
+          "cpu": "16",
+          "memory": "64Gi"
+        },
+        "allocatable": {
+          "cpu": "16",
+          "memory": "64Gi"
+        },
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "cap-b",
+        "labels": {
+          "kubevirt.io/schedulable": "true",
+          "node-role.kubernetes.io/worker": ""
+        }
+      },
+      "spec": {},
+      "status": {
+        "capacity": {
+          "cpu": "32",
+          "memory": "128Gi"
+        },
+        "allocatable": {
+          "cpu": "32",
+          "memory": "128Gi"
+        },
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "cap-c",
+        "labels": {
+          "kubevirt.io/schedulable": "true",
+          "node-role.kubernetes.io/worker": ""
+        }
+      },
+      "spec": {
+        "unschedulable": true
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32Gi"
+        },
+        "allocatable": {
+          "cpu": "8",
+          "memory": "32Gi"
+        },
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "cap-d",
+        "labels": {
+          "kubevirt.io/schedulable": "true",
+          "node-role.kubernetes.io/worker": ""
+        }
+      },
+      "spec": {},
+      "status": {
+        "capacity": {
+          "cpu": "16",
+          "memory": "64Gi"
+        },
+        "allocatable": {
+          "cpu": "16",
+          "memory": "64Gi"
+        },
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True"
+          }
+        ]
+      }
+    }
+  ]
+}

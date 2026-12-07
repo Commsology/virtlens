@@ -1,0 +1,301 @@
+{
+  "tables": {
+    "access": "table-access",
+    "activity": "table-activity",
+    "backups": "table-backups",
+    "capacity": "table-capacity",
+    "cdroms": "table-cdroms",
+    "certificates": "table-certificates",
+    "checkups": "table-checkups",
+    "cpu": "table-cpu",
+    "dataVolumes": "table-data-volumes",
+    "devices": "table-devices",
+    "disks": "table-disks",
+    "drStatus": "table-dr-status",
+    "drain": "table-drain",
+    "drainVMs": "table-drain-vms",
+    "events": "table-events",
+    "findings": "table-findings",
+    "images": "table-images",
+    "licence": "table-licence",
+    "limits": "table-limits",
+    "memory": "table-memory",
+    "migrations": "table-migrations",
+    "mtv": "table-mtv",
+    "netPolicies": "table-net-policies",
+    "networks": "table-networks",
+    "nics": "table-nics",
+    "nodeNetwork": "table-node-network",
+    "nodeNics": "table-node-nics",
+    "nodeRemediation": "table-node-remediation",
+    "nodes": "table-nodes",
+    "operators": "table-operators",
+    "partitions": "table-partitions",
+    "pvcs": "table-pvcs",
+    "quotas": "table-quotas",
+    "rightsize": "table-rightsize",
+    "showback": "table-showback",
+    "snapshotContents": "table-snapshot-contents",
+    "snapshots": "table-snapshots",
+    "storageClasses": "table-storage-classes",
+    "templates": "table-templates",
+    "vms": "table-vms"
+  },
+  "reports": {
+    "access": "report-access",
+    "backups": "report-backups",
+    "capacity": "report-capacity",
+    "drStatus": "report-dr-status",
+    "drain": "report-drain",
+    "licence": "report-licence",
+    "netPolicies": "report-net-policies",
+    "rightsize": "report-rightsize",
+    "showback": "report-showback"
+  },
+  "healthChecks": {
+    "page": "reference-health-checks",
+    "anchors": {
+      "AC001": "ac001",
+      "BK001": "bk001",
+      "CT001": "ct001",
+      "DR001": "dr001",
+      "DR002": "dr002",
+      "ND001": "nd001",
+      "ND002": "nd002",
+      "ND003": "nd003",
+      "ND004": "nd004",
+      "ND005": "nd005",
+      "ND006": "nd006",
+      "NR001": "nr001",
+      "NR002": "nr002",
+      "NR003": "nr003",
+      "NW001": "nw001",
+      "PL001": "pl001",
+      "PL002": "pl002",
+      "PL003": "pl003",
+      "PL004": "pl004",
+      "PL005": "pl005",
+      "ST001": "st001",
+      "ST002": "st002",
+      "ST003": "st003",
+      "ST004": "st004",
+      "ST005": "st005",
+      "ST006": "st006",
+      "ST007": "st007",
+      "ST008": "st008",
+      "ST009": "st009",
+      "VM001": "vm001",
+      "VM002": "vm002",
+      "VM003": "vm003",
+      "VM004": "vm004",
+      "VM005": "vm005",
+      "VM006": "vm006",
+      "VM007": "vm007",
+      "VM008": "vm008",
+      "VM009": "vm009",
+      "VM010": "vm010",
+      "VM011": "vm011",
+      "VM012": "vm012",
+      "VM013": "vm013",
+      "VM014": "vm014",
+      "VM015": "vm015",
+      "VM016": "vm016",
+      "VM017": "vm017",
+      "VM018": "vm018",
+      "VM019": "vm019"
+    }
+  },
+  "commandLine": {
+    "page": "reference-command-line",
+    "commands": {
+      "capture": "command-capture",
+      "check-cel": "command-check-cel",
+      "diff": "command-diff",
+      "export": "command-export",
+      "healthcheck": "command-healthcheck",
+      "mcp": "command-mcp",
+      "notices": "command-notices",
+      "rbac": "command-rbac",
+      "serve": "command-serve",
+      "version": "command-version"
+    }
+  },
+  "api": "reference-api",
+  "webPages": {
+    "access": {
+      "page": "report-access"
+    },
+    "backups": {
+      "page": "report-backups"
+    },
+    "capacity": {
+      "page": "report-capacity"
+    },
+    "cdroms": {
+      "page": "table-cdroms"
+    },
+    "certificates": {
+      "page": "table-certificates"
+    },
+    "checkups": {
+      "page": "table-checkups"
+    },
+    "cluster-overview": {
+      "page": null,
+      "reason": "No page explains the all-clusters overview yet; it lists the clusters of the clusters file with their state."
+    },
+    "compare-workbooks": {
+      "page": null,
+      "reason": "No page explains the workbook comparison yet; a tutorial is planned in issue 125."
+    },
+    "cpu": {
+      "page": "table-cpu"
+    },
+    "dashboard": {
+      "page": null,
+      "reason": "No page explains the dashboard yet; its cards are counts that the tables and the health view hold."
+    },
+    "dataVolumes": {
+      "page": "table-data-volumes"
+    },
+    "devices": {
+      "page": "table-devices"
+    },
+    "disks": {
+      "page": "table-disks"
+    },
+    "drStatus": {
+      "page": "report-dr-status"
+    },
+    "drain": {
+      "page": "report-drain"
+    },
+    "drainVMs": {
+      "page": "table-drain-vms"
+    },
+    "events": {
+      "page": "table-events"
+    },
+    "fleet": {
+      "page": "browse-fleet"
+    },
+    "footprint": {
+      "page": "limits-and-sizing"
+    },
+    "health": {
+      "page": "reference-health-checks"
+    },
+    "images": {
+      "page": "table-images"
+    },
+    "licence": {
+      "page": "report-licence"
+    },
+    "limits": {
+      "page": "table-limits"
+    },
+    "memory": {
+      "page": "table-memory"
+    },
+    "migration-check": {
+      "page": "migration-check"
+    },
+    "migrations": {
+      "page": "table-migrations"
+    },
+    "mtv": {
+      "page": "table-mtv"
+    },
+    "netPolicies": {
+      "page": "report-net-policies"
+    },
+    "networks": {
+      "page": "table-networks"
+    },
+    "nics": {
+      "page": "table-nics"
+    },
+    "nodeNetwork": {
+      "page": "table-node-network"
+    },
+    "nodeNics": {
+      "page": "table-node-nics"
+    },
+    "nodeRemediation": {
+      "page": "table-node-remediation"
+    },
+    "nodes": {
+      "page": "table-nodes"
+    },
+    "object-page": {
+      "page": null,
+      "reason": "No page explains the page of one node or storage class yet; its facts are the columns of the Nodes and Storage tables, described on the pages of those tables."
+    },
+    "operators": {
+      "page": "table-operators"
+    },
+    "partitions": {
+      "page": "table-partitions"
+    },
+    "pvcs": {
+      "page": "table-pvcs"
+    },
+    "quotas": {
+      "page": "table-quotas"
+    },
+    "rightsize": {
+      "page": "report-rightsize"
+    },
+    "showback": {
+      "page": "report-showback"
+    },
+    "sign-in": {
+      "page": "getting-started"
+    },
+    "snapshotContents": {
+      "page": "table-snapshot-contents"
+    },
+    "snapshots": {
+      "page": "table-snapshots"
+    },
+    "storageClasses": {
+      "page": "table-storage-classes"
+    },
+    "summary": {
+      "page": null,
+      "reason": "No page explains the summary yet; it counts what the inventory tables list."
+    },
+    "templates": {
+      "page": "table-templates"
+    },
+    "topology": {
+      "page": "topology-views"
+    },
+    "vm-page": {
+      "page": null,
+      "reason": "No page explains the page of one VM yet; its facts are the columns of the VM tables, described on the pages of those tables."
+    },
+    "vms": {
+      "page": "table-vms"
+    }
+  },
+  "pluginPages": {
+    "node-tab": {
+      "page": null,
+      "reason": "No page explains the VirtLens tab of a node yet; its drain readiness and VMs are described on the node drain report and the VM table pages."
+    },
+    "virtlens": {
+      "page": "reference-tables"
+    },
+    "virtlens-health": {
+      "page": "reference-health-checks"
+    },
+    "virtlens-reports": {
+      "page": "reference-reports"
+    },
+    "virtualmachine-tab": {
+      "page": null,
+      "reason": "No page explains the VirtLens tab of a VM yet; its findings, activity and guest facts are described on the pages of the VM tables and the health checks."
+    }
+  }
+}

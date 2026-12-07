@@ -1,0 +1,22 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": null,
+  "Totals": [
+    {
+      "Key": "class",
+      "Label": "Snapshot class",
+      "Groups": null
+    },
+    {
+      "Key": "driver",
+      "Label": "Driver",
+      "Groups": null
+    },
+    {
+      "Key": "sourceNamespace",
+      "Label": "Source namespace",
+      "Groups": null
+    }
+  ]
+}

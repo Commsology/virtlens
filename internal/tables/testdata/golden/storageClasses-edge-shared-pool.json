@@ -1,0 +1,98 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "ibmc-vpc-block-10iops-tier",
+      "Cells": {
+        "accessModes": "ReadWriteMany (Block)",
+        "allowExpansion": "Yes",
+        "capacity": null,
+        "cloneStrategy": "csi-clone",
+        "console": null,
+        "default": "No",
+        "free": null,
+        "name": "ibmc-vpc-block-10iops-tier",
+        "provisioner": "vpc.block.csi.ibm.io",
+        "pvcCount": 1,
+        "reclaimPolicy": "Delete",
+        "requested": 53687091200,
+        "used": null,
+        "virtDefault": "No",
+        "volumeBindingMode": "Immediate",
+        "volumeMode": "Block"
+      }
+    },
+    {
+      "ID": "ocs-storagecluster-ceph-rbd",
+      "Cells": {
+        "accessModes": "ReadWriteMany (Block)",
+        "allowExpansion": "Yes",
+        "capacity": null,
+        "cloneStrategy": "csi-clone",
+        "console": null,
+        "default": "Yes",
+        "free": null,
+        "name": "ocs-storagecluster-ceph-rbd",
+        "pool": "openshift-storage/ocs-storagecluster-cephblockpool",
+        "poolNote": "Shares Ceph pool openshift-storage/ocs-storagecluster-cephblockpool with ocs-storagecluster-ceph-rbd-virtualization. Usage is the pool's, so it counts every class's data, and the classes' percentages add up to more than 100 %.",
+        "provisioner": "openshift-storage.rbd.csi.ceph.com",
+        "pvcCount": 2,
+        "reclaimPolicy": "Delete",
+        "requested": 53687091200,
+        "sharedPoolWith": "ocs-storagecluster-ceph-rbd-virtualization",
+        "used": null,
+        "virtDefault": "No",
+        "volumeBindingMode": "Immediate",
+        "volumeMode": "Block"
+      }
+    },
+    {
+      "ID": "ocs-storagecluster-ceph-rbd-virtualization",
+      "Cells": {
+        "accessModes": "ReadWriteMany (Block)",
+        "allowExpansion": "Yes",
+        "capacity": null,
+        "cloneStrategy": "csi-clone",
+        "console": null,
+        "default": "No",
+        "free": null,
+        "name": "ocs-storagecluster-ceph-rbd-virtualization",
+        "pool": "openshift-storage/ocs-storagecluster-cephblockpool",
+        "poolNote": "Shares Ceph pool openshift-storage/ocs-storagecluster-cephblockpool with ocs-storagecluster-ceph-rbd. Usage is the pool's, so it counts every class's data, and the classes' percentages add up to more than 100 %.",
+        "provisioner": "openshift-storage.rbd.csi.ceph.com",
+        "pvcCount": 2,
+        "reclaimPolicy": "Delete",
+        "requested": 322122547200,
+        "sharedPoolWith": "ocs-storagecluster-ceph-rbd",
+        "used": null,
+        "virtDefault": "Yes",
+        "volumeBindingMode": "Immediate",
+        "volumeMode": "Block"
+      }
+    },
+    {
+      "ID": "ocs-storagecluster-cephfs",
+      "Cells": {
+        "accessModes": "ReadWriteMany (Block)",
+        "allowExpansion": "Yes",
+        "capacity": null,
+        "cloneStrategy": "csi-clone",
+        "console": null,
+        "default": "No",
+        "free": null,
+        "name": "ocs-storagecluster-cephfs",
+        "pool": "openshift-storage/ocs-storagecluster-cephfilesystem",
+        "provisioner": "openshift-storage.cephfs.csi.ceph.com",
+        "pvcCount": 1,
+        "reclaimPolicy": "Delete",
+        "requested": 10737418240,
+        "sharedPoolWith": "none",
+        "used": null,
+        "virtDefault": "No",
+        "volumeBindingMode": "Immediate",
+        "volumeMode": "Block"
+      }
+    }
+  ]
+}

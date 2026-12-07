@@ -1,0 +1,45 @@
+# The final stage's base image, UBI 10 nginx 1.26, the manifest list of build 10.3-1795183775 (20 November 2026), from Red
+# Hat's registry. tools/release/build-image.sh replaces it with the image ID it pulled for each platform; built by
+# hand it is this pinned reference.
+ARG BASE_IMAGE=registry.access.redhat.com/ubi10/nginx-126:10.3-1795183775@sha256:7eccb045410ca3b3fc28fc05f50f8dda1ae45412bf8510a9fc0d8d93ebf1dfdc
+
+# The plugin is static files, so the build runs on the machine doing the build, whatever
+# the target, and the final stage only copies them.
+FROM --platform=$BUILDPLATFORM docker.io/library/node:22.23.5@sha256:e13726ca604184d7a91fcacab1fc09eefd642dc28e79ac34e85540dd93b78cfb AS build
+WORKDIR /src
+COPY package.json package-lock.json ./
+RUN npm ci --ignore-scripts
+COPY . .
+RUN npm run build
+
+# The chart replaces nginx.conf with one that also forwards the API.
+FROM --platform=$TARGETPLATFORM $BASE_IMAGE
+ARG IMAGE_VERSION=dev
+ARG COMMIT=unknown
+ARG DATE=unknown
+# The version has its own argument: the UBI nginx image sets ENV VERSION=0, which a build argument called VERSION
+# cannot override. Every label of the base image is inherited, and Red Hat's carry its own revision, vendor and name, so each is set
+# here. The licence is Apache-2.0 (the spec, D13; the LICENSE file).
+LABEL org.opencontainers.image.title="VirtLens console plugin" \
+      org.opencontainers.image.version="$IMAGE_VERSION" \
+      org.opencontainers.image.source="https://github.com/neil1taylor/virtlens" \
+      org.opencontainers.image.revision="$COMMIT" \
+      org.opencontainers.image.created="$DATE" \
+      org.opencontainers.image.licenses="Apache-2.0" \
+      org.opencontainers.image.vendor="VirtLens" \
+      name="virtlens-console-plugin" \
+      vendor="VirtLens" \
+      version="$IMAGE_VERSION" \
+      vcs-ref="$COMMIT" \
+      vcs-type="git" \
+      build-date="$DATE" \
+      maintainer="https://github.com/neil1taylor/virtlens" \
+      summary="The VirtLens pages inside the OpenShift console, served by nginx" \
+      description="The VirtLens pages inside the OpenShift console, served by nginx"
+COPY --from=build /src/dist /opt/app-root/src
+COPY nginx.conf /etc/nginx/nginx.conf
+# A numeric user, so the kubelet can check runAsNonRoot; OpenShift replaces it with the
+# project's own user ID.
+USER 1001
+EXPOSE 9443
+ENTRYPOINT ["nginx", "-g", "daemon off;"]

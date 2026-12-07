@@ -1,0 +1,62 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "graph/graph-vm/root",
+      "Cells": {
+        "accessModes": "ReadWriteMany",
+        "bootOrder": null,
+        "bus": "virtio",
+        "cache": null,
+        "capacity": 32212254720,
+        "dedicatedIOThread": "No",
+        "device": "Disk",
+        "disk": "root",
+        "hotplug": "No",
+        "io": null,
+        "iopsRead": null,
+        "iopsWrite": null,
+        "latencyRead": null,
+        "latencyWrite": null,
+        "namespace": "graph",
+        "node": "node-1",
+        "pvc": "graph-vm-root",
+        "storageClass": "ocs-storagecluster-ceph-rbd-virtualization",
+        "throughputRead": null,
+        "throughputWrite": null,
+        "vm": "graph-vm",
+        "volumeMode": "Block",
+        "volumeType": "dataVolume"
+      }
+    },
+    {
+      "ID": "graph/graph-vm/keys",
+      "Cells": {
+        "accessModes": null,
+        "bootOrder": null,
+        "bus": null,
+        "cache": null,
+        "capacity": null,
+        "dedicatedIOThread": null,
+        "device": null,
+        "disk": "keys",
+        "hotplug": "No",
+        "io": null,
+        "iopsRead": null,
+        "iopsWrite": null,
+        "latencyRead": null,
+        "latencyWrite": null,
+        "namespace": "graph",
+        "node": "node-1",
+        "pvc": null,
+        "storageClass": null,
+        "throughputRead": null,
+        "throughputWrite": null,
+        "vm": "graph-vm",
+        "volumeMode": null,
+        "volumeType": "secret"
+      }
+    }
+  ]
+}

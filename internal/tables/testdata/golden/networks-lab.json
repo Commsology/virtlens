@@ -1,0 +1,27 @@
+{
+  "State": "ok",
+  "Message": "",
+  "Rows": [
+    {
+      "ID": "NAD/openshift-ovn-kubernetes/default",
+      "Cells": {
+        "bridge": null,
+        "console": "https://host-060.example.test/k8s/ns/openshift-ovn-kubernetes/k8s.cni.cncf.io~v1~NetworkAttachmentDefinition/default",
+        "created": "2026-09-15T16:06:58Z",
+        "kind": "NAD",
+        "managedBy": "none",
+        "mtu": null,
+        "name": "default",
+        "namespaces": "openshift-ovn-kubernetes",
+        "physicalNetwork": null,
+        "plugin": "ovn-k8s-cni-overlay",
+        "ref": "openshift-ovn-kubernetes/default",
+        "role": "primary (cluster default)",
+        "subnets": "none",
+        "topology": null,
+        "vlan": null,
+        "vmCount": 0
+      }
+    }
+  ]
+}

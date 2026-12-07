@@ -1,0 +1,80 @@
+{
+ "title": "See how VMs, nodes and storage connect",
+ "frames": [
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "Topology: Overview"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ns",
+   "icon": "KubernetesNamespace",
+   "label": "Namespaces",
+   "x": 0,
+   "y": 117,
+   "in": "vl",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "nd",
+   "icon": "KubernetesNode",
+   "label": "Nodes",
+   "x": 360,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "sc",
+   "icon": "KubernetesStorageClass",
+   "label": "Storage classes",
+   "x": 360,
+   "y": 117,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  },
+  {
+   "id": "nw",
+   "icon": "KubernetesNetworkPolicy",
+   "label": "Networks",
+   "x": 360,
+   "y": 234,
+   "in": "vl",
+   "new": true,
+   "callout": 4
+  }
+ ],
+ "edges": [
+  {
+   "from": "ns",
+   "to": "nd",
+   "label": "how many",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "ns",
+   "to": "sc",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "ns",
+   "to": "nw",
+   "exit": "right",
+   "entry": "left"
+  }
+ ],
+ "legend": [
+  "Bold: the four columns of hubs",
+  "1  Namespaces: a line joins each namespace to what its VMs or claims use",
+  "2  Nodes",
+  "3  Storage classes",
+  "4  Networks"
+ ]
+}

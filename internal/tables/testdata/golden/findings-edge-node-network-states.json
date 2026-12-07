@@ -1,0 +1,23 @@
+{
+  "State": "ok",
+  "Message": "CT001 (certificate expiry) did not read the API server serving certificate, the ingress default certificate and KubeVirt's own certificates: their expiry is held in Secrets, which VirtLens does not read, so it cannot tell whether any is close to expiry. CT001 (certificate expiry) could not tell for 1 certificate: no metrics were read for this snapshot (Client certificates shown to the API server). ND006 (CPU contention on nodes) was not checked: no metrics were read for this snapshot. PL002 (HyperConverged health) could not tell: no metrics were read for this snapshot. PL003 (firing alerts) could not tell: no metrics were read for this snapshot. PL005 (Prometheus persistent storage) was not checked: The monitoring configuration (the ConfigMap cluster-monitoring-config in openshift-monitoring) is not recorded in this bundle. VM008 (CPU ready) was not checked: no metrics were read for this snapshot. VM012 (IOThreads on busy disks) was not checked: no metrics were read for this snapshot.",
+  "Rows": [
+    {
+      "ID": "ND005/policy-b//node-1",
+      "Cells": {
+        "check": "ND005",
+        "console": null,
+        "docUrl": "https://kubevirt.io/user-guide/network/interfaces_and_networks/",
+        "fix": "Read the failing enactment's message in the Node network policies table or the console, correct the policy, and let NMState apply it again.",
+        "impact": "The VM networks this policy sets up are missing on this node: NMState rolls the node back to its earlier network settings when an enactment fails.",
+        "kind": "node",
+        "message": "Node node-1 failed to apply the node network policy policy-b (reason: FailedToConfigure).",
+        "namespace": null,
+        "object": "node-1",
+        "objectKind": "Node",
+        "related": null,
+        "severity": "warning"
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Two clusters nothing answers at: the sign-in page of a server of several clusters needs no cluster behind it.
+clusters:
+  - name: east
+    apiUrl: https://127.0.0.1:9
+  - name: west
+    apiUrl: https://127.0.0.1:10

@@ -1,0 +1,173 @@
+{{- if .Values.consolePlugin.enabled }}
+{{- $port := .Values.consolePlugin.port }}
+# The console loads the plugin's files from this Service (basePath) and sends the API
+# calls of the plugin through it too (the proxy): the console proxy needs an https
+# Service, and the back end speaks plain http, so this pod's nginx forwards reads.
+apiVersion: console.openshift.io/v1
+kind: ConsolePlugin
+metadata:
+  name: virtlens
+  labels:
+    {{- include "virtlens.pluginLabels" . | nindent 4 }}
+spec:
+  displayName: VirtLens
+  i18n:
+    loadType: Preload
+  backend:
+    type: Service
+    service:
+      name: virtlens-console-plugin
+      namespace: {{ .Release.Namespace }}
+      port: {{ $port }}
+      basePath: /
+  proxy:
+    # The plugin calls /api/proxy/plugin/virtlens/backend/... The console adds the
+    # signed-in person's own token as Authorization: Bearer.
+    - alias: backend
+      authorization: UserToken
+      endpoint:
+        type: Service
+        service:
+          name: virtlens-console-plugin
+          namespace: {{ .Release.Namespace }}
+          port: {{ $port }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: virtlens-console-plugin
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "virtlens.pluginLabels" . | nindent 4 }}
+  annotations:
+    service.beta.openshift.io/serving-cert-secret-name: virtlens-console-plugin-cert
+spec:
+  selector:
+    {{- include "virtlens.pluginSelector" . | nindent 4 }}
+  ports:
+    - name: https
+      port: {{ $port }}
+      targetPort: https
+---
+# The back end for the plugin pod's nginx. It reaches the back end's own port on the
+# pod network; the back end accepts Authorization: Bearer there.
+apiVersion: v1
+kind: Service
+metadata:
+  name: virtlens-console-api
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "virtlens.labels" . | nindent 4 }}
+spec:
+  selector:
+    {{- include "virtlens.selector" . | nindent 4 }}
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+---
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: virtlens-console-plugin
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "virtlens.pluginLabels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.consolePlugin.replicas }}
+  selector:
+    matchLabels:
+      {{- include "virtlens.pluginSelector" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "virtlens.pluginLabels" . | nindent 8 }}
+      annotations:
+        # A changed nginx.conf changes this and restarts the pod.
+        checksum/nginx-conf: {{ include (print $.Template.BasePath "/console-plugin-config.yaml") . | sha256sum }}
+    spec:
+      automountServiceAccountToken: false
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: console-plugin
+          image: {{ include "virtlens.pluginImage" . | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: https
+              containerPort: {{ $port }}
+          readinessProbe:
+            httpGet: {path: /health, port: https, scheme: HTTPS}
+          livenessProbe:
+            httpGet: {path: /health, port: https, scheme: HTTPS}
+            initialDelaySeconds: 10
+          resources:
+            {{- toYaml .Values.consolePlugin.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - {name: serving-cert, mountPath: /var/cert, readOnly: true}
+            - {name: nginx-conf, mountPath: /etc/nginx/nginx.conf, subPath: nginx.conf, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: serving-cert
+          secret:
+            secretName: virtlens-console-plugin-cert
+        - name: nginx-conf
+          configMap:
+            name: virtlens-console-plugin
+        - name: tmp
+          emptyDir: {}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+{{- if .Values.consolePlugin.networkPolicy.enabled }}
+---
+# Admits the plugin pod to the back end's port 8080, and with the route the router to the sign-in
+# proxy's port 8443. Nothing else may connect. Probes and the sidecar's loopback calls are not
+# affected by a network policy.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: virtlens-console-api
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "virtlens.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "virtlens.selector" . | nindent 6 }}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "virtlens.pluginSelector" . | nindent 14 }}
+      ports:
+        - {protocol: TCP, port: 8080}
+    {{- if .Values.route.enabled }}
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              network.openshift.io/policy-group: ingress
+      ports:
+        - {protocol: TCP, port: 8443}
+    {{- end }}
+{{- end }}
+{{- end }}

@@ -1,0 +1,101 @@
+{
+ "title": "Read a VirtLens table page: rows, columns and sources",
+ "frames": [
+  {
+   "id": "br",
+   "type": "public",
+   "label": "Your browser",
+   "color": "#8D8D8D",
+   "muted": true
+  },
+  {
+   "id": "vl",
+   "type": "cloud",
+   "label": "VirtLens"
+  },
+  {
+   "id": "oc",
+   "type": "enterprise",
+   "label": "OpenShift cluster",
+   "color": "#8D8D8D",
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "lft",
+   "icon": "Browser",
+   "label": "Table page",
+   "x": 0,
+   "y": 0,
+   "in": "br"
+  },
+  {
+   "id": "m0",
+   "icon": "ibm2/data/data_sources",
+   "label": "One table per\nkind of object",
+   "x": 259,
+   "y": 0,
+   "in": "vl",
+   "label_side": "top",
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "m1",
+   "icon": "Auditing",
+   "label": "Column: source\nand dash rule",
+   "x": 478,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "m2",
+   "icon": "Code",
+   "label": "Same columns in\nCSV and workbook",
+   "x": 737,
+   "y": 0,
+   "in": "vl",
+   "new": true,
+   "callout": 3
+  },
+  {
+   "id": "rgt",
+   "icon": "KubernetesAPIServer",
+   "label": "API server",
+   "x": 518,
+   "y": 188,
+   "in": "oc",
+   "label_side": "right"
+  }
+ ],
+ "edges": [
+  {
+   "from": "lft",
+   "to": "m0"
+  },
+  {
+   "from": "m0",
+   "to": "m1"
+  },
+  {
+   "from": "m1",
+   "to": "m2"
+  },
+  {
+   "from": "rgt",
+   "to": "m0",
+   "label": "reads",
+   "exit": "left",
+   "entry": "bottom"
+  }
+ ],
+ "legend": [
+  "Bold: what a table page describes",
+  "1  A table lists one kind of object",
+  "2  Each column states where its value comes from",
+  "3  The screen, the CSV file and the workbook use the same columns"
+ ]
+}

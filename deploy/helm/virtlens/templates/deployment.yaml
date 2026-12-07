@@ -1,0 +1,321 @@
+{{- $multi := gt (len .Values.clusters) 0 }}
+{{- if and $multi .Values.route.enabled }}{{ fail "clusters cannot be combined with route.enabled: the route's sign-in proxy hands VirtLens one token, for the local cluster only. With clusters, people sign in on VirtLens's own page, to each cluster with a token for that cluster; expose the Service with your own route or ingress" }}{{ end }}
+{{- if and $multi .Values.scheduledExport.enabled }}{{ fail "clusters cannot be combined with scheduledExport: the scheduled export reads the local cluster with its own service account" }}{{ end }}
+{{- if and $multi .Values.consolePlugin.enabled }}{{ fail "consolePlugin.enabled cannot be combined with clusters: with several clusters people sign in on VirtLens's own page and the back end takes no bearer token from the console's proxy. The console plugin leaves multi-cluster out" }}{{ end }}
+{{- if and $multi (or .Values.prometheus.url .Values.prometheus.tenancyUrl) }}{{ fail "prometheus.url and prometheus.tenancyUrl are for one cluster: with clusters, give each entry its own prometheusUrl" }}{{ end }}
+{{- if and $multi .Values.prometheus.caConfigMap }}{{ fail "prometheus.caConfigMap is for one cluster: with clusters, give each entry its own prometheusCaFile" }}{{ end }}
+{{- if and $multi .Values.loki.caConfigMap }}{{ fail "loki.caConfigMap is for one cluster: with clusters VirtLens does not read the audit log, so a CA bundle would do nothing" }}{{ end }}
+{{- if and .Values.prometheus.caConfigMap (not .Values.prometheus.caKey) }}{{ fail "prometheus.caKey is empty: name the key of the ConfigMap that holds the CA bundle (default ca.crt)" }}{{ end }}
+{{- if and .Values.loki.caConfigMap (not .Values.loki.caKey) }}{{ fail "loki.caKey is empty: name the key of the ConfigMap that holds the CA bundle (default ca.crt)" }}{{ end }}
+{{- if and $multi .Values.alertmanager.url }}{{ fail "alertmanager.url is for one cluster: with clusters VirtLens finds each cluster's alertmanager-main route, so an address would do nothing (alertmanagerUrl)" }}{{ end }}
+{{- if and $multi .Values.loki.url }}{{ fail "loki.url is for one cluster: with clusters VirtLens does not read the audit log, so a loki address would do nothing" }}{{ end }}
+{{- if and .Values.siteRules.configMap (not .Values.siteRules.key) }}{{ fail "siteRules.key is empty: name the key of the ConfigMap that holds the rules file (default rules.yaml)" }}{{ end }}
+{{- $proxy := and .Values.route.enabled (not $multi) }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: virtlens
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "virtlens.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      {{- include "virtlens.selector" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "virtlens.labels" . | nindent 8 }}
+    spec:
+      serviceAccountName: virtlens
+      # The pod mounts no token. With the route, the proxy container alone gets one, through
+      # the projected volume below, so the workbook child process of VirtLens cannot read it.
+      automountServiceAccountToken: false
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: virtlens
+          image: {{ include "virtlens.image" . | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args:
+            - serve
+            {{- if $multi }}
+            # Each user signs in to each listed cluster with their own token. The file holds no credentials.
+            - --login
+            - --clusters-file=/etc/virtlens/clusters/clusters.yaml
+            - --max-sessions-per-cluster={{ .Values.maxUsersPerCluster }}
+            - --max-snapshot-memory={{ .Values.maxSnapshotMemoryMiB }}
+            - --cluster-timeout={{ .Values.clusterTimeout }}
+            {{- else }}
+            - --in-cluster
+            {{- end }}
+            # Behind the proxy sidecar the back end listens on loopback only. With the console
+            # plugin it also listens on the pod network, where it believes only
+            # Authorization: Bearer (the caller's own token) and ignores the sidecar's header.
+            - --bind={{ ternary "127.0.0.1" "0.0.0.0" (and $proxy (not .Values.consolePlugin.enabled)) }}
+            - --port=8080
+            {{- if not $multi }}
+            - --ca-file=/etc/virtlens/ca/ca.crt
+            {{- if .Values.prometheus.caConfigMap }}
+            - --prometheus-ca-file=/etc/virtlens/prometheus-ca/ca.crt
+            {{- else }}
+            - --prometheus-ca-file=/etc/virtlens/service-ca/service-ca.crt
+            {{- end }}
+            {{- if .Values.loki.caConfigMap }}
+            - --loki-ca-file=/etc/virtlens/loki-ca/ca.crt
+            {{- else }}
+            - --loki-ca-file=/etc/virtlens/service-ca/service-ca.crt
+            {{- end }}
+            {{- end }}
+            - --refresh={{ .Values.refreshInterval }}
+            - --api-timeout={{ .Values.apiTimeout }}
+            - --refresh-rate={{ .Values.refreshRate }}
+            - --login-rate={{ .Values.rejectedTokenRate }}
+            - --max-sessions={{ .Values.maxUsers }}
+            - --login-rate-total={{ .Values.loginRateTotal }}
+            - --max-objects-per-kind={{ .Values.maxObjectsPerKind }}
+            - --max-objects={{ .Values.maxObjects }}
+            - --max-event-objects={{ .Values.maxEventObjects }}
+            - --max-snapshot-size={{ .Values.maxSnapshotSizeMiB }}
+            - --max-tokens-per-user={{ .Values.maxTokensPerUser }}
+            - --token-lookups-per-minute={{ .Values.tokenLookupsPerMinute }}
+            - --token-lookups-per-address={{ .Values.tokenLookupsPerAddress }}
+            - --concurrency={{ .Values.concurrency }}
+            - --qps={{ .Values.qps }}
+            - --burst={{ .Values.burst }}
+            {{- if not $multi }}
+            {{- with .Values.prometheus.url }}
+            - {{ printf "--prometheus-url=%s" . | quote }}
+            {{- end }}
+            {{- with .Values.prometheus.tenancyUrl }}
+            - {{ printf "--prometheus-tenancy-url=%s" . | quote }}
+            {{- end }}
+            {{- with .Values.alertmanager.url }}
+            - {{ printf "--alertmanager-url=%s" . | quote }}
+            {{- end }}
+            {{- with .Values.loki.url }}
+            - {{ printf "--loki-url=%s" . | quote }}
+            {{- end }}
+            {{- end }}
+            - --metrics-timeout={{ .Values.prometheus.metricsTimeout }}
+            - --metrics-namespaces={{ .Values.prometheus.metricsNamespaces }}
+            - --usage-ttl={{ .Values.prometheus.usageTtl }}
+            - --usage-timeout={{ .Values.prometheus.usageTimeout }}
+            - --migration-check-memory={{ .Values.migrationCheckMemoryMiB }}
+            {{- if .Values.updateCheck.enabled }}
+            - --update-check
+            {{- end }}
+            - --rightsize-cpu-percent={{ .Values.rightSizing.cpuPercent }}
+            - --rightsize-memory-percent={{ .Values.rightSizing.memoryPercent }}
+            - --rightsize-stopped-days={{ .Values.rightSizing.stoppedDays }}
+            - --rightsize-window-days={{ .Values.rightSizing.windowDays }}
+            - --rightsize-min-days={{ .Values.rightSizing.minDataDays }}
+            - --capacity-cpu-ratio={{ .Values.capacity.cpuRatio }}
+            - --capacity-vcpus={{ .Values.capacity.vcpus }}
+            - --capacity-memory-gib={{ .Values.capacity.memoryGiB }}
+            {{- with .Values.showback.currency }}
+            - {{ printf "--showback-currency=%s" . | quote }}
+            {{- end }}
+            {{- /* A rate of 0 is a real rate, so only the empty string means unset. */}}
+            {{- if ne (toString .Values.showback.vcpuRate) "" }}
+            - {{ printf "--showback-vcpu-rate=%v" .Values.showback.vcpuRate | quote }}
+            {{- end }}
+            {{- if ne (toString .Values.showback.memoryRate) "" }}
+            - {{ printf "--showback-memory-rate=%v" .Values.showback.memoryRate | quote }}
+            {{- end }}
+            {{- if ne (toString .Values.showback.storageRate) "" }}
+            - {{ printf "--showback-storage-rate=%v" .Values.showback.storageRate | quote }}
+            {{- end }}
+            {{- with .Values.siteRules.configMap }}
+            - {{ printf "--rules-file=/etc/virtlens/rules/%s" $.Values.siteRules.key | quote }}
+            {{- end }}
+            {{- if .Values.checkups.enabled }}
+            - --enable-checkups
+            {{- with .Values.checkups.images.networkLatency }}
+            - --checkup-image-network-latency={{ . }}
+            {{- end }}
+            {{- with .Values.checkups.images.storage }}
+            - --checkup-image-storage={{ . }}
+            {{- end }}
+            {{- with .Values.checkups.namespaces }}
+            - --checkup-namespaces={{ join "," . }}
+            {{- end }}
+            - --checkup-max-active={{ .Values.checkups.maxActive }}
+            - --checkup-starts-per-minute={{ .Values.checkups.startsPerMinute }}
+            {{- end }}
+          env:
+            - name: GOMEMLIMIT
+              value: {{ .Values.goMemLimit | quote }}
+          {{- if not $proxy }}
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            initialDelaySeconds: 10
+          {{- else }}
+          # The kubelet cannot reach 127.0.0.1 inside the pod, so the probes run
+          # a check inside the container.
+          readinessProbe:
+            exec:
+              command: [/usr/local/bin/virtlens, healthcheck, --host=127.0.0.1, --port=8080]
+          livenessProbe:
+            exec:
+              command: [/usr/local/bin/virtlens, healthcheck, --host=127.0.0.1, --port=8080]
+            initialDelaySeconds: 10
+            periodSeconds: 20
+            failureThreshold: 3
+          {{- end }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            {{- if $multi }}
+            - {name: clusters, mountPath: /etc/virtlens/clusters, readOnly: true}
+            {{- else }}
+            - {name: cluster-ca, mountPath: /etc/virtlens/ca, readOnly: true}
+            - {name: service-ca, mountPath: /etc/virtlens/service-ca, readOnly: true}
+            {{- with .Values.prometheus.caConfigMap }}
+            - {name: prometheus-ca, mountPath: /etc/virtlens/prometheus-ca, readOnly: true}
+            {{- end }}
+            {{- with .Values.loki.caConfigMap }}
+            - {name: loki-ca, mountPath: /etc/virtlens/loki-ca, readOnly: true}
+            {{- end }}
+            {{- end }}
+            {{- if .Values.siteRules.configMap }}
+            - {name: site-rules, mountPath: /etc/virtlens/rules, readOnly: true}
+            {{- end }}
+        {{- if $proxy }}
+        # Readiness goes through the proxy to VirtLens (/healthz skips sign-in).
+        # Liveness asks the proxy's own /oauth/healthz, so a hung VirtLens
+        # restarts VirtLens (its own probe above), not the proxy.
+        - name: oauth-proxy
+          image: {{ include "virtlens.proxyImage" . | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args:
+            - --provider=openshift
+            - --https-address=:8443
+            - --http-address=
+            - --upstream=http://127.0.0.1:8080
+            - --client-id={{ include "virtlens.oauthClientName" . }}
+            - --client-secret-file=/etc/proxy/oauth/client_secret
+            - --tls-cert=/etc/tls/private/tls.crt
+            - --tls-key=/etc/tls/private/tls.key
+            - --cookie-secret-file=/etc/proxy/secrets/session_secret
+            - --scope={{ .Values.proxy.scope }}
+            - --cookie-expire={{ .Values.proxy.cookieExpire }}
+            - --pass-access-token
+            - --skip-auth-regex=^/healthz$
+          ports:
+            - name: https
+              containerPort: 8443
+          readinessProbe:
+            httpGet: {path: /healthz, port: https, scheme: HTTPS}
+          livenessProbe:
+            httpGet: {path: /oauth/healthz, port: https, scheme: HTTPS}
+            initialDelaySeconds: 10
+          resources:
+            {{- toYaml .Values.proxy.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - {name: tls, mountPath: /etc/tls/private, readOnly: true}
+            - {name: cookie, mountPath: /etc/proxy/secrets, readOnly: true}
+            - {name: oauth-client, mountPath: /etc/proxy/oauth, readOnly: true}
+            - {name: proxy-serviceaccount, mountPath: /var/run/secrets/kubernetes.io/serviceaccount, readOnly: true}
+      {{- end }}
+      volumes:
+        {{- if $multi }}
+        - name: clusters
+          configMap:
+            name: virtlens-clusters
+        {{- else }}
+        - name: cluster-ca
+          configMap:
+            name: kube-root-ca.crt
+            items:
+              - {key: ca.crt, path: ca.crt}
+        # Signs the monitoring service's certificate; OpenShift puts it in every namespace.
+        - name: service-ca
+          configMap:
+            name: openshift-service-ca.crt
+            items:
+              - {key: service-ca.crt, path: service-ca.crt}
+        {{- with .Values.prometheus.caConfigMap }}
+        # A bundle of the site's own: it replaces the service CA for the monitoring flag, and VirtLens adds it to the system's.
+        - name: prometheus-ca
+          configMap:
+            name: {{ . | quote }}
+            items:
+              - {key: {{ $.Values.prometheus.caKey | quote }}, path: ca.crt}
+        {{- end }}
+        {{- with .Values.loki.caConfigMap }}
+        - name: loki-ca
+          configMap:
+            name: {{ . | quote }}
+            items:
+              - {key: {{ $.Values.loki.caKey | quote }}, path: ca.crt}
+        {{- end }}
+        {{- end }}
+        {{- with .Values.siteRules.configMap }}
+        - name: site-rules
+          configMap:
+            name: {{ . | quote }}
+            items:
+              - {key: {{ $.Values.siteRules.key | quote }}, path: {{ $.Values.siteRules.key | quote }}}
+        {{- end }}
+        {{- if $proxy }}
+        - name: tls
+          secret:
+            secretName: virtlens-tls
+        - name: cookie
+          secret:
+            secretName: virtlens-proxy-cookie
+        - name: oauth-client
+          secret:
+            secretName: virtlens-oauth-client
+        # The same three files the kubelet's own service account volume holds, for the proxy only.
+        - name: proxy-serviceaccount
+          projected:
+            defaultMode: 0444
+            sources:
+              - serviceAccountToken:
+                  path: token
+                  expirationSeconds: 3607
+              - configMap:
+                  name: kube-root-ca.crt
+                  items:
+                    - {key: ca.crt, path: ca.crt}
+              - downwardAPI:
+                  items:
+                    - path: namespace
+                      fieldRef: {fieldPath: metadata.namespace}
+        {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

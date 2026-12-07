@@ -1,0 +1,197 @@
+{
+  "items": [
+    {
+      "metadata": {
+        "name": "a-vm1",
+        "namespace": "team"
+      },
+      "spec": {
+        "evictionStrategy": "LiveMigrate"
+      },
+      "status": {
+        "phase": "Running",
+        "nodeName": "cap-a",
+        "currentCPUTopology": {
+          "sockets": 4,
+          "cores": 1,
+          "threads": 1
+        },
+        "memory": {
+          "guestCurrent": "16Gi"
+        },
+        "conditions": [
+          {
+            "type": "LiveMigratable",
+            "status": "True"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "a-vm2",
+        "namespace": "team"
+      },
+      "spec": {
+        "evictionStrategy": "LiveMigrate"
+      },
+      "status": {
+        "phase": "Running",
+        "nodeName": "cap-a",
+        "currentCPUTopology": {
+          "sockets": 2,
+          "cores": 1,
+          "threads": 1
+        },
+        "memory": {
+          "guestCurrent": "8Gi"
+        },
+        "conditions": [
+          {
+            "type": "LiveMigratable",
+            "status": "True"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "b-migrates",
+        "namespace": "team"
+      },
+      "spec": {
+        "evictionStrategy": "LiveMigrate"
+      },
+      "status": {
+        "phase": "Running",
+        "nodeName": "cap-b",
+        "currentCPUTopology": {
+          "sockets": 8,
+          "cores": 1,
+          "threads": 1
+        },
+        "memory": {
+          "guestCurrent": "32Gi"
+        },
+        "conditions": [
+          {
+            "type": "LiveMigratable",
+            "status": "True"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "b-blocked",
+        "namespace": "team"
+      },
+      "spec": {
+        "evictionStrategy": "LiveMigrate"
+      },
+      "status": {
+        "phase": "Running",
+        "nodeName": "cap-b",
+        "currentCPUTopology": {
+          "sockets": 4,
+          "cores": 1,
+          "threads": 1
+        },
+        "memory": {
+          "guestCurrent": "16Gi"
+        },
+        "conditions": [
+          {
+            "type": "LiveMigratable",
+            "status": "False",
+            "reason": "DisksNotLiveMigratable",
+            "message": "cannot migrate VMI: PVC data is not shared (RWO)"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "b-none",
+        "namespace": "team"
+      },
+      "spec": {
+        "evictionStrategy": "None"
+      },
+      "status": {
+        "phase": "Running",
+        "nodeName": "cap-b",
+        "currentCPUTopology": {
+          "sockets": 2,
+          "cores": 1,
+          "threads": 1
+        },
+        "memory": {
+          "guestCurrent": "4Gi"
+        },
+        "conditions": [
+          {
+            "type": "LiveMigratable",
+            "status": "True"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "b-pending-x",
+        "namespace": "team"
+      },
+      "spec": {
+        "evictionStrategy": "LiveMigrateIfPossible"
+      },
+      "status": {
+        "phase": "Running",
+        "nodeName": "cap-b",
+        "currentCPUTopology": {
+          "sockets": 2,
+          "cores": 1,
+          "threads": 1
+        },
+        "memory": {
+          "guestCurrent": "4Gi"
+        },
+        "conditions": [
+          {
+            "type": "LiveMigratable",
+            "status": "False",
+            "reason": "DisksNotLiveMigratable",
+            "message": "cannot migrate VMI: PVC data is not shared (RWO)"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "c-vm1",
+        "namespace": "team"
+      },
+      "spec": {
+        "evictionStrategy": "LiveMigrate"
+      },
+      "status": {
+        "phase": "Running",
+        "nodeName": "cap-c",
+        "currentCPUTopology": {
+          "sockets": 2,
+          "cores": 1,
+          "threads": 1
+        },
+        "memory": {
+          "guestCurrent": "8Gi"
+        },
+        "conditions": [
+          {
+            "type": "LiveMigratable",
+            "status": "True"
+          }
+        ]
+      }
+    }
+  ]
+}
